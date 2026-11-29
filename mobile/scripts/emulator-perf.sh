@@ -274,9 +274,34 @@ ab_more() { # $1 name: swipes of the period and the eye, in the application ab_c
   eye6 "$accs" "ab_$1 eye Accounts"
   eye6 "$ops" "ab_$1 eye Operations"
 }
+# ---- The icons as a font (this run only): same screens against base pixel by pixel, then the first showings (base, iconfont) ------
+# Four screens shot twice with no flag (the difference between two shots of the same build is the noise floor) and once with iconfont;
+# perf-cmp.py counts the pixels that differ and draws them. Then six A B B A rounds of ab_cold.
+if [ "${LAB_ICON:-1}" = 1 ]; then
+  cmp_shots() { # $1 name, $2 flags
+    lab_start "$2"; sleep 3
+    local item
+    for item in accounts:"$accs" operations:"$ops" categories:"$cats" statistics:"$stats"; do
+      adb shell input tap ${item#*:}; sleep 4
+      adb exec-out screencap -p > "$OUT/cmp-$1-${item%%:*}.png"
+    done
+  }
+  cmp_shots base none; cmp_shots base2 none; cmp_shots iconfont iconfont
+  python3 -m pip install --quiet --user pillow numpy >/dev/null 2>&1 || true
+  python3 "$HERE/perf-cmp.py" "$OUT" base base2 iconfont 2>&1 | tee -a "$OUT/steps.txt"
+  inames=(base iconfont); iflags=(none iconfont)
+  for round in 0 1 2 3 4 5; do
+    for k in 0 1; do
+      if [ $((round % 2)) = 0 ]; then v=$k; else v=$((1 - k)); fi
+      ab_cold "${inames[$v]}" "${iflags[$v]}"
+    done
+  done
+  collect
+  exit 0
+fi
 # ---- The weight of a row and the ring (this run only): base, ringref, noicon (every Icon an empty View), bare (the operation row one Text) ----
 # A B B A in four rounds, each round all four variants (the order turns round by round); ab_cold: cold start, first taps, 12 taps.
-if [ "${LAB_ROW:-1}" = 1 ]; then
+if [ "${LAB_ROW:-0}" = 1 ]; then
   rnames=(base ringref noicon); rflags=(none ringref noicon)
   for round in 0 1 2 3 4 5; do
     for k in 0 1 2; do

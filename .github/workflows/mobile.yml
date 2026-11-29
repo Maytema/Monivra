@@ -52,6 +52,8 @@ jobs:
               react-native-safe-area-context react-native-screens expo-notifications expo-task-manager expo-background-task expo-secure-store expo-local-authentication expo-build-properties react react-dom react-native \
               react-native-reanimated react-native-worklets
           fi
+      - name: Icon font library (lab only)
+        run: npm install --no-save --no-audit --no-fund react-native-nano-icons
       - name: Dependency versions match the Expo SDK
         run: npx expo install --check
         continue-on-error: true
