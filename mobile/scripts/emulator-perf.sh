@@ -541,9 +541,7 @@ ab_tabs() { # $1 name, $2 flags
   tabs200 "series 3000 ab_$1 tabs a"
   tabs200 "series 3000 ab_$1 tabs b"
 }
-for v in "base none" "warm warm" "warm warm" "base none" "base none" "warm warm" "warm warm" "base none" "base none" "warm warm" "warm warm" "base none"; do
-  set -- $v; ab_tabs "$1" "$2"
-done
+# (the tab blocks above were measured in build 205; not repeated in this run)
 adb shell am force-stop $PKG; sleep 2
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 10
 
@@ -690,6 +688,35 @@ shot 07-unlocked 0
 
 
 fi
+
+# Lost digits on the PIN pad: three taps sent in three ways (in one shell call at once, in one call 0.3 s apart, and as separate calls 0.4 s apart),
+# in the order A B C C B A, three times. The log says how many presses the pad saw and what value each saw; the digits are cleared with the
+# backspace between the runs. Fewer presses than taps: lost before the application; as many presses but a shorter value: lost in the application.
+pin_lab() {
+  adb shell am force-stop $PKG; sleep 2
+  adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 10
+  tap "More"; tap "Settings"; tap "Security"; tap "PIN code"
+  for k in 1 2 3 4; do tap "$k" 0.3; done; tap "Save" 0.5
+  for k in 1 2 3 4; do tap "$k" 0.3; done; tap "Save" 3
+  tap "Lock now" 3
+  local a b c kb; a=$(where "1"); b=$(where "2"); c=$(where "3"); kb=$(where "Backspace")
+  local variant r
+  for r in 1 2 3; do
+    for variant in burst chain slow slow chain burst; do
+      begin "pin $variant run $r: three taps"
+      case $variant in
+        burst) adb shell "input tap $a; input tap $b; input tap $c";;
+        chain) adb shell "input tap $a; sleep 0.3; input tap $b; sleep 0.3; input tap $c";;
+        slow) adb shell input tap $a; sleep 0.4; adb shell input tap $b; sleep 0.4; adb shell input tap $c;;
+      esac
+      sleep 1.5; finish 1
+      begin "pin clear $variant run $r"
+      for i in 1 2 3; do adb shell input tap $kb; sleep 0.5; done
+      finish 1
+    done
+  done
+}
+pin_lab
 
 adb logcat -d -b crash > "$OUT/crash.txt" 2>&1
 adb logcat -d -s ReactNativeJS:V > "$OUT/js-log.txt" 2>&1
