@@ -305,7 +305,12 @@ for page in "Formatting" "Styles and elements" "Backups" "Notifications" "Securi
       shot 15q1a-pin-two 1
       for k in 3 4; do tap "$k"; done
       shot 15q1b-pin-four 1
-      tap "5" && shot 15q1c-pin-five 1 && tap "Backspace"
+      # Five digits: the check is dimmed and says nothing in red; pressing it names the reason. Six digits go on to the
+      # confirmation (all six slots stay in one centred row); three backspaces return to four.
+      tap "5" && shot 15q1c-pin-five 1
+      tap "Save" && shot 15q1d-pin-five-save 1
+      tap "6" && shot 15q1e-pin-six 1
+      for k in 1 2 3; do tap "Backspace"; done
       tap "Save"
       shot 15q2-pin-confirm 1
       for k in 1 2 3 4; do tap "$k"; done

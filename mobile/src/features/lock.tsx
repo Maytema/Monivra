@@ -217,7 +217,7 @@ function PinDot({ filled, failed, big }: { filled: boolean; failed: boolean; big
   );
 }
 
-// `more`: dots that may follow the first `length` (a PIN can be longer): shown pale to the right of the row once the row is full, filled as digits come.
+// `more`: dots that may follow the first `length` (a PIN can be longer): in the same row, pale until a digit fills them, so every slot is centred.
 function PinDots({ length, value, failed = false, big = false, more = 0 }: { length: number; value: string; failed?: boolean; big?: boolean; more?: number }) {
   const t = useT();
   const shake = useRef(new Animated.Value(0)).current;
@@ -236,15 +236,11 @@ function PinDots({ length, value, failed = false, big = false, more = 0 }: { len
         {Array.from({ length }, (_, i) => (
           <PinDot key={i} filled={i < value.length} failed={failed} big={big} />
         ))}
-        {more > 0 && value.length >= length ? (
-          <View pointerEvents="none" style={{ position: "absolute", left: "100%", flexDirection: "row", gap: big ? 22 : 16, marginLeft: big ? 22 : 16 }}>
-            {Array.from({ length: more }, (_, i) => (
-              <View key={i} style={{ opacity: length + i < value.length ? 1 : 0.35 }}>
-                <PinDot filled={length + i < value.length} failed={failed} big={big} />
-              </View>
-            ))}
+        {Array.from({ length: more }, (_, i) => (
+          <View key={length + i} style={{ opacity: length + i < value.length ? 1 : 0.35 }}>
+            <PinDot filled={length + i < value.length} failed={failed} big={big} />
           </View>
-        ) : null}
+        ))}
       </View>
     </Animated.View>
   );
@@ -311,7 +307,7 @@ function PinSetup({ remove, length }: { remove: boolean; length: number }) {
   live.current = { values, active };
   const problem = remove
     ? ""
-    : first && !PIN_LENGTHS.includes(first.length) && (tried || first.length === 5)
+    : first && !PIN_LENGTHS.includes(first.length) && tried
       ? "Enter 4 or 6 digits"
       : second && second.length >= first.length && second !== first
         ? "PINs do not match"
@@ -358,11 +354,12 @@ function PinSetup({ remove, length }: { remove: boolean; length: number }) {
   };
   // The dots of the lock screen instead of fields: one row for the PIN being typed, a line above saying which one.
   const typed = values[active];
-  // A new PIN is first shown as four dots; once the fourth digit is in, two pale ones to the right say it may go on (to six).
+  // A new PIN is shown as six slots in one centred row: the first four are the usual length, the last two pale (it may go on to six).
   const shortest = Math.min(...PIN_LENGTHS);
   const dots = remove ? length : active === "second" && PIN_LENGTHS.includes(first.length) ? first.length : shortest;
   const more = !remove && active === "first" ? size - shortest : 0;
-  const hint = !remove && active === "first" && first.length < shortest ? "Enter 4 or 6 digits" : "";
+  const wrongLength = !remove && active === "first" && !PIN_LENGTHS.includes(first.length);
+  const hint = wrongLength ? "Enter 4 or 6 digits" : "";
   return (
     <View>
       <DialogTitle>{t.t(remove ? "Turn off PIN" : "Set PIN")}</DialogTitle>
@@ -374,7 +371,7 @@ function PinSetup({ remove, length }: { remove: boolean; length: number }) {
         {problem || hint ? t.t(problem || hint) : ""}
       </Text>
       <View style={{ marginTop: 10 }}>
-        <DigitPad onKey={press} onConfirm={confirm} confirmLabel="Save" confirmDisabled={!remove && active === "first" && first.length < shortest} />
+        <DigitPad onKey={press} onConfirm={confirm} confirmLabel="Save" confirmDisabled={wrongLength} />
       </View>
     </View>
   );

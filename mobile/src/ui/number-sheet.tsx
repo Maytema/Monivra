@@ -57,7 +57,7 @@ export function DigitPad({ onKey, onConfirm, decimal = false, dotDisabled = fals
         <Key label={t.t("Backspace")} onPress={() => onKey("⌫")}>
           <Icon name="backspace" size={26} color={p.ink} />
         </Key>
-        <Pressable accessibilityRole="button" accessibilityLabel={t.t(confirmLabel)} accessibilityState={{ disabled: confirmDisabled }} disabled={confirmDisabled} onPress={onConfirm} style={{ flex: 1, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: mix(p.accent, p.bg, 0.18), opacity: confirmDisabled ? 0.4 : 1 }}>
+        <Pressable accessibilityRole="button" accessibilityLabel={t.t(confirmLabel)} accessibilityState={{ disabled: confirmDisabled }} onPress={onConfirm} style={{ flex: 1, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: mix(p.accent, p.bg, 0.18), opacity: confirmDisabled ? 0.4 : 1 }}>
           <Icon name="check" size={30} color={p.accentInk} />
         </Pressable>
       </View>
