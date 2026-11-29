@@ -254,9 +254,16 @@ function PinDots({ length, value, failed = false, big = false, more = 0 }: { len
 function PinPad({ length, value, onChange, disabled = false, failed = false, left, big = false, hideDots = false }: { big?: boolean; hideDots?: boolean; length: number; value: string; onChange: (v: string) => void; disabled?: boolean; failed?: boolean; left?: ReactNode }) {
   const p = usePalette();
   const t = useT();
+  // Keys pressed quicker than the screen is drawn again (two taps within one frame) must add up: each press starts from the value the previous
+  // press made, not from the value of the last drawing (it made "23" of "1", "2", "3": the second key still saw an empty PIN).
+  const live = useRef(value);
+  live.current = value;
   const press = (k: string) => {
-    console.log(`[perf] pin press ${k} on value "${value}"`);
-    onChange(k === "⌫" ? value.slice(0, -1) : value.length < length ? value + k : value);
+    const before = live.current;
+    const next = k === "⌫" ? before.slice(0, -1) : before.length < length ? before + k : before;
+    console.log(`[perf] pin press ${k} on value "${before}"`);
+    live.current = next;
+    onChange(next);
   };
   const keyH = big ? 80 : 65;
   const gap = big ? 16 : 14;
@@ -301,6 +308,9 @@ function PinSetup({ remove, length }: { remove: boolean; length: number }) {
   const [tried, setTried] = useState(false); // the check was pressed with a first PIN of a wrong length
   const size = remove ? length : Math.max(...PIN_LENGTHS);
   const { first, second } = values;
+  // What the last press made (the drawing may be a frame behind when keys come quickly): see PinPad.
+  const live = useRef({ values, active });
+  live.current = { values, active };
   const problem = remove
     ? ""
     : first && !PIN_LENGTHS.includes(first.length) && (tried || first.length === 5)
@@ -333,14 +343,20 @@ function PinSetup({ remove, length }: { remove: boolean; length: number }) {
     void finish();
   };
   const press = (k: string) => {
-    const text = values[active];
+    const { values: now, active: at } = live.current;
+    const text = now[at];
     // Backspace on an empty confirmation goes back to the first PIN.
-    if (k === "⌫" && !remove && active === "second" && !text) return setActive("first");
+    if (k === "⌫" && !remove && at === "second" && !text) return void ((live.current = { values: now, active: "first" }), setActive("first"));
     const next = k === "⌫" ? text.slice(0, -1) : /^\d$/.test(k) && text.length < size ? text + k : text;
-    setValues({ ...values, [active]: next });
+    const made = { ...now, [at]: next };
+    live.current = { values: made, active: at };
+    setValues(made);
     setTried(false);
     // A full first PIN passes on to the confirmation by itself.
-    if (!remove && active === "first" && next.length === size) setActive("second");
+    if (!remove && at === "first" && next.length === size) {
+      live.current = { values: made, active: "second" };
+      setActive("second");
+    }
   };
   // The dots of the lock screen instead of fields: one row for the PIN being typed, a line above saying which one.
   const typed = values[active];
