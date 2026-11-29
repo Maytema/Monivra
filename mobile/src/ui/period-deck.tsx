@@ -5,7 +5,7 @@
 //
 // The finger and the settling are the platform's scroll view; the offset goes to a shared value on the UI thread (`x`, read by the period
 // bar and the tabs). JavaScript hears of the end of a swipe only (`settle`).
-import { memo, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { memo, startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Dimensions, View, unstable_batchedUpdates } from "react-native";
 import Reanimated, { useAnimatedScrollHandler, useSharedValue } from "react-native-reanimated";
 import { useNavigation } from "expo-router";
@@ -47,11 +47,10 @@ interface Scroller {
 }
 
 // One of the five places. `page` is the page (its number in the row) that stands here now; the place is the page's number times the width.
-const Slot = memo(function Slot({ id: asked, page, width, height, current, far, render }: { id: string | undefined; page: number; width: number; height: number; current: boolean; far: boolean; render: (key: string) => ReactNode }) {
-  const late = useDeferredValue(asked);
-  const id = lab.far && far ? late : asked;
+const Slot = memo(function Slot({ id, page, width, height, current, render }: { id: string | undefined; page: number; width: number; height: number; current: boolean; render: (key: string) => ReactNode }) {
+  useLayoutEffect(() => { if (id !== undefined) console.log(`[perf] slot committed page ${page}${current ? " current" : ""}`); }, [id !== undefined]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <View collapsable={false} style={{ position: "absolute", top: 0, left: page * width, width, height }}>
+    <View collapsable={false} style={lab.noheight ? { position: "absolute", top: 0, bottom: 0, left: page * width, width } : { position: "absolute", top: 0, left: page * width, width, height }}>
       {id === undefined ? null : <MaskScope active={current}>{render(id)}</MaskScope>}
     </View>
   );
@@ -82,6 +81,13 @@ export function PeriodDeck<K extends string>({
   live.current = { step, onMove };
   const [row, setRow] = useState<Row<K>>(() => layRow(current, step));
   const [index, setIndex] = useState(row.origin);
+  // Lab variant "stagger": the current page first, the pages next to it and then the ones beyond follow, each in a transition after the commit before.
+  const [reach, setReach] = useState(lab.stagger ? 0 : AROUND);
+  useEffect(() => {
+    if (reach >= AROUND) return;
+    startTransition(() => setReach((r) => Math.min(AROUND, r + 1)));
+  }, [reach]);
+  useLayoutEffect(() => console.log(`[perf] deck reach ${reach}`), [reach]);
   // The page the deck is on, set at the moment it changes (not from a render, which may be behind).
   const at = useRef(index);
   // The pages chosen by the person's own swipes since the deck was last quiet: a period the screen draws late is not a change from outside.
@@ -172,7 +178,7 @@ export function PeriodDeck<K extends string>({
   }, [row, width]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // The end of a swipe (or of a slide the deck was asked for): the page reached becomes the current one.
-  useLayoutEffect(() => { if (height > 0) console.log("[perf] deck content mounted"); }, [height > 0]); // eslint-disable-line react-hooks/exhaustive-deps
+  useLayoutEffect(() => { if (lab.noheight || height > 0) console.log("[perf] deck content mounted"); }, [lab.noheight || height > 0]); // eslint-disable-line react-hooks/exhaustive-deps
   const settle = (offset: number) => {
     pagerState("idle");
     // A deck on a screen that is not in front never takes a page (its tab was just left and the scroll view lost its size).
@@ -189,7 +195,6 @@ export function PeriodDeck<K extends string>({
     swipes.current = 0;
     const wanted = counted !== 0 ? from + counted : Math.max(from - 1, Math.min(from + 1, reached));
     const page = Math.max(0, Math.min(row.keys.length - 1, wanted));
-    console.log(`[perf] deck: settled from page ${from}, reached ${reached}, swipes counted ${counted}, page ${page}`);
     if (page !== reached) goTo(page, Math.abs(page - reached) <= 1);
     if (page !== from) {
       at.current = page;
@@ -236,7 +241,7 @@ export function PeriodDeck<K extends string>({
       >
         {header}
         <View style={{ flex: 1 }} onLayout={(e: { nativeEvent: { layout: { height: number } } }) => e.nativeEvent.layout.height && setHeight(e.nativeEvent.layout.height)}>
-          {height > 0 ? (
+          {lab.noheight || height > 0 ? (
             <Reanimated.ScrollView
               ref={(node: unknown) => {
                 scroller.current = node as Scroller | null;
@@ -267,11 +272,11 @@ export function PeriodDeck<K extends string>({
               onContentSizeChange={() => {
                 scroller.current?.scrollTo({ x: at.current * width, animated: false });
               }}
-              contentContainerStyle={{ width: row.keys.length * width }}
+              contentContainerStyle={lab.noheight ? { width: row.keys.length * width, height: "100%" } : { width: row.keys.length * width }}
               style={{ flex: 1 }}
             >
               {places.map(({ s, page }) => (
-                <Slot key={`slot${s}`} id={row.keys[page]} page={page} width={width} height={height} current={page === index} far={Math.abs(page - index) >= 2} render={render as (key: string) => ReactNode} />
+                <Slot key={`slot${s}`} id={Math.abs(page - index) <= reach ? row.keys[page] : undefined} page={page} width={width} height={height} current={page === index} render={render as (key: string) => ReactNode} />
               ))}
             </Reanimated.ScrollView>
           ) : null}

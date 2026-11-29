@@ -209,9 +209,10 @@ export const OperationsPage = memo(function OperationsPage({ period, query, acti
   }, [active, lit, items]);
   const scrolled = useCallback(
     (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+      console.log(`[perf] list scroll y=${Math.round(e.nativeEvent.contentOffset.y)} page ${period.anchor}`);
       onTop?.(e.nativeEvent.contentOffset.y < 12);
     },
-    [onTop],
+    [onTop, period],
   );
   // The list is given the same pieces while nothing in them changed, so a scroll or the tick of the Add
   // button does not make it go through its rows again.

@@ -230,6 +230,58 @@ tap "Replace data" 1.5 last; tap "Confirm" 1
 finish 20
 shot 01-after-restore 1
 
+# ---- The cold tabs, variants in one build (this run only): the rest of the long check follows only when LAB_TABS=0 --------------------
+lab_start() { # $1 flags (comma list, or "none")
+  adb shell am force-stop $PKG; sleep 2
+  local link="monivra:///"; [ "$1" != none ] && link="monivra:///?lab=$1"
+  log "launch $1: $(adb shell am start -W -a android.intent.action.VIEW -d "$link" $PKG 2>&1 | grep -E 'TotalTime|WaitTime' | tr '\n' ' ')"
+  sleep 10
+}
+declare -A ab_run
+ab_cold() { # $1 name, $2 flags: a cold start, the first tap on each of three tabs, twelve quick taps
+  lab_start "$2"
+  local tabname xy
+  for tabname in categories operations statistics; do
+    case $tabname in operations) xy=$ops;; statistics) xy=$stats;; categories) xy=$cats;; esac
+    begin "tabs ab_$1 first tap $tabname"; adb shell input tap $xy; finish 3
+  done
+  tabs200 "series 3000 ab_$1 tabs"
+}
+ab_fast() { # $1 name, $2 flags, $3 rep: two taps 100 ms apart on two tabs that were never shown
+  lab_start "$2"
+  begin "fast ab_$1 rep $3: Categories then Statistics 100 ms apart"
+  adb shell "input tap $cats; sleep 0.1; input tap $stats"
+  finish 3
+  log "fast ab_$1 rep $3: shown $(shown_tab) (expected index 3)"
+}
+collect() {
+  adb logcat -d -b crash > "$OUT/crash.txt" 2>&1
+  adb logcat -d -s ReactNativeJS:V > "$OUT/js-log.txt" 2>&1
+  grep "\[perf\]" "$OUT/js-log.txt" > "$OUT/perf.txt"
+  python3 "$HERE/perf-summary.py" "$OUT/perf.txt" "$OUT/gfx.txt" > "$OUT/perf-summary.txt" 2>&1 || true
+  cat "$OUT/perf-summary.txt"
+  if grep -q "FATAL\|AndroidRuntime" "$OUT/crash.txt"; then log "FAIL: crash (see crash.txt)"; exit 1; fi
+  log "result: measured"
+}
+if [ "${LAB_TABS:-1}" = 1 ]; then
+  names=(base stagger noheight transition stable)
+  flags=(none stagger noheight transition stable)
+  for round in 0 1 2 3 4 5; do
+    for k in 0 1 2 3 4; do
+      if [ $((round % 2)) = 0 ]; then v=$(( (k + round) % 5 )); else v=$(( (19 - k - round) % 5 )); fi
+      ab_cold "${names[$v]}" "${flags[$v]}"
+    done
+  done
+  for rep in 1 2 3 4 5 6 7 8 9 10; do
+    for k in 0 1 2 3 4; do
+      if [ $((rep % 2)) = 0 ]; then v=$(( (k + rep) % 5 )); else v=$(( (19 - k - rep) % 5 )); fi
+      ab_fast "${names[$v]}" "${flags[$v]}" $rep
+    done
+  done
+  collect
+  exit 0
+fi
+
 back_swipe() { adb shell input swipe 250 1500 900 1500 ${1:-90}; }
 next_swipe() { adb shell input swipe 900 1500 250 1500 ${1:-90}; }
 # QUICK=1 (the default): the moves that find the cost of a page, a tab and the eye (the series at the end) and nothing else; QUICK=0 runs

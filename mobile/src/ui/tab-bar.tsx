@@ -1,11 +1,12 @@
 // The bottom navigation bar of the first application (css/navbar.css): a tinted bar, an icon in a
 // pill that is filled for the open tab, a label under it. It is drawn edge to edge, so its bottom
 // padding is the larger of the design's minimum and the system's inset (gesture bar or three buttons).
-import { useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
+import { lab } from "../platform/lab-flags.ts";
 import { StyleSheet, Text, View } from "react-native";
 import { Pressable } from "./pressable.tsx";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { usePalette, useT } from "./app-context.tsx";
+import { useLedgerPart, usePalette, useT } from "./app-context.tsx";
 import { ICONS } from "./icon-paths.ts";
 import { chrome } from "./theme.ts";
 import { coachRef } from "./coach.tsx";
@@ -45,6 +46,8 @@ export function TabBar({ state, descriptors, emitter, navigateToTab }: TabBarPro
   const p = usePalette();
   const t = useT();
   const insets = useSafeAreaInsets();
+  // Settings → Styles → Bottom navigation → Element names: the labels of all the tabs, of the open one only, or of none (the bar keeps its height).
+  const labels = useLedgerPart((d) => d.settings.navLabels);
   // The tab asked for last. The bar is redrawn only after the new screen has been built (the first visit of a tab takes
   // a moment), and in that moment `state` still names the old tab. The decision to drop a press is made from what was
   // asked for AND what is shown: a tab is dropped only when it is both (a true repeat). A tab that is merely the pending
@@ -101,10 +104,12 @@ export function TabBar({ state, descriptors, emitter, navigateToTab }: TabBarPro
           asked.current = route.name;
           setPressed(route.name);
           const seq = ++pressSeq.current;
-          requestAnimationFrame(() => {
+          const go = () => {
             if (seq !== pressSeq.current) return;
             navigateToTab(shown.current.routes.find((r) => r.name === route.name)?.key ?? route.key);
-          });
+          };
+          if (lab.transition) startTransition(go);
+          else requestAnimationFrame(go);
         };
         return (
           <Pressable
@@ -134,9 +139,11 @@ export function TabBar({ state, descriptors, emitter, navigateToTab }: TabBarPro
               ) : null}
               <TabIcon name={tab.icon} active={active} color={color} />
             </View>
-            <Text numberOfLines={1} style={{ color, fontSize: 12, lineHeight: 16, fontWeight: active ? "600" : "400" }}>
-              {t.t(tab.title)}
-            </Text>
+            {labels === "never" ? null : (
+              <Text numberOfLines={1} style={{ color, fontSize: 12, lineHeight: 16, fontWeight: active ? "600" : "400", opacity: labels === "active" && !active ? 0 : 1 }}>
+                {t.t(tab.title)}
+              </Text>
+            )}
           </Pressable>
         );
       })}
