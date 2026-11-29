@@ -1,0 +1,1199 @@
+move                                                   JS busy   longest pauses  frames        janky    p90    p99
+cold start                                                882ms      481ms      4       9   7 (77.78%)  400ms  400ms
+first screen: start with the basic set                    375ms      186ms      3       4   3 (75.00%)  250ms  250ms
+picture operations: visit, playing (3.5 s)                522ms      184ms      5      98  84 (85.71%)  101ms  125ms
+picture operations: same tab, at rest (3 s, after th      114ms       59ms      2      29  22 (75.86%)  101ms  105ms
+picture accounts: visit, playing (3.5 s)                    0ms        0ms      0       2   1 (50.00%)   34ms   34ms
+picture accounts: same tab, at rest (3 s, after the       175ms       71ms      3       0            -      -      -
+picture statistics: visit, playing (3.5 s)                119ms       65ms      2      79  50 (63.29%)   81ms  101ms
+picture statistics: same tab, at rest (3 s, after th       66ms       66ms      1       0            -      -      -
+picture categories: visit, playing (3.5 s)                120ms       67ms      2      10   8 (80.00%)   81ms   81ms
+picture categories: same tab, at rest (3 s, after th        0ms        0ms      0       0            -      -      -
+empty: Accounts → Statistics → Accounts (0.3 s)            55ms       55ms      1      14  13 (92.86%)  117ms  117ms
+empty: Categories → Operations → Categories (0.3 s)         0ms        0ms      0      15  11 (73.33%)   81ms   85ms
+empty: 12 taps in random tab order, 0.25-0.5 s apart      485ms       80ms      8     221 154 (69.68%)   89ms  109ms
+empty: 12 taps every 0.2 s                                201ms       79ms      3     188 120 (63.83%)   81ms  113ms
+eye (empty, Accounts): 6 taps 0.4 s apart                   0ms        0ms      0      89  50 (56.18%)   57ms   73ms
+eye (empty, Operations): 6 taps 0.4 s apart                 0ms        0ms      0      96  37 (38.54%)   40ms   65ms
+empty: add sheet 0.7 s after entering Operations, pi      140ms       82ms      2      12  10 (83.33%)  150ms  150ms
+empty: add sheet 0.7 s after entering Operations, pi        0ms        0ms      0      14  11 (78.57%)   85ms  101ms
+empty: period dialog, tile pick 1                          64ms       64ms      1      39  26 (66.67%)   85ms   89ms
+empty: period dialog, tile pick 2                          50ms       50ms      1      27  19 (70.37%)   81ms  105ms
+empty: period dialog, tile pick 3                           0ms        0ms      0      25  19 (76.00%)   73ms   81ms
+empty: period dialog, tile pick 4                         391ms      178ms      4      27  21 (77.78%)   85ms  121ms
+read the file and open the restore page                   590ms      345ms      4      30  25 (83.33%)  133ms  150ms
+restore 3000 operations                                  2390ms      610ms     13      87  69 (79.31%)   97ms  150ms
+tabs ab_base first tap categories                         111ms       56ms      2       6   5 (83.33%)  117ms  117ms
+tabs ab_base first tap operations                         326ms       78ms      5      99  64 (64.65%)   85ms  117ms
+tabs ab_base first tap statistics                         336ms      151ms      3       9   7 (77.78%)  200ms  200ms
+series 3000 ab_base tabs: 12 taps every 0.2 s             918ms      178ms      8     165 117 (70.91%)   85ms  101ms
+tabs ab_ringref first tap categories                      109ms       59ms      2       6   5 (83.33%)   89ms   89ms
+tabs ab_ringref first tap operations                      279ms      145ms      3     101  63 (62.38%)   85ms  117ms
+tabs ab_ringref first tap statistics                      293ms      153ms      2       9   7 (77.78%)  150ms  150ms
+series 3000 ab_ringref tabs: 12 taps every 0.2 s         1074ms      353ms      7     174 115 (66.09%)   85ms  101ms
+tabs ab_noicon first tap categories                         0ms        0ms      0       5   4 (80.00%)   65ms   65ms
+tabs ab_noicon first tap operations                        56ms       56ms      1     102  60 (58.82%)   85ms  101ms
+tabs ab_noicon first tap statistics                       176ms       97ms      2      10   6 (60.00%)  150ms  150ms
+series 3000 ab_noicon tabs: 12 taps every 0.2 s          1132ms      267ms      8     173 117 (67.63%)   85ms  101ms
+tabs ab_base first tap categories                          63ms       63ms      1       6   5 (83.33%)  117ms  117ms
+tabs ab_base first tap operations                         256ms      144ms      3      99  64 (64.65%)   85ms  117ms
+tabs ab_base first tap statistics                         263ms      113ms      3       9   7 (77.78%)  200ms  200ms
+series 3000 ab_base tabs: 12 taps every 0.2 s            1115ms      440ms      7     165 117 (70.91%)   85ms  101ms
+tabs ab_noicon first tap categories                         0ms        0ms      0       5   4 (80.00%)   65ms   65ms
+tabs ab_noicon first tap operations                       223ms      110ms      3     102  60 (58.82%)   85ms  101ms
+tabs ab_noicon first tap statistics                       226ms      117ms      3      10   6 (60.00%)  150ms  150ms
+series 3000 ab_noicon tabs: 12 taps every 0.2 s          1156ms      340ms      9     173 117 (67.63%)   85ms  101ms
+tabs ab_ringref first tap categories                      175ms       89ms      2       6   5 (83.33%)   89ms   89ms
+tabs ab_ringref first tap operations                      269ms       76ms      4     101  63 (62.38%)   85ms  117ms
+tabs ab_ringref first tap statistics                      205ms      144ms      2       9   7 (77.78%)  150ms  150ms
+series 3000 ab_ringref tabs: 12 taps every 0.2 s          912ms      412ms      4     174 115 (66.09%)   85ms  101ms
+tabs ab_noicon first tap categories                         0ms        0ms      0       5   4 (80.00%)   65ms   65ms
+tabs ab_noicon first tap operations                       221ms       60ms      4     102  60 (58.82%)   85ms  101ms
+tabs ab_noicon first tap statistics                       167ms      100ms      2      10   6 (60.00%)  150ms  150ms
+series 3000 ab_noicon tabs: 12 taps every 0.2 s          1126ms      325ms     11     173 117 (67.63%)   85ms  101ms
+tabs ab_base first tap categories                          89ms       89ms      1       6   5 (83.33%)  117ms  117ms
+tabs ab_base first tap operations                         165ms      100ms      2      99  64 (64.65%)   85ms  117ms
+tabs ab_base first tap statistics                         281ms       98ms      3       9   7 (77.78%)  200ms  200ms
+series 3000 ab_base tabs: 12 taps every 0.2 s            1600ms      570ms     11     165 117 (70.91%)   85ms  101ms
+tabs ab_ringref first tap categories                        0ms        0ms      0       6   5 (83.33%)   89ms   89ms
+tabs ab_ringref first tap operations                      225ms       64ms      4     101  63 (62.38%)   85ms  117ms
+tabs ab_ringref first tap statistics                      327ms      188ms      2       9   7 (77.78%)  150ms  150ms
+series 3000 ab_ringref tabs: 12 taps every 0.2 s         1206ms      375ms      8     174 115 (66.09%)   85ms  101ms
+tabs ab_noicon first tap categories                        90ms       90ms      1       5   4 (80.00%)   65ms   65ms
+tabs ab_noicon first tap operations                       176ms       62ms      3     102  60 (58.82%)   85ms  101ms
+tabs ab_noicon first tap statistics                       260ms      117ms      3      10   6 (60.00%)  150ms  150ms
+series 3000 ab_noicon tabs: 12 taps every 0.2 s          1268ms      226ms     12     173 117 (67.63%)   85ms  101ms
+tabs ab_ringref first tap categories                      104ms      104ms      1       6   5 (83.33%)   89ms   89ms
+tabs ab_ringref first tap operations                      200ms       95ms      3     101  63 (62.38%)   85ms  117ms
+tabs ab_ringref first tap statistics                      269ms      130ms      3       9   7 (77.78%)  150ms  150ms
+series 3000 ab_ringref tabs: 12 taps every 0.2 s         1152ms      455ms      9     174 115 (66.09%)   85ms  101ms
+tabs ab_base first tap categories                         153ms       98ms      2       6   5 (83.33%)  117ms  117ms
+tabs ab_base first tap operations                         146ms       95ms      2      99  64 (64.65%)   85ms  117ms
+tabs ab_base first tap statistics                         267ms      129ms      3       9   7 (77.78%)  200ms  200ms
+series 3000 ab_base tabs: 12 taps every 0.2 s            1622ms      780ms     11     165 117 (70.91%)   85ms  101ms
+tabs ab_ringref first tap categories                       68ms       68ms      1       6   5 (83.33%)   89ms   89ms
+tabs ab_ringref first tap operations                      255ms      118ms      3     101  63 (62.38%)   85ms  117ms
+tabs ab_ringref first tap statistics                      338ms      162ms      3       9   7 (77.78%)  150ms  150ms
+series 3000 ab_ringref tabs: 12 taps every 0.2 s         1452ms      421ms     10     174 115 (66.09%)   85ms  101ms
+tabs ab_noicon first tap categories                         0ms        0ms      0       5   4 (80.00%)   65ms   65ms
+tabs ab_noicon first tap operations                       118ms       68ms      2     102  60 (58.82%)   85ms  101ms
+tabs ab_noicon first tap statistics                       281ms      108ms      3      10   6 (60.00%)  150ms  150ms
+series 3000 ab_noicon tabs: 12 taps every 0.2 s          1234ms      371ms      9     173 117 (67.63%)   85ms  101ms
+tabs ab_base first tap categories                         105ms       54ms      2       6   5 (83.33%)  117ms  117ms
+tabs ab_base first tap operations                         227ms       62ms      4      99  64 (64.65%)   85ms  117ms
+tabs ab_base first tap statistics                         276ms      146ms      3       9   7 (77.78%)  200ms  200ms
+series 3000 ab_base tabs: 12 taps every 0.2 s            1457ms      405ms     12     165 117 (70.91%)   85ms  101ms
+tabs ab_ringref first tap categories                       57ms       57ms      1       6   5 (83.33%)   89ms   89ms
+tabs ab_ringref first tap operations                      156ms       95ms      2     101  63 (62.38%)   85ms  117ms
+tabs ab_ringref first tap statistics                      303ms      136ms      3       9   7 (77.78%)  150ms  150ms
+series 3000 ab_ringref tabs: 12 taps every 0.2 s         1193ms      307ms     10     174 115 (66.09%)   85ms  101ms
+tabs ab_base first tap categories                          58ms       58ms      1       6   5 (83.33%)  117ms  117ms
+tabs ab_base first tap operations                         178ms       63ms      3      99  64 (64.65%)   85ms  117ms
+tabs ab_base first tap statistics                         209ms       97ms      3       9   7 (77.78%)  200ms  200ms
+series 3000 ab_base tabs: 12 taps every 0.2 s            1681ms      588ms     13     165 117 (70.91%)   85ms  101ms
+tabs ab_noicon first tap categories                         0ms        0ms      0       5   4 (80.00%)   65ms   65ms
+tabs ab_noicon first tap operations                       159ms      108ms      2     102  60 (58.82%)   85ms  101ms
+tabs ab_noicon first tap statistics                       204ms       97ms      3      10   6 (60.00%)  150ms  150ms
+series 3000 ab_noicon tabs: 12 taps every 0.2 s           354ms      101ms      5     173 117 (67.63%)   85ms  101ms
+all moves                                               37892ms
+
+cold start                               | lab flags: none
+first screen: start with the basic set   | deck reach 2
+first screen: start with the basic set   | slot committed page 0 current
+first screen: start with the basic set   | slot committed page 1
+first screen: start with the basic set   | deck content mounted
+first screen: start with the basic set   | engine toLocaleString x200 341.8ms
+first screen: start with the basic set   | engine plain format x200 0.6ms
+first screen: start with the basic set   | engine localeCompare x200 1.5ms
+first screen: start with the basic set   | engine toLocaleDateString x200 248.8ms
+first screen: start with the basic set   | tab press dropped index
+picture operations: visit, playing (3.5  | tab press operations
+picture operations: visit, playing (3.5  | deck reach 2
+picture operations: visit, playing (3.5  | route mounted operations
+picture operations: visit, playing (3.5  | fab collapsed false
+picture operations: visit, playing (3.5  | slot committed page 50 current
+picture operations: visit, playing (3.5  | slot committed page 51
+picture operations: visit, playing (3.5  | slot committed page 52
+picture operations: visit, playing (3.5  | slot committed page 48
+picture operations: visit, playing (3.5  | slot committed page 49
+picture operations: visit, playing (3.5  | deck content mounted
+picture operations: same tab, at rest (3 | tab press dropped operations
+picture accounts: visit, playing (3.5 s) | tab press index
+picture accounts: same tab, at rest (3 s | tab press operations
+picture statistics: visit, playing (3.5  | tab press statistics
+picture statistics: visit, playing (3.5  | deck reach 2
+picture statistics: visit, playing (3.5  | route mounted statistics
+picture statistics: visit, playing (3.5  | slot committed page 50 current
+picture statistics: visit, playing (3.5  | slot committed page 51
+picture statistics: visit, playing (3.5  | slot committed page 52
+picture statistics: visit, playing (3.5  | slot committed page 48
+picture statistics: visit, playing (3.5  | slot committed page 49
+picture statistics: visit, playing (3.5  | deck content mounted
+picture statistics: same tab, at rest (3 | tab press operations
+picture categories: visit, playing (3.5  | tab press categories
+picture categories: visit, playing (3.5  | deck reach 2
+picture categories: visit, playing (3.5  | route mounted categories
+picture categories: visit, playing (3.5  | slot committed page 50 current
+picture categories: visit, playing (3.5  | slot committed page 51
+picture categories: visit, playing (3.5  | slot committed page 52
+picture categories: visit, playing (3.5  | slot committed page 48
+picture categories: visit, playing (3.5  | slot committed page 49
+picture categories: visit, playing (3.5  | deck content mounted
+empty: Accounts → Statistics → Accounts  | tab press statistics
+empty: Accounts → Statistics → Accounts  | tab press index
+empty: Accounts → Statistics → Accounts  | tab press categories
+empty: Categories → Operations → Categor | tab press operations
+empty: Categories → Operations → Categor | tab press categories
+empty: Categories → Operations → Categor | tab press index
+empty: 12 taps in random tab order, 0.25 | tab press operations
+empty: 12 taps in random tab order, 0.25 | tab press more
+empty: 12 taps in random tab order, 0.25 | tab press operations
+empty: 12 taps in random tab order, 0.25 | tab press categories
+empty: 12 taps in random tab order, 0.25 | tab press index
+empty: 12 taps in random tab order, 0.25 | tab press operations
+empty: 12 taps in random tab order, 0.25 | tab press index
+empty: 12 taps in random tab order, 0.25 | tab press statistics
+empty: 12 taps in random tab order, 0.25 | tab press operations
+empty: 12 taps in random tab order, 0.25 | tab press categories
+empty: 12 taps in random tab order, 0.25 | tab press statistics
+empty: 12 taps in random tab order, 0.25 | tab press operations
+empty: 12 taps in random tab order, 0.25 | tab press index
+empty: 12 taps every 0.2 s               | tab press operations
+empty: 12 taps every 0.2 s               | tab press more
+empty: 12 taps every 0.2 s               | tab press operations
+empty: 12 taps every 0.2 s               | tab press categories
+empty: 12 taps every 0.2 s               | tab press index
+empty: 12 taps every 0.2 s               | tab press operations
+empty: 12 taps every 0.2 s               | tab press index
+empty: 12 taps every 0.2 s               | tab press statistics
+empty: 12 taps every 0.2 s               | tab press operations
+empty: 12 taps every 0.2 s               | tab press categories
+empty: 12 taps every 0.2 s               | tab press statistics
+empty: 12 taps every 0.2 s               | tab press operations
+empty: 12 taps every 0.2 s               | tab press index
+eye (empty, Accounts): 6 taps 0.4 s apar | tab press operations
+eye (empty, Operations): 6 taps 0.4 s ap | tab press index
+empty: add sheet 0.7 s after entering Op | tab press operations
+empty: add sheet 0.7 s after entering Op | tab press index
+empty: add sheet 0.7 s after entering Op | tab press operations
+empty: add sheet 0.7 s after entering Op | tab press index
+empty: add sheet 0.7 s after entering Op | tab press operations
+empty: add sheet 0.7 s after entering Op | tab press index
+empty: add sheet 0.7 s after entering Op | tab press operations
+empty: period dialog, tile pick 4        | tab press more
+restore 3000 operations                  | lab flags: none
+restore 3000 operations                  | deck reach 2
+restore 3000 operations                  | slot committed page 0 current
+restore 3000 operations                  | slot committed page 1
+restore 3000 operations                  | deck content mounted
+restore 3000 operations                  | engine toLocaleString x200 185.3ms
+restore 3000 operations                  | engine plain format x200 0.4ms
+restore 3000 operations                  | engine localeCompare x200 1.2ms
+restore 3000 operations                  | engine toLocaleDateString x200 184.1ms
+tabs ab_base first tap categories        | tab press categories
+tabs ab_base first tap categories        | deck reach 2
+tabs ab_base first tap categories        | route mounted categories
+tabs ab_base first tap categories        | slot committed page 50 current
+tabs ab_base first tap categories        | slot committed page 51
+tabs ab_base first tap categories        | slot committed page 52
+tabs ab_base first tap categories        | slot committed page 48
+tabs ab_base first tap categories        | slot committed page 49
+tabs ab_base first tap categories        | deck content mounted
+tabs ab_base first tap operations        | tab press operations
+tabs ab_base first tap operations        | deck reach 2
+tabs ab_base first tap operations        | route mounted operations
+tabs ab_base first tap operations        | fab collapsed false
+tabs ab_base first tap operations        | slot committed page 50 current
+tabs ab_base first tap operations        | slot committed page 51
+tabs ab_base first tap operations        | slot committed page 52
+tabs ab_base first tap operations        | slot committed page 48
+tabs ab_base first tap operations        | slot committed page 49
+tabs ab_base first tap operations        | deck content mounted
+tabs ab_base first tap statistics        | tab press statistics
+tabs ab_base first tap statistics        | deck reach 2
+tabs ab_base first tap statistics        | route mounted statistics
+tabs ab_base first tap statistics        | slot committed page 50 current
+tabs ab_base first tap statistics        | slot committed page 51
+tabs ab_base first tap statistics        | slot committed page 52
+tabs ab_base first tap statistics        | slot committed page 48
+tabs ab_base first tap statistics        | slot committed page 49
+tabs ab_base first tap statistics        | deck content mounted
+tabs ab_base first tap statistics        | tab press index
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press more
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press categories
+series 3000 ab_base tabs: 12 taps every  | tab press index
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press index
+series 3000 ab_base tabs: 12 taps every  | tab press statistics
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press categories
+series 3000 ab_base tabs: 12 taps every  | tab press statistics
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | lab flags: ringref
+series 3000 ab_base tabs: 12 taps every  | deck reach 2
+series 3000 ab_base tabs: 12 taps every  | slot committed page 0 current
+series 3000 ab_base tabs: 12 taps every  | slot committed page 1
+series 3000 ab_base tabs: 12 taps every  | deck content mounted
+series 3000 ab_base tabs: 12 taps every  | engine toLocaleString x200 187.5ms
+series 3000 ab_base tabs: 12 taps every  | engine plain format x200 0.4ms
+series 3000 ab_base tabs: 12 taps every  | engine localeCompare x200 1.2ms
+series 3000 ab_base tabs: 12 taps every  | engine toLocaleDateString x200 190.3ms
+tabs ab_ringref first tap categories     | tab press categories
+tabs ab_ringref first tap categories     | deck reach 2
+tabs ab_ringref first tap categories     | route mounted categories
+tabs ab_ringref first tap categories     | slot committed page 50 current
+tabs ab_ringref first tap categories     | slot committed page 51
+tabs ab_ringref first tap categories     | slot committed page 52
+tabs ab_ringref first tap categories     | slot committed page 48
+tabs ab_ringref first tap categories     | slot committed page 49
+tabs ab_ringref first tap categories     | deck content mounted
+tabs ab_ringref first tap operations     | tab press operations
+tabs ab_ringref first tap operations     | deck reach 2
+tabs ab_ringref first tap operations     | route mounted operations
+tabs ab_ringref first tap operations     | fab collapsed false
+tabs ab_ringref first tap operations     | slot committed page 50 current
+tabs ab_ringref first tap operations     | slot committed page 51
+tabs ab_ringref first tap operations     | slot committed page 52
+tabs ab_ringref first tap operations     | slot committed page 48
+tabs ab_ringref first tap operations     | slot committed page 49
+tabs ab_ringref first tap operations     | deck content mounted
+tabs ab_ringref first tap statistics     | tab press statistics
+tabs ab_ringref first tap statistics     | deck reach 2
+tabs ab_ringref first tap statistics     | route mounted statistics
+tabs ab_ringref first tap statistics     | slot committed page 50 current
+tabs ab_ringref first tap statistics     | slot committed page 51
+tabs ab_ringref first tap statistics     | slot committed page 52
+tabs ab_ringref first tap statistics     | slot committed page 48
+tabs ab_ringref first tap statistics     | slot committed page 49
+tabs ab_ringref first tap statistics     | deck content mounted
+tabs ab_ringref first tap statistics     | tab press index
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press more
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press categories
+series 3000 ab_ringref tabs: 12 taps eve | tab press index
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press index
+series 3000 ab_ringref tabs: 12 taps eve | tab press statistics
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press categories
+series 3000 ab_ringref tabs: 12 taps eve | tab press statistics
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | lab flags: noicon
+series 3000 ab_ringref tabs: 12 taps eve | deck reach 2
+series 3000 ab_ringref tabs: 12 taps eve | slot committed page 0 current
+series 3000 ab_ringref tabs: 12 taps eve | slot committed page 1
+series 3000 ab_ringref tabs: 12 taps eve | deck content mounted
+series 3000 ab_ringref tabs: 12 taps eve | engine toLocaleString x200 189.8ms
+series 3000 ab_ringref tabs: 12 taps eve | engine plain format x200 0.4ms
+series 3000 ab_ringref tabs: 12 taps eve | engine localeCompare x200 1.3ms
+series 3000 ab_ringref tabs: 12 taps eve | engine toLocaleDateString x200 201.4ms
+tabs ab_noicon first tap categories      | tab press categories
+tabs ab_noicon first tap categories      | deck reach 2
+tabs ab_noicon first tap categories      | route mounted categories
+tabs ab_noicon first tap categories      | slot committed page 50 current
+tabs ab_noicon first tap categories      | slot committed page 51
+tabs ab_noicon first tap categories      | slot committed page 52
+tabs ab_noicon first tap categories      | slot committed page 48
+tabs ab_noicon first tap categories      | slot committed page 49
+tabs ab_noicon first tap categories      | deck content mounted
+tabs ab_noicon first tap operations      | tab press operations
+tabs ab_noicon first tap operations      | deck reach 2
+tabs ab_noicon first tap operations      | route mounted operations
+tabs ab_noicon first tap operations      | fab collapsed false
+tabs ab_noicon first tap operations      | slot committed page 50 current
+tabs ab_noicon first tap operations      | slot committed page 51
+tabs ab_noicon first tap operations      | slot committed page 52
+tabs ab_noicon first tap operations      | slot committed page 48
+tabs ab_noicon first tap operations      | slot committed page 49
+tabs ab_noicon first tap operations      | deck content mounted
+tabs ab_noicon first tap statistics      | tab press statistics
+tabs ab_noicon first tap statistics      | deck reach 2
+tabs ab_noicon first tap statistics      | route mounted statistics
+tabs ab_noicon first tap statistics      | slot committed page 50 current
+tabs ab_noicon first tap statistics      | slot committed page 51
+tabs ab_noicon first tap statistics      | slot committed page 52
+tabs ab_noicon first tap statistics      | slot committed page 48
+tabs ab_noicon first tap statistics      | slot committed page 49
+tabs ab_noicon first tap statistics      | deck content mounted
+tabs ab_noicon first tap statistics      | tab press index
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press more
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press categories
+series 3000 ab_noicon tabs: 12 taps ever | tab press index
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press index
+series 3000 ab_noicon tabs: 12 taps ever | tab press statistics
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press categories
+series 3000 ab_noicon tabs: 12 taps ever | tab press statistics
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | lab flags: none
+series 3000 ab_noicon tabs: 12 taps ever | deck reach 2
+series 3000 ab_noicon tabs: 12 taps ever | slot committed page 0 current
+series 3000 ab_noicon tabs: 12 taps ever | slot committed page 1
+series 3000 ab_noicon tabs: 12 taps ever | deck content mounted
+series 3000 ab_noicon tabs: 12 taps ever | engine toLocaleString x200 233.8ms
+series 3000 ab_noicon tabs: 12 taps ever | engine plain format x200 0.4ms
+series 3000 ab_noicon tabs: 12 taps ever | engine localeCompare x200 1.2ms
+series 3000 ab_noicon tabs: 12 taps ever | engine toLocaleDateString x200 186.7ms
+tabs ab_base first tap categories        | tab press categories
+tabs ab_base first tap categories        | deck reach 2
+tabs ab_base first tap categories        | route mounted categories
+tabs ab_base first tap categories        | slot committed page 50 current
+tabs ab_base first tap categories        | slot committed page 51
+tabs ab_base first tap categories        | slot committed page 52
+tabs ab_base first tap categories        | slot committed page 48
+tabs ab_base first tap categories        | slot committed page 49
+tabs ab_base first tap categories        | deck content mounted
+tabs ab_base first tap operations        | tab press operations
+tabs ab_base first tap operations        | deck reach 2
+tabs ab_base first tap operations        | route mounted operations
+tabs ab_base first tap operations        | fab collapsed false
+tabs ab_base first tap operations        | slot committed page 50 current
+tabs ab_base first tap operations        | slot committed page 51
+tabs ab_base first tap operations        | slot committed page 52
+tabs ab_base first tap operations        | slot committed page 48
+tabs ab_base first tap operations        | slot committed page 49
+tabs ab_base first tap operations        | deck content mounted
+tabs ab_base first tap statistics        | tab press statistics
+tabs ab_base first tap statistics        | deck reach 2
+tabs ab_base first tap statistics        | route mounted statistics
+tabs ab_base first tap statistics        | slot committed page 50 current
+tabs ab_base first tap statistics        | slot committed page 51
+tabs ab_base first tap statistics        | slot committed page 52
+tabs ab_base first tap statistics        | slot committed page 48
+tabs ab_base first tap statistics        | slot committed page 49
+tabs ab_base first tap statistics        | deck content mounted
+tabs ab_base first tap statistics        | tab press index
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press more
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press categories
+series 3000 ab_base tabs: 12 taps every  | tab press index
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press index
+series 3000 ab_base tabs: 12 taps every  | tab press statistics
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press categories
+series 3000 ab_base tabs: 12 taps every  | tab press statistics
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | lab flags: noicon
+series 3000 ab_base tabs: 12 taps every  | deck reach 2
+series 3000 ab_base tabs: 12 taps every  | slot committed page 0 current
+series 3000 ab_base tabs: 12 taps every  | slot committed page 1
+series 3000 ab_base tabs: 12 taps every  | deck content mounted
+series 3000 ab_base tabs: 12 taps every  | engine toLocaleString x200 195.6ms
+series 3000 ab_base tabs: 12 taps every  | engine plain format x200 0.4ms
+series 3000 ab_base tabs: 12 taps every  | engine localeCompare x200 1.2ms
+series 3000 ab_base tabs: 12 taps every  | engine toLocaleDateString x200 194.9ms
+tabs ab_noicon first tap categories      | tab press categories
+tabs ab_noicon first tap categories      | deck reach 2
+tabs ab_noicon first tap categories      | route mounted categories
+tabs ab_noicon first tap categories      | slot committed page 50 current
+tabs ab_noicon first tap categories      | slot committed page 51
+tabs ab_noicon first tap categories      | slot committed page 52
+tabs ab_noicon first tap categories      | slot committed page 48
+tabs ab_noicon first tap categories      | slot committed page 49
+tabs ab_noicon first tap categories      | deck content mounted
+tabs ab_noicon first tap operations      | tab press operations
+tabs ab_noicon first tap operations      | deck reach 2
+tabs ab_noicon first tap operations      | route mounted operations
+tabs ab_noicon first tap operations      | fab collapsed false
+tabs ab_noicon first tap operations      | slot committed page 50 current
+tabs ab_noicon first tap operations      | slot committed page 51
+tabs ab_noicon first tap operations      | slot committed page 52
+tabs ab_noicon first tap operations      | slot committed page 48
+tabs ab_noicon first tap operations      | slot committed page 49
+tabs ab_noicon first tap operations      | deck content mounted
+tabs ab_noicon first tap statistics      | tab press statistics
+tabs ab_noicon first tap statistics      | deck reach 2
+tabs ab_noicon first tap statistics      | route mounted statistics
+tabs ab_noicon first tap statistics      | slot committed page 50 current
+tabs ab_noicon first tap statistics      | slot committed page 51
+tabs ab_noicon first tap statistics      | slot committed page 52
+tabs ab_noicon first tap statistics      | slot committed page 48
+tabs ab_noicon first tap statistics      | slot committed page 49
+tabs ab_noicon first tap statistics      | deck content mounted
+tabs ab_noicon first tap statistics      | tab press index
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press more
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press categories
+series 3000 ab_noicon tabs: 12 taps ever | tab press index
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press index
+series 3000 ab_noicon tabs: 12 taps ever | tab press statistics
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press categories
+series 3000 ab_noicon tabs: 12 taps ever | tab press statistics
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | lab flags: ringref
+series 3000 ab_noicon tabs: 12 taps ever | deck reach 2
+series 3000 ab_noicon tabs: 12 taps ever | slot committed page 0 current
+series 3000 ab_noicon tabs: 12 taps ever | slot committed page 1
+series 3000 ab_noicon tabs: 12 taps ever | deck content mounted
+series 3000 ab_noicon tabs: 12 taps ever | engine toLocaleString x200 180.2ms
+series 3000 ab_noicon tabs: 12 taps ever | engine plain format x200 0.4ms
+series 3000 ab_noicon tabs: 12 taps ever | engine localeCompare x200 1.2ms
+series 3000 ab_noicon tabs: 12 taps ever | engine toLocaleDateString x200 186.8ms
+tabs ab_ringref first tap categories     | tab press categories
+tabs ab_ringref first tap categories     | deck reach 2
+tabs ab_ringref first tap categories     | route mounted categories
+tabs ab_ringref first tap categories     | slot committed page 50 current
+tabs ab_ringref first tap categories     | slot committed page 51
+tabs ab_ringref first tap categories     | slot committed page 52
+tabs ab_ringref first tap categories     | slot committed page 48
+tabs ab_ringref first tap categories     | slot committed page 49
+tabs ab_ringref first tap categories     | deck content mounted
+tabs ab_ringref first tap operations     | tab press operations
+tabs ab_ringref first tap operations     | deck reach 2
+tabs ab_ringref first tap operations     | route mounted operations
+tabs ab_ringref first tap operations     | fab collapsed false
+tabs ab_ringref first tap operations     | slot committed page 50 current
+tabs ab_ringref first tap operations     | slot committed page 51
+tabs ab_ringref first tap operations     | slot committed page 52
+tabs ab_ringref first tap operations     | slot committed page 48
+tabs ab_ringref first tap operations     | slot committed page 49
+tabs ab_ringref first tap operations     | deck content mounted
+tabs ab_ringref first tap statistics     | tab press statistics
+tabs ab_ringref first tap statistics     | deck reach 2
+tabs ab_ringref first tap statistics     | route mounted statistics
+tabs ab_ringref first tap statistics     | slot committed page 50 current
+tabs ab_ringref first tap statistics     | slot committed page 51
+tabs ab_ringref first tap statistics     | slot committed page 52
+tabs ab_ringref first tap statistics     | slot committed page 48
+tabs ab_ringref first tap statistics     | slot committed page 49
+tabs ab_ringref first tap statistics     | deck content mounted
+tabs ab_ringref first tap statistics     | tab press index
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press more
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press categories
+series 3000 ab_ringref tabs: 12 taps eve | tab press index
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press index
+series 3000 ab_ringref tabs: 12 taps eve | tab press statistics
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press categories
+series 3000 ab_ringref tabs: 12 taps eve | tab press statistics
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | lab flags: noicon
+series 3000 ab_ringref tabs: 12 taps eve | deck reach 2
+series 3000 ab_ringref tabs: 12 taps eve | slot committed page 0 current
+series 3000 ab_ringref tabs: 12 taps eve | slot committed page 1
+series 3000 ab_ringref tabs: 12 taps eve | deck content mounted
+series 3000 ab_ringref tabs: 12 taps eve | engine toLocaleString x200 186.8ms
+series 3000 ab_ringref tabs: 12 taps eve | engine plain format x200 0.5ms
+series 3000 ab_ringref tabs: 12 taps eve | engine localeCompare x200 1.5ms
+series 3000 ab_ringref tabs: 12 taps eve | engine toLocaleDateString x200 207.7ms
+tabs ab_noicon first tap categories      | tab press categories
+tabs ab_noicon first tap categories      | deck reach 2
+tabs ab_noicon first tap categories      | route mounted categories
+tabs ab_noicon first tap categories      | slot committed page 50 current
+tabs ab_noicon first tap categories      | slot committed page 51
+tabs ab_noicon first tap categories      | slot committed page 52
+tabs ab_noicon first tap categories      | slot committed page 48
+tabs ab_noicon first tap categories      | slot committed page 49
+tabs ab_noicon first tap categories      | deck content mounted
+tabs ab_noicon first tap operations      | tab press operations
+tabs ab_noicon first tap operations      | deck reach 2
+tabs ab_noicon first tap operations      | route mounted operations
+tabs ab_noicon first tap operations      | fab collapsed false
+tabs ab_noicon first tap operations      | slot committed page 50 current
+tabs ab_noicon first tap operations      | slot committed page 51
+tabs ab_noicon first tap operations      | slot committed page 52
+tabs ab_noicon first tap operations      | slot committed page 48
+tabs ab_noicon first tap operations      | slot committed page 49
+tabs ab_noicon first tap operations      | deck content mounted
+tabs ab_noicon first tap statistics      | tab press statistics
+tabs ab_noicon first tap statistics      | deck reach 2
+tabs ab_noicon first tap statistics      | route mounted statistics
+tabs ab_noicon first tap statistics      | slot committed page 50 current
+tabs ab_noicon first tap statistics      | slot committed page 51
+tabs ab_noicon first tap statistics      | slot committed page 52
+tabs ab_noicon first tap statistics      | slot committed page 48
+tabs ab_noicon first tap statistics      | slot committed page 49
+tabs ab_noicon first tap statistics      | deck content mounted
+tabs ab_noicon first tap statistics      | tab press index
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press more
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press categories
+series 3000 ab_noicon tabs: 12 taps ever | tab press index
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press index
+series 3000 ab_noicon tabs: 12 taps ever | tab press statistics
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press categories
+series 3000 ab_noicon tabs: 12 taps ever | tab press statistics
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | lab flags: none
+series 3000 ab_noicon tabs: 12 taps ever | deck reach 2
+series 3000 ab_noicon tabs: 12 taps ever | slot committed page 0 current
+series 3000 ab_noicon tabs: 12 taps ever | slot committed page 1
+series 3000 ab_noicon tabs: 12 taps ever | deck content mounted
+series 3000 ab_noicon tabs: 12 taps ever | engine toLocaleString x200 186.5ms
+series 3000 ab_noicon tabs: 12 taps ever | engine plain format x200 0.4ms
+series 3000 ab_noicon tabs: 12 taps ever | engine localeCompare x200 1.2ms
+series 3000 ab_noicon tabs: 12 taps ever | engine toLocaleDateString x200 193.0ms
+tabs ab_base first tap categories        | tab press categories
+tabs ab_base first tap categories        | deck reach 2
+tabs ab_base first tap categories        | route mounted categories
+tabs ab_base first tap categories        | slot committed page 50 current
+tabs ab_base first tap categories        | slot committed page 51
+tabs ab_base first tap categories        | slot committed page 52
+tabs ab_base first tap categories        | slot committed page 48
+tabs ab_base first tap categories        | slot committed page 49
+tabs ab_base first tap categories        | deck content mounted
+tabs ab_base first tap operations        | tab press operations
+tabs ab_base first tap operations        | deck reach 2
+tabs ab_base first tap operations        | route mounted operations
+tabs ab_base first tap operations        | fab collapsed false
+tabs ab_base first tap operations        | slot committed page 50 current
+tabs ab_base first tap operations        | slot committed page 51
+tabs ab_base first tap operations        | slot committed page 52
+tabs ab_base first tap operations        | slot committed page 48
+tabs ab_base first tap operations        | slot committed page 49
+tabs ab_base first tap operations        | deck content mounted
+tabs ab_base first tap statistics        | tab press statistics
+tabs ab_base first tap statistics        | deck reach 2
+tabs ab_base first tap statistics        | route mounted statistics
+tabs ab_base first tap statistics        | slot committed page 50 current
+tabs ab_base first tap statistics        | slot committed page 51
+tabs ab_base first tap statistics        | slot committed page 52
+tabs ab_base first tap statistics        | slot committed page 48
+tabs ab_base first tap statistics        | slot committed page 49
+tabs ab_base first tap statistics        | deck content mounted
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press more
+series 3000 ab_base tabs: 12 taps every  | tab press categories
+series 3000 ab_base tabs: 12 taps every  | tab press index
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press index
+series 3000 ab_base tabs: 12 taps every  | tab press statistics
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press categories
+series 3000 ab_base tabs: 12 taps every  | tab press statistics
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | lab flags: ringref
+series 3000 ab_base tabs: 12 taps every  | deck reach 2
+series 3000 ab_base tabs: 12 taps every  | slot committed page 0 current
+series 3000 ab_base tabs: 12 taps every  | slot committed page 1
+series 3000 ab_base tabs: 12 taps every  | deck content mounted
+series 3000 ab_base tabs: 12 taps every  | engine toLocaleString x200 200.6ms
+series 3000 ab_base tabs: 12 taps every  | engine plain format x200 0.4ms
+series 3000 ab_base tabs: 12 taps every  | engine localeCompare x200 1.3ms
+series 3000 ab_base tabs: 12 taps every  | engine toLocaleDateString x200 180.1ms
+tabs ab_ringref first tap categories     | tab press categories
+tabs ab_ringref first tap categories     | deck reach 2
+tabs ab_ringref first tap categories     | route mounted categories
+tabs ab_ringref first tap categories     | slot committed page 50 current
+tabs ab_ringref first tap categories     | slot committed page 51
+tabs ab_ringref first tap categories     | slot committed page 52
+tabs ab_ringref first tap categories     | slot committed page 48
+tabs ab_ringref first tap categories     | slot committed page 49
+tabs ab_ringref first tap categories     | deck content mounted
+tabs ab_ringref first tap operations     | tab press operations
+tabs ab_ringref first tap operations     | deck reach 2
+tabs ab_ringref first tap operations     | route mounted operations
+tabs ab_ringref first tap operations     | fab collapsed false
+tabs ab_ringref first tap operations     | slot committed page 50 current
+tabs ab_ringref first tap operations     | slot committed page 51
+tabs ab_ringref first tap operations     | slot committed page 52
+tabs ab_ringref first tap operations     | slot committed page 48
+tabs ab_ringref first tap operations     | slot committed page 49
+tabs ab_ringref first tap operations     | deck content mounted
+tabs ab_ringref first tap statistics     | tab press statistics
+tabs ab_ringref first tap statistics     | deck reach 2
+tabs ab_ringref first tap statistics     | route mounted statistics
+tabs ab_ringref first tap statistics     | slot committed page 50 current
+tabs ab_ringref first tap statistics     | slot committed page 51
+tabs ab_ringref first tap statistics     | slot committed page 52
+tabs ab_ringref first tap statistics     | slot committed page 48
+tabs ab_ringref first tap statistics     | slot committed page 49
+tabs ab_ringref first tap statistics     | deck content mounted
+tabs ab_ringref first tap statistics     | tab press index
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press more
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press categories
+series 3000 ab_ringref tabs: 12 taps eve | tab press index
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press index
+series 3000 ab_ringref tabs: 12 taps eve | tab press statistics
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press categories
+series 3000 ab_ringref tabs: 12 taps eve | tab press statistics
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | lab flags: noicon
+series 3000 ab_ringref tabs: 12 taps eve | deck reach 2
+series 3000 ab_ringref tabs: 12 taps eve | slot committed page 0 current
+series 3000 ab_ringref tabs: 12 taps eve | slot committed page 1
+series 3000 ab_ringref tabs: 12 taps eve | deck content mounted
+series 3000 ab_ringref tabs: 12 taps eve | engine toLocaleString x200 193.0ms
+series 3000 ab_ringref tabs: 12 taps eve | engine plain format x200 0.4ms
+series 3000 ab_ringref tabs: 12 taps eve | engine localeCompare x200 1.3ms
+series 3000 ab_ringref tabs: 12 taps eve | engine toLocaleDateString x200 203.2ms
+tabs ab_noicon first tap categories      | tab press categories
+tabs ab_noicon first tap categories      | deck reach 2
+tabs ab_noicon first tap categories      | route mounted categories
+tabs ab_noicon first tap categories      | slot committed page 50 current
+tabs ab_noicon first tap categories      | slot committed page 51
+tabs ab_noicon first tap categories      | slot committed page 52
+tabs ab_noicon first tap categories      | slot committed page 48
+tabs ab_noicon first tap categories      | slot committed page 49
+tabs ab_noicon first tap categories      | deck content mounted
+tabs ab_noicon first tap operations      | tab press operations
+tabs ab_noicon first tap operations      | deck reach 2
+tabs ab_noicon first tap operations      | route mounted operations
+tabs ab_noicon first tap operations      | fab collapsed false
+tabs ab_noicon first tap operations      | slot committed page 50 current
+tabs ab_noicon first tap operations      | slot committed page 51
+tabs ab_noicon first tap operations      | slot committed page 52
+tabs ab_noicon first tap operations      | slot committed page 48
+tabs ab_noicon first tap operations      | slot committed page 49
+tabs ab_noicon first tap operations      | deck content mounted
+tabs ab_noicon first tap statistics      | tab press statistics
+tabs ab_noicon first tap statistics      | deck reach 2
+tabs ab_noicon first tap statistics      | route mounted statistics
+tabs ab_noicon first tap statistics      | slot committed page 50 current
+tabs ab_noicon first tap statistics      | slot committed page 51
+tabs ab_noicon first tap statistics      | slot committed page 52
+tabs ab_noicon first tap statistics      | slot committed page 48
+tabs ab_noicon first tap statistics      | slot committed page 49
+tabs ab_noicon first tap statistics      | deck content mounted
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press more
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press categories
+series 3000 ab_noicon tabs: 12 taps ever | tab press index
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press index
+series 3000 ab_noicon tabs: 12 taps ever | tab press statistics
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press categories
+series 3000 ab_noicon tabs: 12 taps ever | tab press statistics
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | lab flags: ringref
+series 3000 ab_noicon tabs: 12 taps ever | deck reach 2
+series 3000 ab_noicon tabs: 12 taps ever | slot committed page 0 current
+series 3000 ab_noicon tabs: 12 taps ever | slot committed page 1
+series 3000 ab_noicon tabs: 12 taps ever | deck content mounted
+series 3000 ab_noicon tabs: 12 taps ever | engine toLocaleString x200 185.1ms
+series 3000 ab_noicon tabs: 12 taps ever | engine plain format x200 0.4ms
+series 3000 ab_noicon tabs: 12 taps ever | engine localeCompare x200 1.2ms
+series 3000 ab_noicon tabs: 12 taps ever | engine toLocaleDateString x200 187.9ms
+tabs ab_ringref first tap categories     | tab press categories
+tabs ab_ringref first tap categories     | deck reach 2
+tabs ab_ringref first tap categories     | route mounted categories
+tabs ab_ringref first tap categories     | slot committed page 50 current
+tabs ab_ringref first tap categories     | slot committed page 51
+tabs ab_ringref first tap categories     | slot committed page 52
+tabs ab_ringref first tap categories     | slot committed page 48
+tabs ab_ringref first tap categories     | slot committed page 49
+tabs ab_ringref first tap categories     | deck content mounted
+tabs ab_ringref first tap operations     | tab press operations
+tabs ab_ringref first tap operations     | deck reach 2
+tabs ab_ringref first tap operations     | route mounted operations
+tabs ab_ringref first tap operations     | fab collapsed false
+tabs ab_ringref first tap operations     | slot committed page 50 current
+tabs ab_ringref first tap operations     | slot committed page 51
+tabs ab_ringref first tap operations     | slot committed page 52
+tabs ab_ringref first tap operations     | slot committed page 48
+tabs ab_ringref first tap operations     | slot committed page 49
+tabs ab_ringref first tap operations     | deck content mounted
+tabs ab_ringref first tap statistics     | tab press statistics
+tabs ab_ringref first tap statistics     | deck reach 2
+tabs ab_ringref first tap statistics     | route mounted statistics
+tabs ab_ringref first tap statistics     | slot committed page 50 current
+tabs ab_ringref first tap statistics     | slot committed page 51
+tabs ab_ringref first tap statistics     | slot committed page 52
+tabs ab_ringref first tap statistics     | slot committed page 48
+tabs ab_ringref first tap statistics     | slot committed page 49
+tabs ab_ringref first tap statistics     | deck content mounted
+tabs ab_ringref first tap statistics     | tab press index
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press more
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press categories
+series 3000 ab_ringref tabs: 12 taps eve | tab press index
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press index
+series 3000 ab_ringref tabs: 12 taps eve | tab press statistics
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press categories
+series 3000 ab_ringref tabs: 12 taps eve | tab press statistics
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | lab flags: none
+series 3000 ab_ringref tabs: 12 taps eve | deck reach 2
+series 3000 ab_ringref tabs: 12 taps eve | slot committed page 0 current
+series 3000 ab_ringref tabs: 12 taps eve | slot committed page 1
+series 3000 ab_ringref tabs: 12 taps eve | deck content mounted
+series 3000 ab_ringref tabs: 12 taps eve | engine toLocaleString x200 184.6ms
+series 3000 ab_ringref tabs: 12 taps eve | engine plain format x200 0.6ms
+series 3000 ab_ringref tabs: 12 taps eve | engine localeCompare x200 1.2ms
+series 3000 ab_ringref tabs: 12 taps eve | engine toLocaleDateString x200 182.6ms
+tabs ab_base first tap categories        | tab press categories
+tabs ab_base first tap categories        | deck reach 2
+tabs ab_base first tap categories        | route mounted categories
+tabs ab_base first tap categories        | slot committed page 50 current
+tabs ab_base first tap categories        | slot committed page 51
+tabs ab_base first tap categories        | slot committed page 52
+tabs ab_base first tap categories        | slot committed page 48
+tabs ab_base first tap categories        | slot committed page 49
+tabs ab_base first tap categories        | deck content mounted
+tabs ab_base first tap operations        | tab press operations
+tabs ab_base first tap operations        | deck reach 2
+tabs ab_base first tap operations        | route mounted operations
+tabs ab_base first tap operations        | fab collapsed false
+tabs ab_base first tap operations        | slot committed page 50 current
+tabs ab_base first tap operations        | slot committed page 51
+tabs ab_base first tap operations        | slot committed page 52
+tabs ab_base first tap operations        | slot committed page 48
+tabs ab_base first tap operations        | slot committed page 49
+tabs ab_base first tap operations        | deck content mounted
+tabs ab_base first tap statistics        | tab press statistics
+tabs ab_base first tap statistics        | deck reach 2
+tabs ab_base first tap statistics        | route mounted statistics
+tabs ab_base first tap statistics        | slot committed page 50 current
+tabs ab_base first tap statistics        | slot committed page 51
+tabs ab_base first tap statistics        | slot committed page 52
+tabs ab_base first tap statistics        | slot committed page 48
+tabs ab_base first tap statistics        | slot committed page 49
+tabs ab_base first tap statistics        | deck content mounted
+tabs ab_base first tap statistics        | tab press index
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press more
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press categories
+series 3000 ab_base tabs: 12 taps every  | tab press index
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press index
+series 3000 ab_base tabs: 12 taps every  | tab press statistics
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press categories
+series 3000 ab_base tabs: 12 taps every  | tab press statistics
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | lab flags: ringref
+series 3000 ab_base tabs: 12 taps every  | deck reach 2
+series 3000 ab_base tabs: 12 taps every  | slot committed page 0 current
+series 3000 ab_base tabs: 12 taps every  | slot committed page 1
+series 3000 ab_base tabs: 12 taps every  | deck content mounted
+series 3000 ab_base tabs: 12 taps every  | engine toLocaleString x200 202.4ms
+series 3000 ab_base tabs: 12 taps every  | engine plain format x200 0.4ms
+series 3000 ab_base tabs: 12 taps every  | engine localeCompare x200 1.2ms
+series 3000 ab_base tabs: 12 taps every  | engine toLocaleDateString x200 175.0ms
+tabs ab_ringref first tap categories     | tab press categories
+tabs ab_ringref first tap categories     | deck reach 2
+tabs ab_ringref first tap categories     | route mounted categories
+tabs ab_ringref first tap categories     | slot committed page 50 current
+tabs ab_ringref first tap categories     | slot committed page 51
+tabs ab_ringref first tap categories     | slot committed page 52
+tabs ab_ringref first tap categories     | slot committed page 48
+tabs ab_ringref first tap categories     | slot committed page 49
+tabs ab_ringref first tap categories     | deck content mounted
+tabs ab_ringref first tap operations     | tab press operations
+tabs ab_ringref first tap operations     | deck reach 2
+tabs ab_ringref first tap operations     | route mounted operations
+tabs ab_ringref first tap operations     | fab collapsed false
+tabs ab_ringref first tap operations     | slot committed page 50 current
+tabs ab_ringref first tap operations     | slot committed page 51
+tabs ab_ringref first tap operations     | slot committed page 52
+tabs ab_ringref first tap operations     | slot committed page 48
+tabs ab_ringref first tap operations     | slot committed page 49
+tabs ab_ringref first tap operations     | deck content mounted
+tabs ab_ringref first tap statistics     | tab press statistics
+tabs ab_ringref first tap statistics     | deck reach 2
+tabs ab_ringref first tap statistics     | route mounted statistics
+tabs ab_ringref first tap statistics     | slot committed page 50 current
+tabs ab_ringref first tap statistics     | slot committed page 51
+tabs ab_ringref first tap statistics     | slot committed page 52
+tabs ab_ringref first tap statistics     | slot committed page 48
+tabs ab_ringref first tap statistics     | slot committed page 49
+tabs ab_ringref first tap statistics     | deck content mounted
+tabs ab_ringref first tap statistics     | tab press index
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press more
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press categories
+series 3000 ab_ringref tabs: 12 taps eve | tab press index
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press index
+series 3000 ab_ringref tabs: 12 taps eve | tab press statistics
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press categories
+series 3000 ab_ringref tabs: 12 taps eve | tab press statistics
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | lab flags: noicon
+series 3000 ab_ringref tabs: 12 taps eve | deck reach 2
+series 3000 ab_ringref tabs: 12 taps eve | slot committed page 0 current
+series 3000 ab_ringref tabs: 12 taps eve | slot committed page 1
+series 3000 ab_ringref tabs: 12 taps eve | deck content mounted
+series 3000 ab_ringref tabs: 12 taps eve | engine toLocaleString x200 197.9ms
+series 3000 ab_ringref tabs: 12 taps eve | engine plain format x200 0.4ms
+series 3000 ab_ringref tabs: 12 taps eve | engine localeCompare x200 1.3ms
+series 3000 ab_ringref tabs: 12 taps eve | engine toLocaleDateString x200 181.5ms
+tabs ab_noicon first tap categories      | tab press categories
+tabs ab_noicon first tap categories      | deck reach 2
+tabs ab_noicon first tap categories      | route mounted categories
+tabs ab_noicon first tap categories      | slot committed page 50 current
+tabs ab_noicon first tap categories      | slot committed page 51
+tabs ab_noicon first tap categories      | slot committed page 52
+tabs ab_noicon first tap categories      | slot committed page 48
+tabs ab_noicon first tap categories      | slot committed page 49
+tabs ab_noicon first tap categories      | deck content mounted
+tabs ab_noicon first tap operations      | tab press operations
+tabs ab_noicon first tap operations      | deck reach 2
+tabs ab_noicon first tap operations      | route mounted operations
+tabs ab_noicon first tap operations      | fab collapsed false
+tabs ab_noicon first tap operations      | slot committed page 50 current
+tabs ab_noicon first tap operations      | slot committed page 51
+tabs ab_noicon first tap operations      | slot committed page 52
+tabs ab_noicon first tap operations      | slot committed page 48
+tabs ab_noicon first tap operations      | slot committed page 49
+tabs ab_noicon first tap operations      | deck content mounted
+tabs ab_noicon first tap statistics      | tab press statistics
+tabs ab_noicon first tap statistics      | deck reach 2
+tabs ab_noicon first tap statistics      | route mounted statistics
+tabs ab_noicon first tap statistics      | slot committed page 50 current
+tabs ab_noicon first tap statistics      | slot committed page 51
+tabs ab_noicon first tap statistics      | slot committed page 52
+tabs ab_noicon first tap statistics      | slot committed page 48
+tabs ab_noicon first tap statistics      | slot committed page 49
+tabs ab_noicon first tap statistics      | deck content mounted
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press more
+series 3000 ab_noicon tabs: 12 taps ever | tab press categories
+series 3000 ab_noicon tabs: 12 taps ever | tab press index
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press index
+series 3000 ab_noicon tabs: 12 taps ever | tab press statistics
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press categories
+series 3000 ab_noicon tabs: 12 taps ever | tab press statistics
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | lab flags: none
+series 3000 ab_noicon tabs: 12 taps ever | deck reach 2
+series 3000 ab_noicon tabs: 12 taps ever | slot committed page 0 current
+series 3000 ab_noicon tabs: 12 taps ever | slot committed page 1
+series 3000 ab_noicon tabs: 12 taps ever | deck content mounted
+series 3000 ab_noicon tabs: 12 taps ever | engine toLocaleString x200 191.1ms
+series 3000 ab_noicon tabs: 12 taps ever | engine plain format x200 0.4ms
+series 3000 ab_noicon tabs: 12 taps ever | engine localeCompare x200 1.3ms
+series 3000 ab_noicon tabs: 12 taps ever | engine toLocaleDateString x200 183.6ms
+tabs ab_base first tap categories        | tab press categories
+tabs ab_base first tap categories        | deck reach 2
+tabs ab_base first tap categories        | route mounted categories
+tabs ab_base first tap categories        | slot committed page 50 current
+tabs ab_base first tap categories        | slot committed page 51
+tabs ab_base first tap categories        | slot committed page 52
+tabs ab_base first tap categories        | slot committed page 48
+tabs ab_base first tap categories        | slot committed page 49
+tabs ab_base first tap categories        | deck content mounted
+tabs ab_base first tap operations        | tab press operations
+tabs ab_base first tap operations        | deck reach 2
+tabs ab_base first tap operations        | route mounted operations
+tabs ab_base first tap operations        | fab collapsed false
+tabs ab_base first tap operations        | slot committed page 50 current
+tabs ab_base first tap operations        | slot committed page 51
+tabs ab_base first tap operations        | slot committed page 52
+tabs ab_base first tap operations        | slot committed page 48
+tabs ab_base first tap operations        | slot committed page 49
+tabs ab_base first tap operations        | deck content mounted
+tabs ab_base first tap statistics        | tab press statistics
+tabs ab_base first tap statistics        | deck reach 2
+tabs ab_base first tap statistics        | route mounted statistics
+tabs ab_base first tap statistics        | slot committed page 50 current
+tabs ab_base first tap statistics        | slot committed page 51
+tabs ab_base first tap statistics        | slot committed page 52
+tabs ab_base first tap statistics        | slot committed page 48
+tabs ab_base first tap statistics        | slot committed page 49
+tabs ab_base first tap statistics        | deck content mounted
+tabs ab_base first tap statistics        | tab press index
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press more
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press categories
+series 3000 ab_base tabs: 12 taps every  | tab press index
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press index
+series 3000 ab_base tabs: 12 taps every  | tab press statistics
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press categories
+series 3000 ab_base tabs: 12 taps every  | tab press statistics
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | lab flags: ringref
+series 3000 ab_base tabs: 12 taps every  | deck reach 2
+series 3000 ab_base tabs: 12 taps every  | slot committed page 0 current
+series 3000 ab_base tabs: 12 taps every  | slot committed page 1
+series 3000 ab_base tabs: 12 taps every  | deck content mounted
+series 3000 ab_base tabs: 12 taps every  | engine toLocaleString x200 195.8ms
+series 3000 ab_base tabs: 12 taps every  | engine plain format x200 0.4ms
+series 3000 ab_base tabs: 12 taps every  | engine localeCompare x200 1.2ms
+series 3000 ab_base tabs: 12 taps every  | engine toLocaleDateString x200 177.3ms
+tabs ab_ringref first tap categories     | tab press categories
+tabs ab_ringref first tap categories     | deck reach 2
+tabs ab_ringref first tap categories     | route mounted categories
+tabs ab_ringref first tap categories     | slot committed page 50 current
+tabs ab_ringref first tap categories     | slot committed page 51
+tabs ab_ringref first tap categories     | slot committed page 52
+tabs ab_ringref first tap categories     | slot committed page 48
+tabs ab_ringref first tap categories     | slot committed page 49
+tabs ab_ringref first tap categories     | deck content mounted
+tabs ab_ringref first tap operations     | tab press operations
+tabs ab_ringref first tap operations     | deck reach 2
+tabs ab_ringref first tap operations     | route mounted operations
+tabs ab_ringref first tap operations     | fab collapsed false
+tabs ab_ringref first tap operations     | slot committed page 50 current
+tabs ab_ringref first tap operations     | slot committed page 51
+tabs ab_ringref first tap operations     | slot committed page 52
+tabs ab_ringref first tap operations     | slot committed page 48
+tabs ab_ringref first tap operations     | slot committed page 49
+tabs ab_ringref first tap operations     | deck content mounted
+tabs ab_ringref first tap statistics     | tab press statistics
+tabs ab_ringref first tap statistics     | deck reach 2
+tabs ab_ringref first tap statistics     | route mounted statistics
+tabs ab_ringref first tap statistics     | slot committed page 50 current
+tabs ab_ringref first tap statistics     | slot committed page 51
+tabs ab_ringref first tap statistics     | slot committed page 52
+tabs ab_ringref first tap statistics     | slot committed page 48
+tabs ab_ringref first tap statistics     | slot committed page 49
+tabs ab_ringref first tap statistics     | deck content mounted
+tabs ab_ringref first tap statistics     | tab press index
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press more
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press categories
+series 3000 ab_ringref tabs: 12 taps eve | tab press index
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press index
+series 3000 ab_ringref tabs: 12 taps eve | tab press statistics
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | tab press categories
+series 3000 ab_ringref tabs: 12 taps eve | tab press statistics
+series 3000 ab_ringref tabs: 12 taps eve | tab press operations
+series 3000 ab_ringref tabs: 12 taps eve | lab flags: none
+series 3000 ab_ringref tabs: 12 taps eve | deck reach 2
+series 3000 ab_ringref tabs: 12 taps eve | slot committed page 0 current
+series 3000 ab_ringref tabs: 12 taps eve | slot committed page 1
+series 3000 ab_ringref tabs: 12 taps eve | deck content mounted
+series 3000 ab_ringref tabs: 12 taps eve | engine toLocaleString x200 194.9ms
+series 3000 ab_ringref tabs: 12 taps eve | engine plain format x200 0.4ms
+series 3000 ab_ringref tabs: 12 taps eve | engine localeCompare x200 1.2ms
+series 3000 ab_ringref tabs: 12 taps eve | engine toLocaleDateString x200 181.5ms
+tabs ab_base first tap categories        | tab press categories
+tabs ab_base first tap categories        | deck reach 2
+tabs ab_base first tap categories        | route mounted categories
+tabs ab_base first tap categories        | slot committed page 50 current
+tabs ab_base first tap categories        | slot committed page 51
+tabs ab_base first tap categories        | slot committed page 52
+tabs ab_base first tap categories        | slot committed page 48
+tabs ab_base first tap categories        | slot committed page 49
+tabs ab_base first tap categories        | deck content mounted
+tabs ab_base first tap operations        | tab press operations
+tabs ab_base first tap operations        | deck reach 2
+tabs ab_base first tap operations        | route mounted operations
+tabs ab_base first tap operations        | fab collapsed false
+tabs ab_base first tap operations        | slot committed page 50 current
+tabs ab_base first tap operations        | slot committed page 51
+tabs ab_base first tap operations        | slot committed page 52
+tabs ab_base first tap operations        | slot committed page 48
+tabs ab_base first tap operations        | slot committed page 49
+tabs ab_base first tap operations        | deck content mounted
+tabs ab_base first tap statistics        | tab press statistics
+tabs ab_base first tap statistics        | deck reach 2
+tabs ab_base first tap statistics        | route mounted statistics
+tabs ab_base first tap statistics        | slot committed page 50 current
+tabs ab_base first tap statistics        | slot committed page 51
+tabs ab_base first tap statistics        | slot committed page 52
+tabs ab_base first tap statistics        | slot committed page 48
+tabs ab_base first tap statistics        | slot committed page 49
+tabs ab_base first tap statistics        | deck content mounted
+tabs ab_base first tap statistics        | tab press index
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press more
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press categories
+series 3000 ab_base tabs: 12 taps every  | tab press index
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press index
+series 3000 ab_base tabs: 12 taps every  | tab press statistics
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | tab press categories
+series 3000 ab_base tabs: 12 taps every  | tab press statistics
+series 3000 ab_base tabs: 12 taps every  | tab press operations
+series 3000 ab_base tabs: 12 taps every  | lab flags: noicon
+series 3000 ab_base tabs: 12 taps every  | deck reach 2
+series 3000 ab_base tabs: 12 taps every  | slot committed page 0 current
+series 3000 ab_base tabs: 12 taps every  | slot committed page 1
+series 3000 ab_base tabs: 12 taps every  | deck content mounted
+series 3000 ab_base tabs: 12 taps every  | engine toLocaleString x200 192.2ms
+series 3000 ab_base tabs: 12 taps every  | engine plain format x200 0.5ms
+series 3000 ab_base tabs: 12 taps every  | engine localeCompare x200 1.2ms
+series 3000 ab_base tabs: 12 taps every  | engine toLocaleDateString x200 189.0ms
+tabs ab_noicon first tap categories      | tab press categories
+tabs ab_noicon first tap categories      | deck reach 2
+tabs ab_noicon first tap categories      | route mounted categories
+tabs ab_noicon first tap categories      | slot committed page 50 current
+tabs ab_noicon first tap categories      | slot committed page 51
+tabs ab_noicon first tap categories      | slot committed page 52
+tabs ab_noicon first tap categories      | slot committed page 48
+tabs ab_noicon first tap categories      | slot committed page 49
+tabs ab_noicon first tap categories      | deck content mounted
+tabs ab_noicon first tap operations      | tab press operations
+tabs ab_noicon first tap operations      | deck reach 2
+tabs ab_noicon first tap operations      | route mounted operations
+tabs ab_noicon first tap operations      | fab collapsed false
+tabs ab_noicon first tap operations      | slot committed page 50 current
+tabs ab_noicon first tap operations      | slot committed page 51
+tabs ab_noicon first tap operations      | slot committed page 52
+tabs ab_noicon first tap operations      | slot committed page 48
+tabs ab_noicon first tap operations      | slot committed page 49
+tabs ab_noicon first tap operations      | deck content mounted
+tabs ab_noicon first tap statistics      | tab press statistics
+tabs ab_noicon first tap statistics      | deck reach 2
+tabs ab_noicon first tap statistics      | route mounted statistics
+tabs ab_noicon first tap statistics      | slot committed page 50 current
+tabs ab_noicon first tap statistics      | slot committed page 51
+tabs ab_noicon first tap statistics      | slot committed page 52
+tabs ab_noicon first tap statistics      | slot committed page 48
+tabs ab_noicon first tap statistics      | slot committed page 49
+tabs ab_noicon first tap statistics      | deck content mounted
+tabs ab_noicon first tap statistics      | tab press index
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press more
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press categories
+series 3000 ab_noicon tabs: 12 taps ever | tab press index
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press index
+series 3000 ab_noicon tabs: 12 taps ever | tab press statistics
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+series 3000 ab_noicon tabs: 12 taps ever | tab press categories
+series 3000 ab_noicon tabs: 12 taps ever | tab press statistics
+series 3000 ab_noicon tabs: 12 taps ever | tab press operations
+
+tab moves                                                      presses dropped pill p50 pill p90 frame p50 frame p90 shown     p50     p90  JS busy  longest
+first screen: start with the basic set                               0       1        -        -         -         -     0       -       -     375ms     186ms
+picture operations: visit, playing (3.5 s)                           1       0        -        -         -         -     0       -       -     522ms     184ms
+picture operations: same tab, at rest (3 s, after the run)           0       1        -        -         -         -     0       -       -     114ms      59ms
+picture accounts: visit, playing (3.5 s)                             1       0        -        -         -         -     0       -       -       0ms       0ms
+picture accounts: same tab, at rest (3 s, after the run)             1       0        -        -         -         -     0       -       -     175ms      71ms
+picture statistics: visit, playing (3.5 s)                           1       0        -        -         -         -     0       -       -     119ms      65ms
+picture statistics: same tab, at rest (3 s, after the run)           1       0        -        -         -         -     0       -       -      66ms      66ms
+picture categories: visit, playing (3.5 s)                           1       0        -        -         -         -     0       -       -     120ms      67ms
+empty: Accounts → Statistics → Accounts (0.3 s)                      3       0        -        -         -         -     0       -       -      55ms      55ms
+empty: Categories → Operations → Categories (0.3 s)                  3       0        -        -         -         -     0       -       -       0ms       0ms
+empty: 12 taps in random tab order, 0.25-0.5 s apart                13       0        -        -         -         -     0       -       -     485ms      80ms
+empty: 12 taps every 0.2 s                                          13       0        -        -         -         -     0       -       -     201ms      79ms
+eye (empty, Accounts): 6 taps 0.4 s apart                            1       0        -        -         -         -     0       -       -       0ms       0ms
+eye (empty, Operations): 6 taps 0.4 s apart                          1       0        -        -         -         -     0       -       -       0ms       0ms
+empty: add sheet 0.7 s after entering Operations, picture runn       6       0        -        -         -         -     0       -       -     140ms      82ms
+empty: add sheet 0.7 s after entering Operations, picture at r       1       0        -        -         -         -     0       -       -       0ms       0ms
+empty: period dialog, tile pick 4                                    1       0        -        -         -         -     0       -       -     391ms     178ms
+tabs ab_base first tap categories                                    1       0        -        -         -         -     0       -       -     111ms      56ms
+tabs ab_base first tap operations                                    1       0        -        -         -         -     0       -       -     326ms      78ms
+tabs ab_base first tap statistics                                    2       0        -        -         -         -     0       -       -     336ms     151ms
+series 3000 ab_base tabs: 12 taps every 0.2 s                       12       0        -        -         -         -     0       -       -     918ms     178ms
+tabs ab_ringref first tap categories                                 1       0        -        -         -         -     0       -       -     109ms      59ms
+tabs ab_ringref first tap operations                                 1       0        -        -         -         -     0       -       -     279ms     145ms
+tabs ab_ringref first tap statistics                                 2       0        -        -         -         -     0       -       -     293ms     153ms
+series 3000 ab_ringref tabs: 12 taps every 0.2 s                    12       0        -        -         -         -     0       -       -    1074ms     353ms
+tabs ab_noicon first tap categories                                  1       0        -        -         -         -     0       -       -       0ms       0ms
+tabs ab_noicon first tap operations                                  1       0        -        -         -         -     0       -       -      56ms      56ms
+tabs ab_noicon first tap statistics                                  2       0        -        -         -         -     0       -       -     176ms      97ms
+series 3000 ab_noicon tabs: 12 taps every 0.2 s                     12       0        -        -         -         -     0       -       -    1132ms     267ms
+tabs ab_base first tap categories                                    1       0        -        -         -         -     0       -       -      63ms      63ms
+tabs ab_base first tap operations                                    1       0        -        -         -         -     0       -       -     256ms     144ms
+tabs ab_base first tap statistics                                    2       0        -        -         -         -     0       -       -     263ms     113ms
+series 3000 ab_base tabs: 12 taps every 0.2 s                       12       0        -        -         -         -     0       -       -    1115ms     440ms
+tabs ab_noicon first tap categories                                  1       0        -        -         -         -     0       -       -       0ms       0ms
+tabs ab_noicon first tap operations                                  1       0        -        -         -         -     0       -       -     223ms     110ms
+tabs ab_noicon first tap statistics                                  2       0        -        -         -         -     0       -       -     226ms     117ms
+series 3000 ab_noicon tabs: 12 taps every 0.2 s                     12       0        -        -         -         -     0       -       -    1156ms     340ms
+tabs ab_ringref first tap categories                                 1       0        -        -         -         -     0       -       -     175ms      89ms
+tabs ab_ringref first tap operations                                 1       0        -        -         -         -     0       -       -     269ms      76ms
+tabs ab_ringref first tap statistics                                 2       0        -        -         -         -     0       -       -     205ms     144ms
+series 3000 ab_ringref tabs: 12 taps every 0.2 s                    12       0        -        -         -         -     0       -       -     912ms     412ms
+tabs ab_noicon first tap categories                                  1       0        -        -         -         -     0       -       -       0ms       0ms
+tabs ab_noicon first tap operations                                  1       0        -        -         -         -     0       -       -     221ms      60ms
+tabs ab_noicon first tap statistics                                  2       0        -        -         -         -     0       -       -     167ms     100ms
+series 3000 ab_noicon tabs: 12 taps every 0.2 s                     12       0        -        -         -         -     0       -       -    1126ms     325ms
+tabs ab_base first tap categories                                    1       0        -        -         -         -     0       -       -      89ms      89ms
+tabs ab_base first tap operations                                    1       0        -        -         -         -     0       -       -     165ms     100ms
+tabs ab_base first tap statistics                                    1       0        -        -         -         -     0       -       -     281ms      98ms
+series 3000 ab_base tabs: 12 taps every 0.2 s                       11       0        -        -         -         -     0       -       -    1600ms     570ms
+tabs ab_ringref first tap categories                                 1       0        -        -         -         -     0       -       -       0ms       0ms
+tabs ab_ringref first tap operations                                 1       0        -        -         -         -     0       -       -     225ms      64ms
+tabs ab_ringref first tap statistics                                 2       0        -        -         -         -     0       -       -     327ms     188ms
+series 3000 ab_ringref tabs: 12 taps every 0.2 s                    12       0        -        -         -         -     0       -       -    1206ms     375ms
+tabs ab_noicon first tap categories                                  1       0        -        -         -         -     0       -       -      90ms      90ms
+tabs ab_noicon first tap operations                                  1       0        -        -         -         -     0       -       -     176ms      62ms
+tabs ab_noicon first tap statistics                                  1       0        -        -         -         -     0       -       -     260ms     117ms
+series 3000 ab_noicon tabs: 12 taps every 0.2 s                     12       0        -        -         -         -     0       -       -    1268ms     226ms
+tabs ab_ringref first tap categories                                 1       0        -        -         -         -     0       -       -     104ms     104ms
+tabs ab_ringref first tap operations                                 1       0        -        -         -         -     0       -       -     200ms      95ms
+tabs ab_ringref first tap statistics                                 2       0        -        -         -         -     0       -       -     269ms     130ms
+series 3000 ab_ringref tabs: 12 taps every 0.2 s                    12       0        -        -         -         -     0       -       -    1152ms     455ms
+tabs ab_base first tap categories                                    1       0        -        -         -         -     0       -       -     153ms      98ms
+tabs ab_base first tap operations                                    1       0        -        -         -         -     0       -       -     146ms      95ms
+tabs ab_base first tap statistics                                    2       0        -        -         -         -     0       -       -     267ms     129ms
+series 3000 ab_base tabs: 12 taps every 0.2 s                       12       0        -        -         -         -     0       -       -    1622ms     780ms
+tabs ab_ringref first tap categories                                 1       0        -        -         -         -     0       -       -      68ms      68ms
+tabs ab_ringref first tap operations                                 1       0        -        -         -         -     0       -       -     255ms     118ms
+tabs ab_ringref first tap statistics                                 2       0        -        -         -         -     0       -       -     338ms     162ms
+series 3000 ab_ringref tabs: 12 taps every 0.2 s                    12       0        -        -         -         -     0       -       -    1452ms     421ms
+tabs ab_noicon first tap categories                                  1       0        -        -         -         -     0       -       -       0ms       0ms
+tabs ab_noicon first tap operations                                  1       0        -        -         -         -     0       -       -     118ms      68ms
+tabs ab_noicon first tap statistics                                  1       0        -        -         -         -     0       -       -     281ms     108ms
+series 3000 ab_noicon tabs: 12 taps every 0.2 s                     11       0        -        -         -         -     0       -       -    1234ms     371ms
+tabs ab_base first tap categories                                    1       0        -        -         -         -     0       -       -     105ms      54ms
+tabs ab_base first tap operations                                    1       0        -        -         -         -     0       -       -     227ms      62ms
+tabs ab_base first tap statistics                                    2       0        -        -         -         -     0       -       -     276ms     146ms
+series 3000 ab_base tabs: 12 taps every 0.2 s                       12       0        -        -         -         -     0       -       -    1457ms     405ms
+tabs ab_ringref first tap categories                                 1       0        -        -         -         -     0       -       -      57ms      57ms
+tabs ab_ringref first tap operations                                 1       0        -        -         -         -     0       -       -     156ms      95ms
+tabs ab_ringref first tap statistics                                 2       0        -        -         -         -     0       -       -     303ms     136ms
+series 3000 ab_ringref tabs: 12 taps every 0.2 s                    12       0        -        -         -         -     0       -       -    1193ms     307ms
+tabs ab_base first tap categories                                    1       0        -        -         -         -     0       -       -      58ms      58ms
+tabs ab_base first tap operations                                    1       0        -        -         -         -     0       -       -     178ms      63ms
+tabs ab_base first tap statistics                                    2       0        -        -         -         -     0       -       -     209ms      97ms
+series 3000 ab_base tabs: 12 taps every 0.2 s                       12       0        -        -         -         -     0       -       -    1681ms     588ms
+tabs ab_noicon first tap categories                                  1       0        -        -         -         -     0       -       -       0ms       0ms
+tabs ab_noicon first tap operations                                  1       0        -        -         -         -     0       -       -     159ms     108ms
+tabs ab_noicon first tap statistics                                  2       0        -        -         -         -     0       -       -     204ms      97ms
+series 3000 ab_noicon tabs: 12 taps every 0.2 s                     12       0        -        -         -         -     0       -       -     354ms     101ms
+
+eye moves                                                      taps text p50 text max  apply  write notify  JS busy  longest
+
+layers                                                          sheet shown  dialog gone, old  dialog gone, new
+
+pictures (one tab each)                                         JS busy  frames        janky    p90   shown
+picture operations: visit, playing (3.5 s)                         522ms      98  84 (85.71%)  101ms       -
+picture operations: same tab, at rest (3 s, after the run)         114ms      29  22 (75.86%)  101ms       -
+picture accounts: visit, playing (3.5 s)                             0ms       2   1 (50.00%)   34ms       -
+picture accounts: same tab, at rest (3 s, after the run)           175ms       0    0 (0.00%) 4950ms       -
+picture statistics: visit, playing (3.5 s)                         119ms      79  50 (63.29%)   81ms       -
+picture statistics: same tab, at rest (3 s, after the run)          66ms       0    0 (0.00%) 4950ms       -
+picture categories: visit, playing (3.5 s)                         120ms      10   8 (80.00%)   81ms       -
+picture categories: same tab, at rest (3 s, after the run)           0ms       0    0 (0.00%) 4950ms       -
+
+Component bodies (own time)                                              part  draws    total
+
+profile x series (median of runs)                runs  JS busy         range  listeners called
+
+away: return to Operations after 6 s              JS busy pauses  longest
+
+swipes back by volume (median of runs)           runs  JS busy         range  longest page built ops of period
+
+tabs again, repeated (c: known places, d: dump)  runs  JS busy         range  pauses
+
+save the operation                                JS busy  longest
+
+save the operation by volume (median of runs)    runs  JS busy         range
+
+swipe timeline (ms after the page was taken)                      how    n  median   min   max
