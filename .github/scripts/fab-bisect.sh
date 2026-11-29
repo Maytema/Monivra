@@ -44,14 +44,14 @@ for n in $BUILDS; do
     if ! adb install -r "apks/$n.apk" > "$T/install.txt" 2>&1; then log "FAIL: install $n: $(tail -1 $T/install.txt)"; break; fi
     adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1 || true
     adb shell am force-stop $PKG; sleep 1
-    adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+    log "launch: $(adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 2>&1 | tr '\n' ' ' | cut -c1-200)"
     ok=0
     for i in $(seq 25); do sleep 3; dump; grep -q 'text="Start"' /tmp/ui.xml && { ok=1; break; }; grep -q "isn't responding" /tmp/ui.xml && { p=$(xy Wait); [ -n "$p" ] && adb shell input tap $p; }; done
     [ $ok = 1 ] || {
       log "FAIL: $n r$r no Start screen; pid='$(adb shell pidof $PKG)' abi='$(adb shell getprop ro.product.cpu.abilist)' focus='$(adb shell dumpsys window | grep -m1 mCurrentFocus)'"
       adb exec-out screencap -p > "$T/nostart.png"
       echo "--- texts on screen:"; grep -o 'text="[^"]\+"' /tmp/ui.xml | head -12
-      echo "--- logcat (errors, crashes, this app):"; adb logcat -d -t 4000 | grep -E "FATAL|AndroidRuntime|DEBUG|libc|monivra|ReactNative|Fatal signal|ndk_translation|houdini|UnsatisfiedLink|dlopen|abi" | tail -25 | cut -c1-220
+      echo "--- logcat (errors, crashes, this app):"; adb logcat -d -t 4000 | grep -E "app.monivra|Monivra|FATAL EXCEPTION|Fatal signal|UnsatisfiedLink|dlopen|ndk_translation|libhoudini|died|crash" | grep -v uiautomator | tail -40 | cut -c1-260
       continue; }
     adb shell input tap $(xy Start); sleep 6; dump
     P_OPS=$(xy Operations); P_CAT=$(xy Categories)

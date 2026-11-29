@@ -2,7 +2,7 @@ name: fab-bisect
 # Perf-lab only: the "New operation" button on first visit, old builds side by side.
 on:
   push:
-    branches: [perf-lab]
+    branches: [perf-lab, perf-fab]
     paths: [".github/scripts/fab-*", ".github/workflows/fab-bisect.yml"]
   workflow_dispatch:
 concurrency:
