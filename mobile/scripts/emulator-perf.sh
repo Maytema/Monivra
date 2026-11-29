@@ -274,7 +274,20 @@ ab_more() { # $1 name: swipes of the period and the eye, in the application ab_c
   eye6 "$accs" "ab_$1 eye Accounts"
   eye6 "$ops" "ab_$1 eye Operations"
 }
-if [ "${LAB_NS:-1}" = 1 ]; then
+# ---- The weight of a row and the ring (this run only): base, ringref, noicon (every Icon an empty View), bare (the operation row one Text) ----
+# A B B A in four rounds, each round all four variants (the order turns round by round); ab_cold: cold start, first taps, 12 taps.
+if [ "${LAB_ROW:-1}" = 1 ]; then
+  rnames=(base ringref noicon bare); rflags=(none ringref noicon bare)
+  for round in 0 1 2 3; do
+    for k in 0 1 2 3; do
+      if [ $((round % 2)) = 0 ]; then v=$(( (k + round) % 4 )); else v=$(( (3 - k + round) % 4 )); fi
+      ab_cold "${rnames[$v]}" "${rflags[$v]}"
+    done
+  done
+  collect
+  exit 0
+fi
+if [ "${LAB_NS:-0}" = 1 ]; then
   for round in 1 2 3 4; do
     for k in 0 1; do
       if [ $((round % 2)) = 1 ]; then v=$k; else v=$((1 - k)); fi

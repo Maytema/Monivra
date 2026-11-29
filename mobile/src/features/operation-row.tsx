@@ -1,6 +1,7 @@
 // One operation in a list and the heading of a day (js/screens/operations/list.js `opRow`, `dayGroup`):
 // a badge, the name, the account, the schedule note, comment and tags on the left; the amount (and the
 // other amounts of a cross-currency operation) on the right.
+import { lab } from "../platform/lab-flags.ts";
 import { memo } from "react";
 import { Text, View, useWindowDimensions } from "react-native";
 import { Pressable } from "../ui/pressable.tsx";
@@ -126,6 +127,7 @@ export const OperationRow = memo(function OperationRow({ op, data, selecting = f
   );
   // The row is lit when it is what was just saved or looked for; a page that lights more than the row (the
   // scheduled payments, with the details under it) does it itself.
+  if (lab.bare) return <View style={{ minHeight: 74 }}><Text style={{ color: p.ink }}>{op.comment || op.id}</Text></View>;
   return spot ? <Spot id={op.id}>{row}</Spot> : row;
 });
 
