@@ -24,7 +24,7 @@ PY
   adb shell input tap $xy; sleep 1.5
 }
 launch() { adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep "${1:-3}"; dump; grep -q 'text="Later"' /tmp/ui.xml && tap "Later" >/dev/null 2>&1; }
-# The switch of a row: tapped at the right edge of the row of the label (the label itself does not switch it).
+# The switch of a row (class Switch, described as "label, hint"): tapped at the right edge of its row.
 tap_switch() {
   dump
   local xy w
@@ -32,7 +32,7 @@ tap_switch() {
   xy=$(python3 - "$1" "$w" <<'PY'
 import re, sys, xml.etree.ElementTree as ET
 for n in ET.parse("/tmp/ui.xml").iter("node"):
-    if n.get("text") == sys.argv[1]:
+    if n.get("class") == "android.widget.Switch" and (n.get("content-desc") or "").startswith(sys.argv[1]):
         a, b, c, d = map(int, re.findall(r"\d+", n.get("bounds")))
         print(int(sys.argv[2]) - 130, (b + d) // 2); break
 PY
