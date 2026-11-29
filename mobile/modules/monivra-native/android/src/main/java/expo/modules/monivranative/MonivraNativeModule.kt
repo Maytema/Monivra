@@ -201,15 +201,30 @@ class MonivraNativeModule : Module() {
       SystemClock.elapsedRealtime() - Process.getStartElapsedRealtime()
     }
 
-    // Speed-check lab only: a real cold start. The launch screen is asked for in a new task, then the process is ended, so the
-    // next start is a new process (a plain reload would keep the engine and the caches).
+    // Speed-check lab only: a real cold start. The launch screen is handed to RestartActivity, which runs in another process, and this
+    // process ends itself: the next start is a new process.
     Function("restartApp") {
       val context = appContext.reactContext ?: return@Function false
-      val intent = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return@Function false
-      intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-      context.startActivity(intent)
-      Handler(Looper.getMainLooper()).postDelayed({ Process.killProcess(Process.myPid()) }, 250)
+      val launch = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return@Function false
+      launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+      val phoenix = Intent(context, RestartActivity::class.java)
+      phoenix.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+      phoenix.putExtra("next", launch)
+      context.startActivity(phoenix)
+      Handler(Looper.getMainLooper()).postDelayed({ Runtime.getRuntime().exit(0) }, 300)
       true
+    }
+
+    // Speed-check lab only: what the system says about how the last processes of this application ended (API 30+).
+    Function("exitReasons") {
+      val context = appContext.reactContext ?: return@Function ""
+      if (Build.VERSION.SDK_INT < 30) return@Function ""
+      val manager = context.getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager
+      val names = mapOf(1 to "exit by itself", 2 to "signal", 3 to "low memory", 4 to "crash (Java)", 5 to "crash (native)", 6 to "not responding", 7 to "start failed", 8 to "permission changed", 9 to "too many resources", 10 to "closed by the person", 11 to "stopped by the person", 12 to "dependency died", 13 to "other")
+      val clock = java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.US)
+      manager.getHistoricalProcessExitReasons(context.packageName, 0, 6).joinToString("\n") {
+        "${clock.format(java.util.Date(it.timestamp))} ${names[it.reason] ?: it.reason} status ${it.status} ${it.description ?: ""}"
+      }
     }
 
     // PBKDF2-HMAC-SHA256, 32 bytes, as hex: the PIN check. The system's implementation takes milliseconds

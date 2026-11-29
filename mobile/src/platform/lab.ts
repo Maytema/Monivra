@@ -108,15 +108,23 @@ export interface LabState {
   ops: number; // operations in the ledger when the test started
   device: string;
   note?: string; // what the person should know (the restart did not work)
+  // The step that is being run and where it was: a process that finds this still set did not finish it (the step was cut off, or the
+  // restart it asked for did not bring the next process up).
+  inflight?: { step: number; phase: "step" | "restarting"; at: string };
+  tries?: Record<number, number>; // how many times a step was cut off
+  log?: string[]; // what happened, with the time, newest last: shown on the Lab page
 }
 
 const stateFile = () => new File(Paths.document, "lab-state.json");
 export async function loadState(): Promise<LabState | null> {
   try {
     const file = stateFile();
-    if (!file.exists) return null;
-    return JSON.parse(await file.text()) as LabState;
-  } catch {
+    if (!file.exists) return (mark("lab state: no file"), null);
+    const state = JSON.parse(await file.text()) as LabState;
+    mark(`lab state loaded: step ${state.next}/${state.plan.length}, results ${state.results.length}, inflight ${state.inflight ? `${state.inflight.phase} ${state.inflight.step}` : "none"}`);
+    return state;
+  } catch (error) {
+    mark(`lab state: could not be read (${String(error)})`);
     return null;
   }
 }
@@ -125,6 +133,11 @@ export async function saveState(state: LabState): Promise<void> {
   if (file.exists) file.delete();
   file.create();
   await file.write(JSON.stringify(state));
+  mark(`lab state saved: step ${state.next}/${state.plan.length}, results ${state.results.length}, inflight ${state.inflight ? `${state.inflight.phase} ${state.inflight.step}` : "none"}`);
+}
+export function addLog(state: LabState, text: string): LabState {
+  const at = new Date().toTimeString().slice(0, 8);
+  return { ...state, log: [...(state.log ?? []), `${at} ${text}`].slice(-40) };
 }
 export const emptyState = (flags = ""): LabState => ({ flags, plan: [], next: 0, results: [], touch: [], startedAt: "", ops: 0, device: deviceName() });
 
@@ -176,3 +189,27 @@ export function summarize(state: LabState): string {
   }
   return out.join("\n");
 }
+
+// A JavaScript error is kept in the state file with its text and stack (the Lab page shows it), then goes on to the normal handler.
+// The write is asked for first and waited for a moment: a fatal error ends the process right after.
+export function installErrorCapture(): void {
+  if (!LAB_BUILD) return;
+  const utils = (globalThis as unknown as { ErrorUtils?: { getGlobalHandler(): (e: unknown, fatal?: boolean) => void; setGlobalHandler(h: (e: unknown, fatal?: boolean) => void): void } }).ErrorUtils;
+  if (!utils) return;
+  const original = utils.getGlobalHandler();
+  utils.setGlobalHandler((error, fatal) => {
+    const text = error instanceof Error ? `${error.message}\n${(error.stack ?? "").split("\n").slice(0, 6).join("\n")}` : String(error);
+    let passed = false;
+    const pass = () => {
+      if (passed) return;
+      passed = true;
+      original(error, fatal);
+    };
+    void loadState()
+      .then((state) => saveState(addLog(state ?? emptyState(), `${fatal ? "FATAL " : ""}JavaScript error: ${text}`)))
+      .catch(() => undefined)
+      .finally(pass);
+    setTimeout(pass, 700);
+  });
+}
+installErrorCapture();

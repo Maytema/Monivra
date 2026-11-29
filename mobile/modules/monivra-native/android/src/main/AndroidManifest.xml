@@ -2,6 +2,14 @@
   <!-- Touch signals (a wrong PIN, a refused file); a normal permission, no dialog. -->
   <uses-permission android:name="android.permission.VIBRATE" />
   <application>
+    <!-- Speed-check lab only: starts the application again in a new process (RestartActivity.kt). -->
+    <activity
+      android:name="expo.modules.monivranative.RestartActivity"
+      android:process=":restart"
+      android:exported="false"
+      android:excludeFromRecents="true"
+      android:taskAffinity=""
+      android:theme="@android:style/Theme.Translucent.NoTitleBar" />
     <!-- Lets the camera application write a photo into this application's cache. -->
     <provider
       android:name="expo.modules.monivranative.MonivraPhotoProvider"

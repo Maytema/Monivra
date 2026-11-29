@@ -17,6 +17,7 @@ interface MonivraNative {
   dropReportPreviews?(keep: string[]): boolean;
   processAge?(): number;
   restartApp?(): boolean;
+  exitReasons?(): string;
 }
 const native = requireOptionalNativeModule<MonivraNative>("MonivraNative");
 
@@ -129,5 +130,12 @@ export const labRestart = (): boolean => {
     return native?.restartApp?.() ?? false;
   } catch {
     return false;
+  }
+};
+export const labExitReasons = (): string => {
+  try {
+    return native?.exitReasons?.() ?? "";
+  } catch {
+    return "";
   }
 };

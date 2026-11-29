@@ -11,11 +11,11 @@ import { Text, View } from "react-native";
 import { router, usePathname } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { now } from "../platform/perf.ts";
-import { labProcessAge, labRestart } from "../platform/native.ts";
+import { labExitReasons, labProcessAge, labRestart } from "../platform/native.ts";
 import { Pressable } from "../ui/pressable.tsx";
 import { appStore } from "../ui/app-context.tsx";
 import {
-  bundleAge, currentFlags, deviceName, firstAfter, linesSince, loadState, makePlan, mark, pathOf, running, saveState, stallsIn, tabPress, VARIANTS,
+  addLog, bundleAge, currentFlags, deviceName, firstAfter, linesSince, loadState, makePlan, mark, pathOf, running, saveState, stallsIn, tabPress, VARIANTS,
   type LabState, type Line, type StepResult, type TabResult, type TouchResult,
 } from "../platform/lab.ts";
 
@@ -27,6 +27,7 @@ async function runStep(state: LabState): Promise<void> {
   const step = state.plan[state.next];
   if (!step) return;
   const ready = await new Promise<number>((resolve) => requestAnimationFrame(() => resolve(labProcessAge())));
+  await saveState({ ...state, inflight: { step: state.next, phase: "step", at: new Date().toISOString() } });
   mark(`autotest step ${state.next + 1}/${state.plan.length} ${step.variant} round ${step.round}`);
   await sleep(3000);
   const tabs: Record<string, TabResult> = {};
@@ -54,12 +55,18 @@ async function runStep(state: LabState): Promise<void> {
   const shown = [...ls].reverse().find((l) => l.text.startsWith("path "))?.text.slice(5) ?? "";
   const fast = { stalls: stallsIn(ls, t0, t1), shown, expected: pathOf(MIX[MIX.length - 1] ?? ""), dropped: ls.filter((l) => l.text.startsWith("tab press dropped")).length };
   const result: StepResult = { variant: step.variant, round: step.round, ready: Math.round(ready), bundle: Math.round(bundleAge), tabs, fast };
-  const next: LabState = { ...state, results: [...state.results, result], next: state.next + 1, note: undefined };
-  await saveState(next);
+  let next: LabState = { ...state, results: [...state.results, result], next: state.next + 1, note: undefined, inflight: undefined };
+  next = addLog(next, `step ${state.next + 1}/${state.plan.length} (${step.variant}) done`);
   if (next.next < next.plan.length) {
+    // Written before the process is asked to end: a process that finds this (older than a few seconds) knows the restart did not bring the next one up.
+    next = { ...next, inflight: { step: next.next, phase: "restarting", at: new Date().toISOString() } };
+    await saveState(next);
     await sleep(1000);
     if (labRestart()) return;
-    await saveState({ ...next, note: "The application could not restart itself. Close it in the list of recent apps and open it again: the test goes on from the next step." });
+    await saveState(addLog({ ...next, inflight: undefined, note: "The application could not restart itself. Close it in the list of recent apps and open it again: the test goes on from the next step." }, "restart: the system did not accept the request"));
+  } else {
+    await saveState(next);
+    mark("autotest done");
   }
   router.navigate("/lab");
 }
@@ -143,11 +150,11 @@ function TouchBanner() {
 }
 
 // A step of the plan shows a bar with the progress and a way to stop.
-function StepBar({ state, stop }: { state: LabState; stop: () => void }) {
+function StepBar({ state, stop, notice }: { state: LabState; stop: () => void; notice: string }) {
   const insets = useSafeAreaInsets();
   return (
     <View style={{ position: "absolute", bottom: insets.bottom + 90, left: 12, right: 12, backgroundColor: "#000000cc", borderRadius: 12, padding: 10, flexDirection: "row", alignItems: "center", gap: 10 }}>
-      <Text style={{ color: "#ffffff", fontSize: 14, flex: 1 }}>{`Autotest: step ${state.next + 1} of ${state.plan.length} (${state.plan[state.next]?.variant}). Do not touch the screen.`}</Text>
+      <Text style={{ color: "#ffffff", fontSize: 14, flex: 1 }}>{`Autotest: step ${state.next + 1} of ${state.plan.length} (${state.plan[state.next]?.variant}). ${notice ? `${notice}. ` : ""}Do not touch the screen.`}</Text>
       <Pressable accessibilityRole="button" onPress={stop}>
         <Text style={{ color: "#ffd24a", fontSize: 15, fontWeight: "600" }}>Stop</Text>
       </Pressable>
@@ -158,26 +165,55 @@ function StepBar({ state, stop }: { state: LabState; stop: () => void }) {
 export function LabRunner() {
   const path = usePathname();
   const [active, setActive] = useState<LabState | null>(null);
+  const [notice, setNotice] = useState("");
   useEffect(() => mark(`path ${path}`), [path]);
   useEffect(() => {
     void (async () => {
-      const state = await loadState();
+      let state = await loadState();
       if (!state || !running(state)) return;
+      // What the last process left behind.
+      const left = state.inflight;
+      if (left) {
+        const waited = Math.round((Date.now() - Date.parse(left.at)) / 1000);
+        if (left.phase === "restarting" && waited < 25) state = { ...state, inflight: undefined };
+        else {
+          const reasons = labExitReasons();
+          const why = left.phase === "restarting" ? `step ${left.step + 1} did not start by itself (the restart was asked for ${waited} s ago, the application was opened by hand)` : `step ${left.step + 1} was cut off: the process ended before the step was finished`;
+          const tries = { ...(state.tries ?? {}), [left.step]: (state.tries?.[left.step] ?? 0) + (left.phase === "step" ? 1 : 0) };
+          state = addLog({ ...state, inflight: undefined, tries }, `${why}${reasons ? `; the system says:\n${reasons}` : ""}`);
+          if ((tries[left.step] ?? 0) >= 2) {
+            state = addLog({ ...state, next: left.step + 1 }, `step ${left.step + 1} skipped after two cut-offs`);
+            if (!running(state)) {
+              await saveState(state);
+              router.navigate("/lab");
+              return;
+            }
+          }
+          setNotice(`Step ${left.step + 1} was interrupted: going on`);
+        }
+        await saveState(state);
+      }
       setActive(state);
-      await runStep(state);
+      try {
+        await runStep(state);
+      } catch (error) {
+        const latest = (await loadState()) ?? state;
+        await saveState(addLog({ ...latest, inflight: undefined }, `the step failed: ${error instanceof Error ? `${error.message}\n${error.stack ?? ""}` : String(error)}`));
+        router.navigate("/lab");
+      }
       setActive(null);
     })();
   }, []);
   const stop = () => {
     void (async () => {
       const state = await loadState();
-      if (state) await saveState({ ...state, next: state.plan.length });
+      if (state) await saveState(addLog({ ...state, next: state.plan.length, inflight: undefined }, "stopped by the person"));
       router.navigate("/lab");
     })();
   };
   return (
     <>
-      {active ? <StepBar state={active} stop={stop} /> : null}
+      {active ? <StepBar state={active} stop={stop} notice={notice} /> : null}
       <TouchBanner />
     </>
   );
@@ -188,7 +224,7 @@ export async function startAutotest(): Promise<boolean> {
   const store = appStore().getState();
   const ops = store.status === "ready" ? store.data.ops.length : 0;
   const old = await loadState();
-  const state: LabState = { flags: old?.flags ?? "", plan: makePlan(3), next: 0, results: [], touch: old?.touch ?? [], startedAt: new Date().toISOString(), ops, device: deviceName() };
+  const state = addLog({ flags: old?.flags ?? "", plan: makePlan(3), next: 0, results: [], touch: old?.touch ?? [], startedAt: new Date().toISOString(), ops, device: deviceName(), inflight: { step: 0, phase: "restarting", at: new Date().toISOString() } }, "autotest started");
   await saveState(state);
   return labRestart();
 }

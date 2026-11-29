@@ -1,13 +1,13 @@
 // The Lab page of the speed-check lab application (More → "Lab: speed check", or monivralab:///lab): the variant, the test ledger,
 // the autotest, the touch test and the result, which is shared as a file.
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Text, View } from "react-native";
-import { Stack } from "expo-router";
+import { Stack, useLocalSearchParams } from "expo-router";
 import { Button, Screen } from "../ui/kit.tsx";
 import { appStore, usePalette } from "../ui/app-context.tsx";
 import { shareTextFile } from "../platform/files.ts";
 import { demoLedger } from "../platform/lab-data.ts";
-import { labRestart } from "../platform/native.ts";
+import { labExitReasons, labRestart } from "../platform/native.ts";
 import { currentFlags, deviceName, emptyState, loadState, running, saveState, summarize, VARIANTS, type LabState } from "../platform/lab.ts";
 import { lab } from "../platform/lab-flags.ts";
 import { startAutotest, startTouchTest } from "./lab-runner.tsx";
@@ -18,6 +18,9 @@ export function LabScreen() {
   const [message, setMessage] = useState("");
   const reload = useCallback(() => void loadState().then((s) => setState(s ?? emptyState())), []);
   useEffect(reload, [reload]);
+  // The emulator check starts the test by a link: monivralab:///lab?auto=1&fill=100 (fills the ledger first when fill is given).
+  const params = useLocalSearchParams<{ auto?: string; fill?: string }>();
+  const started = useRef(false);
   const ledger = appStore().getState();
   const ops = ledger.status === "ready" ? ledger.data.ops.length : 0;
   const flags = currentFlags(state);
@@ -49,6 +52,16 @@ export function LabScreen() {
     const text = JSON.stringify({ device: deviceName(), build: "lab", summary: summarize(state), state }, null, 1);
     await shareTextFile("monivra-lab-result.json", text);
   };
+  useEffect(() => {
+    if (params.auto !== "1" || started.current) return;
+    started.current = true;
+    const count = Number(params.fill ?? "");
+    if (count > 0) {
+      appStore().importDataFile(demoLedger(count));
+    }
+    setTimeout(() => void auto(), 500);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params.auto]);
   const clear = async () => {
     await saveState({ ...emptyState(flags), flags });
     reload();
@@ -78,6 +91,9 @@ export function LabScreen() {
             <Button key={v.id} label={`${flags === v.flags ? "✓ " : ""}${v.title}`} kind="outline" onPress={() => void choose(v.id, v.flags)} />
           ))}
           <Button label="Start the touch test (40 s)" onPress={() => void startTouchTest(40)} />
+
+          {state?.log?.length ? <Text selectable style={{ ...text, fontSize: 12, lineHeight: 17 }}>{`Journal\n${state.log.join("\n")}`}</Text> : null}
+          {labExitReasons() ? <Text selectable style={{ ...text, fontSize: 12, lineHeight: 17 }}>{`How the last processes ended (the system's word)\n${labExitReasons()}`}</Text> : null}
 
           <Text style={{ ...text, fontWeight: "600" }}>Result</Text>
           <Text selectable style={{ ...text, fontSize: 13, lineHeight: 18 }}>{state && (state.results.length || state.touch.length) ? summarize(state) : "No result yet."}</Text>
