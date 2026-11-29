@@ -1,0 +1,2102 @@
+== cold start
+Total frames rendered: 5
+Janky frames: 5 (100.00%)
+Janky frames (legacy): 5 (100.00%)
+50th percentile: 150ms
+90th percentile: 350ms
+95th percentile: 350ms
+99th percentile: 350ms
+Number Slow UI thread: 1
+Number Frame deadline missed: 5
+Number Frame deadline missed (legacy): 5
+== first screen: start with the basic set
+Total frames rendered: 4
+Janky frames: 4 (100.00%)
+Janky frames (legacy): 4 (100.00%)
+50th percentile: 300ms
+90th percentile: 350ms
+95th percentile: 350ms
+99th percentile: 350ms
+Number Slow UI thread: 4
+Number Frame deadline missed: 4
+Number Frame deadline missed (legacy): 4
+== picture operations: visit, playing (3.5 s)
+Total frames rendered: 87
+Janky frames: 83 (95.40%)
+Janky frames (legacy): 87 (100.00%)
+50th percentile: 101ms
+90th percentile: 133ms
+95th percentile: 150ms
+99th percentile: 200ms
+Number Slow UI thread: 81
+Number Frame deadline missed: 83
+Number Frame deadline missed (legacy): 84
+== picture operations: same tab, at rest (3 s, after the run)
+Total frames rendered: 15
+Janky frames: 13 (86.67%)
+Janky frames (legacy): 14 (93.33%)
+50th percentile: 85ms
+90th percentile: 101ms
+95th percentile: 101ms
+99th percentile: 101ms
+Number Slow UI thread: 12
+Number Frame deadline missed: 13
+Number Frame deadline missed (legacy): 12
+== picture accounts: visit, playing (3.5 s)
+Total frames rendered: 2
+Janky frames: 2 (100.00%)
+Janky frames (legacy): 2 (100.00%)
+50th percentile: 150ms
+90th percentile: 150ms
+95th percentile: 150ms
+99th percentile: 150ms
+Number Slow UI thread: 2
+Number Frame deadline missed: 2
+Number Frame deadline missed (legacy): 2
+== picture accounts: same tab, at rest (3 s, after the run)
+Total frames rendered: 0
+Janky frames: 0 (0.00%)
+Janky frames (legacy): 0 (0.00%)
+50th percentile: 4950ms
+90th percentile: 4950ms
+95th percentile: 4950ms
+99th percentile: 4950ms
+Number Slow UI thread: 0
+Number Frame deadline missed: 0
+Number Frame deadline missed (legacy): 0
+== picture statistics: visit, playing (3.5 s)
+Total frames rendered: 60
+Janky frames: 56 (93.33%)
+Janky frames (legacy): 56 (93.33%)
+50th percentile: 81ms
+90th percentile: 117ms
+95th percentile: 117ms
+99th percentile: 150ms
+Number Slow UI thread: 51
+Number Frame deadline missed: 56
+Number Frame deadline missed (legacy): 52
+== picture statistics: same tab, at rest (3 s, after the run)
+Total frames rendered: 0
+Janky frames: 0 (0.00%)
+Janky frames (legacy): 0 (0.00%)
+50th percentile: 4950ms
+90th percentile: 4950ms
+95th percentile: 4950ms
+99th percentile: 4950ms
+Number Slow UI thread: 0
+Number Frame deadline missed: 0
+Number Frame deadline missed (legacy): 0
+== picture categories: visit, playing (3.5 s)
+Total frames rendered: 11
+Janky frames: 11 (100.00%)
+Janky frames (legacy): 11 (100.00%)
+50th percentile: 117ms
+90th percentile: 300ms
+95th percentile: 400ms
+99th percentile: 400ms
+Number Slow UI thread: 10
+Number Frame deadline missed: 11
+Number Frame deadline missed (legacy): 11
+== picture categories: same tab, at rest (3 s, after the run)
+Total frames rendered: 0
+Janky frames: 0 (0.00%)
+Janky frames (legacy): 0 (0.00%)
+50th percentile: 4950ms
+90th percentile: 4950ms
+95th percentile: 4950ms
+99th percentile: 4950ms
+Number Slow UI thread: 0
+Number Frame deadline missed: 0
+Number Frame deadline missed (legacy): 0
+== empty: Accounts → Statistics → Accounts (0.3 s)
+Total frames rendered: 17
+Janky frames: 15 (88.24%)
+Janky frames (legacy): 16 (94.12%)
+50th percentile: 89ms
+90th percentile: 133ms
+95th percentile: 133ms
+99th percentile: 133ms
+Number Slow UI thread: 12
+Number Frame deadline missed: 15
+Number Frame deadline missed (legacy): 14
+== empty: Categories → Operations → Categories (0.3 s)
+Total frames rendered: 14
+Janky frames: 11 (78.57%)
+Janky frames (legacy): 13 (92.86%)
+50th percentile: 69ms
+90th percentile: 97ms
+95th percentile: 97ms
+99th percentile: 97ms
+Number Slow UI thread: 11
+Number Frame deadline missed: 11
+Number Frame deadline missed (legacy): 11
+== empty: 12 taps in random tab order, 0.25-0.5 s apart
+Total frames rendered: 171
+Janky frames: 154 (90.06%)
+Janky frames (legacy): 165 (96.49%)
+50th percentile: 81ms
+90th percentile: 109ms
+95th percentile: 117ms
+99th percentile: 150ms
+Number Slow UI thread: 143
+Number Frame deadline missed: 154
+Number Frame deadline missed (legacy): 149
+== empty: 12 taps every 0.2 s
+Total frames rendered: 143
+Janky frames: 126 (88.11%)
+Janky frames (legacy): 137 (95.80%)
+50th percentile: 81ms
+90th percentile: 101ms
+95th percentile: 117ms
+99th percentile: 117ms
+Number Slow UI thread: 115
+Number Frame deadline missed: 126
+Number Frame deadline missed (legacy): 121
+== eye (empty, Accounts): 6 taps 0.4 s apart
+Total frames rendered: 78
+Janky frames: 57 (73.08%)
+Janky frames (legacy): 71 (91.03%)
+50th percentile: 44ms
+90th percentile: 69ms
+95th percentile: 81ms
+99th percentile: 93ms
+Number Slow UI thread: 13
+Number Frame deadline missed: 57
+Number Frame deadline missed (legacy): 53
+== eye (empty, Operations): 6 taps 0.4 s apart
+Total frames rendered: 80
+Janky frames: 53 (66.25%)
+Janky frames (legacy): 68 (85.00%)
+50th percentile: 34ms
+90th percentile: 57ms
+95th percentile: 81ms
+99th percentile: 101ms
+Number Slow UI thread: 13
+Number Frame deadline missed: 53
+Number Frame deadline missed (legacy): 47
+== empty: add sheet 0.7 s after entering Operations, picture running
+Total frames rendered: 11
+Janky frames: 10 (90.91%)
+Janky frames (legacy): 9 (81.82%)
+50th percentile: 46ms
+90th percentile: 150ms
+95th percentile: 200ms
+99th percentile: 200ms
+Number Slow UI thread: 4
+Number Frame deadline missed: 10
+Number Frame deadline missed (legacy): 8
+== empty: add sheet 0.7 s after entering Operations, picture at rest
+Total frames rendered: 12
+Janky frames: 12 (100.00%)
+Janky frames (legacy): 10 (83.33%)
+50th percentile: 69ms
+90th percentile: 101ms
+95th percentile: 121ms
+99th percentile: 121ms
+Number Slow UI thread: 7
+Number Frame deadline missed: 12
+Number Frame deadline missed (legacy): 10
+== empty: period dialog, tile pick 1
+Total frames rendered: 33
+Janky frames: 31 (93.94%)
+Janky frames (legacy): 33 (100.00%)
+50th percentile: 65ms
+90th percentile: 101ms
+95th percentile: 121ms
+99th percentile: 125ms
+Number Slow UI thread: 19
+Number Frame deadline missed: 31
+Number Frame deadline missed (legacy): 31
+== empty: period dialog, tile pick 2
+Total frames rendered: 23
+Janky frames: 19 (82.61%)
+Janky frames (legacy): 23 (100.00%)
+50th percentile: 73ms
+90th percentile: 113ms
+95th percentile: 113ms
+99th percentile: 129ms
+Number Slow UI thread: 8
+Number Frame deadline missed: 19
+Number Frame deadline missed (legacy): 19
+== empty: period dialog, tile pick 3
+Total frames rendered: 24
+Janky frames: 21 (87.50%)
+Janky frames (legacy): 24 (100.00%)
+50th percentile: 85ms
+90th percentile: 101ms
+95th percentile: 117ms
+99th percentile: 129ms
+Number Slow UI thread: 11
+Number Frame deadline missed: 21
+Number Frame deadline missed (legacy): 23
+== empty: period dialog, tile pick 4
+Total frames rendered: 22
+Janky frames: 20 (90.91%)
+Janky frames (legacy): 22 (100.00%)
+50th percentile: 69ms
+90th percentile: 113ms
+95th percentile: 133ms
+99th percentile: 150ms
+Number Slow UI thread: 9
+Number Frame deadline missed: 20
+Number Frame deadline missed (legacy): 20
+== read the file and open the restore page
+Total frames rendered: 26
+Janky frames: 23 (88.46%)
+Janky frames (legacy): 25 (96.15%)
+50th percentile: 85ms
+90th percentile: 150ms
+95th percentile: 200ms
+99th percentile: 200ms
+Number Slow UI thread: 13
+Number Frame deadline missed: 23
+Number Frame deadline missed (legacy): 22
+== restore 3000 operations
+Total frames rendered: 84
+Janky frames: 76 (90.48%)
+Janky frames (legacy): 81 (96.43%)
+50th percentile: 65ms
+90th percentile: 109ms
+95th percentile: 125ms
+99th percentile: 150ms
+Number Slow UI thread: 35
+Number Frame deadline missed: 76
+Number Frame deadline missed (legacy): 76
+== tabs ab_base first tap categories
+Total frames rendered: 6
+Janky frames: 5 (83.33%)
+Janky frames (legacy): 5 (83.33%)
+50th percentile: 121ms
+90th percentile: 150ms
+95th percentile: 150ms
+99th percentile: 150ms
+Number Slow UI thread: 4
+Number Frame deadline missed: 5
+Number Frame deadline missed (legacy): 4
+== tabs ab_base first tap operations
+Total frames rendered: 68
+Janky frames: 63 (92.65%)
+Janky frames (legacy): 68 (100.00%)
+50th percentile: 97ms
+90th percentile: 121ms
+95th percentile: 133ms
+99th percentile: 150ms
+Number Slow UI thread: 62
+Number Frame deadline missed: 63
+Number Frame deadline missed (legacy): 64
+== tabs ab_base first tap statistics
+Total frames rendered: 11
+Janky frames: 10 (90.91%)
+Janky frames (legacy): 11 (100.00%)
+50th percentile: 150ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 10
+Number Frame deadline missed: 10
+Number Frame deadline missed (legacy): 10
+== series 3000 ab_base tabs: 12 taps every 0.2 s
+Total frames rendered: 135
+Janky frames: 113 (83.70%)
+Janky frames (legacy): 127 (94.07%)
+50th percentile: 85ms
+90th percentile: 117ms
+95th percentile: 117ms
+99th percentile: 129ms
+Number Slow UI thread: 104
+Number Frame deadline missed: 113
+Number Frame deadline missed (legacy): 106
+== tabs ab_noheight first tap categories
+Total frames rendered: 5
+Janky frames: 5 (100.00%)
+Janky frames (legacy): 5 (100.00%)
+50th percentile: 117ms
+90th percentile: 200ms
+95th percentile: 200ms
+99th percentile: 200ms
+Number Slow UI thread: 4
+Number Frame deadline missed: 5
+Number Frame deadline missed (legacy): 5
+== tabs ab_noheight first tap operations
+Total frames rendered: 73
+Janky frames: 63 (86.30%)
+Janky frames (legacy): 73 (100.00%)
+50th percentile: 97ms
+90th percentile: 117ms
+95th percentile: 133ms
+99th percentile: 150ms
+Number Slow UI thread: 62
+Number Frame deadline missed: 63
+Number Frame deadline missed (legacy): 63
+== tabs ab_noheight first tap statistics
+Total frames rendered: 10
+Janky frames: 9 (90.00%)
+Janky frames (legacy): 10 (100.00%)
+50th percentile: 97ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 9
+Number Frame deadline missed: 9
+Number Frame deadline missed (legacy): 9
+== series 3000 ab_noheight tabs: 12 taps every 0.2 s
+Total frames rendered: 142
+Janky frames: 116 (81.69%)
+Janky frames (legacy): 137 (96.48%)
+50th percentile: 85ms
+90th percentile: 109ms
+95th percentile: 117ms
+99th percentile: 133ms
+Number Slow UI thread: 108
+Number Frame deadline missed: 116
+Number Frame deadline missed (legacy): 115
+== tabs ab_stagger first tap categories
+Total frames rendered: 8
+Janky frames: 8 (100.00%)
+Janky frames (legacy): 8 (100.00%)
+50th percentile: 89ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 6
+Number Frame deadline missed: 8
+Number Frame deadline missed (legacy): 8
+== tabs ab_stagger first tap operations
+Total frames rendered: 75
+Janky frames: 62 (82.67%)
+Janky frames (legacy): 75 (100.00%)
+50th percentile: 85ms
+90th percentile: 117ms
+95th percentile: 133ms
+99th percentile: 200ms
+Number Slow UI thread: 61
+Number Frame deadline missed: 62
+Number Frame deadline missed (legacy): 62
+== tabs ab_stagger first tap statistics
+Total frames rendered: 11
+Janky frames: 11 (100.00%)
+Janky frames (legacy): 11 (100.00%)
+50th percentile: 101ms
+90th percentile: 200ms
+95th percentile: 250ms
+99th percentile: 250ms
+Number Slow UI thread: 11
+Number Frame deadline missed: 11
+Number Frame deadline missed (legacy): 11
+== series 3000 ab_stagger tabs: 12 taps every 0.2 s
+Total frames rendered: 139
+Janky frames: 123 (88.49%)
+Janky frames (legacy): 133 (95.68%)
+50th percentile: 85ms
+90th percentile: 113ms
+95th percentile: 117ms
+99th percentile: 133ms
+Number Slow UI thread: 113
+Number Frame deadline missed: 123
+Number Frame deadline missed (legacy): 119
+== tabs ab_noheight_stagger first tap categories
+Total frames rendered: 7
+Janky frames: 7 (100.00%)
+Janky frames (legacy): 6 (85.71%)
+50th percentile: 32ms
+90th percentile: 150ms
+95th percentile: 150ms
+99th percentile: 150ms
+Number Slow UI thread: 6
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 6
+== tabs ab_noheight_stagger first tap operations
+Total frames rendered: 72
+Janky frames: 63 (87.50%)
+Janky frames (legacy): 72 (100.00%)
+50th percentile: 93ms
+90th percentile: 117ms
+95th percentile: 133ms
+99th percentile: 300ms
+Number Slow UI thread: 61
+Number Frame deadline missed: 63
+Number Frame deadline missed (legacy): 63
+== tabs ab_noheight_stagger first tap statistics
+Total frames rendered: 10
+Janky frames: 10 (100.00%)
+Janky frames (legacy): 10 (100.00%)
+50th percentile: 117ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 10
+Number Frame deadline missed: 10
+Number Frame deadline missed (legacy): 10
+== series 3000 ab_noheight_stagger tabs: 12 taps every 0.2 s
+Total frames rendered: 140
+Janky frames: 120 (85.71%)
+Janky frames (legacy): 134 (95.71%)
+50th percentile: 85ms
+90th percentile: 105ms
+95th percentile: 117ms
+99th percentile: 150ms
+Number Slow UI thread: 113
+Number Frame deadline missed: 120
+Number Frame deadline missed (legacy): 116
+== tabs ab_base first tap categories
+Total frames rendered: 6
+Janky frames: 5 (83.33%)
+Janky frames (legacy): 6 (100.00%)
+50th percentile: 85ms
+90th percentile: 133ms
+95th percentile: 133ms
+99th percentile: 133ms
+Number Slow UI thread: 4
+Number Frame deadline missed: 5
+Number Frame deadline missed (legacy): 5
+== tabs ab_base first tap operations
+Total frames rendered: 74
+Janky frames: 56 (75.68%)
+Janky frames (legacy): 74 (100.00%)
+50th percentile: 93ms
+90th percentile: 117ms
+95th percentile: 117ms
+99th percentile: 200ms
+Number Slow UI thread: 55
+Number Frame deadline missed: 56
+Number Frame deadline missed (legacy): 57
+== tabs ab_base first tap statistics
+Total frames rendered: 10
+Janky frames: 10 (100.00%)
+Janky frames (legacy): 10 (100.00%)
+50th percentile: 101ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 9
+Number Frame deadline missed: 10
+Number Frame deadline missed (legacy): 10
+== series 3000 ab_base tabs: 12 taps every 0.2 s
+Total frames rendered: 139
+Janky frames: 113 (81.29%)
+Janky frames (legacy): 131 (94.24%)
+50th percentile: 81ms
+90th percentile: 109ms
+95th percentile: 117ms
+99th percentile: 129ms
+Number Slow UI thread: 106
+Number Frame deadline missed: 113
+Number Frame deadline missed (legacy): 111
+== tabs ab_noheight_stagger first tap categories
+Total frames rendered: 8
+Janky frames: 6 (75.00%)
+Janky frames (legacy): 7 (87.50%)
+50th percentile: 32ms
+90th percentile: 150ms
+95th percentile: 150ms
+99th percentile: 150ms
+Number Slow UI thread: 3
+Number Frame deadline missed: 6
+Number Frame deadline missed (legacy): 5
+== tabs ab_noheight_stagger first tap operations
+Total frames rendered: 73
+Janky frames: 60 (82.19%)
+Janky frames (legacy): 73 (100.00%)
+50th percentile: 85ms
+90th percentile: 121ms
+95th percentile: 133ms
+99th percentile: 250ms
+Number Slow UI thread: 59
+Number Frame deadline missed: 60
+Number Frame deadline missed (legacy): 61
+== tabs ab_noheight_stagger first tap statistics
+Total frames rendered: 10
+Janky frames: 8 (80.00%)
+Janky frames (legacy): 10 (100.00%)
+50th percentile: 150ms
+90th percentile: 400ms
+95th percentile: 400ms
+99th percentile: 400ms
+Number Slow UI thread: 8
+Number Frame deadline missed: 8
+Number Frame deadline missed (legacy): 9
+== series 3000 ab_noheight_stagger tabs: 12 taps every 0.2 s
+Total frames rendered: 129
+Janky frames: 109 (84.50%)
+Janky frames (legacy): 123 (95.35%)
+50th percentile: 85ms
+90th percentile: 117ms
+95th percentile: 117ms
+99th percentile: 133ms
+Number Slow UI thread: 100
+Number Frame deadline missed: 109
+Number Frame deadline missed (legacy): 104
+== tabs ab_stagger first tap categories
+Total frames rendered: 9
+Janky frames: 7 (77.78%)
+Janky frames (legacy): 9 (100.00%)
+50th percentile: 48ms
+90th percentile: 200ms
+95th percentile: 200ms
+99th percentile: 200ms
+Number Slow UI thread: 6
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 7
+== tabs ab_stagger first tap operations
+Total frames rendered: 72
+Janky frames: 59 (81.94%)
+Janky frames (legacy): 72 (100.00%)
+50th percentile: 89ms
+90th percentile: 109ms
+95th percentile: 117ms
+99th percentile: 200ms
+Number Slow UI thread: 57
+Number Frame deadline missed: 59
+Number Frame deadline missed (legacy): 60
+== tabs ab_stagger first tap statistics
+Total frames rendered: 12
+Janky frames: 12 (100.00%)
+Janky frames (legacy): 12 (100.00%)
+50th percentile: 101ms
+90th percentile: 250ms
+95th percentile: 350ms
+99th percentile: 350ms
+Number Slow UI thread: 12
+Number Frame deadline missed: 12
+Number Frame deadline missed (legacy): 12
+== series 3000 ab_stagger tabs: 12 taps every 0.2 s
+Total frames rendered: 140
+Janky frames: 116 (82.86%)
+Janky frames (legacy): 131 (93.57%)
+50th percentile: 85ms
+90th percentile: 117ms
+95th percentile: 117ms
+99th percentile: 133ms
+Number Slow UI thread: 108
+Number Frame deadline missed: 116
+Number Frame deadline missed (legacy): 108
+== tabs ab_noheight first tap categories
+Total frames rendered: 5
+Janky frames: 5 (100.00%)
+Janky frames (legacy): 5 (100.00%)
+50th percentile: 93ms
+90th percentile: 150ms
+95th percentile: 150ms
+99th percentile: 150ms
+Number Slow UI thread: 3
+Number Frame deadline missed: 5
+Number Frame deadline missed (legacy): 5
+== tabs ab_noheight first tap operations
+Total frames rendered: 73
+Janky frames: 59 (80.82%)
+Janky frames (legacy): 73 (100.00%)
+50th percentile: 85ms
+90th percentile: 113ms
+95th percentile: 117ms
+99th percentile: 200ms
+Number Slow UI thread: 57
+Number Frame deadline missed: 59
+Number Frame deadline missed (legacy): 60
+== tabs ab_noheight first tap statistics
+Total frames rendered: 8
+Janky frames: 8 (100.00%)
+Janky frames (legacy): 8 (100.00%)
+50th percentile: 109ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 8
+Number Frame deadline missed: 8
+Number Frame deadline missed (legacy): 8
+== series 3000 ab_noheight tabs: 12 taps every 0.2 s
+Total frames rendered: 138
+Janky frames: 115 (83.33%)
+Janky frames (legacy): 132 (95.65%)
+50th percentile: 85ms
+90th percentile: 105ms
+95th percentile: 117ms
+99th percentile: 133ms
+Number Slow UI thread: 107
+Number Frame deadline missed: 115
+Number Frame deadline missed (legacy): 113
+== tabs ab_stagger first tap categories
+Total frames rendered: 9
+Janky frames: 8 (88.89%)
+Janky frames (legacy): 8 (88.89%)
+50th percentile: 57ms
+90th percentile: 200ms
+95th percentile: 200ms
+99th percentile: 200ms
+Number Slow UI thread: 5
+Number Frame deadline missed: 8
+Number Frame deadline missed (legacy): 7
+== tabs ab_stagger first tap operations
+Total frames rendered: 75
+Janky frames: 64 (85.33%)
+Janky frames (legacy): 75 (100.00%)
+50th percentile: 89ms
+90th percentile: 117ms
+95th percentile: 129ms
+99th percentile: 200ms
+Number Slow UI thread: 63
+Number Frame deadline missed: 64
+Number Frame deadline missed (legacy): 64
+== tabs ab_stagger first tap statistics
+Total frames rendered: 12
+Janky frames: 12 (100.00%)
+Janky frames (legacy): 12 (100.00%)
+50th percentile: 105ms
+90th percentile: 250ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 11
+Number Frame deadline missed: 12
+Number Frame deadline missed (legacy): 12
+== series 3000 ab_stagger tabs: 12 taps every 0.2 s
+Total frames rendered: 137
+Janky frames: 122 (89.05%)
+Janky frames (legacy): 129 (94.16%)
+50th percentile: 85ms
+90th percentile: 117ms
+95th percentile: 121ms
+99th percentile: 133ms
+Number Slow UI thread: 114
+Number Frame deadline missed: 122
+Number Frame deadline missed (legacy): 116
+== tabs ab_noheight_stagger first tap categories
+Total frames rendered: 6
+Janky frames: 6 (100.00%)
+Janky frames (legacy): 6 (100.00%)
+50th percentile: 32ms
+90th percentile: 200ms
+95th percentile: 200ms
+99th percentile: 200ms
+Number Slow UI thread: 4
+Number Frame deadline missed: 6
+Number Frame deadline missed (legacy): 6
+== tabs ab_noheight_stagger first tap operations
+Total frames rendered: 74
+Janky frames: 59 (79.73%)
+Janky frames (legacy): 74 (100.00%)
+50th percentile: 93ms
+90th percentile: 117ms
+95th percentile: 129ms
+99th percentile: 150ms
+Number Slow UI thread: 58
+Number Frame deadline missed: 59
+Number Frame deadline missed (legacy): 59
+== tabs ab_noheight_stagger first tap statistics
+Total frames rendered: 12
+Janky frames: 11 (91.67%)
+Janky frames (legacy): 12 (100.00%)
+50th percentile: 105ms
+90th percentile: 300ms
+95th percentile: 350ms
+99th percentile: 350ms
+Number Slow UI thread: 9
+Number Frame deadline missed: 11
+Number Frame deadline missed (legacy): 11
+== series 3000 ab_noheight_stagger tabs: 12 taps every 0.2 s
+Total frames rendered: 139
+Janky frames: 117 (84.17%)
+Janky frames (legacy): 132 (94.96%)
+50th percentile: 81ms
+90th percentile: 117ms
+95th percentile: 121ms
+99th percentile: 133ms
+Number Slow UI thread: 109
+Number Frame deadline missed: 117
+Number Frame deadline missed (legacy): 112
+== tabs ab_base first tap categories
+Total frames rendered: 6
+Janky frames: 6 (100.00%)
+Janky frames (legacy): 6 (100.00%)
+50th percentile: 117ms
+90th percentile: 150ms
+95th percentile: 150ms
+99th percentile: 150ms
+Number Slow UI thread: 4
+Number Frame deadline missed: 6
+Number Frame deadline missed (legacy): 6
+== tabs ab_base first tap operations
+Total frames rendered: 76
+Janky frames: 66 (86.84%)
+Janky frames (legacy): 76 (100.00%)
+50th percentile: 93ms
+90th percentile: 117ms
+95th percentile: 117ms
+99th percentile: 117ms
+Number Slow UI thread: 65
+Number Frame deadline missed: 66
+Number Frame deadline missed (legacy): 66
+== tabs ab_base first tap statistics
+Total frames rendered: 10
+Janky frames: 9 (90.00%)
+Janky frames (legacy): 10 (100.00%)
+50th percentile: 101ms
+90th percentile: 350ms
+95th percentile: 350ms
+99th percentile: 350ms
+Number Slow UI thread: 9
+Number Frame deadline missed: 9
+Number Frame deadline missed (legacy): 9
+== series 3000 ab_base tabs: 12 taps every 0.2 s
+Total frames rendered: 134
+Janky frames: 115 (85.82%)
+Janky frames (legacy): 129 (96.27%)
+50th percentile: 85ms
+90th percentile: 117ms
+95th percentile: 121ms
+99th percentile: 150ms
+Number Slow UI thread: 105
+Number Frame deadline missed: 115
+Number Frame deadline missed (legacy): 111
+== tabs ab_noheight first tap categories
+Total frames rendered: 5
+Janky frames: 4 (80.00%)
+Janky frames (legacy): 5 (100.00%)
+50th percentile: 77ms
+90th percentile: 150ms
+95th percentile: 150ms
+99th percentile: 150ms
+Number Slow UI thread: 3
+Number Frame deadline missed: 4
+Number Frame deadline missed (legacy): 4
+== tabs ab_noheight first tap operations
+Total frames rendered: 71
+Janky frames: 61 (85.92%)
+Janky frames (legacy): 71 (100.00%)
+50th percentile: 97ms
+90th percentile: 117ms
+95th percentile: 121ms
+99th percentile: 150ms
+Number Slow UI thread: 60
+Number Frame deadline missed: 61
+Number Frame deadline missed (legacy): 61
+== tabs ab_noheight first tap statistics
+Total frames rendered: 8
+Janky frames: 6 (75.00%)
+Janky frames (legacy): 8 (100.00%)
+50th percentile: 101ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 6
+Number Frame deadline missed: 6
+Number Frame deadline missed (legacy): 7
+== series 3000 ab_noheight tabs: 12 taps every 0.2 s
+Total frames rendered: 137
+Janky frames: 118 (86.13%)
+Janky frames (legacy): 132 (96.35%)
+50th percentile: 85ms
+90th percentile: 113ms
+95th percentile: 117ms
+99th percentile: 125ms
+Number Slow UI thread: 108
+Number Frame deadline missed: 118
+Number Frame deadline missed (legacy): 115
+== tabs ab_stagger first tap categories
+Total frames rendered: 8
+Janky frames: 7 (87.50%)
+Janky frames (legacy): 8 (100.00%)
+50th percentile: 105ms
+90th percentile: 250ms
+95th percentile: 250ms
+99th percentile: 250ms
+Number Slow UI thread: 6
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 8
+== tabs ab_stagger first tap operations
+Total frames rendered: 70
+Janky frames: 59 (84.29%)
+Janky frames (legacy): 70 (100.00%)
+50th percentile: 93ms
+90th percentile: 121ms
+95th percentile: 150ms
+99th percentile: 250ms
+Number Slow UI thread: 58
+Number Frame deadline missed: 59
+Number Frame deadline missed (legacy): 60
+== tabs ab_stagger first tap statistics
+Total frames rendered: 11
+Janky frames: 10 (90.91%)
+Janky frames (legacy): 11 (100.00%)
+50th percentile: 113ms
+90th percentile: 200ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 10
+Number Frame deadline missed: 10
+Number Frame deadline missed (legacy): 10
+== series 3000 ab_stagger tabs: 12 taps every 0.2 s
+Total frames rendered: 140
+Janky frames: 121 (86.43%)
+Janky frames (legacy): 134 (95.71%)
+50th percentile: 85ms
+90th percentile: 113ms
+95th percentile: 117ms
+99th percentile: 129ms
+Number Slow UI thread: 112
+Number Frame deadline missed: 121
+Number Frame deadline missed (legacy): 115
+== tabs ab_noheight first tap categories
+Total frames rendered: 5
+Janky frames: 5 (100.00%)
+Janky frames (legacy): 5 (100.00%)
+50th percentile: 93ms
+90th percentile: 250ms
+95th percentile: 250ms
+99th percentile: 250ms
+Number Slow UI thread: 4
+Number Frame deadline missed: 5
+Number Frame deadline missed (legacy): 5
+== tabs ab_noheight first tap operations
+Total frames rendered: 71
+Janky frames: 58 (81.69%)
+Janky frames (legacy): 71 (100.00%)
+50th percentile: 85ms
+90th percentile: 117ms
+95th percentile: 129ms
+99th percentile: 200ms
+Number Slow UI thread: 57
+Number Frame deadline missed: 58
+Number Frame deadline missed (legacy): 58
+== tabs ab_noheight first tap statistics
+Total frames rendered: 10
+Janky frames: 10 (100.00%)
+Janky frames (legacy): 10 (100.00%)
+50th percentile: 105ms
+90th percentile: 250ms
+95th percentile: 250ms
+99th percentile: 250ms
+Number Slow UI thread: 10
+Number Frame deadline missed: 10
+Number Frame deadline missed (legacy): 10
+== series 3000 ab_noheight tabs: 12 taps every 0.2 s
+Total frames rendered: 136
+Janky frames: 105 (77.21%)
+Janky frames (legacy): 129 (94.85%)
+50th percentile: 85ms
+90th percentile: 109ms
+95th percentile: 117ms
+99th percentile: 133ms
+Number Slow UI thread: 97
+Number Frame deadline missed: 105
+Number Frame deadline missed (legacy): 100
+== tabs ab_base first tap categories
+Total frames rendered: 6
+Janky frames: 6 (100.00%)
+Janky frames (legacy): 6 (100.00%)
+50th percentile: 101ms
+90th percentile: 150ms
+95th percentile: 150ms
+99th percentile: 150ms
+Number Slow UI thread: 3
+Number Frame deadline missed: 6
+Number Frame deadline missed (legacy): 6
+== tabs ab_base first tap operations
+Total frames rendered: 74
+Janky frames: 66 (89.19%)
+Janky frames (legacy): 74 (100.00%)
+50th percentile: 97ms
+90th percentile: 117ms
+95th percentile: 133ms
+99th percentile: 150ms
+Number Slow UI thread: 64
+Number Frame deadline missed: 66
+Number Frame deadline missed (legacy): 66
+== tabs ab_base first tap statistics
+Total frames rendered: 9
+Janky frames: 7 (77.78%)
+Janky frames (legacy): 9 (100.00%)
+50th percentile: 85ms
+90th percentile: 250ms
+95th percentile: 250ms
+99th percentile: 250ms
+Number Slow UI thread: 7
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 7
+== series 3000 ab_base tabs: 12 taps every 0.2 s
+Total frames rendered: 125
+Janky frames: 105 (84.00%)
+Janky frames (legacy): 119 (95.20%)
+50th percentile: 89ms
+90th percentile: 117ms
+95th percentile: 121ms
+99th percentile: 133ms
+Number Slow UI thread: 96
+Number Frame deadline missed: 105
+Number Frame deadline missed (legacy): 100
+== tabs ab_noheight_stagger first tap categories
+Total frames rendered: 7
+Janky frames: 7 (100.00%)
+Janky frames (legacy): 7 (100.00%)
+50th percentile: 34ms
+90th percentile: 129ms
+95th percentile: 129ms
+99th percentile: 129ms
+Number Slow UI thread: 5
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 7
+== tabs ab_noheight_stagger first tap operations
+Total frames rendered: 71
+Janky frames: 57 (80.28%)
+Janky frames (legacy): 71 (100.00%)
+50th percentile: 93ms
+90th percentile: 117ms
+95th percentile: 125ms
+99th percentile: 300ms
+Number Slow UI thread: 56
+Number Frame deadline missed: 57
+Number Frame deadline missed (legacy): 59
+== tabs ab_noheight_stagger first tap statistics
+Total frames rendered: 10
+Janky frames: 8 (80.00%)
+Janky frames (legacy): 10 (100.00%)
+50th percentile: 101ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 8
+Number Frame deadline missed: 8
+Number Frame deadline missed (legacy): 8
+== series 3000 ab_noheight_stagger tabs: 12 taps every 0.2 s
+Total frames rendered: 135
+Janky frames: 114 (84.44%)
+Janky frames (legacy): 130 (96.30%)
+50th percentile: 85ms
+90th percentile: 113ms
+95th percentile: 125ms
+99th percentile: 150ms
+Number Slow UI thread: 107
+Number Frame deadline missed: 114
+Number Frame deadline missed (legacy): 110
+== tabs ab_base first tap categories
+Total frames rendered: 6
+Janky frames: 6 (100.00%)
+Janky frames (legacy): 5 (83.33%)
+50th percentile: 81ms
+90th percentile: 200ms
+95th percentile: 200ms
+99th percentile: 200ms
+Number Slow UI thread: 4
+Number Frame deadline missed: 6
+Number Frame deadline missed (legacy): 5
+== tabs ab_base first tap operations
+Total frames rendered: 74
+Janky frames: 61 (82.43%)
+Janky frames (legacy): 74 (100.00%)
+50th percentile: 93ms
+90th percentile: 113ms
+95th percentile: 133ms
+99th percentile: 200ms
+Number Slow UI thread: 59
+Number Frame deadline missed: 61
+Number Frame deadline missed (legacy): 63
+== tabs ab_base first tap statistics
+Total frames rendered: 11
+Janky frames: 10 (90.91%)
+Janky frames (legacy): 11 (100.00%)
+50th percentile: 73ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 10
+Number Frame deadline missed: 10
+Number Frame deadline missed (legacy): 10
+== series 3000 ab_base tabs: 12 taps every 0.2 s
+Total frames rendered: 135
+Janky frames: 115 (85.19%)
+Janky frames (legacy): 130 (96.30%)
+50th percentile: 85ms
+90th percentile: 105ms
+95th percentile: 113ms
+99th percentile: 121ms
+Number Slow UI thread: 106
+Number Frame deadline missed: 115
+Number Frame deadline missed (legacy): 112
+== tabs ab_noheight first tap categories
+Total frames rendered: 4
+Janky frames: 4 (100.00%)
+Janky frames (legacy): 4 (100.00%)
+50th percentile: 150ms
+90th percentile: 250ms
+95th percentile: 250ms
+99th percentile: 250ms
+Number Slow UI thread: 3
+Number Frame deadline missed: 4
+Number Frame deadline missed (legacy): 4
+== tabs ab_noheight first tap operations
+Total frames rendered: 73
+Janky frames: 61 (83.56%)
+Janky frames (legacy): 73 (100.00%)
+50th percentile: 89ms
+90th percentile: 117ms
+95th percentile: 121ms
+99th percentile: 150ms
+Number Slow UI thread: 60
+Number Frame deadline missed: 61
+Number Frame deadline missed (legacy): 62
+== tabs ab_noheight first tap statistics
+Total frames rendered: 8
+Janky frames: 6 (75.00%)
+Janky frames (legacy): 8 (100.00%)
+50th percentile: 101ms
+90th percentile: 250ms
+95th percentile: 250ms
+99th percentile: 250ms
+Number Slow UI thread: 6
+Number Frame deadline missed: 6
+Number Frame deadline missed (legacy): 6
+== series 3000 ab_noheight tabs: 12 taps every 0.2 s
+Total frames rendered: 130
+Janky frames: 113 (86.92%)
+Janky frames (legacy): 123 (94.62%)
+50th percentile: 85ms
+90th percentile: 105ms
+95th percentile: 117ms
+99th percentile: 133ms
+Number Slow UI thread: 104
+Number Frame deadline missed: 113
+Number Frame deadline missed (legacy): 108
+== tabs ab_stagger first tap categories
+Total frames rendered: 8
+Janky frames: 7 (87.50%)
+Janky frames (legacy): 8 (100.00%)
+50th percentile: 117ms
+90th percentile: 200ms
+95th percentile: 200ms
+99th percentile: 200ms
+Number Slow UI thread: 4
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 7
+== tabs ab_stagger first tap operations
+Total frames rendered: 74
+Janky frames: 59 (79.73%)
+Janky frames (legacy): 74 (100.00%)
+50th percentile: 97ms
+90th percentile: 121ms
+95th percentile: 133ms
+99th percentile: 150ms
+Number Slow UI thread: 57
+Number Frame deadline missed: 59
+Number Frame deadline missed (legacy): 60
+== tabs ab_stagger first tap statistics
+Total frames rendered: 11
+Janky frames: 9 (81.82%)
+Janky frames (legacy): 11 (100.00%)
+50th percentile: 133ms
+90th percentile: 200ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 8
+Number Frame deadline missed: 9
+Number Frame deadline missed (legacy): 9
+== series 3000 ab_stagger tabs: 12 taps every 0.2 s
+Total frames rendered: 130
+Janky frames: 110 (84.62%)
+Janky frames (legacy): 124 (95.38%)
+50th percentile: 85ms
+90th percentile: 117ms
+95th percentile: 121ms
+99th percentile: 133ms
+Number Slow UI thread: 103
+Number Frame deadline missed: 110
+Number Frame deadline missed (legacy): 106
+== tabs ab_noheight_stagger first tap categories
+Total frames rendered: 7
+Janky frames: 5 (71.43%)
+Janky frames (legacy): 7 (100.00%)
+50th percentile: 32ms
+90th percentile: 150ms
+95th percentile: 150ms
+99th percentile: 150ms
+Number Slow UI thread: 3
+Number Frame deadline missed: 5
+Number Frame deadline missed (legacy): 5
+== tabs ab_noheight_stagger first tap operations
+Total frames rendered: 75
+Janky frames: 66 (88.00%)
+Janky frames (legacy): 75 (100.00%)
+50th percentile: 93ms
+90th percentile: 109ms
+95th percentile: 125ms
+99th percentile: 200ms
+Number Slow UI thread: 65
+Number Frame deadline missed: 66
+Number Frame deadline missed (legacy): 67
+== tabs ab_noheight_stagger first tap statistics
+Total frames rendered: 11
+Janky frames: 9 (81.82%)
+Janky frames (legacy): 11 (100.00%)
+50th percentile: 101ms
+90th percentile: 250ms
+95th percentile: 250ms
+99th percentile: 250ms
+Number Slow UI thread: 9
+Number Frame deadline missed: 9
+Number Frame deadline missed (legacy): 10
+== series 3000 ab_noheight_stagger tabs: 12 taps every 0.2 s
+Total frames rendered: 137
+Janky frames: 115 (83.94%)
+Janky frames (legacy): 131 (95.62%)
+50th percentile: 81ms
+90th percentile: 109ms
+95th percentile: 117ms
+99th percentile: 129ms
+Number Slow UI thread: 107
+Number Frame deadline missed: 115
+Number Frame deadline missed (legacy): 116
+== tabs ab_base first tap categories
+Total frames rendered: 6
+Janky frames: 6 (100.00%)
+Janky frames (legacy): 6 (100.00%)
+50th percentile: 65ms
+90th percentile: 150ms
+95th percentile: 150ms
+99th percentile: 150ms
+Number Slow UI thread: 4
+Number Frame deadline missed: 6
+Number Frame deadline missed (legacy): 6
+== tabs ab_base first tap operations
+Total frames rendered: 76
+Janky frames: 63 (82.89%)
+Janky frames (legacy): 76 (100.00%)
+50th percentile: 89ms
+90th percentile: 117ms
+95th percentile: 133ms
+99th percentile: 200ms
+Number Slow UI thread: 62
+Number Frame deadline missed: 63
+Number Frame deadline missed (legacy): 63
+== tabs ab_base first tap statistics
+Total frames rendered: 11
+Janky frames: 9 (81.82%)
+Janky frames (legacy): 11 (100.00%)
+50th percentile: 101ms
+90th percentile: 250ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 8
+Number Frame deadline missed: 9
+Number Frame deadline missed (legacy): 9
+== series 3000 ab_base tabs: 12 taps every 0.2 s
+Total frames rendered: 127
+Janky frames: 107 (84.25%)
+Janky frames (legacy): 120 (94.49%)
+50th percentile: 81ms
+90th percentile: 117ms
+95th percentile: 117ms
+99th percentile: 150ms
+Number Slow UI thread: 99
+Number Frame deadline missed: 107
+Number Frame deadline missed (legacy): 103
+== tabs ab_noheight_stagger first tap categories
+Total frames rendered: 8
+Janky frames: 7 (87.50%)
+Janky frames (legacy): 7 (87.50%)
+50th percentile: 48ms
+90th percentile: 150ms
+95th percentile: 150ms
+99th percentile: 150ms
+Number Slow UI thread: 5
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 6
+== tabs ab_noheight_stagger first tap operations
+Total frames rendered: 72
+Janky frames: 58 (80.56%)
+Janky frames (legacy): 72 (100.00%)
+50th percentile: 89ms
+90th percentile: 117ms
+95th percentile: 133ms
+99th percentile: 250ms
+Number Slow UI thread: 57
+Number Frame deadline missed: 58
+Number Frame deadline missed (legacy): 59
+== tabs ab_noheight_stagger first tap statistics
+Total frames rendered: 10
+Janky frames: 9 (90.00%)
+Janky frames (legacy): 10 (100.00%)
+50th percentile: 117ms
+90th percentile: 350ms
+95th percentile: 350ms
+99th percentile: 350ms
+Number Slow UI thread: 9
+Number Frame deadline missed: 9
+Number Frame deadline missed (legacy): 9
+== series 3000 ab_noheight_stagger tabs: 12 taps every 0.2 s
+Total frames rendered: 142
+Janky frames: 121 (85.21%)
+Janky frames (legacy): 137 (96.48%)
+50th percentile: 81ms
+90th percentile: 105ms
+95th percentile: 117ms
+99th percentile: 133ms
+Number Slow UI thread: 112
+Number Frame deadline missed: 121
+Number Frame deadline missed (legacy): 117
+== tabs ab_stagger first tap categories
+Total frames rendered: 8
+Janky frames: 7 (87.50%)
+Janky frames (legacy): 8 (100.00%)
+50th percentile: 105ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 5
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 7
+== tabs ab_stagger first tap operations
+Total frames rendered: 74
+Janky frames: 63 (85.14%)
+Janky frames (legacy): 74 (100.00%)
+50th percentile: 89ms
+90th percentile: 117ms
+95th percentile: 133ms
+99th percentile: 200ms
+Number Slow UI thread: 62
+Number Frame deadline missed: 63
+Number Frame deadline missed (legacy): 63
+== tabs ab_stagger first tap statistics
+Total frames rendered: 12
+Janky frames: 11 (91.67%)
+Janky frames (legacy): 12 (100.00%)
+50th percentile: 117ms
+90th percentile: 200ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 11
+Number Frame deadline missed: 11
+Number Frame deadline missed (legacy): 11
+== series 3000 ab_stagger tabs: 12 taps every 0.2 s
+Total frames rendered: 140
+Janky frames: 125 (89.29%)
+Janky frames (legacy): 134 (95.71%)
+50th percentile: 85ms
+90th percentile: 113ms
+95th percentile: 121ms
+99th percentile: 133ms
+Number Slow UI thread: 116
+Number Frame deadline missed: 125
+Number Frame deadline missed (legacy): 122
+== tabs ab_noheight first tap categories
+Total frames rendered: 5
+Janky frames: 4 (80.00%)
+Janky frames (legacy): 5 (100.00%)
+50th percentile: 77ms
+90th percentile: 150ms
+95th percentile: 150ms
+99th percentile: 150ms
+Number Slow UI thread: 3
+Number Frame deadline missed: 4
+Number Frame deadline missed (legacy): 4
+== tabs ab_noheight first tap operations
+Total frames rendered: 71
+Janky frames: 61 (85.92%)
+Janky frames (legacy): 71 (100.00%)
+50th percentile: 85ms
+90th percentile: 105ms
+95th percentile: 117ms
+99th percentile: 150ms
+Number Slow UI thread: 60
+Number Frame deadline missed: 61
+Number Frame deadline missed (legacy): 61
+== tabs ab_noheight first tap statistics
+Total frames rendered: 10
+Janky frames: 10 (100.00%)
+Janky frames (legacy): 10 (100.00%)
+50th percentile: 85ms
+90th percentile: 250ms
+95th percentile: 250ms
+99th percentile: 250ms
+Number Slow UI thread: 9
+Number Frame deadline missed: 10
+Number Frame deadline missed (legacy): 10
+== series 3000 ab_noheight tabs: 12 taps every 0.2 s
+Total frames rendered: 142
+Janky frames: 118 (83.10%)
+Janky frames (legacy): 137 (96.48%)
+50th percentile: 85ms
+90th percentile: 117ms
+95th percentile: 117ms
+99th percentile: 133ms
+Number Slow UI thread: 112
+Number Frame deadline missed: 118
+Number Frame deadline missed (legacy): 117
+== tabs ab_stagger first tap categories
+Total frames rendered: 9
+Janky frames: 8 (88.89%)
+Janky frames (legacy): 8 (88.89%)
+50th percentile: 48ms
+90th percentile: 250ms
+95th percentile: 250ms
+99th percentile: 250ms
+Number Slow UI thread: 6
+Number Frame deadline missed: 8
+Number Frame deadline missed (legacy): 8
+== tabs ab_stagger first tap operations
+Total frames rendered: 74
+Janky frames: 65 (87.84%)
+Janky frames (legacy): 74 (100.00%)
+50th percentile: 89ms
+90th percentile: 117ms
+95th percentile: 129ms
+99th percentile: 200ms
+Number Slow UI thread: 64
+Number Frame deadline missed: 65
+Number Frame deadline missed (legacy): 65
+== tabs ab_stagger first tap statistics
+Total frames rendered: 11
+Janky frames: 10 (90.91%)
+Janky frames (legacy): 11 (100.00%)
+50th percentile: 113ms
+90th percentile: 250ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 10
+Number Frame deadline missed: 10
+Number Frame deadline missed (legacy): 10
+== series 3000 ab_stagger tabs: 12 taps every 0.2 s
+Total frames rendered: 131
+Janky frames: 107 (81.68%)
+Janky frames (legacy): 122 (93.13%)
+50th percentile: 81ms
+90th percentile: 105ms
+95th percentile: 117ms
+99th percentile: 125ms
+Number Slow UI thread: 97
+Number Frame deadline missed: 107
+Number Frame deadline missed (legacy): 99
+== tabs ab_noheight_stagger first tap categories
+Total frames rendered: 7
+Janky frames: 6 (85.71%)
+Janky frames (legacy): 7 (100.00%)
+50th percentile: 48ms
+90th percentile: 200ms
+95th percentile: 200ms
+99th percentile: 200ms
+Number Slow UI thread: 4
+Number Frame deadline missed: 6
+Number Frame deadline missed (legacy): 6
+== tabs ab_noheight_stagger first tap operations
+Total frames rendered: 70
+Janky frames: 55 (78.57%)
+Janky frames (legacy): 70 (100.00%)
+50th percentile: 89ms
+90th percentile: 117ms
+95th percentile: 117ms
+99th percentile: 300ms
+Number Slow UI thread: 54
+Number Frame deadline missed: 55
+Number Frame deadline missed (legacy): 58
+== tabs ab_noheight_stagger first tap statistics
+Total frames rendered: 11
+Janky frames: 9 (81.82%)
+Janky frames (legacy): 11 (100.00%)
+50th percentile: 101ms
+90th percentile: 250ms
+95th percentile: 250ms
+99th percentile: 250ms
+Number Slow UI thread: 8
+Number Frame deadline missed: 9
+Number Frame deadline missed (legacy): 9
+== series 3000 ab_noheight_stagger tabs: 12 taps every 0.2 s
+Total frames rendered: 128
+Janky frames: 110 (85.94%)
+Janky frames (legacy): 125 (97.66%)
+50th percentile: 89ms
+90th percentile: 121ms
+95th percentile: 133ms
+99th percentile: 150ms
+Number Slow UI thread: 100
+Number Frame deadline missed: 110
+Number Frame deadline missed (legacy): 108
+== tabs ab_base first tap categories
+Total frames rendered: 6
+Janky frames: 5 (83.33%)
+Janky frames (legacy): 6 (100.00%)
+50th percentile: 133ms
+90th percentile: 150ms
+95th percentile: 150ms
+99th percentile: 150ms
+Number Slow UI thread: 3
+Number Frame deadline missed: 5
+Number Frame deadline missed (legacy): 5
+== tabs ab_base first tap operations
+Total frames rendered: 76
+Janky frames: 62 (81.58%)
+Janky frames (legacy): 76 (100.00%)
+50th percentile: 89ms
+90th percentile: 117ms
+95th percentile: 129ms
+99th percentile: 150ms
+Number Slow UI thread: 59
+Number Frame deadline missed: 62
+Number Frame deadline missed (legacy): 63
+== tabs ab_base first tap statistics
+Total frames rendered: 9
+Janky frames: 8 (88.89%)
+Janky frames (legacy): 9 (100.00%)
+50th percentile: 105ms
+90th percentile: 350ms
+95th percentile: 350ms
+99th percentile: 350ms
+Number Slow UI thread: 7
+Number Frame deadline missed: 8
+Number Frame deadline missed (legacy): 8
+== series 3000 ab_base tabs: 12 taps every 0.2 s
+Total frames rendered: 140
+Janky frames: 120 (85.71%)
+Janky frames (legacy): 133 (95.00%)
+50th percentile: 85ms
+90th percentile: 117ms
+95th percentile: 117ms
+99th percentile: 150ms
+Number Slow UI thread: 110
+Number Frame deadline missed: 120
+Number Frame deadline missed (legacy): 115
+== tabs ab_noheight first tap categories
+Total frames rendered: 5
+Janky frames: 4 (80.00%)
+Janky frames (legacy): 5 (100.00%)
+50th percentile: 65ms
+90th percentile: 200ms
+95th percentile: 200ms
+99th percentile: 200ms
+Number Slow UI thread: 3
+Number Frame deadline missed: 4
+Number Frame deadline missed (legacy): 4
+== tabs ab_noheight first tap operations
+Total frames rendered: 73
+Janky frames: 62 (84.93%)
+Janky frames (legacy): 73 (100.00%)
+50th percentile: 97ms
+90th percentile: 117ms
+95th percentile: 121ms
+99th percentile: 200ms
+Number Slow UI thread: 61
+Number Frame deadline missed: 62
+Number Frame deadline missed (legacy): 63
+== tabs ab_noheight first tap statistics
+Total frames rendered: 13
+Janky frames: 12 (92.31%)
+Janky frames (legacy): 13 (100.00%)
+50th percentile: 105ms
+90th percentile: 250ms
+95th percentile: 250ms
+99th percentile: 250ms
+Number Slow UI thread: 12
+Number Frame deadline missed: 12
+Number Frame deadline missed (legacy): 12
+== series 3000 ab_noheight tabs: 12 taps every 0.2 s
+Total frames rendered: 125
+Janky frames: 104 (83.20%)
+Janky frames (legacy): 119 (95.20%)
+50th percentile: 85ms
+90th percentile: 117ms
+95th percentile: 121ms
+99th percentile: 150ms
+Number Slow UI thread: 97
+Number Frame deadline missed: 104
+Number Frame deadline missed (legacy): 100
+== tabs ab_stagger first tap categories
+Total frames rendered: 9
+Janky frames: 9 (100.00%)
+Janky frames (legacy): 9 (100.00%)
+50th percentile: 34ms
+90th percentile: 150ms
+95th percentile: 150ms
+99th percentile: 150ms
+Number Slow UI thread: 7
+Number Frame deadline missed: 9
+Number Frame deadline missed (legacy): 9
+== tabs ab_stagger first tap operations
+Total frames rendered: 75
+Janky frames: 60 (80.00%)
+Janky frames (legacy): 75 (100.00%)
+50th percentile: 97ms
+90th percentile: 117ms
+95th percentile: 117ms
+99th percentile: 150ms
+Number Slow UI thread: 59
+Number Frame deadline missed: 60
+Number Frame deadline missed (legacy): 60
+== tabs ab_stagger first tap statistics
+Total frames rendered: 11
+Janky frames: 11 (100.00%)
+Janky frames (legacy): 11 (100.00%)
+50th percentile: 101ms
+90th percentile: 200ms
+95th percentile: 250ms
+99th percentile: 250ms
+Number Slow UI thread: 11
+Number Frame deadline missed: 11
+Number Frame deadline missed (legacy): 11
+== series 3000 ab_stagger tabs: 12 taps every 0.2 s
+Total frames rendered: 127
+Janky frames: 102 (80.31%)
+Janky frames (legacy): 120 (94.49%)
+50th percentile: 85ms
+90th percentile: 113ms
+95th percentile: 117ms
+99th percentile: 121ms
+Number Slow UI thread: 94
+Number Frame deadline missed: 102
+Number Frame deadline missed (legacy): 100
+== tabs ab_noheight first tap categories
+Total frames rendered: 5
+Janky frames: 5 (100.00%)
+Janky frames (legacy): 5 (100.00%)
+50th percentile: 121ms
+90th percentile: 150ms
+95th percentile: 150ms
+99th percentile: 150ms
+Number Slow UI thread: 4
+Number Frame deadline missed: 5
+Number Frame deadline missed (legacy): 5
+== tabs ab_noheight first tap operations
+Total frames rendered: 72
+Janky frames: 64 (88.89%)
+Janky frames (legacy): 72 (100.00%)
+50th percentile: 97ms
+90th percentile: 117ms
+95th percentile: 117ms
+99th percentile: 200ms
+Number Slow UI thread: 63
+Number Frame deadline missed: 64
+Number Frame deadline missed (legacy): 64
+== tabs ab_noheight first tap statistics
+Total frames rendered: 11
+Janky frames: 9 (81.82%)
+Janky frames (legacy): 11 (100.00%)
+50th percentile: 81ms
+90th percentile: 250ms
+95th percentile: 250ms
+99th percentile: 250ms
+Number Slow UI thread: 9
+Number Frame deadline missed: 9
+Number Frame deadline missed (legacy): 9
+== series 3000 ab_noheight tabs: 12 taps every 0.2 s
+Total frames rendered: 140
+Janky frames: 114 (81.43%)
+Janky frames (legacy): 133 (95.00%)
+50th percentile: 81ms
+90th percentile: 105ms
+95th percentile: 117ms
+99th percentile: 129ms
+Number Slow UI thread: 107
+Number Frame deadline missed: 114
+Number Frame deadline missed (legacy): 110
+== tabs ab_base first tap categories
+Total frames rendered: 6
+Janky frames: 6 (100.00%)
+Janky frames (legacy): 6 (100.00%)
+50th percentile: 97ms
+90th percentile: 150ms
+95th percentile: 150ms
+99th percentile: 150ms
+Number Slow UI thread: 3
+Number Frame deadline missed: 6
+Number Frame deadline missed (legacy): 6
+== tabs ab_base first tap operations
+Total frames rendered: 73
+Janky frames: 61 (83.56%)
+Janky frames (legacy): 73 (100.00%)
+50th percentile: 93ms
+90th percentile: 113ms
+95th percentile: 117ms
+99th percentile: 150ms
+Number Slow UI thread: 60
+Number Frame deadline missed: 61
+Number Frame deadline missed (legacy): 61
+== tabs ab_base first tap statistics
+Total frames rendered: 11
+Janky frames: 10 (90.91%)
+Janky frames (legacy): 11 (100.00%)
+50th percentile: 85ms
+90th percentile: 250ms
+95th percentile: 350ms
+99th percentile: 350ms
+Number Slow UI thread: 10
+Number Frame deadline missed: 10
+Number Frame deadline missed (legacy): 10
+== series 3000 ab_base tabs: 12 taps every 0.2 s
+Total frames rendered: 128
+Janky frames: 106 (82.81%)
+Janky frames (legacy): 119 (92.97%)
+50th percentile: 89ms
+90th percentile: 133ms
+95th percentile: 133ms
+99th percentile: 150ms
+Number Slow UI thread: 99
+Number Frame deadline missed: 106
+Number Frame deadline missed (legacy): 99
+== tabs ab_noheight_stagger first tap categories
+Total frames rendered: 8
+Janky frames: 7 (87.50%)
+Janky frames (legacy): 8 (100.00%)
+50th percentile: 48ms
+90th percentile: 133ms
+95th percentile: 133ms
+99th percentile: 133ms
+Number Slow UI thread: 5
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 7
+== tabs ab_noheight_stagger first tap operations
+Total frames rendered: 74
+Janky frames: 65 (87.84%)
+Janky frames (legacy): 74 (100.00%)
+50th percentile: 89ms
+90th percentile: 113ms
+95th percentile: 117ms
+99th percentile: 250ms
+Number Slow UI thread: 64
+Number Frame deadline missed: 65
+Number Frame deadline missed (legacy): 65
+== tabs ab_noheight_stagger first tap statistics
+Total frames rendered: 11
+Janky frames: 11 (100.00%)
+Janky frames (legacy): 11 (100.00%)
+50th percentile: 101ms
+90th percentile: 250ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 10
+Number Frame deadline missed: 11
+Number Frame deadline missed (legacy): 11
+== series 3000 ab_noheight_stagger tabs: 12 taps every 0.2 s
+Total frames rendered: 133
+Janky frames: 113 (84.96%)
+Janky frames (legacy): 126 (94.74%)
+50th percentile: 85ms
+90th percentile: 117ms
+95th percentile: 117ms
+99th percentile: 125ms
+Number Slow UI thread: 106
+Number Frame deadline missed: 113
+Number Frame deadline missed (legacy): 109
+== fast ab_base rep 1: Categories then Statistics 100 ms apart
+Total frames rendered: 9
+Janky frames: 8 (88.89%)
+Janky frames (legacy): 9 (100.00%)
+50th percentile: 117ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 6
+Number Frame deadline missed: 8
+Number Frame deadline missed (legacy): 8
+== fast ab_noheight_stagger rep 1: Categories then Statistics 100 ms apart
+Total frames rendered: 8
+Janky frames: 8 (100.00%)
+Janky frames (legacy): 8 (100.00%)
+50th percentile: 150ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 6
+Number Frame deadline missed: 8
+Number Frame deadline missed (legacy): 8
+== fast ab_stagger rep 1: Categories then Statistics 100 ms apart
+Total frames rendered: 8
+Janky frames: 7 (87.50%)
+Janky frames (legacy): 8 (100.00%)
+50th percentile: 150ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 6
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 7
+== fast ab_noheight rep 1: Categories then Statistics 100 ms apart
+Total frames rendered: 7
+Janky frames: 6 (85.71%)
+Janky frames (legacy): 6 (85.71%)
+50th percentile: 150ms
+90th percentile: 500ms
+95th percentile: 500ms
+99th percentile: 500ms
+Number Slow UI thread: 5
+Number Frame deadline missed: 6
+Number Frame deadline missed (legacy): 5
+== fast ab_stagger rep 2: Categories then Statistics 100 ms apart
+Total frames rendered: 10
+Janky frames: 10 (100.00%)
+Janky frames (legacy): 9 (90.00%)
+50th percentile: 150ms
+90th percentile: 400ms
+95th percentile: 400ms
+99th percentile: 400ms
+Number Slow UI thread: 9
+Number Frame deadline missed: 10
+Number Frame deadline missed (legacy): 9
+== fast ab_noheight_stagger rep 2: Categories then Statistics 100 ms apart
+Total frames rendered: 7
+Janky frames: 6 (85.71%)
+Janky frames (legacy): 7 (100.00%)
+50th percentile: 300ms
+90th percentile: 350ms
+95th percentile: 350ms
+99th percentile: 350ms
+Number Slow UI thread: 5
+Number Frame deadline missed: 6
+Number Frame deadline missed (legacy): 6
+== fast ab_base rep 2: Categories then Statistics 100 ms apart
+Total frames rendered: 7
+Janky frames: 7 (100.00%)
+Janky frames (legacy): 7 (100.00%)
+50th percentile: 81ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 4
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 7
+== fast ab_noheight rep 2: Categories then Statistics 100 ms apart
+== fast ab_stagger rep 3: Categories then Statistics 100 ms apart
+Total frames rendered: 8
+Janky frames: 6 (75.00%)
+Janky frames (legacy): 8 (100.00%)
+50th percentile: 250ms
+90th percentile: 500ms
+95th percentile: 500ms
+99th percentile: 500ms
+Number Slow UI thread: 5
+Number Frame deadline missed: 6
+Number Frame deadline missed (legacy): 6
+== fast ab_noheight rep 3: Categories then Statistics 100 ms apart
+Total frames rendered: 7
+Janky frames: 6 (85.71%)
+Janky frames (legacy): 7 (100.00%)
+50th percentile: 150ms
+90th percentile: 350ms
+95th percentile: 350ms
+99th percentile: 350ms
+Number Slow UI thread: 4
+Number Frame deadline missed: 6
+Number Frame deadline missed (legacy): 6
+== fast ab_base rep 3: Categories then Statistics 100 ms apart
+Total frames rendered: 9
+Janky frames: 7 (77.78%)
+Janky frames (legacy): 9 (100.00%)
+50th percentile: 117ms
+90th percentile: 350ms
+95th percentile: 350ms
+99th percentile: 350ms
+Number Slow UI thread: 5
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 7
+== fast ab_noheight_stagger rep 3: Categories then Statistics 100 ms apart
+Total frames rendered: 7
+Janky frames: 6 (85.71%)
+Janky frames (legacy): 7 (100.00%)
+50th percentile: 150ms
+90th percentile: 400ms
+95th percentile: 400ms
+99th percentile: 400ms
+Number Slow UI thread: 5
+Number Frame deadline missed: 6
+Number Frame deadline missed (legacy): 6
+== fast ab_base rep 4: Categories then Statistics 100 ms apart
+Total frames rendered: 7
+Janky frames: 7 (100.00%)
+Janky frames (legacy): 7 (100.00%)
+50th percentile: 117ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 6
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 7
+== fast ab_noheight rep 4: Categories then Statistics 100 ms apart
+Total frames rendered: 6
+Janky frames: 6 (100.00%)
+Janky frames (legacy): 6 (100.00%)
+50th percentile: 250ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 4
+Number Frame deadline missed: 6
+Number Frame deadline missed (legacy): 6
+== fast ab_stagger rep 4: Categories then Statistics 100 ms apart
+Total frames rendered: 10
+Janky frames: 9 (90.00%)
+Janky frames (legacy): 10 (100.00%)
+50th percentile: 150ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 8
+Number Frame deadline missed: 9
+Number Frame deadline missed (legacy): 9
+== fast ab_noheight_stagger rep 4: Categories then Statistics 100 ms apart
+Total frames rendered: 5
+Janky frames: 5 (100.00%)
+Janky frames (legacy): 5 (100.00%)
+50th percentile: 550ms
+90th percentile: 1000ms
+95th percentile: 1000ms
+99th percentile: 1000ms
+Number Slow UI thread: 4
+Number Frame deadline missed: 5
+Number Frame deadline missed (legacy): 5
+== fast ab_base rep 5: Categories then Statistics 100 ms apart
+Total frames rendered: 7
+Janky frames: 6 (85.71%)
+Janky frames (legacy): 7 (100.00%)
+50th percentile: 93ms
+90th percentile: 450ms
+95th percentile: 450ms
+99th percentile: 450ms
+Number Slow UI thread: 5
+Number Frame deadline missed: 6
+Number Frame deadline missed (legacy): 6
+== fast ab_noheight_stagger rep 5: Categories then Statistics 100 ms apart
+Total frames rendered: 8
+Janky frames: 8 (100.00%)
+Janky frames (legacy): 8 (100.00%)
+50th percentile: 150ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 7
+Number Frame deadline missed: 8
+Number Frame deadline missed (legacy): 8
+== fast ab_stagger rep 5: Categories then Statistics 100 ms apart
+Total frames rendered: 8
+Janky frames: 7 (87.50%)
+Janky frames (legacy): 8 (100.00%)
+50th percentile: 200ms
+90th percentile: 500ms
+95th percentile: 500ms
+99th percentile: 500ms
+Number Slow UI thread: 6
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 7
+== fast ab_noheight rep 5: Categories then Statistics 100 ms apart
+Total frames rendered: 7
+Janky frames: 6 (85.71%)
+Janky frames (legacy): 7 (100.00%)
+50th percentile: 200ms
+90th percentile: 350ms
+95th percentile: 350ms
+99th percentile: 350ms
+Number Slow UI thread: 5
+Number Frame deadline missed: 6
+Number Frame deadline missed (legacy): 6
+== fast ab_stagger rep 6: Categories then Statistics 100 ms apart
+Total frames rendered: 8
+Janky frames: 7 (87.50%)
+Janky frames (legacy): 8 (100.00%)
+50th percentile: 200ms
+90th percentile: 450ms
+95th percentile: 450ms
+99th percentile: 450ms
+Number Slow UI thread: 6
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 7
+== fast ab_noheight_stagger rep 6: Categories then Statistics 100 ms apart
+Total frames rendered: 9
+Janky frames: 8 (88.89%)
+Janky frames (legacy): 9 (100.00%)
+50th percentile: 133ms
+90th percentile: 350ms
+95th percentile: 350ms
+99th percentile: 350ms
+Number Slow UI thread: 7
+Number Frame deadline missed: 8
+Number Frame deadline missed (legacy): 8
+== fast ab_base rep 6: Categories then Statistics 100 ms apart
+Total frames rendered: 9
+Janky frames: 9 (100.00%)
+Janky frames (legacy): 9 (100.00%)
+50th percentile: 101ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 6
+Number Frame deadline missed: 9
+Number Frame deadline missed (legacy): 9
+== fast ab_noheight rep 6: Categories then Statistics 100 ms apart
+Total frames rendered: 7
+Janky frames: 6 (85.71%)
+Janky frames (legacy): 7 (100.00%)
+50th percentile: 150ms
+90th percentile: 650ms
+95th percentile: 650ms
+99th percentile: 650ms
+Number Slow UI thread: 5
+Number Frame deadline missed: 6
+Number Frame deadline missed (legacy): 6
+== fast ab_stagger rep 7: Categories then Statistics 100 ms apart
+Total frames rendered: 8
+Janky frames: 8 (100.00%)
+Janky frames (legacy): 8 (100.00%)
+50th percentile: 150ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 7
+Number Frame deadline missed: 8
+Number Frame deadline missed (legacy): 8
+== fast ab_noheight rep 7: Categories then Statistics 100 ms apart
+Total frames rendered: 6
+Janky frames: 5 (83.33%)
+Janky frames (legacy): 6 (100.00%)
+50th percentile: 250ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 4
+Number Frame deadline missed: 5
+Number Frame deadline missed (legacy): 5
+== fast ab_base rep 7: Categories then Statistics 100 ms apart
+Total frames rendered: 7
+Janky frames: 7 (100.00%)
+Janky frames (legacy): 7 (100.00%)
+50th percentile: 117ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 6
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 7
+== fast ab_noheight_stagger rep 7: Categories then Statistics 100 ms apart
+Total frames rendered: 8
+Janky frames: 8 (100.00%)
+Janky frames (legacy): 8 (100.00%)
+50th percentile: 150ms
+90th percentile: 350ms
+95th percentile: 350ms
+99th percentile: 350ms
+Number Slow UI thread: 7
+Number Frame deadline missed: 8
+Number Frame deadline missed (legacy): 8
+== fast ab_base rep 8: Categories then Statistics 100 ms apart
+Total frames rendered: 7
+Janky frames: 7 (100.00%)
+Janky frames (legacy): 7 (100.00%)
+50th percentile: 133ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 6
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 7
+== fast ab_noheight rep 8: Categories then Statistics 100 ms apart
+Total frames rendered: 7
+Janky frames: 6 (85.71%)
+Janky frames (legacy): 7 (100.00%)
+50th percentile: 150ms
+90th percentile: 500ms
+95th percentile: 500ms
+99th percentile: 500ms
+Number Slow UI thread: 5
+Number Frame deadline missed: 6
+Number Frame deadline missed (legacy): 6
+== fast ab_stagger rep 8: Categories then Statistics 100 ms apart
+Total frames rendered: 9
+Janky frames: 9 (100.00%)
+Janky frames (legacy): 9 (100.00%)
+50th percentile: 150ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 8
+Number Frame deadline missed: 9
+Number Frame deadline missed (legacy): 9
+== fast ab_noheight_stagger rep 8: Categories then Statistics 100 ms apart
+Total frames rendered: 8
+Janky frames: 7 (87.50%)
+Janky frames (legacy): 8 (100.00%)
+50th percentile: 150ms
+90th percentile: 550ms
+95th percentile: 550ms
+99th percentile: 550ms
+Number Slow UI thread: 6
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 7
+== fast ab_base rep 9: Categories then Statistics 100 ms apart
+Total frames rendered: 9
+Janky frames: 8 (88.89%)
+Janky frames (legacy): 9 (100.00%)
+50th percentile: 97ms
+90th percentile: 350ms
+95th percentile: 350ms
+99th percentile: 350ms
+Number Slow UI thread: 6
+Number Frame deadline missed: 8
+Number Frame deadline missed (legacy): 8
+== fast ab_noheight_stagger rep 9: Categories then Statistics 100 ms apart
+Total frames rendered: 9
+Janky frames: 8 (88.89%)
+Janky frames (legacy): 9 (100.00%)
+50th percentile: 133ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 7
+Number Frame deadline missed: 8
+Number Frame deadline missed (legacy): 8
+== fast ab_stagger rep 9: Categories then Statistics 100 ms apart
+Total frames rendered: 11
+Janky frames: 10 (90.91%)
+Janky frames (legacy): 11 (100.00%)
+50th percentile: 150ms
+90th percentile: 200ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 9
+Number Frame deadline missed: 10
+Number Frame deadline missed (legacy): 10
+== fast ab_noheight rep 9: Categories then Statistics 100 ms apart
+Total frames rendered: 6
+Janky frames: 5 (83.33%)
+Janky frames (legacy): 6 (100.00%)
+50th percentile: 250ms
+90th percentile: 450ms
+95th percentile: 450ms
+99th percentile: 450ms
+Number Slow UI thread: 4
+Number Frame deadline missed: 5
+Number Frame deadline missed (legacy): 5
+== fast ab_stagger rep 10: Categories then Statistics 100 ms apart
+Total frames rendered: 7
+Janky frames: 7 (100.00%)
+Janky frames (legacy): 7 (100.00%)
+50th percentile: 150ms
+90th percentile: 400ms
+95th percentile: 400ms
+99th percentile: 400ms
+Number Slow UI thread: 6
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 7
+== fast ab_noheight_stagger rep 10: Categories then Statistics 100 ms apart
+Total frames rendered: 8
+Janky frames: 7 (87.50%)
+Janky frames (legacy): 8 (100.00%)
+50th percentile: 150ms
+90th percentile: 300ms
+95th percentile: 300ms
+99th percentile: 300ms
+Number Slow UI thread: 6
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 7
+== fast ab_base rep 10: Categories then Statistics 100 ms apart
+Total frames rendered: 7
+Janky frames: 5 (71.43%)
+Janky frames (legacy): 7 (100.00%)
+50th percentile: 117ms
+90th percentile: 400ms
+95th percentile: 400ms
+99th percentile: 400ms
+Number Slow UI thread: 4
+Number Frame deadline missed: 5
+Number Frame deadline missed (legacy): 5
+== fast ab_noheight rep 10: Categories then Statistics 100 ms apart
+Total frames rendered: 7
+Janky frames: 7 (100.00%)
+Janky frames (legacy): 7 (100.00%)
+50th percentile: 150ms
+90th percentile: 700ms
+95th percentile: 700ms
+99th percentile: 700ms
+Number Slow UI thread: 5
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 7

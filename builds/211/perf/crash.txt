@@ -1,0 +1,32 @@
+--------- beginning of crash
+11-29 18:34:19.608 15854 15854 F libc    : Fatal signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x7a7ad44e4000 in tid 15854 (ra.finance.next), pid 15854 (ra.finance.next)
+11-29 18:34:20.163 15903 15903 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-29 18:34:20.163 15903 15903 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys'
+11-29 18:34:20.163 15903 15903 F DEBUG   : Revision: '0'
+11-29 18:34:20.163 15903 15903 F DEBUG   : ABI: 'x86_64'
+11-29 18:34:20.163 15903 15903 F DEBUG   : Timestamp: 2026-11-29 18:34:19.846252098+0000
+11-29 18:34:20.163 15903 15903 F DEBUG   : Process uptime: 2s
+11-29 18:34:20.163 15903 15903 F DEBUG   : Cmdline: app.monivra.finance.next
+11-29 18:34:20.163 15903 15903 F DEBUG   : pid: 15854, tid: 15854, name: ra.finance.next  >>> app.monivra.finance.next <<<
+11-29 18:34:20.163 15903 15903 F DEBUG   : uid: 10192
+11-29 18:34:20.163 15903 15903 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007a7ad44e4000
+11-29 18:34:20.163 15903 15903 F DEBUG   :     rax 0000000000000001  rbx 0000000000000080  rcx 00007a7ad44e3ff8  rdx 0000000000000000
+11-29 18:34:20.163 15903 15903 F DEBUG   :     r8  0000000000000400  r9  00007a7ab2159140  r10 0000000000002000  r11 0000000000000246
+11-29 18:34:20.163 15903 15903 F DEBUG   :     r12 00007a7ad44e3ff8  r13 00007a7ab21591a0  r14 00007a75dd2f4cf0  r15 00007ffefe7848d8
+11-29 18:34:20.163 15903 15903 F DEBUG   :     rdi 0000000000000000  rsi 00007a75dd2f4ca0
+11-29 18:34:20.163 15903 15903 F DEBUG   :     rbp 00007a75dd2f4ce0  rsp 00007a75dd2f4ca0  rip 00007a7ab214ad45
+11-29 18:34:20.163 15903 15903 F DEBUG   : 13 total frames
+11-29 18:34:20.163 15903 15903 F DEBUG   : backtrace:
+11-29 18:34:20.163 15903 15903 F DEBUG   :       #00 pc 00000000000cfd45  /apex/com.android.runtime/lib64/bionic/libc.so (android_unsafe_frame_pointer_chase+117) (BuildId: fa337969c798946280caa45e2d71a2e7)
+11-29 18:34:20.163 15903 15903 F DEBUG   :       #01 pc 0000000000051a77  /apex/com.android.runtime/lib64/bionic/libc.so (gwp_asan::AllocationMetadata::CallSiteInfo::RecordBacktrace(unsigned long (*)(unsigned long*, unsigned long))+87) (BuildId: fa337969c798946280caa45e2d71a2e7)
+11-29 18:34:20.163 15903 15903 F DEBUG   :       #02 pc 000000000005230c  /apex/com.android.runtime/lib64/bionic/libc.so (gwp_asan::GuardedPoolAllocator::deallocate(void*)+380) (BuildId: fa337969c798946280caa45e2d71a2e7)
+11-29 18:34:20.163 15903 15903 F DEBUG   :       #03 pc 00000000001325fe  /data/app/~~aVxYPh1jEgu19LYqCkW52g==/app.monivra.finance.next-fc1JdfzX5zjX-v3_EkhVJA==/base.apk!libhermesvm.so (offset 0xac4000) (BuildId: dfce53c7b4868a1e94920e7b2e494edb8ff6dc4a)
+11-29 18:34:20.163 15903 15903 F DEBUG   :       #04 pc 000000000014a917  /data/app/~~aVxYPh1jEgu19LYqCkW52g==/app.monivra.finance.next-fc1JdfzX5zjX-v3_EkhVJA==/base.apk!libhermesvm.so (offset 0xac4000) (BuildId: dfce53c7b4868a1e94920e7b2e494edb8ff6dc4a)
+11-29 18:34:20.163 15903 15903 F DEBUG   :       #05 pc 000000000015d236  /data/app/~~aVxYPh1jEgu19LYqCkW52g==/app.monivra.finance.next-fc1JdfzX5zjX-v3_EkhVJA==/base.apk!libhermesvm.so (offset 0xac4000) (BuildId: dfce53c7b4868a1e94920e7b2e494edb8ff6dc4a)
+11-29 18:34:20.163 15903 15903 F DEBUG   :       #06 pc 000000000015d9a2  /data/app/~~aVxYPh1jEgu19LYqCkW52g==/app.monivra.finance.next-fc1JdfzX5zjX-v3_EkhVJA==/base.apk!libhermesvm.so (offset 0xac4000) (BuildId: dfce53c7b4868a1e94920e7b2e494edb8ff6dc4a)
+11-29 18:34:20.163 15903 15903 F DEBUG   :       #07 pc 00000000001492c2  /data/app/~~aVxYPh1jEgu19LYqCkW52g==/app.monivra.finance.next-fc1JdfzX5zjX-v3_EkhVJA==/base.apk!libhermesvm.so (offset 0xac4000) (BuildId: dfce53c7b4868a1e94920e7b2e494edb8ff6dc4a)
+11-29 18:34:20.163 15903 15903 F DEBUG   :       #08 pc 0000000000161b52  /data/app/~~aVxYPh1jEgu19LYqCkW52g==/app.monivra.finance.next-fc1JdfzX5zjX-v3_EkhVJA==/base.apk!libhermesvm.so (offset 0xac4000) (BuildId: dfce53c7b4868a1e94920e7b2e494edb8ff6dc4a)
+11-29 18:34:20.163 15903 15903 F DEBUG   :       #09 pc 00000000001490aa  /data/app/~~aVxYPh1jEgu19LYqCkW52g==/app.monivra.finance.next-fc1JdfzX5zjX-v3_EkhVJA==/base.apk!libhermesvm.so (offset 0xac4000) (BuildId: dfce53c7b4868a1e94920e7b2e494edb8ff6dc4a)
+11-29 18:34:20.163 15903 15903 F DEBUG   :       #10 pc 000000000029413d  /data/app/~~aVxYPh1jEgu19LYqCkW52g==/app.monivra.finance.next-fc1JdfzX5zjX-v3_EkhVJA==/base.apk!libhermesvm.so (offset 0xac4000) (BuildId: dfce53c7b4868a1e94920e7b2e494edb8ff6dc4a)
+11-29 18:34:20.163 15903 15903 F DEBUG   :       #11 pc 00000000001bf753  /data/app/~~aVxYPh1jEgu19LYqCkW52g==/app.monivra.finance.next-fc1JdfzX5zjX-v3_EkhVJA==/base.apk!libhermesvm.so (offset 0xac4000) (BuildId: dfce53c7b4868a1e94920e7b2e494edb8ff6dc4a)
+11-29 18:34:20.163 15903 15903 F DEBUG   :       #12 pc 00000000000ce227  /data/app/~~aVxYPh1jEgu19LYqCkW52g==/app.monivra.finance.next-fc1JdfzX5zjX-v3_EkhVJA==/base.apk!libhermesvm.so (offset 0xac4000) (hoost_make_fcontext+55) (BuildId: dfce53c7b4868a1e94920e7b2e494edb8ff6dc4a)
