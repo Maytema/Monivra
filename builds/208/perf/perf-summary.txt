@@ -1,0 +1,877 @@
+move                                                   JS busy   longest pauses  frames        janky    p90    p99
+cold start                                               1098ms      580ms      4       7  7 (100.00%)  600ms  600ms
+first screen: start with the basic set                    588ms      191ms      4       4  4 (100.00%)  450ms  450ms
+picture operations: visit, playing (3.5 s)                558ms      147ms      7     102  92 (90.20%)  101ms  150ms
+picture operations: same tab, at rest (3 s, after th       59ms       59ms      1      15  13 (86.67%)  101ms  101ms
+picture accounts: visit, playing (3.5 s)                    0ms        0ms      0       2  2 (100.00%)   32ms   32ms
+picture accounts: same tab, at rest (3 s, after the       110ms       59ms      2       0            -      -      -
+picture statistics: visit, playing (3.5 s)                602ms      104ms      9      60  56 (93.33%)  117ms  133ms
+picture statistics: same tab, at rest (3 s, after th       79ms       79ms      1       0            -      -      -
+picture categories: visit, playing (3.5 s)                106ms      106ms      1      11  10 (90.91%)  101ms  117ms
+picture categories: same tab, at rest (3 s, after th        0ms        0ms      0       0            -      -      -
+empty: Accounts → Statistics → Accounts (0.3 s)            58ms       58ms      1      16  12 (75.00%)   93ms   97ms
+empty: Categories → Operations → Categories (0.3 s)        62ms       62ms      1      14  12 (85.71%)   97ms  101ms
+empty: 12 taps in random tab order, 0.25-0.5 s apart      910ms      136ms     13     201 158 (78.61%)   93ms  117ms
+empty: 12 taps every 0.2 s                                468ms       70ms      8     161 133 (82.61%)   89ms  133ms
+eye (empty, Accounts): 6 taps 0.4 s apart                   0ms        0ms      0      81  56 (69.14%)   57ms   81ms
+eye (empty, Operations): 6 taps 0.4 s apart                53ms       53ms      1      87  50 (57.47%)   57ms   73ms
+empty: add sheet 0.7 s after entering Operations, pi      212ms       84ms      3      11   8 (72.73%)  150ms  150ms
+empty: add sheet 0.7 s after entering Operations, pi        0ms        0ms      0      12  10 (83.33%)   89ms   93ms
+empty: period dialog, tile pick 1                          58ms       58ms      1      37  28 (75.68%)   89ms  113ms
+empty: period dialog, tile pick 2                         116ms       63ms      2      23  19 (82.61%)   97ms  129ms
+empty: period dialog, tile pick 3                         127ms       77ms      2      24  20 (83.33%)   89ms  105ms
+empty: period dialog, tile pick 4                         537ms      202ms      6      23  21 (91.30%)  105ms  133ms
+read the file and open the restore page                  1016ms      317ms      7      29  25 (86.21%)  150ms  250ms
+restore 3000 operations                                  1647ms      506ms     11      74  67 (90.54%)  113ms  150ms
+series 3000 tabs 1: 12 taps every 0.2 s                   148ms      148ms      1      25  23 (92.00%)   69ms  200ms
+eye (series 3000 tabs 1 Accounts): 6 taps 0.4 s apar        0ms        0ms      0      81  60 (74.07%)   73ms   85ms
+eye (series 3000 tabs 1 Operations): 6 taps 0.4 s ap      216ms       89ms      3      82  62 (75.61%)   69ms   93ms
+eye (series 3000 tabs 1 Statistics): 6 taps 0.4 s ap        0ms        0ms      0      79  51 (64.56%)   61ms   85ms
+eye (series 3000 tabs 1 Categories): 6 taps 0.4 s ap       64ms       64ms      1      77  56 (72.73%)   69ms   81ms
+series 3000 tabs 2: 12 taps every 0.2 s                    66ms       66ms      1      24  20 (83.33%)   36ms  133ms
+eye (series 3000 tabs 2 Accounts): 6 taps 0.4 s apar       60ms       60ms      1      80  57 (71.25%)   73ms   81ms
+eye (series 3000 tabs 2 Operations): 6 taps 0.4 s ap        0ms        0ms      0      81  57 (70.37%)   61ms   73ms
+eye (series 3000 tabs 2 Statistics): 6 taps 0.4 s ap        0ms        0ms      0      80  49 (61.25%)   69ms  117ms
+eye (series 3000 tabs 2 Categories): 6 taps 0.4 s ap       52ms       52ms      1      79  54 (68.35%)   69ms  101ms
+series 3000 tabs 3: 12 taps every 0.2 s                    82ms       82ms      1      24  21 (87.50%)   48ms  117ms
+eye (series 3000 tabs 3 Accounts): 6 taps 0.4 s apar        0ms        0ms      0      80  56 (70.00%)   65ms   85ms
+eye (series 3000 tabs 3 Operations): 6 taps 0.4 s ap        0ms        0ms      0      82  58 (70.73%)   65ms   97ms
+eye (series 3000 tabs 3 Statistics): 6 taps 0.4 s ap        0ms        0ms      0      84  63 (75.00%)   69ms   97ms
+eye (series 3000 tabs 3 Categories): 6 taps 0.4 s ap        0ms        0ms      0      77  60 (77.92%)   77ms   89ms
+series 3000 index swipes 1: 10 fast swipes back           131ms       78ms      2     121  83 (68.60%)   77ms   97ms
+series 3000 index return 1: 10 swipes forward             415ms      234ms      4     111  72 (64.86%)   73ms   97ms
+series 3000 index swipes 2: 10 fast swipes back            97ms       97ms      1     129  89 (68.99%)   73ms   93ms
+series 3000 index return 2: 10 swipes forward             370ms      134ms      4     129  90 (69.77%)   73ms   97ms
+series 3000 index swipes 3: 10 fast swipes back           103ms       52ms      2     141  93 (65.96%)   73ms   93ms
+series 3000 index return 3: 10 swipes forward             233ms       66ms      4     114  78 (68.42%)   73ms   97ms
+series 3000 index swipes 4: 10 fast swipes back           311ms      136ms      4     122  90 (73.77%)   73ms  101ms
+series 3000 index return 4: 10 swipes forward              65ms       65ms      1     114  79 (69.30%)   73ms   81ms
+series 3000 index swipes 5: 10 fast swipes back           355ms       95ms      5     127  93 (73.23%)   73ms  101ms
+series 3000 index return 5: 10 swipes forward               0ms        0ms      0     113  74 (65.49%)   69ms   85ms
+series 3000 index swipes 6: 10 fast swipes back           123ms       71ms      2     117  80 (68.38%)   77ms   93ms
+series 3000 index return 6: 10 swipes forward             169ms       60ms      3     142  92 (64.79%)   73ms   97ms
+tabsagain 3000 c 1                                        149ms       94ms      2      11   9 (81.82%)  133ms  150ms
+tabsagain 3000 c 2                                          0ms        0ms      0       8   6 (75.00%)   65ms   65ms
+tabsagain 3000 c 3                                          0ms        0ms      0       8   6 (75.00%)   77ms   77ms
+tabsagain 3000 c 4                                          0ms        0ms      0       8   6 (75.00%)   65ms   65ms
+series 3000 operations swipes 1: 10 fast swipes back      114ms       58ms      2     117  82 (70.09%)   69ms   85ms
+series 3000 operations return 1: 10 swipes forward        101ms       50ms      2     117  80 (68.38%)   73ms   93ms
+series 3000 operations swipes 2: 10 fast swipes back       53ms       53ms      1     112  77 (68.75%)   69ms   85ms
+series 3000 operations return 2: 10 swipes forward        192ms       78ms      3     113  79 (69.91%)   69ms   85ms
+series 3000 operations swipes 3: 10 fast swipes back        0ms        0ms      0     145  95 (65.52%)   69ms   97ms
+series 3000 operations return 3: 10 swipes forward        224ms      155ms      2     128  86 (67.19%)   73ms  101ms
+scroll operations: 3 times down, 3 times up               243ms       67ms      4      83  60 (72.29%)   85ms  105ms
+slanted swipe operations: back, forward                     0ms        0ms      0      27  19 (70.37%)   57ms   73ms
+series 3000 statistics swipes 1: 10 fast swipes back      175ms       61ms      3     131  90 (68.70%)   81ms   97ms
+series 3000 statistics return 1: 10 swipes forward        700ms      136ms     10     138 103 (74.64%)   85ms  117ms
+series 3000 statistics swipes 2: 10 fast swipes back      469ms       82ms      7     159 118 (74.21%)   93ms  133ms
+series 3000 statistics return 2: 10 swipes forward         52ms       52ms      1     113  74 (65.49%)   69ms   93ms
+series 3000 statistics swipes 3: 10 fast swipes back      179ms       69ms      3     114  80 (70.18%)   81ms  101ms
+series 3000 statistics return 3: 10 swipes forward        423ms       78ms      7     152 113 (74.34%)   85ms  129ms
+scroll statistics: 3 times down, 3 times up               150ms      150ms      1      58  42 (72.41%)  105ms  200ms
+slanted swipe statistics: back, forward                     0ms        0ms      0      28  21 (75.00%)   65ms   77ms
+series 3000 categories swipes 1: 10 fast swipes back      186ms       67ms      3     104  78 (75.00%)   81ms   97ms
+series 3000 categories return 1: 10 swipes forward        126ms       70ms      2     119  94 (78.99%)   81ms   97ms
+series 3000 categories swipes 2: 10 fast swipes back        0ms        0ms      0     107  82 (76.64%)   73ms   85ms
+series 3000 categories return 2: 10 swipes forward        307ms       68ms      5     112  86 (76.79%)   93ms  113ms
+series 3000 categories swipes 3: 10 fast swipes back       71ms       71ms      1     105  78 (74.29%)   77ms  101ms
+series 3000 categories return 3: 10 swipes forward        180ms       67ms      3     129  98 (75.97%)   77ms  101ms
+scroll categories: 3 times down, 3 times up                 0ms        0ms      0       0            -      -      -
+slanted swipe categories: back, forward                  5087ms      509ms     48      25  20 (80.00%)   69ms   97ms
+pin burst run 1: three taps                                 0ms        0ms      0      46  32 (69.57%)   73ms   77ms
+pin clear burst run 1                                       0ms        0ms      0      27  11 (40.74%)   53ms   53ms
+pin chain run 1: three taps                                66ms       66ms      1      68  45 (66.18%)   77ms  101ms
+pin clear chain run 1                                       0ms        0ms      0      26  15 (57.69%)   57ms   65ms
+pin slow run 1: three taps                                108ms       54ms      2      77  53 (68.83%)   73ms   97ms
+pin clear slow run 1                                        0ms        0ms      0      27  13 (48.15%)   48ms   89ms
+pin slow run 1: three taps                                  0ms        0ms      0      77  53 (68.83%)   73ms   97ms
+pin clear slow run 1                                        0ms        0ms      0      27  13 (48.15%)   48ms   89ms
+pin chain run 1: three taps                                 0ms        0ms      0      68  45 (66.18%)   77ms  101ms
+pin clear chain run 1                                       0ms        0ms      0      26  15 (57.69%)   57ms   65ms
+pin burst run 1: three taps                               158ms       55ms      3      46  32 (69.57%)   73ms   77ms
+pin clear burst run 1                                       0ms        0ms      0      27  11 (40.74%)   53ms   53ms
+pin burst run 2: three taps                                59ms       59ms      1      40  29 (72.50%)   81ms  105ms
+pin clear burst run 2                                       0ms        0ms      0      27  16 (59.26%)   65ms   85ms
+pin chain run 2: three taps                                 0ms        0ms      0      72  47 (65.28%)   81ms  113ms
+pin clear chain run 2                                       0ms        0ms      0      26  15 (57.69%)   53ms   81ms
+pin slow run 2: three taps                                  0ms        0ms      0      71  49 (69.01%)   77ms  101ms
+pin clear slow run 2                                        0ms        0ms      0      26  13 (50.00%)   53ms   61ms
+pin slow run 2: three taps                                 64ms       64ms      1      71  49 (69.01%)   77ms  101ms
+pin clear slow run 2                                        0ms        0ms      0      26  13 (50.00%)   53ms   61ms
+pin chain run 2: three taps                               112ms       59ms      2      72  47 (65.28%)   81ms  113ms
+pin clear chain run 2                                       0ms        0ms      0      26  15 (57.69%)   53ms   81ms
+pin burst run 2: three taps                                 0ms        0ms      0      40  29 (72.50%)   81ms  105ms
+pin clear burst run 2                                       0ms        0ms      0      27  16 (59.26%)   65ms   85ms
+pin burst run 3: three taps                                 0ms        0ms      0      42  27 (64.29%)   73ms   97ms
+pin clear burst run 3                                       0ms        0ms      0      24  14 (58.33%)   46ms   57ms
+pin chain run 3: three taps                               204ms       82ms      3      68  45 (66.18%)   73ms  101ms
+pin clear chain run 3                                       0ms        0ms      0      24  14 (58.33%)   53ms   57ms
+pin slow run 3: three taps                                 66ms       66ms      1      75  48 (64.00%)   73ms   85ms
+pin clear slow run 3                                        0ms        0ms      0      26  13 (50.00%)   48ms   57ms
+pin slow run 3: three taps                                  0ms        0ms      0      75  48 (64.00%)   73ms   85ms
+pin clear slow run 3                                        0ms        0ms      0      26  13 (50.00%)   48ms   57ms
+pin chain run 3: three taps                                52ms       52ms      1      68  45 (66.18%)   73ms  101ms
+pin clear chain run 3                                       0ms        0ms      0      24  14 (58.33%)   53ms   57ms
+pin burst run 3: three taps                                52ms       52ms      1      42  27 (64.29%)   73ms   97ms
+pin clear burst run 3                                       0ms        0ms      0      24  14 (58.33%)   46ms   57ms
+all moves                                               21648ms
+
+cold start                               | lab flags: none
+first screen: start with the basic set   | deck content mounted
+first screen: start with the basic set   | engine toLocaleString x200 637.7ms
+first screen: start with the basic set   | engine plain format x200 0.5ms
+first screen: start with the basic set   | engine localeCompare x200 5.2ms
+first screen: start with the basic set   | engine toLocaleDateString x200 289.7ms
+first screen: start with the basic set   | tab press dropped index
+picture operations: visit, playing (3.5  | tab press operations
+picture operations: visit, playing (3.5  | route mounted operations
+picture operations: visit, playing (3.5  | deck content mounted
+picture operations: same tab, at rest (3 | tab press dropped operations
+picture accounts: visit, playing (3.5 s) | tab press index
+picture accounts: same tab, at rest (3 s | tab press operations
+picture statistics: visit, playing (3.5  | tab press statistics
+picture statistics: visit, playing (3.5  | route mounted statistics
+picture statistics: visit, playing (3.5  | deck content mounted
+picture statistics: same tab, at rest (3 | tab press operations
+picture categories: visit, playing (3.5  | tab press categories
+picture categories: visit, playing (3.5  | route mounted categories
+picture categories: visit, playing (3.5  | deck content mounted
+empty: Accounts → Statistics → Accounts  | tab press statistics
+empty: Accounts → Statistics → Accounts  | tab press index
+empty: Accounts → Statistics → Accounts  | tab press categories
+empty: Categories → Operations → Categor | tab press operations
+empty: Categories → Operations → Categor | tab press categories
+empty: Categories → Operations → Categor | tab press index
+empty: 12 taps in random tab order, 0.25 | tab press operations
+empty: 12 taps in random tab order, 0.25 | tab press more
+empty: 12 taps in random tab order, 0.25 | tab press operations
+empty: 12 taps in random tab order, 0.25 | tab press categories
+empty: 12 taps in random tab order, 0.25 | tab press index
+empty: 12 taps in random tab order, 0.25 | tab press operations
+empty: 12 taps in random tab order, 0.25 | tab press index
+empty: 12 taps in random tab order, 0.25 | tab press statistics
+empty: 12 taps in random tab order, 0.25 | tab press operations
+empty: 12 taps in random tab order, 0.25 | tab press categories
+empty: 12 taps in random tab order, 0.25 | tab press statistics
+empty: 12 taps in random tab order, 0.25 | tab press operations
+empty: 12 taps in random tab order, 0.25 | tab press index
+empty: 12 taps every 0.2 s               | tab press operations
+empty: 12 taps every 0.2 s               | tab press more
+empty: 12 taps every 0.2 s               | tab press operations
+empty: 12 taps every 0.2 s               | tab press categories
+empty: 12 taps every 0.2 s               | tab press index
+empty: 12 taps every 0.2 s               | tab press operations
+empty: 12 taps every 0.2 s               | tab press index
+empty: 12 taps every 0.2 s               | tab press statistics
+empty: 12 taps every 0.2 s               | tab press operations
+empty: 12 taps every 0.2 s               | tab press categories
+empty: 12 taps every 0.2 s               | tab press statistics
+empty: 12 taps every 0.2 s               | tab press operations
+empty: 12 taps every 0.2 s               | tab press index
+eye (empty, Accounts): 6 taps 0.4 s apar | tab press operations
+eye (empty, Operations): 6 taps 0.4 s ap | tab press index
+empty: add sheet 0.7 s after entering Op | tab press operations
+empty: add sheet 0.7 s after entering Op | tab press index
+empty: add sheet 0.7 s after entering Op | tab press operations
+empty: add sheet 0.7 s after entering Op | deck: settled from page 51, reached 51, swipes counted 0, page 51
+empty: add sheet 0.7 s after entering Op | tab press index
+empty: add sheet 0.7 s after entering Op | tab press operations
+empty: add sheet 0.7 s after entering Op | tab press index
+empty: add sheet 0.7 s after entering Op | tab press operations
+empty: period dialog, tile pick 1        | deck: settled from page 50, reached 50, swipes counted 0, page 50
+empty: period dialog, tile pick 4        | tab press more
+series 3000 tabs 1: 12 taps every 0.2 s  | tab press operations
+series 3000 tabs 1: 12 taps every 0.2 s  | tab press more
+series 3000 tabs 1: 12 taps every 0.2 s  | tab press operations
+series 3000 tabs 1: 12 taps every 0.2 s  | tab press categories
+series 3000 tabs 1: 12 taps every 0.2 s  | tab press index
+series 3000 tabs 1: 12 taps every 0.2 s  | tab press operations
+series 3000 tabs 1: 12 taps every 0.2 s  | tab press index
+series 3000 tabs 1: 12 taps every 0.2 s  | tab press statistics
+series 3000 tabs 1: 12 taps every 0.2 s  | tab press operations
+series 3000 tabs 1: 12 taps every 0.2 s  | tab press categories
+series 3000 tabs 1: 12 taps every 0.2 s  | tab press statistics
+series 3000 tabs 1: 12 taps every 0.2 s  | tab press operations
+series 3000 tabs 1: 12 taps every 0.2 s  | tab press index
+eye (series 3000 tabs 1 Accounts): 6 tap | tab press operations
+eye (series 3000 tabs 1 Operations): 6 t | tab press statistics
+eye (series 3000 tabs 1 Statistics): 6 t | tab press categories
+eye (series 3000 tabs 1 Categories): 6 t | tab press index
+series 3000 tabs 2: 12 taps every 0.2 s  | tab press operations
+series 3000 tabs 2: 12 taps every 0.2 s  | tab press more
+series 3000 tabs 2: 12 taps every 0.2 s  | tab press operations
+series 3000 tabs 2: 12 taps every 0.2 s  | tab press categories
+series 3000 tabs 2: 12 taps every 0.2 s  | tab press index
+series 3000 tabs 2: 12 taps every 0.2 s  | tab press operations
+series 3000 tabs 2: 12 taps every 0.2 s  | tab press index
+series 3000 tabs 2: 12 taps every 0.2 s  | tab press statistics
+series 3000 tabs 2: 12 taps every 0.2 s  | tab press operations
+series 3000 tabs 2: 12 taps every 0.2 s  | tab press categories
+series 3000 tabs 2: 12 taps every 0.2 s  | tab press statistics
+series 3000 tabs 2: 12 taps every 0.2 s  | tab press operations
+series 3000 tabs 2: 12 taps every 0.2 s  | tab press index
+eye (series 3000 tabs 2 Accounts): 6 tap | tab press operations
+eye (series 3000 tabs 2 Operations): 6 t | tab press statistics
+eye (series 3000 tabs 2 Statistics): 6 t | tab press categories
+eye (series 3000 tabs 2 Categories): 6 t | tab press index
+series 3000 tabs 3: 12 taps every 0.2 s  | tab press operations
+series 3000 tabs 3: 12 taps every 0.2 s  | tab press more
+series 3000 tabs 3: 12 taps every 0.2 s  | tab press operations
+series 3000 tabs 3: 12 taps every 0.2 s  | tab press categories
+series 3000 tabs 3: 12 taps every 0.2 s  | tab press index
+series 3000 tabs 3: 12 taps every 0.2 s  | tab press operations
+series 3000 tabs 3: 12 taps every 0.2 s  | tab press index
+series 3000 tabs 3: 12 taps every 0.2 s  | tab press statistics
+series 3000 tabs 3: 12 taps every 0.2 s  | tab press operations
+series 3000 tabs 3: 12 taps every 0.2 s  | tab press categories
+series 3000 tabs 3: 12 taps every 0.2 s  | tab press statistics
+series 3000 tabs 3: 12 taps every 0.2 s  | tab press operations
+series 3000 tabs 3: 12 taps every 0.2 s  | tab press index
+eye (series 3000 tabs 3 Accounts): 6 tap | tab press operations
+eye (series 3000 tabs 3 Operations): 6 t | tab press statistics
+eye (series 3000 tabs 3 Statistics): 6 t | tab press categories
+eye (series 3000 tabs 3 Categories): 6 t | tab press operations
+series 3000 index swipes 1: 10 fast swip | deck: settled from page 50, reached 48, swipes counted -3, page 47
+series 3000 index swipes 1: 10 fast swip | deck: settled from page 47, reached 47, swipes counted 0, page 47
+series 3000 index swipes 1: 10 fast swip | deck: settled from page 47, reached 47, swipes counted 0, page 47
+series 3000 index swipes 1: 10 fast swip | deck: settled from page 47, reached 46, swipes counted -1, page 46
+series 3000 index swipes 1: 10 fast swip | deck: settled from page 46, reached 45, swipes counted -1, page 45
+series 3000 index swipes 1: 10 fast swip | deck: settled from page 45, reached 44, swipes counted -1, page 44
+series 3000 index swipes 1: 10 fast swip | deck: settled from page 44, reached 43, swipes counted -1, page 43
+series 3000 index swipes 1: 10 fast swip | deck: settled from page 43, reached 42, swipes counted -1, page 42
+series 3000 index swipes 1: 10 fast swip | deck: settled from page 42, reached 41, swipes counted -1, page 41
+series 3000 index return 1: 10 swipes fo | deck: settled from page 41, reached 42, swipes counted 1, page 42
+series 3000 index return 1: 10 swipes fo | deck: settled from page 42, reached 43, swipes counted 1, page 43
+series 3000 index return 1: 10 swipes fo | deck: settled from page 43, reached 44, swipes counted 1, page 44
+series 3000 index return 1: 10 swipes fo | deck: settled from page 44, reached 45, swipes counted 2, page 46
+series 3000 index return 1: 10 swipes fo | deck: settled from page 46, reached 45, swipes counted 0, page 45
+series 3000 index return 1: 10 swipes fo | deck: settled from page 45, reached 46, swipes counted 1, page 46
+series 3000 index return 1: 10 swipes fo | deck: settled from page 46, reached 47, swipes counted 2, page 48
+series 3000 index return 1: 10 swipes fo | deck: settled from page 48, reached 48, swipes counted 1, page 49
+series 3000 index return 1: 10 swipes fo | deck: settled from page 49, reached 48, swipes counted 0, page 48
+series 3000 index return 1: 10 swipes fo | deck: settled from page 48, reached 49, swipes counted 0, page 49
+series 3000 index return 1: 10 swipes fo | tab press dropped operations
+series 3000 index swipes 2: 10 fast swip | deck: settled from page 49, reached 48, swipes counted -1, page 48
+series 3000 index swipes 2: 10 fast swip | deck: settled from page 48, reached 47, swipes counted -1, page 47
+series 3000 index swipes 2: 10 fast swip | deck: settled from page 47, reached 46, swipes counted -1, page 46
+series 3000 index swipes 2: 10 fast swip | deck: settled from page 46, reached 45, swipes counted -1, page 45
+series 3000 index swipes 2: 10 fast swip | deck: settled from page 45, reached 44, swipes counted -1, page 44
+series 3000 index swipes 2: 10 fast swip | deck: settled from page 44, reached 41, swipes counted -5, page 39
+series 3000 index return 2: 10 swipes fo | deck: settled from page 39, reached 41, swipes counted 3, page 42
+series 3000 index return 2: 10 swipes fo | deck: settled from page 42, reached 42, swipes counted 1, page 43
+series 3000 index return 2: 10 swipes fo | deck: settled from page 43, reached 42, swipes counted 0, page 42
+series 3000 index return 2: 10 swipes fo | deck: settled from page 42, reached 42, swipes counted 1, page 43
+series 3000 index return 2: 10 swipes fo | deck: settled from page 43, reached 43, swipes counted 0, page 43
+series 3000 index return 2: 10 swipes fo | deck: settled from page 43, reached 44, swipes counted 1, page 44
+series 3000 index return 2: 10 swipes fo | deck: settled from page 44, reached 45, swipes counted 1, page 45
+series 3000 index return 2: 10 swipes fo | deck: settled from page 45, reached 46, swipes counted 1, page 46
+series 3000 index return 2: 10 swipes fo | deck: settled from page 46, reached 47, swipes counted 1, page 47
+series 3000 index return 2: 10 swipes fo | tab press dropped operations
+series 3000 index swipes 3: 10 fast swip | deck: settled from page 47, reached 46, swipes counted -1, page 46
+series 3000 index swipes 3: 10 fast swip | deck: settled from page 46, reached 45, swipes counted -1, page 45
+series 3000 index swipes 3: 10 fast swip | deck: settled from page 45, reached 44, swipes counted -1, page 44
+series 3000 index swipes 3: 10 fast swip | deck: settled from page 44, reached 43, swipes counted -1, page 43
+series 3000 index swipes 3: 10 fast swip | deck: settled from page 43, reached 42, swipes counted -1, page 42
+series 3000 index swipes 3: 10 fast swip | deck: settled from page 42, reached 41, swipes counted -1, page 41
+series 3000 index swipes 3: 10 fast swip | deck: settled from page 41, reached 40, swipes counted -1, page 40
+series 3000 index swipes 3: 10 fast swip | deck: settled from page 40, reached 39, swipes counted -1, page 39
+series 3000 index swipes 3: 10 fast swip | deck: settled from page 39, reached 38, swipes counted -1, page 38
+series 3000 index swipes 3: 10 fast swip | deck: settled from page 38, reached 38, swipes counted -1, page 37
+series 3000 index swipes 3: 10 fast swip | deck: settled from page 37, reached 37, swipes counted 0, page 37
+series 3000 index return 3: 10 swipes fo | deck: settled from page 37, reached 38, swipes counted 1, page 38
+series 3000 index return 3: 10 swipes fo | deck: settled from page 38, reached 39, swipes counted 1, page 39
+series 3000 index return 3: 10 swipes fo | deck: settled from page 39, reached 40, swipes counted 1, page 40
+series 3000 index return 3: 10 swipes fo | deck: settled from page 40, reached 41, swipes counted 1, page 41
+series 3000 index return 3: 10 swipes fo | deck: settled from page 41, reached 42, swipes counted 1, page 42
+series 3000 index return 3: 10 swipes fo | deck: settled from page 42, reached 43, swipes counted 1, page 43
+series 3000 index return 3: 10 swipes fo | deck: settled from page 43, reached 44, swipes counted 1, page 44
+series 3000 index return 3: 10 swipes fo | deck: settled from page 44, reached 45, swipes counted 1, page 45
+series 3000 index return 3: 10 swipes fo | deck: settled from page 45, reached 46, swipes counted 1, page 46
+series 3000 index return 3: 10 swipes fo | tab press dropped operations
+series 3000 index swipes 4: 10 fast swip | deck: settled from page 46, reached 44, swipes counted -3, page 43
+series 3000 index swipes 4: 10 fast swip | deck: settled from page 43, reached 43, swipes counted -1, page 42
+series 3000 index swipes 4: 10 fast swip | deck: settled from page 42, reached 42, swipes counted -1, page 41
+series 3000 index swipes 4: 10 fast swip | deck: settled from page 41, reached 42, swipes counted 0, page 42
+series 3000 index swipes 4: 10 fast swip | deck: settled from page 42, reached 41, swipes counted 0, page 41
+series 3000 index swipes 4: 10 fast swip | deck: settled from page 41, reached 40, swipes counted -1, page 40
+series 3000 index swipes 4: 10 fast swip | deck: settled from page 40, reached 39, swipes counted -1, page 39
+series 3000 index swipes 4: 10 fast swip | deck: settled from page 39, reached 38, swipes counted -1, page 38
+series 3000 index swipes 4: 10 fast swip | deck: settled from page 38, reached 37, swipes counted -1, page 37
+series 3000 index return 4: 10 swipes fo | deck: settled from page 37, reached 38, swipes counted 1, page 38
+series 3000 index return 4: 10 swipes fo | deck: settled from page 38, reached 39, swipes counted 1, page 39
+series 3000 index return 4: 10 swipes fo | deck: settled from page 39, reached 40, swipes counted 1, page 40
+series 3000 index return 4: 10 swipes fo | deck: settled from page 40, reached 41, swipes counted 1, page 41
+series 3000 index return 4: 10 swipes fo | deck: settled from page 41, reached 42, swipes counted 1, page 42
+series 3000 index return 4: 10 swipes fo | deck: settled from page 42, reached 43, swipes counted 1, page 43
+series 3000 index return 4: 10 swipes fo | deck: settled from page 43, reached 45, swipes counted 2, page 45
+series 3000 index return 4: 10 swipes fo | deck: settled from page 45, reached 46, swipes counted 1, page 46
+series 3000 index return 4: 10 swipes fo | deck: settled from page 46, reached 47, swipes counted 1, page 47
+series 3000 index return 4: 10 swipes fo | tab press dropped operations
+series 3000 index swipes 5: 10 fast swip | deck: settled from page 47, reached 46, swipes counted -1, page 46
+series 3000 index swipes 5: 10 fast swip | deck: settled from page 46, reached 45, swipes counted -1, page 45
+series 3000 index swipes 5: 10 fast swip | deck: settled from page 45, reached 44, swipes counted -1, page 44
+series 3000 index swipes 5: 10 fast swip | deck: settled from page 44, reached 42, swipes counted -3, page 41
+series 3000 index swipes 5: 10 fast swip | deck: settled from page 41, reached 41, swipes counted -1, page 40
+series 3000 index swipes 5: 10 fast swip | deck: settled from page 40, reached 40, swipes counted -1, page 39
+series 3000 index swipes 5: 10 fast swip | deck: settled from page 39, reached 40, swipes counted 0, page 40
+series 3000 index swipes 5: 10 fast swip | deck: settled from page 40, reached 39, swipes counted -1, page 39
+series 3000 index swipes 5: 10 fast swip | deck: settled from page 39, reached 38, swipes counted -1, page 38
+series 3000 index return 5: 10 swipes fo | deck: settled from page 38, reached 39, swipes counted 1, page 39
+series 3000 index return 5: 10 swipes fo | deck: settled from page 39, reached 40, swipes counted 1, page 40
+series 3000 index return 5: 10 swipes fo | deck: settled from page 40, reached 42, swipes counted 2, page 42
+series 3000 index return 5: 10 swipes fo | deck: settled from page 42, reached 43, swipes counted 1, page 43
+series 3000 index return 5: 10 swipes fo | deck: settled from page 43, reached 44, swipes counted 1, page 44
+series 3000 index return 5: 10 swipes fo | deck: settled from page 44, reached 45, swipes counted 1, page 45
+series 3000 index return 5: 10 swipes fo | deck: settled from page 45, reached 46, swipes counted 1, page 46
+series 3000 index return 5: 10 swipes fo | deck: settled from page 46, reached 47, swipes counted 1, page 47
+series 3000 index return 5: 10 swipes fo | deck: settled from page 47, reached 48, swipes counted 1, page 48
+series 3000 index return 5: 10 swipes fo | tab press dropped operations
+series 3000 index swipes 6: 10 fast swip | deck: settled from page 48, reached 47, swipes counted -1, page 47
+series 3000 index swipes 6: 10 fast swip | deck: settled from page 47, reached 46, swipes counted -1, page 46
+series 3000 index swipes 6: 10 fast swip | deck: settled from page 46, reached 45, swipes counted -1, page 45
+series 3000 index swipes 6: 10 fast swip | deck: settled from page 45, reached 44, swipes counted -1, page 44
+series 3000 index swipes 6: 10 fast swip | deck: settled from page 44, reached 43, swipes counted -1, page 43
+series 3000 index swipes 6: 10 fast swip | deck: settled from page 43, reached 42, swipes counted -1, page 42
+series 3000 index swipes 6: 10 fast swip | deck: settled from page 42, reached 41, swipes counted -1, page 41
+series 3000 index swipes 6: 10 fast swip | deck: settled from page 41, reached 40, swipes counted -1, page 40
+series 3000 index swipes 6: 10 fast swip | deck: settled from page 40, reached 38, swipes counted -2, page 38
+series 3000 index return 6: 10 swipes fo | deck: settled from page 38, reached 39, swipes counted 1, page 39
+series 3000 index return 6: 10 swipes fo | deck: settled from page 39, reached 40, swipes counted 1, page 40
+series 3000 index return 6: 10 swipes fo | deck: settled from page 40, reached 41, swipes counted 1, page 41
+series 3000 index return 6: 10 swipes fo | deck: settled from page 41, reached 42, swipes counted 1, page 42
+series 3000 index return 6: 10 swipes fo | deck: settled from page 42, reached 43, swipes counted 1, page 43
+series 3000 index return 6: 10 swipes fo | deck: settled from page 43, reached 44, swipes counted 1, page 44
+series 3000 index return 6: 10 swipes fo | deck: settled from page 44, reached 45, swipes counted 1, page 45
+series 3000 index return 6: 10 swipes fo | deck: settled from page 45, reached 46, swipes counted 2, page 47
+series 3000 index return 6: 10 swipes fo | deck: settled from page 47, reached 47, swipes counted 0, page 47
+series 3000 index return 6: 10 swipes fo | deck: settled from page 47, reached 47, swipes counted 1, page 48
+series 3000 index return 6: 10 swipes fo | deck: settled from page 48, reached 48, swipes counted 0, page 48
+series 3000 index return 6: 10 swipes fo | tab press index
+tabsagain 3000 c 1                       | tab press operations
+tabsagain 3000 c 1                       | tab press statistics
+tabsagain 3000 c 1                       | tab press categories
+tabsagain 3000 c 1                       | tab press index
+tabsagain 3000 c 1                       | tab press dropped index
+tabsagain 3000 c 2                       | tab press operations
+tabsagain 3000 c 2                       | tab press statistics
+tabsagain 3000 c 2                       | tab press categories
+tabsagain 3000 c 2                       | tab press index
+tabsagain 3000 c 2                       | tab press dropped index
+tabsagain 3000 c 3                       | tab press operations
+tabsagain 3000 c 3                       | tab press statistics
+tabsagain 3000 c 3                       | tab press categories
+tabsagain 3000 c 3                       | tab press index
+tabsagain 3000 c 3                       | tab press dropped index
+tabsagain 3000 c 4                       | tab press operations
+tabsagain 3000 c 4                       | tab press statistics
+tabsagain 3000 c 4                       | tab press categories
+tabsagain 3000 c 4                       | tab press index
+tabsagain 3000 c 4                       | tab press dropped index
+tabsagain 3000 c 4                       | tab press operations
+series 3000 operations swipes 1: 10 fast | deck: settled from page 48, reached 47, swipes counted -1, page 47
+series 3000 operations swipes 1: 10 fast | deck: settled from page 47, reached 46, swipes counted -1, page 46
+series 3000 operations swipes 1: 10 fast | deck: settled from page 46, reached 45, swipes counted -1, page 45
+series 3000 operations swipes 1: 10 fast | deck: settled from page 45, reached 44, swipes counted -1, page 44
+series 3000 operations swipes 1: 10 fast | deck: settled from page 44, reached 43, swipes counted -1, page 43
+series 3000 operations swipes 1: 10 fast | deck: settled from page 43, reached 41, swipes counted -2, page 41
+series 3000 operations swipes 1: 10 fast | deck: settled from page 41, reached 40, swipes counted -1, page 40
+series 3000 operations swipes 1: 10 fast | deck: settled from page 40, reached 39, swipes counted -1, page 39
+series 3000 operations swipes 1: 10 fast | deck: settled from page 39, reached 38, swipes counted -1, page 38
+series 3000 operations return 1: 10 swip | deck: settled from page 38, reached 40, swipes counted 2, page 40
+series 3000 operations return 1: 10 swip | deck: settled from page 40, reached 41, swipes counted 1, page 41
+series 3000 operations return 1: 10 swip | deck: settled from page 41, reached 42, swipes counted 1, page 42
+series 3000 operations return 1: 10 swip | deck: settled from page 42, reached 43, swipes counted 1, page 43
+series 3000 operations return 1: 10 swip | deck: settled from page 43, reached 44, swipes counted 1, page 44
+series 3000 operations return 1: 10 swip | deck: settled from page 44, reached 45, swipes counted 1, page 45
+series 3000 operations return 1: 10 swip | deck: settled from page 45, reached 46, swipes counted 1, page 46
+series 3000 operations return 1: 10 swip | deck: settled from page 46, reached 47, swipes counted 1, page 47
+series 3000 operations return 1: 10 swip | deck: settled from page 47, reached 48, swipes counted 1, page 48
+series 3000 operations swipes 2: 10 fast | deck: settled from page 48, reached 47, swipes counted -1, page 47
+series 3000 operations swipes 2: 10 fast | deck: settled from page 47, reached 46, swipes counted -1, page 46
+series 3000 operations swipes 2: 10 fast | deck: settled from page 46, reached 45, swipes counted -1, page 45
+series 3000 operations swipes 2: 10 fast | deck: settled from page 45, reached 44, swipes counted -1, page 44
+series 3000 operations swipes 2: 10 fast | deck: settled from page 44, reached 43, swipes counted -1, page 43
+series 3000 operations swipes 2: 10 fast | deck: settled from page 43, reached 42, swipes counted -1, page 42
+series 3000 operations swipes 2: 10 fast | deck: settled from page 42, reached 41, swipes counted -1, page 41
+series 3000 operations swipes 2: 10 fast | deck: settled from page 41, reached 40, swipes counted -1, page 40
+series 3000 operations swipes 2: 10 fast | deck: settled from page 40, reached 39, swipes counted -1, page 39
+series 3000 operations swipes 2: 10 fast | deck: settled from page 39, reached 38, swipes counted -1, page 38
+series 3000 operations return 2: 10 swip | deck: settled from page 38, reached 39, swipes counted 1, page 39
+series 3000 operations return 2: 10 swip | deck: settled from page 39, reached 40, swipes counted 1, page 40
+series 3000 operations return 2: 10 swip | deck: settled from page 40, reached 42, swipes counted 2, page 42
+series 3000 operations return 2: 10 swip | deck: settled from page 42, reached 43, swipes counted 1, page 43
+series 3000 operations return 2: 10 swip | deck: settled from page 43, reached 44, swipes counted 1, page 44
+series 3000 operations return 2: 10 swip | deck: settled from page 44, reached 45, swipes counted 1, page 45
+series 3000 operations return 2: 10 swip | deck: settled from page 45, reached 46, swipes counted 1, page 46
+series 3000 operations return 2: 10 swip | deck: settled from page 46, reached 47, swipes counted 1, page 47
+series 3000 operations return 2: 10 swip | deck: settled from page 47, reached 48, swipes counted 1, page 48
+series 3000 operations swipes 3: 10 fast | deck: settled from page 48, reached 47, swipes counted -1, page 47
+series 3000 operations swipes 3: 10 fast | deck: settled from page 47, reached 46, swipes counted -1, page 46
+series 3000 operations swipes 3: 10 fast | deck: settled from page 46, reached 45, swipes counted -1, page 45
+series 3000 operations swipes 3: 10 fast | deck: settled from page 45, reached 44, swipes counted -1, page 44
+series 3000 operations swipes 3: 10 fast | deck: settled from page 44, reached 43, swipes counted -1, page 43
+series 3000 operations swipes 3: 10 fast | deck: settled from page 43, reached 42, swipes counted -1, page 42
+series 3000 operations swipes 3: 10 fast | deck: settled from page 42, reached 41, swipes counted -1, page 41
+series 3000 operations swipes 3: 10 fast | deck: settled from page 41, reached 40, swipes counted -1, page 40
+series 3000 operations swipes 3: 10 fast | deck: settled from page 40, reached 39, swipes counted -1, page 39
+series 3000 operations swipes 3: 10 fast | deck: settled from page 39, reached 39, swipes counted -1, page 38
+series 3000 operations swipes 3: 10 fast | deck: settled from page 38, reached 38, swipes counted 0, page 38
+series 3000 operations return 3: 10 swip | deck: settled from page 38, reached 39, swipes counted 1, page 39
+series 3000 operations return 3: 10 swip | deck: settled from page 39, reached 40, swipes counted 1, page 40
+series 3000 operations return 3: 10 swip | deck: settled from page 40, reached 41, swipes counted 1, page 41
+series 3000 operations return 3: 10 swip | deck: settled from page 41, reached 42, swipes counted 1, page 42
+series 3000 operations return 3: 10 swip | deck: settled from page 42, reached 43, swipes counted 1, page 43
+series 3000 operations return 3: 10 swip | deck: settled from page 43, reached 44, swipes counted 1, page 44
+series 3000 operations return 3: 10 swip | deck: settled from page 44, reached 45, swipes counted 2, page 46
+series 3000 operations return 3: 10 swip | deck: settled from page 46, reached 46, swipes counted 1, page 47
+series 3000 operations return 3: 10 swip | deck: settled from page 47, reached 47, swipes counted 1, page 48
+series 3000 operations return 3: 10 swip | deck: settled from page 48, reached 48, swipes counted 0, page 48
+series 3000 operations return 3: 10 swip | deck: settled from page 48, reached 48, swipes counted 0, page 48
+slanted swipe operations: back, forward  | deck: settled from page 48, reached 47, swipes counted -1, page 47
+slanted swipe operations: back, forward  | deck: settled from page 47, reached 48, swipes counted 1, page 48
+slanted swipe operations: back, forward  | tab press index
+slanted swipe operations: back, forward  | tab press statistics
+series 3000 statistics swipes 1: 10 fast | deck: settled from page 48, reached 47, swipes counted -1, page 47
+series 3000 statistics swipes 1: 10 fast | deck: settled from page 47, reached 46, swipes counted -1, page 46
+series 3000 statistics swipes 1: 10 fast | deck: settled from page 46, reached 45, swipes counted -1, page 45
+series 3000 statistics swipes 1: 10 fast | deck: settled from page 45, reached 44, swipes counted -1, page 44
+series 3000 statistics swipes 1: 10 fast | deck: settled from page 44, reached 43, swipes counted -1, page 43
+series 3000 statistics swipes 1: 10 fast | deck: settled from page 43, reached 42, swipes counted -1, page 42
+series 3000 statistics swipes 1: 10 fast | deck: settled from page 42, reached 40, swipes counted -2, page 40
+series 3000 statistics swipes 1: 10 fast | deck: settled from page 40, reached 40, swipes counted 0, page 40
+series 3000 statistics return 1: 10 swip | deck: settled from page 40, reached 41, swipes counted 1, page 41
+series 3000 statistics return 1: 10 swip | deck: settled from page 41, reached 42, swipes counted 2, page 43
+series 3000 statistics return 1: 10 swip | deck: settled from page 43, reached 42, swipes counted 0, page 42
+series 3000 statistics return 1: 10 swip | deck: settled from page 42, reached 44, swipes counted 2, page 44
+series 3000 statistics return 1: 10 swip | deck: settled from page 44, reached 45, swipes counted 2, page 46
+series 3000 statistics return 1: 10 swip | deck: settled from page 46, reached 46, swipes counted 1, page 47
+series 3000 statistics return 1: 10 swip | deck: settled from page 47, reached 47, swipes counted 1, page 48
+series 3000 statistics return 1: 10 swip | deck: settled from page 48, reached 48, swipes counted 0, page 48
+series 3000 statistics return 1: 10 swip | deck: settled from page 48, reached 48, swipes counted 0, page 48
+series 3000 statistics swipes 2: 10 fast | deck: settled from page 48, reached 47, swipes counted -1, page 47
+series 3000 statistics swipes 2: 10 fast | deck: settled from page 47, reached 46, swipes counted -1, page 46
+series 3000 statistics swipes 2: 10 fast | deck: settled from page 46, reached 44, swipes counted -3, page 43
+series 3000 statistics swipes 2: 10 fast | deck: settled from page 43, reached 43, swipes counted -1, page 42
+series 3000 statistics swipes 2: 10 fast | deck: settled from page 42, reached 42, swipes counted -1, page 41
+series 3000 statistics swipes 2: 10 fast | deck: settled from page 41, reached 42, swipes counted 0, page 42
+series 3000 statistics swipes 2: 10 fast | deck: settled from page 42, reached 42, swipes counted -1, page 41
+series 3000 statistics swipes 2: 10 fast | deck: settled from page 41, reached 41, swipes counted 0, page 41
+series 3000 statistics swipes 2: 10 fast | deck: settled from page 41, reached 41, swipes counted -1, page 40
+series 3000 statistics swipes 2: 10 fast | deck: settled from page 40, reached 40, swipes counted 0, page 40
+series 3000 statistics return 2: 10 swip | deck: settled from page 40, reached 41, swipes counted 1, page 41
+series 3000 statistics return 2: 10 swip | deck: settled from page 41, reached 42, swipes counted 1, page 42
+series 3000 statistics return 2: 10 swip | deck: settled from page 42, reached 43, swipes counted 1, page 43
+series 3000 statistics return 2: 10 swip | deck: settled from page 43, reached 44, swipes counted 1, page 44
+series 3000 statistics return 2: 10 swip | deck: settled from page 44, reached 45, swipes counted 1, page 45
+series 3000 statistics return 2: 10 swip | deck: settled from page 45, reached 46, swipes counted 1, page 46
+series 3000 statistics return 2: 10 swip | deck: settled from page 46, reached 47, swipes counted 1, page 47
+series 3000 statistics return 2: 10 swip | deck: settled from page 47, reached 48, swipes counted 1, page 48
+series 3000 statistics return 2: 10 swip | deck: settled from page 48, reached 49, swipes counted 1, page 49
+series 3000 statistics return 2: 10 swip | deck: settled from page 49, reached 50, swipes counted 1, page 50
+series 3000 statistics swipes 3: 10 fast | deck: settled from page 50, reached 49, swipes counted -1, page 49
+series 3000 statistics swipes 3: 10 fast | deck: settled from page 49, reached 48, swipes counted -1, page 48
+series 3000 statistics swipes 3: 10 fast | deck: settled from page 48, reached 47, swipes counted -1, page 47
+series 3000 statistics swipes 3: 10 fast | deck: settled from page 47, reached 46, swipes counted -1, page 46
+series 3000 statistics swipes 3: 10 fast | deck: settled from page 46, reached 45, swipes counted -1, page 45
+series 3000 statistics swipes 3: 10 fast | deck: settled from page 45, reached 43, swipes counted -3, page 42
+series 3000 statistics swipes 3: 10 fast | deck: settled from page 42, reached 42, swipes counted 0, page 42
+series 3000 statistics swipes 3: 10 fast | deck: settled from page 42, reached 41, swipes counted -1, page 41
+series 3000 statistics return 3: 10 swip | deck: settled from page 41, reached 42, swipes counted 1, page 42
+series 3000 statistics return 3: 10 swip | deck: settled from page 42, reached 44, swipes counted 3, page 45
+series 3000 statistics return 3: 10 swip | deck: settled from page 45, reached 45, swipes counted 1, page 46
+series 3000 statistics return 3: 10 swip | deck: settled from page 46, reached 45, swipes counted 0, page 45
+series 3000 statistics return 3: 10 swip | deck: settled from page 45, reached 45, swipes counted 1, page 46
+series 3000 statistics return 3: 10 swip | deck: settled from page 46, reached 46, swipes counted 0, page 46
+series 3000 statistics return 3: 10 swip | deck: settled from page 46, reached 47, swipes counted 1, page 47
+series 3000 statistics return 3: 10 swip | deck: settled from page 47, reached 48, swipes counted 1, page 48
+series 3000 statistics return 3: 10 swip | deck: settled from page 48, reached 48, swipes counted 1, page 49
+series 3000 statistics return 3: 10 swip | deck: settled from page 49, reached 49, swipes counted 0, page 49
+slanted swipe statistics: back, forward  | deck: settled from page 49, reached 48, swipes counted -1, page 48
+slanted swipe statistics: back, forward  | deck: settled from page 48, reached 49, swipes counted 1, page 49
+slanted swipe statistics: back, forward  | tab press index
+slanted swipe statistics: back, forward  | tab press categories
+series 3000 categories swipes 1: 10 fast | deck: settled from page 49, reached 48, swipes counted -1, page 48
+series 3000 categories swipes 1: 10 fast | deck: settled from page 48, reached 47, swipes counted -1, page 47
+series 3000 categories swipes 1: 10 fast | deck: settled from page 47, reached 46, swipes counted -1, page 46
+series 3000 categories swipes 1: 10 fast | deck: settled from page 46, reached 45, swipes counted -1, page 45
+series 3000 categories swipes 1: 10 fast | deck: settled from page 45, reached 44, swipes counted -1, page 44
+series 3000 categories swipes 1: 10 fast | deck: settled from page 44, reached 43, swipes counted -1, page 43
+series 3000 categories swipes 1: 10 fast | deck: settled from page 43, reached 42, swipes counted -1, page 42
+series 3000 categories swipes 1: 10 fast | deck: settled from page 42, reached 41, swipes counted -1, page 41
+series 3000 categories swipes 1: 10 fast | deck: settled from page 41, reached 40, swipes counted -1, page 40
+series 3000 categories return 1: 10 swip | deck: settled from page 40, reached 41, swipes counted 1, page 41
+series 3000 categories return 1: 10 swip | deck: settled from page 41, reached 42, swipes counted 1, page 42
+series 3000 categories return 1: 10 swip | deck: settled from page 42, reached 43, swipes counted 1, page 43
+series 3000 categories return 1: 10 swip | deck: settled from page 43, reached 45, swipes counted 2, page 45
+series 3000 categories return 1: 10 swip | deck: settled from page 45, reached 47, swipes counted 3, page 48
+series 3000 categories return 1: 10 swip | deck: settled from page 48, reached 48, swipes counted 0, page 48
+series 3000 categories return 1: 10 swip | deck: settled from page 48, reached 48, swipes counted 0, page 48
+series 3000 categories swipes 2: 10 fast | deck: settled from page 48, reached 47, swipes counted -1, page 47
+series 3000 categories swipes 2: 10 fast | deck: settled from page 47, reached 46, swipes counted -1, page 46
+series 3000 categories swipes 2: 10 fast | deck: settled from page 46, reached 45, swipes counted -1, page 45
+series 3000 categories swipes 2: 10 fast | deck: settled from page 45, reached 44, swipes counted -1, page 44
+series 3000 categories swipes 2: 10 fast | deck: settled from page 44, reached 43, swipes counted -1, page 43
+series 3000 categories swipes 2: 10 fast | deck: settled from page 43, reached 42, swipes counted -1, page 42
+series 3000 categories swipes 2: 10 fast | deck: settled from page 42, reached 41, swipes counted -1, page 41
+series 3000 categories swipes 2: 10 fast | deck: settled from page 41, reached 40, swipes counted -1, page 40
+series 3000 categories swipes 2: 10 fast | deck: settled from page 40, reached 39, swipes counted -1, page 39
+series 3000 categories swipes 2: 10 fast | deck: settled from page 39, reached 38, swipes counted -1, page 38
+series 3000 categories return 2: 10 swip | deck: settled from page 38, reached 40, swipes counted 2, page 40
+series 3000 categories return 2: 10 swip | deck: settled from page 40, reached 41, swipes counted 1, page 41
+series 3000 categories return 2: 10 swip | deck: settled from page 41, reached 43, swipes counted 3, page 44
+series 3000 categories return 2: 10 swip | deck: settled from page 44, reached 44, swipes counted 1, page 45
+series 3000 categories return 2: 10 swip | deck: settled from page 45, reached 44, swipes counted 0, page 44
+series 3000 categories return 2: 10 swip | deck: settled from page 44, reached 44, swipes counted 0, page 44
+series 3000 categories return 2: 10 swip | deck: settled from page 44, reached 45, swipes counted 1, page 45
+series 3000 categories swipes 3: 10 fast | deck: settled from page 45, reached 44, swipes counted -1, page 44
+series 3000 categories swipes 3: 10 fast | deck: settled from page 44, reached 42, swipes counted -2, page 42
+series 3000 categories swipes 3: 10 fast | deck: settled from page 42, reached 41, swipes counted -1, page 41
+series 3000 categories swipes 3: 10 fast | deck: settled from page 41, reached 40, swipes counted -1, page 40
+series 3000 categories swipes 3: 10 fast | deck: settled from page 40, reached 39, swipes counted -1, page 39
+series 3000 categories swipes 3: 10 fast | deck: settled from page 39, reached 38, swipes counted -1, page 38
+series 3000 categories swipes 3: 10 fast | deck: settled from page 38, reached 37, swipes counted -1, page 37
+series 3000 categories swipes 3: 10 fast | deck: settled from page 37, reached 36, swipes counted -1, page 36
+series 3000 categories swipes 3: 10 fast | deck: settled from page 36, reached 35, swipes counted -1, page 35
+series 3000 categories return 3: 10 swip | deck: settled from page 35, reached 36, swipes counted 1, page 36
+series 3000 categories return 3: 10 swip | deck: settled from page 36, reached 38, swipes counted 2, page 38
+series 3000 categories return 3: 10 swip | deck: settled from page 38, reached 39, swipes counted 1, page 39
+series 3000 categories return 3: 10 swip | deck: settled from page 39, reached 40, swipes counted 1, page 40
+series 3000 categories return 3: 10 swip | deck: settled from page 40, reached 41, swipes counted 1, page 41
+series 3000 categories return 3: 10 swip | deck: settled from page 41, reached 42, swipes counted 1, page 42
+series 3000 categories return 3: 10 swip | deck: settled from page 42, reached 44, swipes counted 2, page 44
+series 3000 categories return 3: 10 swip | deck: settled from page 44, reached 44, swipes counted 1, page 45
+series 3000 categories return 3: 10 swip | deck: settled from page 45, reached 45, swipes counted 0, page 45
+slanted swipe categories: back, forward  | deck: settled from page 45, reached 44, swipes counted -1, page 44
+slanted swipe categories: back, forward  | deck: settled from page 44, reached 45, swipes counted 1, page 45
+slanted swipe categories: back, forward  | lab flags: none
+slanted swipe categories: back, forward  | deck content mounted
+slanted swipe categories: back, forward  | engine toLocaleString x200 274.5ms
+slanted swipe categories: back, forward  | engine plain format x200 3.0ms
+slanted swipe categories: back, forward  | engine localeCompare x200 1.9ms
+slanted swipe categories: back, forward  | engine toLocaleDateString x200 258.3ms
+slanted swipe categories: back, forward  | tab press operations
+slanted swipe categories: back, forward  | route mounted operations
+slanted swipe categories: back, forward  | deck content mounted
+slanted swipe categories: back, forward  | deck: settled from page 50, reached 49, swipes counted -1, page 49
+slanted swipe categories: back, forward  | deck: settled from page 49, reached 48, swipes counted -1, page 48
+slanted swipe categories: back, forward  | tab press statistics
+slanted swipe categories: back, forward  | route mounted statistics
+slanted swipe categories: back, forward  | deck content mounted
+slanted swipe categories: back, forward  | tab press categories
+slanted swipe categories: back, forward  | route mounted categories
+slanted swipe categories: back, forward  | deck content mounted
+slanted swipe categories: back, forward  | tab press index
+slanted swipe categories: back, forward  | deck: settled from page 1, reached 1, swipes counted 0, page 1
+slanted swipe categories: back, forward  | tab press operations
+slanted swipe categories: back, forward  | deck: settled from page 48, reached 49, swipes counted 1, page 49
+slanted swipe categories: back, forward  | deck: settled from page 49, reached 50, swipes counted 1, page 50
+slanted swipe categories: back, forward  | lab flags: none
+slanted swipe categories: back, forward  | deck content mounted
+slanted swipe categories: back, forward  | engine toLocaleString x200 267.4ms
+slanted swipe categories: back, forward  | engine plain format x200 0.6ms
+slanted swipe categories: back, forward  | engine localeCompare x200 1.7ms
+slanted swipe categories: back, forward  | engine toLocaleDateString x200 251.4ms
+slanted swipe categories: back, forward  | tab press more
+pin burst run 1: three taps              | pin press 1 on value ""
+pin burst run 1: three taps              | pin type "1" checking false
+pin burst run 1: three taps              | pin press 2 on value "1"
+pin burst run 1: three taps              | pin type "12" checking false
+pin burst run 1: three taps              | pin press 3 on value "12"
+pin burst run 1: three taps              | pin type "123" checking false
+pin clear burst run 1                    | pin press ⌫ on value "123"
+pin clear burst run 1                    | pin type "12" checking false
+pin clear burst run 1                    | pin press ⌫ on value "12"
+pin clear burst run 1                    | pin type "1" checking false
+pin clear burst run 1                    | pin press ⌫ on value "1"
+pin clear burst run 1                    | pin type "" checking false
+pin chain run 1: three taps              | pin press 1 on value ""
+pin chain run 1: three taps              | pin type "1" checking false
+pin chain run 1: three taps              | pin press 2 on value "1"
+pin chain run 1: three taps              | pin type "12" checking false
+pin chain run 1: three taps              | pin press 3 on value "12"
+pin chain run 1: three taps              | pin type "123" checking false
+pin clear chain run 1                    | pin press ⌫ on value "123"
+pin clear chain run 1                    | pin type "12" checking false
+pin clear chain run 1                    | pin press ⌫ on value "12"
+pin clear chain run 1                    | pin type "1" checking false
+pin clear chain run 1                    | pin press ⌫ on value "1"
+pin clear chain run 1                    | pin type "" checking false
+pin slow run 1: three taps               | pin press 1 on value ""
+pin slow run 1: three taps               | pin type "1" checking false
+pin slow run 1: three taps               | pin press 2 on value "1"
+pin slow run 1: three taps               | pin type "12" checking false
+pin slow run 1: three taps               | pin press 3 on value "12"
+pin slow run 1: three taps               | pin type "123" checking false
+pin clear slow run 1                     | pin press ⌫ on value "123"
+pin clear slow run 1                     | pin type "12" checking false
+pin clear slow run 1                     | pin press ⌫ on value "12"
+pin clear slow run 1                     | pin type "1" checking false
+pin clear slow run 1                     | pin press ⌫ on value "1"
+pin clear slow run 1                     | pin type "" checking false
+pin slow run 1: three taps               | pin press 1 on value ""
+pin slow run 1: three taps               | pin type "1" checking false
+pin slow run 1: three taps               | pin press 2 on value "1"
+pin slow run 1: three taps               | pin type "12" checking false
+pin slow run 1: three taps               | pin press 3 on value "12"
+pin slow run 1: three taps               | pin type "123" checking false
+pin clear slow run 1                     | pin press ⌫ on value "123"
+pin clear slow run 1                     | pin type "12" checking false
+pin clear slow run 1                     | pin press ⌫ on value "12"
+pin clear slow run 1                     | pin type "1" checking false
+pin clear slow run 1                     | pin press ⌫ on value "1"
+pin clear slow run 1                     | pin type "" checking false
+pin chain run 1: three taps              | pin press 1 on value ""
+pin chain run 1: three taps              | pin type "1" checking false
+pin chain run 1: three taps              | pin press 2 on value "1"
+pin chain run 1: three taps              | pin type "12" checking false
+pin chain run 1: three taps              | pin press 3 on value "12"
+pin chain run 1: three taps              | pin type "123" checking false
+pin clear chain run 1                    | pin press ⌫ on value "123"
+pin clear chain run 1                    | pin type "12" checking false
+pin clear chain run 1                    | pin press ⌫ on value "12"
+pin clear chain run 1                    | pin type "1" checking false
+pin clear chain run 1                    | pin press ⌫ on value "1"
+pin clear chain run 1                    | pin type "" checking false
+pin burst run 1: three taps              | pin press 1 on value ""
+pin burst run 1: three taps              | pin type "1" checking false
+pin burst run 1: three taps              | pin press 2 on value "1"
+pin burst run 1: three taps              | pin type "12" checking false
+pin burst run 1: three taps              | pin press 3 on value "12"
+pin burst run 1: three taps              | pin type "123" checking false
+pin clear burst run 1                    | pin press ⌫ on value "123"
+pin clear burst run 1                    | pin type "12" checking false
+pin clear burst run 1                    | pin press ⌫ on value "12"
+pin clear burst run 1                    | pin type "1" checking false
+pin clear burst run 1                    | pin press ⌫ on value "1"
+pin clear burst run 1                    | pin type "" checking false
+pin burst run 2: three taps              | pin press 1 on value ""
+pin burst run 2: three taps              | pin type "1" checking false
+pin burst run 2: three taps              | pin press 2 on value "1"
+pin burst run 2: three taps              | pin type "12" checking false
+pin burst run 2: three taps              | pin press 3 on value "12"
+pin burst run 2: three taps              | pin type "123" checking false
+pin clear burst run 2                    | pin press ⌫ on value "123"
+pin clear burst run 2                    | pin type "12" checking false
+pin clear burst run 2                    | pin press ⌫ on value "12"
+pin clear burst run 2                    | pin type "1" checking false
+pin clear burst run 2                    | pin press ⌫ on value "1"
+pin clear burst run 2                    | pin type "" checking false
+pin chain run 2: three taps              | pin press 1 on value ""
+pin chain run 2: three taps              | pin type "1" checking false
+pin chain run 2: three taps              | pin press 2 on value "1"
+pin chain run 2: three taps              | pin type "12" checking false
+pin chain run 2: three taps              | pin press 3 on value "12"
+pin chain run 2: three taps              | pin type "123" checking false
+pin clear chain run 2                    | pin press ⌫ on value "123"
+pin clear chain run 2                    | pin type "12" checking false
+pin clear chain run 2                    | pin press ⌫ on value "12"
+pin clear chain run 2                    | pin type "1" checking false
+pin clear chain run 2                    | pin press ⌫ on value "1"
+pin clear chain run 2                    | pin type "" checking false
+pin slow run 2: three taps               | pin press 1 on value ""
+pin slow run 2: three taps               | pin type "1" checking false
+pin slow run 2: three taps               | pin press 2 on value "1"
+pin slow run 2: three taps               | pin type "12" checking false
+pin slow run 2: three taps               | pin press 3 on value "12"
+pin slow run 2: three taps               | pin type "123" checking false
+pin clear slow run 2                     | pin press ⌫ on value "123"
+pin clear slow run 2                     | pin type "12" checking false
+pin clear slow run 2                     | pin press ⌫ on value "12"
+pin clear slow run 2                     | pin type "1" checking false
+pin clear slow run 2                     | pin press ⌫ on value "1"
+pin clear slow run 2                     | pin type "" checking false
+pin slow run 2: three taps               | pin press 1 on value ""
+pin slow run 2: three taps               | pin type "1" checking false
+pin slow run 2: three taps               | pin press 2 on value "1"
+pin slow run 2: three taps               | pin type "12" checking false
+pin slow run 2: three taps               | pin press 3 on value "12"
+pin slow run 2: three taps               | pin type "123" checking false
+pin clear slow run 2                     | pin press ⌫ on value "123"
+pin clear slow run 2                     | pin type "12" checking false
+pin clear slow run 2                     | pin press ⌫ on value "12"
+pin clear slow run 2                     | pin type "1" checking false
+pin clear slow run 2                     | pin press ⌫ on value "1"
+pin clear slow run 2                     | pin type "" checking false
+pin chain run 2: three taps              | pin press 1 on value ""
+pin chain run 2: three taps              | pin type "1" checking false
+pin chain run 2: three taps              | pin press 2 on value "1"
+pin chain run 2: three taps              | pin type "12" checking false
+pin chain run 2: three taps              | pin press 3 on value "12"
+pin chain run 2: three taps              | pin type "123" checking false
+pin clear chain run 2                    | pin press ⌫ on value "123"
+pin clear chain run 2                    | pin type "12" checking false
+pin clear chain run 2                    | pin press ⌫ on value "12"
+pin clear chain run 2                    | pin type "1" checking false
+pin clear chain run 2                    | pin press ⌫ on value "1"
+pin clear chain run 2                    | pin type "" checking false
+pin burst run 2: three taps              | pin press 1 on value ""
+pin burst run 2: three taps              | pin type "1" checking false
+pin burst run 2: three taps              | pin press 2 on value "1"
+pin burst run 2: three taps              | pin type "12" checking false
+pin burst run 2: three taps              | pin press 3 on value "12"
+pin burst run 2: three taps              | pin type "123" checking false
+pin clear burst run 2                    | pin press ⌫ on value "123"
+pin clear burst run 2                    | pin type "12" checking false
+pin clear burst run 2                    | pin press ⌫ on value "12"
+pin clear burst run 2                    | pin type "1" checking false
+pin clear burst run 2                    | pin press ⌫ on value "1"
+pin clear burst run 2                    | pin type "" checking false
+pin burst run 3: three taps              | pin press 1 on value ""
+pin burst run 3: three taps              | pin type "1" checking false
+pin burst run 3: three taps              | pin press 2 on value "1"
+pin burst run 3: three taps              | pin type "12" checking false
+pin burst run 3: three taps              | pin press 3 on value "12"
+pin burst run 3: three taps              | pin type "123" checking false
+pin clear burst run 3                    | pin press ⌫ on value "123"
+pin clear burst run 3                    | pin type "12" checking false
+pin clear burst run 3                    | pin press ⌫ on value "12"
+pin clear burst run 3                    | pin type "1" checking false
+pin clear burst run 3                    | pin press ⌫ on value "1"
+pin clear burst run 3                    | pin type "" checking false
+pin chain run 3: three taps              | pin press 1 on value ""
+pin chain run 3: three taps              | pin type "1" checking false
+pin chain run 3: three taps              | pin press 2 on value "1"
+pin chain run 3: three taps              | pin type "12" checking false
+pin chain run 3: three taps              | pin press 3 on value "12"
+pin chain run 3: three taps              | pin type "123" checking false
+pin clear chain run 3                    | pin press ⌫ on value "123"
+pin clear chain run 3                    | pin type "12" checking false
+pin clear chain run 3                    | pin press ⌫ on value "12"
+pin clear chain run 3                    | pin type "1" checking false
+pin clear chain run 3                    | pin press ⌫ on value "1"
+pin clear chain run 3                    | pin type "" checking false
+pin slow run 3: three taps               | pin press 1 on value ""
+pin slow run 3: three taps               | pin type "1" checking false
+pin slow run 3: three taps               | pin press 2 on value "1"
+pin slow run 3: three taps               | pin type "12" checking false
+pin slow run 3: three taps               | pin press 3 on value "12"
+pin slow run 3: three taps               | pin type "123" checking false
+pin clear slow run 3                     | pin press ⌫ on value "123"
+pin clear slow run 3                     | pin type "12" checking false
+pin clear slow run 3                     | pin press ⌫ on value "12"
+pin clear slow run 3                     | pin type "1" checking false
+pin clear slow run 3                     | pin press ⌫ on value "1"
+pin clear slow run 3                     | pin type "" checking false
+pin slow run 3: three taps               | pin press 1 on value ""
+pin slow run 3: three taps               | pin type "1" checking false
+pin slow run 3: three taps               | pin press 2 on value "1"
+pin slow run 3: three taps               | pin type "12" checking false
+pin slow run 3: three taps               | pin press 3 on value "12"
+pin slow run 3: three taps               | pin type "123" checking false
+pin clear slow run 3                     | pin press ⌫ on value "123"
+pin clear slow run 3                     | pin type "12" checking false
+pin clear slow run 3                     | pin press ⌫ on value "12"
+pin clear slow run 3                     | pin type "1" checking false
+pin clear slow run 3                     | pin press ⌫ on value "1"
+pin clear slow run 3                     | pin type "" checking false
+pin chain run 3: three taps              | pin press 1 on value ""
+pin chain run 3: three taps              | pin type "1" checking false
+pin chain run 3: three taps              | pin press 2 on value "1"
+pin chain run 3: three taps              | pin type "12" checking false
+pin chain run 3: three taps              | pin press 3 on value "12"
+pin chain run 3: three taps              | pin type "123" checking false
+pin clear chain run 3                    | pin press ⌫ on value "123"
+pin clear chain run 3                    | pin type "12" checking false
+pin clear chain run 3                    | pin press ⌫ on value "12"
+pin clear chain run 3                    | pin type "1" checking false
+pin clear chain run 3                    | pin press ⌫ on value "1"
+pin clear chain run 3                    | pin type "" checking false
+pin burst run 3: three taps              | pin press 1 on value ""
+pin burst run 3: three taps              | pin type "1" checking false
+pin burst run 3: three taps              | pin press 2 on value "1"
+pin burst run 3: three taps              | pin type "12" checking false
+pin burst run 3: three taps              | pin press 3 on value "12"
+pin burst run 3: three taps              | pin type "123" checking false
+pin clear burst run 3                    | pin press ⌫ on value "123"
+pin clear burst run 3                    | pin type "12" checking false
+pin clear burst run 3                    | pin press ⌫ on value "12"
+pin clear burst run 3                    | pin type "1" checking false
+pin clear burst run 3                    | pin press ⌫ on value "1"
+pin clear burst run 3                    | pin type "" checking false
+
+tab moves                                                      presses dropped pill p50 pill p90 frame p50 frame p90 shown     p50     p90  JS busy  longest
+first screen: start with the basic set                               0       1        -        -         -         -     0       -       -     588ms     191ms
+picture operations: visit, playing (3.5 s)                           1       0        -        -         -         -     0       -       -     558ms     147ms
+picture operations: same tab, at rest (3 s, after the run)           0       1        -        -         -         -     0       -       -      59ms      59ms
+picture accounts: visit, playing (3.5 s)                             1       0        -        -         -         -     0       -       -       0ms       0ms
+picture accounts: same tab, at rest (3 s, after the run)             1       0        -        -         -         -     0       -       -     110ms      59ms
+picture statistics: visit, playing (3.5 s)                           1       0        -        -         -         -     0       -       -     602ms     104ms
+picture statistics: same tab, at rest (3 s, after the run)           1       0        -        -         -         -     0       -       -      79ms      79ms
+picture categories: visit, playing (3.5 s)                           1       0        -        -         -         -     0       -       -     106ms     106ms
+empty: Accounts → Statistics → Accounts (0.3 s)                      3       0        -        -         -         -     0       -       -      58ms      58ms
+empty: Categories → Operations → Categories (0.3 s)                  3       0        -        -         -         -     0       -       -      62ms      62ms
+empty: 12 taps in random tab order, 0.25-0.5 s apart                13       0        -        -         -         -     0       -       -     910ms     136ms
+empty: 12 taps every 0.2 s                                          13       0        -        -         -         -     0       -       -     468ms      70ms
+eye (empty, Accounts): 6 taps 0.4 s apart                            1       0        -        -         -         -     0       -       -       0ms       0ms
+eye (empty, Operations): 6 taps 0.4 s apart                          1       0        -        -         -         -     0       -       -      53ms      53ms
+empty: add sheet 0.7 s after entering Operations, picture runn       6       0        -        -         -         -     0       -       -     212ms      84ms
+empty: add sheet 0.7 s after entering Operations, picture at r       1       0        -        -         -         -     0       -       -       0ms       0ms
+empty: period dialog, tile pick 4                                    1       0        -        -         -         -     0       -       -     537ms     202ms
+series 3000 tabs 1: 12 taps every 0.2 s                             13       0        -        -         -         -     0       -       -     148ms     148ms
+eye (series 3000 tabs 1 Accounts): 6 taps 0.4 s apart                1       0        -        -         -         -     0       -       -       0ms       0ms
+eye (series 3000 tabs 1 Operations): 6 taps 0.4 s apart              1       0        -        -         -         -     0       -       -     216ms      89ms
+eye (series 3000 tabs 1 Statistics): 6 taps 0.4 s apart              1       0        -        -         -         -     0       -       -       0ms       0ms
+eye (series 3000 tabs 1 Categories): 6 taps 0.4 s apart              1       0        -        -         -         -     0       -       -      64ms      64ms
+series 3000 tabs 2: 12 taps every 0.2 s                             13       0        -        -         -         -     0       -       -      66ms      66ms
+eye (series 3000 tabs 2 Accounts): 6 taps 0.4 s apart                1       0        -        -         -         -     0       -       -      60ms      60ms
+eye (series 3000 tabs 2 Operations): 6 taps 0.4 s apart              1       0        -        -         -         -     0       -       -       0ms       0ms
+eye (series 3000 tabs 2 Statistics): 6 taps 0.4 s apart              1       0        -        -         -         -     0       -       -       0ms       0ms
+eye (series 3000 tabs 2 Categories): 6 taps 0.4 s apart              1       0        -        -         -         -     0       -       -      52ms      52ms
+series 3000 tabs 3: 12 taps every 0.2 s                             13       0        -        -         -         -     0       -       -      82ms      82ms
+eye (series 3000 tabs 3 Accounts): 6 taps 0.4 s apart                1       0        -        -         -         -     0       -       -       0ms       0ms
+eye (series 3000 tabs 3 Operations): 6 taps 0.4 s apart              1       0        -        -         -         -     0       -       -       0ms       0ms
+eye (series 3000 tabs 3 Statistics): 6 taps 0.4 s apart              1       0        -        -         -         -     0       -       -       0ms       0ms
+eye (series 3000 tabs 3 Categories): 6 taps 0.4 s apart              1       0        -        -         -         -     0       -       -       0ms       0ms
+series 3000 index return 1: 10 swipes forward                        0       1        -        -         -         -     0       -       -     415ms     234ms
+series 3000 index return 2: 10 swipes forward                        0       1        -        -         -         -     0       -       -     370ms     134ms
+series 3000 index return 3: 10 swipes forward                        0       1        -        -         -         -     0       -       -     233ms      66ms
+series 3000 index return 4: 10 swipes forward                        0       1        -        -         -         -     0       -       -      65ms      65ms
+series 3000 index return 5: 10 swipes forward                        0       1        -        -         -         -     0       -       -       0ms       0ms
+series 3000 index return 6: 10 swipes forward                        1       0        -        -         -         -     0       -       -     169ms      60ms
+tabsagain 3000 c 1                                                   4       1        -        -         -         -     0       -       -     149ms      94ms
+tabsagain 3000 c 2                                                   4       1        -        -         -         -     0       -       -       0ms       0ms
+tabsagain 3000 c 3                                                   4       1        -        -         -         -     0       -       -       0ms       0ms
+tabsagain 3000 c 4                                                   5       1        -        -         -         -     0       -       -       0ms       0ms
+slanted swipe operations: back, forward                              2       0        -        -         -         -     0       -       -       0ms       0ms
+slanted swipe statistics: back, forward                              2       0        -        -         -         -     0       -       -       0ms       0ms
+slanted swipe categories: back, forward                              6       0        -        -         -         -     0       -       -    5087ms     509ms
+
+eye moves                                                      taps text p50 text max  apply  write notify  JS busy  longest
+
+layers                                                          sheet shown  dialog gone, old  dialog gone, new
+
+pictures (one tab each)                                         JS busy  frames        janky    p90   shown
+picture operations: visit, playing (3.5 s)                         558ms     102  92 (90.20%)  101ms       -
+picture operations: same tab, at rest (3 s, after the run)          59ms      15  13 (86.67%)  101ms       -
+picture accounts: visit, playing (3.5 s)                             0ms       2  2 (100.00%)   32ms       -
+picture accounts: same tab, at rest (3 s, after the run)           110ms       0    0 (0.00%) 4950ms       -
+picture statistics: visit, playing (3.5 s)                         602ms      60  56 (93.33%)  117ms       -
+picture statistics: same tab, at rest (3 s, after the run)          79ms       0    0 (0.00%) 4950ms       -
+picture categories: visit, playing (3.5 s)                         106ms      11  10 (90.91%)  101ms       -
+picture categories: same tab, at rest (3 s, after the run)           0ms       0    0 (0.00%) 4950ms       -
+
+Component bodies (own time)                                              part  draws    total
+
+profile x series (median of runs)                runs  JS busy         range  listeners called
+3000 ops, tabs, 12 taps                             3      82ms    66-148ms                 -
+3000 ops, tabs, eye Accounts                        3       0ms     0-60ms                 -
+3000 ops, tabs, eye Categories                      3      52ms     0-64ms                 -
+3000 ops, tabs, eye Operations                      3       0ms     0-216ms                 -
+3000 ops, tabs, eye Statistics                      3       0ms     0-0ms                 -
+
+away: return to Operations after 6 s              JS busy pauses  longest
+
+swipes back by volume (median of runs)           runs  JS busy         range  longest page built ops of period
+3000 ops, categories, 10 swipes back                3      71ms     0-186ms      67ms          -             -
+3000 ops, index, 10 swipes back                     6     127ms    97-355ms      86ms          -             -
+3000 ops, operations, 10 swipes back                3      53ms     0-114ms      53ms          -             -
+3000 ops, statistics, 10 swipes back                3     179ms   175-469ms      69ms          -             -
+
+tabs again, repeated (c: known places, d: dump)  runs  JS busy         range  pauses
+3000 ops, c                                         4       0ms     0-149ms       0
+
+save the operation                                JS busy  longest
+
+save the operation by volume (median of runs)    runs  JS busy         range
+
+swipe timeline (ms after the page was taken)                      how    n  median   min   max

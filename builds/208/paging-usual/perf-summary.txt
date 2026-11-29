@@ -1,0 +1,540 @@
+move                                                   JS busy   longest pauses  frames        janky    p90    p99
+operations-month: normal ×5 back, run 1                     0ms        0ms      0       0            -      -      -
+operations-month: normal ×5 forward, run 1                  0ms        0ms      0       0            -      -      -
+operations-month: normal ×5 back, run 2                     0ms        0ms      0       0            -      -      -
+operations-month: normal ×5 forward, run 2                  0ms        0ms      0       0            -      -      -
+operations-month: normal ×5 back, run 3                     0ms        0ms      0       0            -      -      -
+operations-month: normal ×5 forward, run 3                  0ms        0ms      0       0            -      -      -
+operations-month: quick ×10 back, run 1                     0ms        0ms      0       0            -      -      -
+operations-month: quick ×10 forward, run 1                  0ms        0ms      0       0            -      -      -
+operations-month: quick ×10 back, run 2                     0ms        0ms      0       0            -      -      -
+operations-month: quick ×10 forward, run 2                  0ms        0ms      0       0            -      -      -
+operations-month: quick ×10 back, run 3                     0ms        0ms      0       0            -      -      -
+operations-month: quick ×10 forward, run 3                  0ms        0ms      0       0            -      -      -
+operations-month: reverse back/forward ×6                   0ms        0ms      0       0            -      -      -
+operations-month: revisit 10 back, 10 forward (1 s a        0ms        0ms      0       0            -      -      -
+operations-month: stress ×30 back, no pause                 0ms        0ms      0       0            -      -      -
+operations-month: stress ×30 forward, no pause              0ms        0ms      0       0            -      -      -
+operations-month: quick ×10 into empty future months        0ms        0ms      0       0            -      -      -
+operations-month: back from the future                      0ms        0ms      0       0            -      -      -
+operations-month: 5 quick swipes, tab Statistics, ta      503ms      155ms      4      88  72 (81.82%)  109ms  200ms
+operations-week: normal ×5 back, run 1                    654ms       90ms      9      98  91 (92.86%)  117ms  150ms
+operations-week: normal ×5 forward, run 1                   0ms        0ms      0      61  40 (65.57%)   65ms   89ms
+operations-week: normal ×5 back, run 2                      0ms        0ms      0      61  39 (63.93%)   61ms   81ms
+operations-week: normal ×5 forward, run 2                   0ms        0ms      0      61  41 (67.21%)   65ms   85ms
+operations-week: normal ×5 back, run 3                      0ms        0ms      0      63  41 (65.08%)   65ms   93ms
+operations-week: normal ×5 forward, run 3                   0ms        0ms      0      64  42 (65.62%)   65ms   73ms
+operations-week: quick ×10 back, run 1                   1093ms      182ms     15     120 115 (95.83%)  109ms  150ms
+operations-week: quick ×10 forward, run 1                   0ms        0ms      0     122  77 (63.11%)   65ms   85ms
+operations-week: quick ×10 back, run 2                     58ms       58ms      1     122  75 (61.48%)   65ms   93ms
+operations-week: quick ×10 forward, run 2                 180ms       68ms      3     119  78 (65.55%)   65ms   85ms
+operations-week: quick ×10 back, run 3                      0ms        0ms      0     121  78 (64.46%)   69ms   81ms
+operations-week: quick ×10 forward, run 3                   0ms        0ms      0     121  78 (64.46%)   69ms   85ms
+operations-week: reverse back/forward ×6                  102ms       52ms      2      85  62 (72.94%)   77ms   97ms
+operations-week: revisit 10 back, 10 forward (1 s ap      135ms       84ms      2     248 160 (64.52%)   61ms   77ms
+operations-day: normal ×5 back, run 1                     357ms       72ms      6      70  65 (92.86%)  109ms  150ms
+operations-day: normal ×5 forward, run 1                    0ms        0ms      0      61  42 (68.85%)   65ms   81ms
+operations-day: normal ×5 back, run 2                       0ms        0ms      0      59  38 (64.41%)   65ms   85ms
+operations-day: normal ×5 forward, run 2                    0ms        0ms      0      65  43 (66.15%)   69ms   85ms
+operations-day: normal ×5 back, run 3                       0ms        0ms      0      61  43 (70.49%)   69ms   85ms
+operations-day: normal ×5 forward, run 3                    0ms        0ms      0      60  40 (66.67%)   65ms   93ms
+operations-day: quick ×10 back, run 1                     576ms      109ms      8      98  90 (91.84%)  105ms  150ms
+operations-day: quick ×10 forward, run 1                   50ms       50ms      1     122  74 (60.66%)   65ms   85ms
+operations-day: quick ×10 back, run 2                      51ms       51ms      1     119  70 (58.82%)   61ms   81ms
+operations-day: quick ×10 forward, run 2                    0ms        0ms      0     123  77 (62.60%)   65ms   85ms
+operations-day: quick ×10 back, run 3                       0ms        0ms      0     121  75 (61.98%)   61ms   85ms
+operations-day: quick ×10 forward, run 3                   56ms       56ms      1     120  76 (63.33%)   65ms   81ms
+operations-day: reverse back/forward ×6                     0ms        0ms      0     100  69 (69.00%)   81ms   97ms
+operations-day: revisit 10 back, 10 forward (1 s apa      350ms      165ms      4     261 169 (64.75%)   65ms   93ms
+categories-month: normal ×5 back, run 1                   369ms       79ms      6      69  65 (94.20%)  113ms  129ms
+categories-month: normal ×5 forward, run 1                  0ms        0ms      0      60  41 (68.33%)   69ms   77ms
+categories-month: normal ×5 back, run 2                     0ms        0ms      0      77  55 (71.43%)   77ms   89ms
+categories-month: normal ×5 forward, run 2                  0ms        0ms      0      60  41 (68.33%)   69ms  101ms
+categories-month: normal ×5 back, run 3                   105ms       55ms      2      59  44 (74.58%)   69ms   97ms
+categories-month: normal ×5 forward, run 3                  0ms        0ms      0      60  44 (73.33%)   73ms   89ms
+categories-month: quick ×10 back, run 1                   519ms       74ms      8     112 107 (95.54%)  113ms  150ms
+categories-month: quick ×10 forward, run 1                 52ms       52ms      1     117  86 (73.50%)   73ms   97ms
+categories-month: quick ×10 back, run 2                   108ms       58ms      2     120  85 (70.83%)   73ms   93ms
+categories-month: quick ×10 forward, run 2                 51ms       51ms      1     116  88 (75.86%)   73ms   89ms
+categories-month: quick ×10 back, run 3                     0ms        0ms      0     118  94 (79.66%)   73ms   89ms
+categories-month: quick ×10 forward, run 3                  0ms        0ms      0     137  99 (72.26%)   73ms   85ms
+categories-month: reverse back/forward ×6                   0ms        0ms      0      63  47 (74.60%)   85ms   97ms
+categories-month: revisit 10 back, 10 forward (1 s a      182ms       66ms      3     247 181 (73.28%)   69ms   89ms
+statistics-month: normal ×5 back, run 1                   450ms      115ms      6      51  46 (90.20%)  125ms  150ms
+statistics-month: normal ×5 forward, run 1                 55ms       55ms      1      58  39 (67.24%)   61ms   77ms
+statistics-month: normal ×5 back, run 2                     0ms        0ms      0      63  37 (58.73%)   65ms   73ms
+statistics-month: normal ×5 forward, run 2                  0ms        0ms      0      63  41 (65.08%)   61ms   77ms
+statistics-month: normal ×5 back, run 3                     0ms        0ms      0      62  42 (67.74%)   65ms   85ms
+statistics-month: normal ×5 forward, run 3                  0ms        0ms      0      61  43 (70.49%)   61ms   77ms
+statistics-month: quick ×10 back, run 1                  1103ms      298ms     11     113 102 (90.27%)  105ms  300ms
+statistics-month: quick ×10 forward, run 1                  0ms        0ms      0     116  80 (68.97%)   73ms   85ms
+statistics-month: quick ×10 back, run 2                     0ms        0ms      0     114  68 (59.65%)   69ms   85ms
+statistics-month: quick ×10 forward, run 2                  0ms        0ms      0     118  79 (66.95%)   65ms   81ms
+statistics-month: quick ×10 back, run 3                     0ms        0ms      0     130  96 (73.85%)   73ms   89ms
+statistics-month: quick ×10 forward, run 3                  0ms        0ms      0     115  75 (65.22%)   73ms   81ms
+statistics-month: reverse back/forward ×6                   0ms        0ms      0      68  51 (75.00%)   81ms   89ms
+statistics-month: revisit 10 back, 10 forward (1 s a       73ms       73ms      1     245 164 (66.94%)   65ms   85ms
+all moves                                                7233ms
+
+operations-month: 5 quick swipes, tab St | tab press statistics
+operations-month: 5 quick swipes, tab St | route mounted statistics
+operations-month: 5 quick swipes, tab St | deck content mounted
+operations-month: 5 quick swipes, tab St | tab press operations
+operations-month: 5 quick swipes, tab St | route mounted operations
+operations-month: 5 quick swipes, tab St | deck content mounted
+operations-month: 5 quick swipes, tab St | deck: settled from page 50, reached 51, swipes counted 2, page 52
+operations-month: 5 quick swipes, tab St | deck: settled from page 52, reached 52, swipes counted 0, page 52
+operations-month: 5 quick swipes, tab St | deck: settled from page 52, reached 53, swipes counted 1, page 53
+operations-month: 5 quick swipes, tab St | deck: settled from page 53, reached 54, swipes counted 1, page 54
+operations-month: 5 quick swipes, tab St | deck: settled from page 54, reached 55, swipes counted 1, page 55
+operations-week: normal ×5 back, run 1   | deck: settled from page 50, reached 50, swipes counted -1, page 49
+operations-week: normal ×5 back, run 1   | deck: settled from page 49, reached 49, swipes counted 0, page 49
+operations-week: normal ×5 back, run 1   | deck: settled from page 49, reached 48, swipes counted -1, page 48
+operations-week: normal ×5 back, run 1   | deck: settled from page 48, reached 48, swipes counted -1, page 47
+operations-week: normal ×5 back, run 1   | deck: settled from page 47, reached 47, swipes counted 0, page 47
+operations-week: normal ×5 back, run 1   | deck: settled from page 47, reached 47, swipes counted 0, page 47
+operations-week: normal ×5 back, run 1   | deck: settled from page 47, reached 46, swipes counted -1, page 46
+operations-week: normal ×5 forward, run  | deck: settled from page 46, reached 47, swipes counted 1, page 47
+operations-week: normal ×5 forward, run  | deck: settled from page 47, reached 48, swipes counted 1, page 48
+operations-week: normal ×5 forward, run  | deck: settled from page 48, reached 49, swipes counted 1, page 49
+operations-week: normal ×5 forward, run  | deck: settled from page 49, reached 50, swipes counted 1, page 50
+operations-week: normal ×5 forward, run  | deck: settled from page 50, reached 51, swipes counted 1, page 51
+operations-week: normal ×5 back, run 2   | deck: settled from page 51, reached 50, swipes counted -1, page 50
+operations-week: normal ×5 back, run 2   | deck: settled from page 50, reached 49, swipes counted -1, page 49
+operations-week: normal ×5 back, run 2   | deck: settled from page 49, reached 48, swipes counted -1, page 48
+operations-week: normal ×5 back, run 2   | deck: settled from page 48, reached 47, swipes counted -1, page 47
+operations-week: normal ×5 back, run 2   | deck: settled from page 47, reached 46, swipes counted -1, page 46
+operations-week: normal ×5 forward, run  | deck: settled from page 46, reached 47, swipes counted 1, page 47
+operations-week: normal ×5 forward, run  | deck: settled from page 47, reached 48, swipes counted 1, page 48
+operations-week: normal ×5 forward, run  | deck: settled from page 48, reached 49, swipes counted 1, page 49
+operations-week: normal ×5 forward, run  | deck: settled from page 49, reached 50, swipes counted 1, page 50
+operations-week: normal ×5 forward, run  | deck: settled from page 50, reached 51, swipes counted 1, page 51
+operations-week: normal ×5 back, run 3   | deck: settled from page 51, reached 50, swipes counted -1, page 50
+operations-week: normal ×5 back, run 3   | deck: settled from page 50, reached 49, swipes counted -1, page 49
+operations-week: normal ×5 back, run 3   | deck: settled from page 49, reached 48, swipes counted -1, page 48
+operations-week: normal ×5 back, run 3   | deck: settled from page 48, reached 47, swipes counted -1, page 47
+operations-week: normal ×5 back, run 3   | deck: settled from page 47, reached 46, swipes counted -1, page 46
+operations-week: normal ×5 forward, run  | deck: settled from page 46, reached 47, swipes counted 1, page 47
+operations-week: normal ×5 forward, run  | deck: settled from page 47, reached 48, swipes counted 1, page 48
+operations-week: normal ×5 forward, run  | deck: settled from page 48, reached 49, swipes counted 1, page 49
+operations-week: normal ×5 forward, run  | deck: settled from page 49, reached 50, swipes counted 1, page 50
+operations-week: normal ×5 forward, run  | deck: settled from page 50, reached 51, swipes counted 1, page 51
+operations-week: quick ×10 back, run 1   | deck: settled from page 51, reached 50, swipes counted -1, page 50
+operations-week: quick ×10 back, run 1   | deck: settled from page 50, reached 47, swipes counted -6, page 44
+operations-week: quick ×10 forward, run  | deck: settled from page 44, reached 45, swipes counted 1, page 45
+operations-week: quick ×10 forward, run  | deck: settled from page 45, reached 46, swipes counted 1, page 46
+operations-week: quick ×10 forward, run  | deck: settled from page 46, reached 47, swipes counted 1, page 47
+operations-week: quick ×10 forward, run  | deck: settled from page 47, reached 48, swipes counted 1, page 48
+operations-week: quick ×10 forward, run  | deck: settled from page 48, reached 49, swipes counted 1, page 49
+operations-week: quick ×10 forward, run  | deck: settled from page 49, reached 50, swipes counted 1, page 50
+operations-week: quick ×10 forward, run  | deck: settled from page 50, reached 51, swipes counted 1, page 51
+operations-week: quick ×10 forward, run  | deck: settled from page 51, reached 52, swipes counted 1, page 52
+operations-week: quick ×10 forward, run  | deck: settled from page 52, reached 53, swipes counted 1, page 53
+operations-week: quick ×10 forward, run  | deck: settled from page 53, reached 54, swipes counted 1, page 54
+operations-week: quick ×10 back, run 2   | deck: settled from page 54, reached 53, swipes counted -1, page 53
+operations-week: quick ×10 back, run 2   | deck: settled from page 53, reached 52, swipes counted -1, page 52
+operations-week: quick ×10 back, run 2   | deck: settled from page 52, reached 51, swipes counted -1, page 51
+operations-week: quick ×10 back, run 2   | deck: settled from page 51, reached 50, swipes counted -1, page 50
+operations-week: quick ×10 back, run 2   | deck: settled from page 50, reached 49, swipes counted -1, page 49
+operations-week: quick ×10 back, run 2   | deck: settled from page 49, reached 48, swipes counted -1, page 48
+operations-week: quick ×10 back, run 2   | deck: settled from page 48, reached 47, swipes counted -1, page 47
+operations-week: quick ×10 back, run 2   | deck: settled from page 47, reached 46, swipes counted -1, page 46
+operations-week: quick ×10 back, run 2   | deck: settled from page 46, reached 45, swipes counted -1, page 45
+operations-week: quick ×10 back, run 2   | deck: settled from page 45, reached 44, swipes counted -1, page 44
+operations-week: quick ×10 forward, run  | deck: settled from page 44, reached 45, swipes counted 1, page 45
+operations-week: quick ×10 forward, run  | deck: settled from page 45, reached 46, swipes counted 1, page 46
+operations-week: quick ×10 forward, run  | deck: settled from page 46, reached 47, swipes counted 1, page 47
+operations-week: quick ×10 forward, run  | deck: settled from page 47, reached 48, swipes counted 1, page 48
+operations-week: quick ×10 forward, run  | deck: settled from page 48, reached 49, swipes counted 1, page 49
+operations-week: quick ×10 forward, run  | deck: settled from page 49, reached 50, swipes counted 1, page 50
+operations-week: quick ×10 forward, run  | deck: settled from page 50, reached 51, swipes counted 1, page 51
+operations-week: quick ×10 forward, run  | deck: settled from page 51, reached 52, swipes counted 1, page 52
+operations-week: quick ×10 forward, run  | deck: settled from page 52, reached 53, swipes counted 1, page 53
+operations-week: quick ×10 forward, run  | deck: settled from page 53, reached 54, swipes counted 1, page 54
+operations-week: quick ×10 back, run 3   | deck: settled from page 54, reached 53, swipes counted -1, page 53
+operations-week: quick ×10 back, run 3   | deck: settled from page 53, reached 52, swipes counted -1, page 52
+operations-week: quick ×10 back, run 3   | deck: settled from page 52, reached 51, swipes counted -1, page 51
+operations-week: quick ×10 back, run 3   | deck: settled from page 51, reached 50, swipes counted -1, page 50
+operations-week: quick ×10 back, run 3   | deck: settled from page 50, reached 49, swipes counted -1, page 49
+operations-week: quick ×10 back, run 3   | deck: settled from page 49, reached 48, swipes counted -1, page 48
+operations-week: quick ×10 back, run 3   | deck: settled from page 48, reached 47, swipes counted -1, page 47
+operations-week: quick ×10 back, run 3   | deck: settled from page 47, reached 46, swipes counted -1, page 46
+operations-week: quick ×10 back, run 3   | deck: settled from page 46, reached 45, swipes counted -1, page 45
+operations-week: quick ×10 back, run 3   | deck: settled from page 45, reached 44, swipes counted -1, page 44
+operations-week: quick ×10 forward, run  | deck: settled from page 44, reached 45, swipes counted 1, page 45
+operations-week: quick ×10 forward, run  | deck: settled from page 45, reached 46, swipes counted 1, page 46
+operations-week: quick ×10 forward, run  | deck: settled from page 46, reached 47, swipes counted 1, page 47
+operations-week: quick ×10 forward, run  | deck: settled from page 47, reached 48, swipes counted 1, page 48
+operations-week: quick ×10 forward, run  | deck: settled from page 48, reached 49, swipes counted 2, page 50
+operations-week: quick ×10 forward, run  | deck: settled from page 50, reached 49, swipes counted 0, page 49
+operations-week: quick ×10 forward, run  | deck: settled from page 49, reached 50, swipes counted 2, page 51
+operations-week: quick ×10 forward, run  | deck: settled from page 51, reached 50, swipes counted 0, page 50
+operations-week: quick ×10 forward, run  | deck: settled from page 50, reached 51, swipes counted 1, page 51
+operations-week: quick ×10 forward, run  | deck: settled from page 51, reached 52, swipes counted 1, page 52
+operations-week: reverse back/forward ×6 | deck: settled from page 52, reached 53, swipes counted 1, page 53
+operations-week: revisit 10 back, 10 for | deck: settled from page 53, reached 52, swipes counted -1, page 52
+operations-week: revisit 10 back, 10 for | deck: settled from page 52, reached 51, swipes counted -1, page 51
+operations-week: revisit 10 back, 10 for | deck: settled from page 51, reached 50, swipes counted -1, page 50
+operations-week: revisit 10 back, 10 for | deck: settled from page 50, reached 49, swipes counted -1, page 49
+operations-week: revisit 10 back, 10 for | deck: settled from page 49, reached 48, swipes counted -1, page 48
+operations-week: revisit 10 back, 10 for | deck: settled from page 48, reached 47, swipes counted -1, page 47
+operations-week: revisit 10 back, 10 for | deck: settled from page 47, reached 46, swipes counted -1, page 46
+operations-week: revisit 10 back, 10 for | deck: settled from page 46, reached 45, swipes counted -1, page 45
+operations-week: revisit 10 back, 10 for | deck: settled from page 45, reached 44, swipes counted -1, page 44
+operations-week: revisit 10 back, 10 for | deck: settled from page 44, reached 43, swipes counted -1, page 43
+operations-week: revisit 10 back, 10 for | deck: settled from page 43, reached 44, swipes counted 1, page 44
+operations-week: revisit 10 back, 10 for | deck: settled from page 44, reached 45, swipes counted 1, page 45
+operations-week: revisit 10 back, 10 for | deck: settled from page 45, reached 46, swipes counted 1, page 46
+operations-week: revisit 10 back, 10 for | deck: settled from page 46, reached 47, swipes counted 1, page 47
+operations-week: revisit 10 back, 10 for | deck: settled from page 47, reached 48, swipes counted 1, page 48
+operations-week: revisit 10 back, 10 for | deck: settled from page 48, reached 49, swipes counted 1, page 49
+operations-week: revisit 10 back, 10 for | deck: settled from page 49, reached 50, swipes counted 1, page 50
+operations-week: revisit 10 back, 10 for | deck: settled from page 50, reached 51, swipes counted 1, page 51
+operations-week: revisit 10 back, 10 for | deck: settled from page 51, reached 52, swipes counted 1, page 52
+operations-week: revisit 10 back, 10 for | deck: settled from page 52, reached 53, swipes counted 1, page 53
+operations-day: normal ×5 back, run 1    | deck: settled from page 50, reached 49, swipes counted -1, page 49
+operations-day: normal ×5 back, run 1    | deck: settled from page 49, reached 48, swipes counted -1, page 48
+operations-day: normal ×5 back, run 1    | deck: settled from page 48, reached 48, swipes counted -1, page 47
+operations-day: normal ×5 back, run 1    | deck: settled from page 47, reached 47, swipes counted 0, page 47
+operations-day: normal ×5 back, run 1    | deck: settled from page 47, reached 46, swipes counted -1, page 46
+operations-day: normal ×5 back, run 1    | deck: settled from page 46, reached 45, swipes counted -1, page 45
+operations-day: normal ×5 forward, run 1 | deck: settled from page 45, reached 46, swipes counted 1, page 46
+operations-day: normal ×5 forward, run 1 | deck: settled from page 46, reached 47, swipes counted 1, page 47
+operations-day: normal ×5 forward, run 1 | deck: settled from page 47, reached 48, swipes counted 1, page 48
+operations-day: normal ×5 forward, run 1 | deck: settled from page 48, reached 49, swipes counted 1, page 49
+operations-day: normal ×5 forward, run 1 | deck: settled from page 49, reached 50, swipes counted 1, page 50
+operations-day: normal ×5 back, run 2    | deck: settled from page 50, reached 49, swipes counted -1, page 49
+operations-day: normal ×5 back, run 2    | deck: settled from page 49, reached 48, swipes counted -1, page 48
+operations-day: normal ×5 back, run 2    | deck: settled from page 48, reached 47, swipes counted -1, page 47
+operations-day: normal ×5 back, run 2    | deck: settled from page 47, reached 46, swipes counted -1, page 46
+operations-day: normal ×5 back, run 2    | deck: settled from page 46, reached 45, swipes counted -1, page 45
+operations-day: normal ×5 forward, run 2 | deck: settled from page 45, reached 46, swipes counted 1, page 46
+operations-day: normal ×5 forward, run 2 | deck: settled from page 46, reached 47, swipes counted 1, page 47
+operations-day: normal ×5 forward, run 2 | deck: settled from page 47, reached 48, swipes counted 1, page 48
+operations-day: normal ×5 forward, run 2 | deck: settled from page 48, reached 49, swipes counted 1, page 49
+operations-day: normal ×5 forward, run 2 | deck: settled from page 49, reached 50, swipes counted 1, page 50
+operations-day: normal ×5 back, run 3    | deck: settled from page 50, reached 49, swipes counted -1, page 49
+operations-day: normal ×5 back, run 3    | deck: settled from page 49, reached 48, swipes counted -1, page 48
+operations-day: normal ×5 back, run 3    | deck: settled from page 48, reached 47, swipes counted -1, page 47
+operations-day: normal ×5 back, run 3    | deck: settled from page 47, reached 46, swipes counted -1, page 46
+operations-day: normal ×5 back, run 3    | deck: settled from page 46, reached 45, swipes counted -1, page 45
+operations-day: normal ×5 forward, run 3 | deck: settled from page 45, reached 46, swipes counted 1, page 46
+operations-day: normal ×5 forward, run 3 | deck: settled from page 46, reached 47, swipes counted 1, page 47
+operations-day: normal ×5 forward, run 3 | deck: settled from page 47, reached 48, swipes counted 1, page 48
+operations-day: normal ×5 forward, run 3 | deck: settled from page 48, reached 49, swipes counted 1, page 49
+operations-day: normal ×5 forward, run 3 | deck: settled from page 49, reached 50, swipes counted 1, page 50
+operations-day: quick ×10 back, run 1    | deck: settled from page 50, reached 49, swipes counted -1, page 49
+operations-day: quick ×10 back, run 1    | deck: settled from page 49, reached 46, swipes counted -5, page 44
+operations-day: quick ×10 back, run 1    | deck: settled from page 44, reached 44, swipes counted -1, page 43
+operations-day: quick ×10 back, run 1    | deck: settled from page 43, reached 43, swipes counted 0, page 43
+operations-day: quick ×10 back, run 1    | deck: settled from page 43, reached 43, swipes counted 0, page 43
+operations-day: quick ×10 forward, run 1 | deck: settled from page 43, reached 44, swipes counted 1, page 44
+operations-day: quick ×10 forward, run 1 | deck: settled from page 44, reached 45, swipes counted 1, page 45
+operations-day: quick ×10 forward, run 1 | deck: settled from page 45, reached 46, swipes counted 1, page 46
+operations-day: quick ×10 forward, run 1 | deck: settled from page 46, reached 47, swipes counted 1, page 47
+operations-day: quick ×10 forward, run 1 | deck: settled from page 47, reached 48, swipes counted 1, page 48
+operations-day: quick ×10 forward, run 1 | deck: settled from page 48, reached 49, swipes counted 1, page 49
+operations-day: quick ×10 forward, run 1 | deck: settled from page 49, reached 50, swipes counted 1, page 50
+operations-day: quick ×10 forward, run 1 | deck: settled from page 50, reached 51, swipes counted 1, page 51
+operations-day: quick ×10 forward, run 1 | deck: settled from page 51, reached 52, swipes counted 1, page 52
+operations-day: quick ×10 forward, run 1 | deck: settled from page 52, reached 53, swipes counted 1, page 53
+operations-day: quick ×10 back, run 2    | deck: settled from page 53, reached 52, swipes counted -1, page 52
+operations-day: quick ×10 back, run 2    | deck: settled from page 52, reached 51, swipes counted -1, page 51
+operations-day: quick ×10 back, run 2    | deck: settled from page 51, reached 50, swipes counted -1, page 50
+operations-day: quick ×10 back, run 2    | deck: settled from page 50, reached 49, swipes counted -1, page 49
+operations-day: quick ×10 back, run 2    | deck: settled from page 49, reached 48, swipes counted -1, page 48
+operations-day: quick ×10 back, run 2    | deck: settled from page 48, reached 47, swipes counted -1, page 47
+operations-day: quick ×10 back, run 2    | deck: settled from page 47, reached 46, swipes counted -1, page 46
+operations-day: quick ×10 back, run 2    | deck: settled from page 46, reached 45, swipes counted -1, page 45
+operations-day: quick ×10 back, run 2    | deck: settled from page 45, reached 44, swipes counted -1, page 44
+operations-day: quick ×10 back, run 2    | deck: settled from page 44, reached 43, swipes counted -1, page 43
+operations-day: quick ×10 forward, run 2 | deck: settled from page 43, reached 44, swipes counted 1, page 44
+operations-day: quick ×10 forward, run 2 | deck: settled from page 44, reached 45, swipes counted 1, page 45
+operations-day: quick ×10 forward, run 2 | deck: settled from page 45, reached 46, swipes counted 1, page 46
+operations-day: quick ×10 forward, run 2 | deck: settled from page 46, reached 47, swipes counted 1, page 47
+operations-day: quick ×10 forward, run 2 | deck: settled from page 47, reached 48, swipes counted 1, page 48
+operations-day: quick ×10 forward, run 2 | deck: settled from page 48, reached 49, swipes counted 1, page 49
+operations-day: quick ×10 forward, run 2 | deck: settled from page 49, reached 50, swipes counted 1, page 50
+operations-day: quick ×10 forward, run 2 | deck: settled from page 50, reached 51, swipes counted 1, page 51
+operations-day: quick ×10 forward, run 2 | deck: settled from page 51, reached 52, swipes counted 1, page 52
+operations-day: quick ×10 forward, run 2 | deck: settled from page 52, reached 53, swipes counted 1, page 53
+operations-day: quick ×10 back, run 3    | deck: settled from page 53, reached 52, swipes counted -1, page 52
+operations-day: quick ×10 back, run 3    | deck: settled from page 52, reached 51, swipes counted -1, page 51
+operations-day: quick ×10 back, run 3    | deck: settled from page 51, reached 50, swipes counted -1, page 50
+operations-day: quick ×10 back, run 3    | deck: settled from page 50, reached 48, swipes counted -2, page 48
+operations-day: quick ×10 back, run 3    | deck: settled from page 48, reached 47, swipes counted -1, page 47
+operations-day: quick ×10 back, run 3    | deck: settled from page 47, reached 46, swipes counted -1, page 46
+operations-day: quick ×10 back, run 3    | deck: settled from page 46, reached 45, swipes counted -1, page 45
+operations-day: quick ×10 back, run 3    | deck: settled from page 45, reached 44, swipes counted -1, page 44
+operations-day: quick ×10 back, run 3    | deck: settled from page 44, reached 43, swipes counted -1, page 43
+operations-day: quick ×10 forward, run 3 | deck: settled from page 43, reached 44, swipes counted 1, page 44
+operations-day: quick ×10 forward, run 3 | deck: settled from page 44, reached 45, swipes counted 1, page 45
+operations-day: quick ×10 forward, run 3 | deck: settled from page 45, reached 46, swipes counted 1, page 46
+operations-day: quick ×10 forward, run 3 | deck: settled from page 46, reached 47, swipes counted 1, page 47
+operations-day: quick ×10 forward, run 3 | deck: settled from page 47, reached 48, swipes counted 1, page 48
+operations-day: quick ×10 forward, run 3 | deck: settled from page 48, reached 49, swipes counted 1, page 49
+operations-day: quick ×10 forward, run 3 | deck: settled from page 49, reached 50, swipes counted 1, page 50
+operations-day: quick ×10 forward, run 3 | deck: settled from page 50, reached 51, swipes counted 1, page 51
+operations-day: quick ×10 forward, run 3 | deck: settled from page 51, reached 52, swipes counted 1, page 52
+operations-day: quick ×10 forward, run 3 | deck: settled from page 52, reached 53, swipes counted 1, page 53
+operations-day: reverse back/forward ×6  | deck: settled from page 53, reached 51, swipes counted -1, page 52
+operations-day: reverse back/forward ×6  | deck: settled from page 52, reached 52, swipes counted 0, page 52
+operations-day: revisit 10 back, 10 forw | deck: settled from page 52, reached 51, swipes counted -1, page 51
+operations-day: revisit 10 back, 10 forw | deck: settled from page 51, reached 50, swipes counted -1, page 50
+operations-day: revisit 10 back, 10 forw | deck: settled from page 50, reached 49, swipes counted -1, page 49
+operations-day: revisit 10 back, 10 forw | deck: settled from page 49, reached 48, swipes counted -1, page 48
+operations-day: revisit 10 back, 10 forw | deck: settled from page 48, reached 47, swipes counted -1, page 47
+operations-day: revisit 10 back, 10 forw | deck: settled from page 47, reached 46, swipes counted -1, page 46
+operations-day: revisit 10 back, 10 forw | deck: settled from page 46, reached 45, swipes counted -1, page 45
+operations-day: revisit 10 back, 10 forw | deck: settled from page 45, reached 44, swipes counted -1, page 44
+operations-day: revisit 10 back, 10 forw | deck: settled from page 44, reached 43, swipes counted -1, page 43
+operations-day: revisit 10 back, 10 forw | deck: settled from page 43, reached 42, swipes counted -1, page 42
+operations-day: revisit 10 back, 10 forw | deck: settled from page 42, reached 43, swipes counted 1, page 43
+operations-day: revisit 10 back, 10 forw | deck: settled from page 43, reached 44, swipes counted 1, page 44
+operations-day: revisit 10 back, 10 forw | deck: settled from page 44, reached 45, swipes counted 1, page 45
+operations-day: revisit 10 back, 10 forw | deck: settled from page 45, reached 46, swipes counted 1, page 46
+operations-day: revisit 10 back, 10 forw | deck: settled from page 46, reached 46, swipes counted 0, page 46
+operations-day: revisit 10 back, 10 forw | deck: settled from page 46, reached 47, swipes counted 1, page 47
+operations-day: revisit 10 back, 10 forw | deck: settled from page 47, reached 48, swipes counted 1, page 48
+operations-day: revisit 10 back, 10 forw | deck: settled from page 48, reached 49, swipes counted 1, page 49
+operations-day: revisit 10 back, 10 forw | deck: settled from page 49, reached 50, swipes counted 1, page 50
+operations-day: revisit 10 back, 10 forw | deck: settled from page 50, reached 51, swipes counted 1, page 51
+operations-day: revisit 10 back, 10 forw | tab press categories
+operations-day: revisit 10 back, 10 forw | route mounted categories
+operations-day: revisit 10 back, 10 forw | deck content mounted
+categories-month: normal ×5 back, run 1  | deck: settled from page 50, reached 49, swipes counted -1, page 49
+categories-month: normal ×5 back, run 1  | deck: settled from page 49, reached 48, swipes counted -1, page 48
+categories-month: normal ×5 back, run 1  | deck: settled from page 48, reached 47, swipes counted -1, page 47
+categories-month: normal ×5 back, run 1  | deck: settled from page 47, reached 46, swipes counted -1, page 46
+categories-month: normal ×5 back, run 1  | deck: settled from page 46, reached 46, swipes counted -1, page 45
+categories-month: normal ×5 back, run 1  | deck: settled from page 45, reached 45, swipes counted 0, page 45
+categories-month: normal ×5 forward, run | deck: settled from page 45, reached 46, swipes counted 1, page 46
+categories-month: normal ×5 forward, run | deck: settled from page 46, reached 47, swipes counted 1, page 47
+categories-month: normal ×5 forward, run | deck: settled from page 47, reached 48, swipes counted 1, page 48
+categories-month: normal ×5 forward, run | deck: settled from page 48, reached 49, swipes counted 1, page 49
+categories-month: normal ×5 forward, run | deck: settled from page 49, reached 50, swipes counted 1, page 50
+categories-month: normal ×5 back, run 2  | deck: settled from page 50, reached 49, swipes counted -1, page 49
+categories-month: normal ×5 back, run 2  | deck: settled from page 49, reached 48, swipes counted -1, page 48
+categories-month: normal ×5 back, run 2  | deck: settled from page 48, reached 47, swipes counted -1, page 47
+categories-month: normal ×5 back, run 2  | deck: settled from page 47, reached 46, swipes counted -1, page 46
+categories-month: normal ×5 back, run 2  | deck: settled from page 46, reached 45, swipes counted -1, page 45
+categories-month: normal ×5 forward, run | deck: settled from page 45, reached 46, swipes counted 1, page 46
+categories-month: normal ×5 forward, run | deck: settled from page 46, reached 47, swipes counted 1, page 47
+categories-month: normal ×5 forward, run | deck: settled from page 47, reached 48, swipes counted 1, page 48
+categories-month: normal ×5 forward, run | deck: settled from page 48, reached 49, swipes counted 1, page 49
+categories-month: normal ×5 forward, run | deck: settled from page 49, reached 50, swipes counted 1, page 50
+categories-month: normal ×5 back, run 3  | deck: settled from page 50, reached 49, swipes counted -1, page 49
+categories-month: normal ×5 back, run 3  | deck: settled from page 49, reached 48, swipes counted -1, page 48
+categories-month: normal ×5 back, run 3  | deck: settled from page 48, reached 47, swipes counted -1, page 47
+categories-month: normal ×5 back, run 3  | deck: settled from page 47, reached 46, swipes counted -1, page 46
+categories-month: normal ×5 back, run 3  | deck: settled from page 46, reached 45, swipes counted -1, page 45
+categories-month: normal ×5 forward, run | deck: settled from page 45, reached 46, swipes counted 1, page 46
+categories-month: normal ×5 forward, run | deck: settled from page 46, reached 47, swipes counted 1, page 47
+categories-month: normal ×5 forward, run | deck: settled from page 47, reached 48, swipes counted 1, page 48
+categories-month: normal ×5 forward, run | deck: settled from page 48, reached 49, swipes counted 1, page 49
+categories-month: normal ×5 forward, run | deck: settled from page 49, reached 50, swipes counted 1, page 50
+categories-month: quick ×10 back, run 1  | deck: settled from page 50, reached 49, swipes counted -1, page 49
+categories-month: quick ×10 back, run 1  | deck: settled from page 49, reached 48, swipes counted -1, page 48
+categories-month: quick ×10 back, run 1  | deck: settled from page 48, reached 47, swipes counted -1, page 47
+categories-month: quick ×10 back, run 1  | deck: settled from page 47, reached 45, swipes counted -2, page 45
+categories-month: quick ×10 back, run 1  | deck: settled from page 45, reached 44, swipes counted -1, page 44
+categories-month: quick ×10 back, run 1  | deck: settled from page 44, reached 43, swipes counted -2, page 42
+categories-month: quick ×10 back, run 1  | deck: settled from page 42, reached 42, swipes counted 0, page 42
+categories-month: quick ×10 forward, run | deck: settled from page 42, reached 43, swipes counted 1, page 43
+categories-month: quick ×10 forward, run | deck: settled from page 43, reached 44, swipes counted 1, page 44
+categories-month: quick ×10 forward, run | deck: settled from page 44, reached 45, swipes counted 1, page 45
+categories-month: quick ×10 forward, run | deck: settled from page 45, reached 46, swipes counted 1, page 46
+categories-month: quick ×10 forward, run | deck: settled from page 46, reached 47, swipes counted 1, page 47
+categories-month: quick ×10 forward, run | deck: settled from page 47, reached 48, swipes counted 1, page 48
+categories-month: quick ×10 forward, run | deck: settled from page 48, reached 50, swipes counted 2, page 50
+categories-month: quick ×10 forward, run | deck: settled from page 50, reached 51, swipes counted 1, page 51
+categories-month: quick ×10 forward, run | deck: settled from page 51, reached 52, swipes counted 1, page 52
+categories-month: quick ×10 back, run 2  | deck: settled from page 52, reached 51, swipes counted -1, page 51
+categories-month: quick ×10 back, run 2  | deck: settled from page 51, reached 50, swipes counted -1, page 50
+categories-month: quick ×10 back, run 2  | deck: settled from page 50, reached 49, swipes counted -2, page 48
+categories-month: quick ×10 back, run 2  | deck: settled from page 48, reached 49, swipes counted 0, page 49
+categories-month: quick ×10 back, run 2  | deck: settled from page 49, reached 48, swipes counted -1, page 48
+categories-month: quick ×10 back, run 2  | deck: settled from page 48, reached 47, swipes counted -1, page 47
+categories-month: quick ×10 back, run 2  | deck: settled from page 47, reached 46, swipes counted -1, page 46
+categories-month: quick ×10 back, run 2  | deck: settled from page 46, reached 45, swipes counted -1, page 45
+categories-month: quick ×10 back, run 2  | deck: settled from page 45, reached 43, swipes counted -2, page 43
+categories-month: quick ×10 forward, run | deck: settled from page 43, reached 44, swipes counted 1, page 44
+categories-month: quick ×10 forward, run | deck: settled from page 44, reached 45, swipes counted 1, page 45
+categories-month: quick ×10 forward, run | deck: settled from page 45, reached 46, swipes counted 1, page 46
+categories-month: quick ×10 forward, run | deck: settled from page 46, reached 47, swipes counted 1, page 47
+categories-month: quick ×10 forward, run | deck: settled from page 47, reached 48, swipes counted 1, page 48
+categories-month: quick ×10 forward, run | deck: settled from page 48, reached 49, swipes counted 1, page 49
+categories-month: quick ×10 forward, run | deck: settled from page 49, reached 50, swipes counted 1, page 50
+categories-month: quick ×10 forward, run | deck: settled from page 50, reached 51, swipes counted 1, page 51
+categories-month: quick ×10 forward, run | deck: settled from page 51, reached 52, swipes counted 1, page 52
+categories-month: quick ×10 forward, run | deck: settled from page 52, reached 53, swipes counted 1, page 53
+categories-month: quick ×10 back, run 3  | deck: settled from page 53, reached 52, swipes counted -1, page 52
+categories-month: quick ×10 back, run 3  | deck: settled from page 52, reached 51, swipes counted -1, page 51
+categories-month: quick ×10 back, run 3  | deck: settled from page 51, reached 50, swipes counted -1, page 50
+categories-month: quick ×10 back, run 3  | deck: settled from page 50, reached 49, swipes counted -1, page 49
+categories-month: quick ×10 back, run 3  | deck: settled from page 49, reached 48, swipes counted -1, page 48
+categories-month: quick ×10 back, run 3  | deck: settled from page 48, reached 47, swipes counted -1, page 47
+categories-month: quick ×10 back, run 3  | deck: settled from page 47, reached 46, swipes counted -1, page 46
+categories-month: quick ×10 back, run 3  | deck: settled from page 46, reached 45, swipes counted -1, page 45
+categories-month: quick ×10 forward, run | deck: settled from page 45, reached 46, swipes counted 1, page 46
+categories-month: quick ×10 forward, run | deck: settled from page 46, reached 47, swipes counted 1, page 47
+categories-month: quick ×10 forward, run | deck: settled from page 47, reached 48, swipes counted 1, page 48
+categories-month: quick ×10 forward, run | deck: settled from page 48, reached 49, swipes counted 1, page 49
+categories-month: quick ×10 forward, run | deck: settled from page 49, reached 50, swipes counted 1, page 50
+categories-month: quick ×10 forward, run | deck: settled from page 50, reached 51, swipes counted 1, page 51
+categories-month: quick ×10 forward, run | deck: settled from page 51, reached 52, swipes counted 1, page 52
+categories-month: quick ×10 forward, run | deck: settled from page 52, reached 54, swipes counted 3, page 55
+categories-month: quick ×10 forward, run | deck: settled from page 55, reached 55, swipes counted 0, page 55
+categories-month: reverse back/forward × | deck: settled from page 55, reached 54, swipes counted -1, page 54
+categories-month: revisit 10 back, 10 fo | deck: settled from page 54, reached 53, swipes counted -1, page 53
+categories-month: revisit 10 back, 10 fo | deck: settled from page 53, reached 52, swipes counted -1, page 52
+categories-month: revisit 10 back, 10 fo | deck: settled from page 52, reached 51, swipes counted -1, page 51
+categories-month: revisit 10 back, 10 fo | deck: settled from page 51, reached 50, swipes counted -1, page 50
+categories-month: revisit 10 back, 10 fo | deck: settled from page 50, reached 49, swipes counted -1, page 49
+categories-month: revisit 10 back, 10 fo | deck: settled from page 49, reached 48, swipes counted -1, page 48
+categories-month: revisit 10 back, 10 fo | deck: settled from page 48, reached 47, swipes counted -1, page 47
+categories-month: revisit 10 back, 10 fo | deck: settled from page 47, reached 46, swipes counted -1, page 46
+categories-month: revisit 10 back, 10 fo | deck: settled from page 46, reached 45, swipes counted -1, page 45
+categories-month: revisit 10 back, 10 fo | deck: settled from page 45, reached 44, swipes counted -1, page 44
+categories-month: revisit 10 back, 10 fo | deck: settled from page 44, reached 45, swipes counted 1, page 45
+categories-month: revisit 10 back, 10 fo | deck: settled from page 45, reached 46, swipes counted 1, page 46
+categories-month: revisit 10 back, 10 fo | deck: settled from page 46, reached 47, swipes counted 1, page 47
+categories-month: revisit 10 back, 10 fo | deck: settled from page 47, reached 48, swipes counted 1, page 48
+categories-month: revisit 10 back, 10 fo | deck: settled from page 48, reached 49, swipes counted 1, page 49
+categories-month: revisit 10 back, 10 fo | deck: settled from page 49, reached 50, swipes counted 1, page 50
+categories-month: revisit 10 back, 10 fo | deck: settled from page 50, reached 51, swipes counted 1, page 51
+categories-month: revisit 10 back, 10 fo | deck: settled from page 51, reached 52, swipes counted 1, page 52
+categories-month: revisit 10 back, 10 fo | deck: settled from page 52, reached 53, swipes counted 1, page 53
+categories-month: revisit 10 back, 10 fo | deck: settled from page 53, reached 54, swipes counted 1, page 54
+categories-month: revisit 10 back, 10 fo | tab press statistics
+statistics-month: normal ×5 back, run 1  | deck: settled from page 54, reached 53, swipes counted -1, page 53
+statistics-month: normal ×5 back, run 1  | deck: settled from page 53, reached 52, swipes counted -1, page 52
+statistics-month: normal ×5 back, run 1  | deck: settled from page 52, reached 51, swipes counted -1, page 51
+statistics-month: normal ×5 back, run 1  | deck: settled from page 51, reached 50, swipes counted -1, page 50
+statistics-month: normal ×5 back, run 1  | deck: settled from page 50, reached 49, swipes counted -1, page 49
+statistics-month: normal ×5 forward, run | deck: settled from page 49, reached 50, swipes counted 1, page 50
+statistics-month: normal ×5 forward, run | deck: settled from page 50, reached 51, swipes counted 1, page 51
+statistics-month: normal ×5 forward, run | deck: settled from page 51, reached 52, swipes counted 1, page 52
+statistics-month: normal ×5 forward, run | deck: settled from page 52, reached 53, swipes counted 1, page 53
+statistics-month: normal ×5 forward, run | deck: settled from page 53, reached 54, swipes counted 1, page 54
+statistics-month: normal ×5 back, run 2  | deck: settled from page 54, reached 53, swipes counted -1, page 53
+statistics-month: normal ×5 back, run 2  | deck: settled from page 53, reached 52, swipes counted -1, page 52
+statistics-month: normal ×5 back, run 2  | deck: settled from page 52, reached 51, swipes counted -1, page 51
+statistics-month: normal ×5 back, run 2  | deck: settled from page 51, reached 50, swipes counted -1, page 50
+statistics-month: normal ×5 back, run 2  | deck: settled from page 50, reached 49, swipes counted -1, page 49
+statistics-month: normal ×5 forward, run | deck: settled from page 49, reached 50, swipes counted 1, page 50
+statistics-month: normal ×5 forward, run | deck: settled from page 50, reached 51, swipes counted 1, page 51
+statistics-month: normal ×5 forward, run | deck: settled from page 51, reached 52, swipes counted 1, page 52
+statistics-month: normal ×5 forward, run | deck: settled from page 52, reached 53, swipes counted 1, page 53
+statistics-month: normal ×5 forward, run | deck: settled from page 53, reached 54, swipes counted 1, page 54
+statistics-month: normal ×5 back, run 3  | deck: settled from page 54, reached 53, swipes counted -1, page 53
+statistics-month: normal ×5 back, run 3  | deck: settled from page 53, reached 52, swipes counted -1, page 52
+statistics-month: normal ×5 back, run 3  | deck: settled from page 52, reached 51, swipes counted -1, page 51
+statistics-month: normal ×5 back, run 3  | deck: settled from page 51, reached 50, swipes counted -1, page 50
+statistics-month: normal ×5 back, run 3  | deck: settled from page 50, reached 49, swipes counted -1, page 49
+statistics-month: normal ×5 forward, run | deck: settled from page 49, reached 50, swipes counted 1, page 50
+statistics-month: normal ×5 forward, run | deck: settled from page 50, reached 51, swipes counted 1, page 51
+statistics-month: normal ×5 forward, run | deck: settled from page 51, reached 52, swipes counted 1, page 52
+statistics-month: normal ×5 forward, run | deck: settled from page 52, reached 53, swipes counted 1, page 53
+statistics-month: normal ×5 forward, run | deck: settled from page 53, reached 54, swipes counted 1, page 54
+statistics-month: quick ×10 back, run 1  | deck: settled from page 54, reached 53, swipes counted -1, page 53
+statistics-month: quick ×10 back, run 1  | deck: settled from page 53, reached 51, swipes counted -5, page 48
+statistics-month: quick ×10 back, run 1  | deck: settled from page 48, reached 48, swipes counted -1, page 47
+statistics-month: quick ×10 back, run 1  | deck: settled from page 47, reached 47, swipes counted 0, page 47
+statistics-month: quick ×10 forward, run | deck: settled from page 47, reached 48, swipes counted 1, page 48
+statistics-month: quick ×10 forward, run | deck: settled from page 48, reached 49, swipes counted 1, page 49
+statistics-month: quick ×10 forward, run | deck: settled from page 49, reached 50, swipes counted 1, page 50
+statistics-month: quick ×10 forward, run | deck: settled from page 50, reached 51, swipes counted 1, page 51
+statistics-month: quick ×10 forward, run | deck: settled from page 51, reached 52, swipes counted 1, page 52
+statistics-month: quick ×10 forward, run | deck: settled from page 52, reached 53, swipes counted 1, page 53
+statistics-month: quick ×10 forward, run | deck: settled from page 53, reached 54, swipes counted 1, page 54
+statistics-month: quick ×10 forward, run | deck: settled from page 54, reached 55, swipes counted 1, page 55
+statistics-month: quick ×10 forward, run | deck: settled from page 55, reached 56, swipes counted 1, page 56
+statistics-month: quick ×10 forward, run | deck: settled from page 56, reached 57, swipes counted 1, page 57
+statistics-month: quick ×10 back, run 2  | deck: settled from page 57, reached 56, swipes counted -1, page 56
+statistics-month: quick ×10 back, run 2  | deck: settled from page 56, reached 55, swipes counted -1, page 55
+statistics-month: quick ×10 back, run 2  | deck: settled from page 55, reached 54, swipes counted -1, page 54
+statistics-month: quick ×10 back, run 2  | deck: settled from page 54, reached 53, swipes counted -1, page 53
+statistics-month: quick ×10 back, run 2  | deck: settled from page 53, reached 52, swipes counted -1, page 52
+statistics-month: quick ×10 back, run 2  | deck: settled from page 52, reached 51, swipes counted -1, page 51
+statistics-month: quick ×10 back, run 2  | deck: settled from page 51, reached 50, swipes counted -1, page 50
+statistics-month: quick ×10 back, run 2  | deck: settled from page 50, reached 49, swipes counted -1, page 49
+statistics-month: quick ×10 back, run 2  | deck: settled from page 49, reached 48, swipes counted -1, page 48
+statistics-month: quick ×10 back, run 2  | deck: settled from page 48, reached 47, swipes counted -1, page 47
+statistics-month: quick ×10 forward, run | deck: settled from page 47, reached 48, swipes counted 1, page 48
+statistics-month: quick ×10 forward, run | deck: settled from page 48, reached 49, swipes counted 1, page 49
+statistics-month: quick ×10 forward, run | deck: settled from page 49, reached 50, swipes counted 1, page 50
+statistics-month: quick ×10 forward, run | deck: settled from page 50, reached 51, swipes counted 1, page 51
+statistics-month: quick ×10 forward, run | deck: settled from page 51, reached 52, swipes counted 1, page 52
+statistics-month: quick ×10 forward, run | deck: settled from page 52, reached 53, swipes counted 1, page 53
+statistics-month: quick ×10 forward, run | deck: settled from page 53, reached 54, swipes counted 1, page 54
+statistics-month: quick ×10 forward, run | deck: settled from page 54, reached 55, swipes counted 1, page 55
+statistics-month: quick ×10 forward, run | deck: settled from page 55, reached 56, swipes counted 1, page 56
+statistics-month: quick ×10 forward, run | deck: settled from page 56, reached 57, swipes counted 1, page 57
+statistics-month: quick ×10 back, run 3  | deck: settled from page 57, reached 56, swipes counted -1, page 56
+statistics-month: quick ×10 back, run 3  | deck: settled from page 56, reached 55, swipes counted -1, page 55
+statistics-month: quick ×10 back, run 3  | deck: settled from page 55, reached 54, swipes counted -1, page 54
+statistics-month: quick ×10 back, run 3  | deck: settled from page 54, reached 53, swipes counted -1, page 53
+statistics-month: quick ×10 back, run 3  | deck: settled from page 53, reached 52, swipes counted -1, page 52
+statistics-month: quick ×10 back, run 3  | deck: settled from page 52, reached 51, swipes counted -1, page 51
+statistics-month: quick ×10 back, run 3  | deck: settled from page 51, reached 50, swipes counted -1, page 50
+statistics-month: quick ×10 back, run 3  | deck: settled from page 50, reached 49, swipes counted -1, page 49
+statistics-month: quick ×10 back, run 3  | deck: settled from page 49, reached 48, swipes counted -1, page 48
+statistics-month: quick ×10 forward, run | deck: settled from page 48, reached 49, swipes counted 1, page 49
+statistics-month: quick ×10 forward, run | deck: settled from page 49, reached 50, swipes counted 1, page 50
+statistics-month: quick ×10 forward, run | deck: settled from page 50, reached 51, swipes counted 1, page 51
+statistics-month: quick ×10 forward, run | deck: settled from page 51, reached 52, swipes counted 1, page 52
+statistics-month: quick ×10 forward, run | deck: settled from page 52, reached 53, swipes counted 1, page 53
+statistics-month: quick ×10 forward, run | deck: settled from page 53, reached 54, swipes counted 1, page 54
+statistics-month: quick ×10 forward, run | deck: settled from page 54, reached 55, swipes counted 1, page 55
+statistics-month: quick ×10 forward, run | deck: settled from page 55, reached 56, swipes counted 1, page 56
+statistics-month: quick ×10 forward, run | deck: settled from page 56, reached 57, swipes counted 1, page 57
+statistics-month: quick ×10 forward, run | deck: settled from page 57, reached 58, swipes counted 1, page 58
+statistics-month: reverse back/forward × | deck: settled from page 58, reached 59, swipes counted -1, page 57
+statistics-month: revisit 10 back, 10 fo | deck: settled from page 57, reached 56, swipes counted -1, page 56
+statistics-month: revisit 10 back, 10 fo | deck: settled from page 56, reached 55, swipes counted -1, page 55
+statistics-month: revisit 10 back, 10 fo | deck: settled from page 55, reached 54, swipes counted -1, page 54
+statistics-month: revisit 10 back, 10 fo | deck: settled from page 54, reached 53, swipes counted -1, page 53
+statistics-month: revisit 10 back, 10 fo | deck: settled from page 53, reached 52, swipes counted -1, page 52
+statistics-month: revisit 10 back, 10 fo | deck: settled from page 52, reached 51, swipes counted -1, page 51
+statistics-month: revisit 10 back, 10 fo | deck: settled from page 51, reached 50, swipes counted -1, page 50
+statistics-month: revisit 10 back, 10 fo | deck: settled from page 50, reached 49, swipes counted -1, page 49
+statistics-month: revisit 10 back, 10 fo | deck: settled from page 49, reached 48, swipes counted -1, page 48
+statistics-month: revisit 10 back, 10 fo | deck: settled from page 48, reached 47, swipes counted -1, page 47
+statistics-month: revisit 10 back, 10 fo | deck: settled from page 47, reached 48, swipes counted 1, page 48
+statistics-month: revisit 10 back, 10 fo | deck: settled from page 48, reached 49, swipes counted 1, page 49
+statistics-month: revisit 10 back, 10 fo | deck: settled from page 49, reached 50, swipes counted 1, page 50
+statistics-month: revisit 10 back, 10 fo | deck: settled from page 50, reached 51, swipes counted 1, page 51
+statistics-month: revisit 10 back, 10 fo | deck: settled from page 51, reached 52, swipes counted 1, page 52
+statistics-month: revisit 10 back, 10 fo | deck: settled from page 52, reached 53, swipes counted 1, page 53
+statistics-month: revisit 10 back, 10 fo | deck: settled from page 53, reached 54, swipes counted 1, page 54
+statistics-month: revisit 10 back, 10 fo | deck: settled from page 54, reached 55, swipes counted 1, page 55
+statistics-month: revisit 10 back, 10 fo | deck: settled from page 55, reached 56, swipes counted 1, page 56
+statistics-month: revisit 10 back, 10 fo | deck: settled from page 56, reached 57, swipes counted 1, page 57
+
+tab moves                                                      presses dropped pill p50 pill p90 frame p50 frame p90 shown     p50     p90  JS busy  longest
+operations-month: 5 quick swipes, tab Statistics, tab Operatio       2       0        -        -         -         -     0       -       -     503ms     155ms
+operations-day: revisit 10 back, 10 forward (1 s apart)              1       0        -        -         -         -     0       -       -     350ms     165ms
+categories-month: revisit 10 back, 10 forward (1 s apart)            1       0        -        -         -         -     0       -       -     182ms      66ms
+
+eye moves                                                      taps text p50 text max  apply  write notify  JS busy  longest
+
+layers                                                          sheet shown  dialog gone, old  dialog gone, new
+
+pictures (one tab each)                                         JS busy  frames        janky    p90   shown
+
+Component bodies (own time)                                              part  draws    total
+
+profile x series (median of runs)                runs  JS busy         range  listeners called
+
+away: return to Operations after 6 s              JS busy pauses  longest
+
+swipes back by volume (median of runs)           runs  JS busy         range  longest page built ops of period
+
+tabs again, repeated (c: known places, d: dump)  runs  JS busy         range  pauses
+
+save the operation                                JS busy  longest
+
+save the operation by volume (median of runs)    runs  JS busy         range
+
+swipe timeline (ms after the page was taken)                      how    n  median   min   max
