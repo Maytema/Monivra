@@ -82,6 +82,20 @@ recents p4b-cold-start-leave-at-once 0.2
 # 5: a long stay, then leave.
 launch 3; sleep 20
 recents p5-after-long-stay
+# 7: the activity is destroyed in the background (developer option "Don't keep activities") and made again on return: the window
+# is a new one, the old listeners are gone. Leave twice: the first leave destroys the activity, the second is the new one's.
+adb shell am force-stop $PKG; sleep 1; launch 6
+adb shell settings put global always_finish_activities 1
+recents p7a-destroyed-first-leave 1
+launch 4
+recents p7b-recreated-leave 1
+adb shell settings put global always_finish_activities 0
+# 8: the process is killed in the background and started again from Recents.
+launch 4
+adb shell input keyevent KEYCODE_HOME; sleep 1.5; adb shell am kill $PKG; sleep 1
+adb shell input keyevent KEYCODE_APP_SWITCH; sleep 2.5; adb exec-out screencap -p > "$OUT/p8a-process-killed.png"
+launch 6
+recents p8b-restarted-leave 1
 # 6: with a PIN: set, leave (locked), return, unlock, leave.
 adb shell am force-stop $PKG; sleep 1; launch 6
 tap "More"; tap "Settings"; tap "Security"; tap "PIN code"
