@@ -1,0 +1,54 @@
+installed
+tapped: Start
+empty profile, tab centres: accounts 108 2263, categories 324 2263, operations 540 2263, statistics 756 2263, more 972 2263
+empty, after Accounts → Statistics → Accounts: shown Accounts (expected Accounts)
+empty, after Categories → Operations → Categories: shown Categories (expected Categories)
+empty, after 12 random taps: shown Operations (expected index 2 of Accounts, Categories, Operations, Statistics, More)
+empty, after 12 taps every 0.2 s: shown Operations (expected index 2)
+tapped: Add
+tapped: Next period
+tapped: Add
+tapped: Month
+tapped: Month
+tapped: Month
+tapped: Month
+tapped: More
+tapped: Data
+tapped: Data file
+tapped: Restore from file
+tapped: perf-data.json
+tapped: Replace data
+tapped: Confirm
+launch none: TotalTime: 2358 WaitTime: 2369 
+series 3000 ab_base tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch ringref: TotalTime: 1778 WaitTime: 1820 
+series 3000 ab_ringref tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch noicon: TotalTime: 2229 WaitTime: 2256 
+series 3000 ab_noicon tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch bare: TotalTime: 1724 WaitTime: 1735 
+series 3000 ab_bare tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch none: TotalTime: 2065 WaitTime: 2097 
+series 3000 ab_base tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch bare: TotalTime: 2050 WaitTime: 2137 
+series 3000 ab_bare tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch noicon: TotalTime: 1890 WaitTime: 1899 
+series 3000 ab_noicon tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch ringref: TotalTime: 2338 WaitTime: 2365 
+series 3000 ab_ringref tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch noicon: TotalTime: 2166 WaitTime: 2168 
+series 3000 ab_noicon tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch bare: TotalTime: 2099 WaitTime: 2176 
+series 3000 ab_bare tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch none: TotalTime: 1828 WaitTime: 1843 
+series 3000 ab_base tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch ringref: TotalTime: 1863 WaitTime: 1874 
+series 3000 ab_ringref tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch noicon: TotalTime: 1321 WaitTime: 1335 
+series 3000 ab_noicon tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch ringref: TotalTime: 2062 WaitTime: 2075 
+series 3000 ab_ringref tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch none: TotalTime: 1463 WaitTime: 1467 
+series 3000 ab_base tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch bare: TotalTime: 2150 WaitTime: 2161 
+series 3000 ab_bare tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+result: measured
