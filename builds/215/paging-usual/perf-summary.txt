@@ -1,0 +1,134 @@
+move                                                   JS busy   longest pauses  frames        janky    p90    p99
+operations-month: normal ×5 back, run 1                     0ms        0ms      0       0            -      -      -
+operations-month: normal ×5 forward, run 1                  0ms        0ms      0       0            -      -      -
+operations-month: normal ×5 back, run 2                     0ms        0ms      0       0            -      -      -
+operations-month: normal ×5 forward, run 2                  0ms        0ms      0       0            -      -      -
+operations-month: normal ×5 back, run 3                     0ms        0ms      0       0            -      -      -
+operations-month: normal ×5 forward, run 3                  0ms        0ms      0       0            -      -      -
+operations-month: quick ×10 back, run 1                     0ms        0ms      0       0            -      -      -
+operations-month: quick ×10 forward, run 1                  0ms        0ms      0       0            -      -      -
+operations-month: quick ×10 back, run 2                     0ms        0ms      0       0            -      -      -
+operations-month: quick ×10 forward, run 2                  0ms        0ms      0       0            -      -      -
+operations-month: quick ×10 back, run 3                     0ms        0ms      0       0            -      -      -
+operations-month: quick ×10 forward, run 3                  0ms        0ms      0       0            -      -      -
+operations-month: reverse back/forward ×6                   0ms        0ms      0       0            -      -      -
+operations-month: revisit 10 back, 10 forward (1 s a        0ms        0ms      0       0            -      -      -
+operations-month: stress ×30 back, no pause                 0ms        0ms      0       0            -      -      -
+operations-month: stress ×30 forward, no pause              0ms        0ms      0       0            -      -      -
+operations-month: quick ×10 into empty future months        0ms        0ms      0       0            -      -      -
+operations-month: back from the future                      0ms        0ms      0       0            -      -      -
+operations-month: 5 quick swipes, tab Statistics, ta      625ms      125ms      8      97  67 (69.07%)  101ms  150ms
+operations-week: normal ×5 back, run 1                    383ms       76ms      6      72  60 (83.33%)  113ms  150ms
+operations-week: normal ×5 forward, run 1                   0ms        0ms      0      63  35 (55.56%)   57ms   97ms
+operations-week: normal ×5 back, run 2                      0ms        0ms      0      60  36 (60.00%)   61ms   73ms
+operations-week: normal ×5 forward, run 2                   0ms        0ms      0      61  36 (59.02%)   57ms   73ms
+operations-week: normal ×5 back, run 3                      0ms        0ms      0      64  41 (64.06%)   61ms   81ms
+operations-week: normal ×5 forward, run 3                   0ms        0ms      0      59  34 (57.63%)   57ms   73ms
+operations-week: quick ×10 back, run 1                    969ms      124ms     14     126 106 (84.13%)  113ms  150ms
+operations-week: quick ×10 forward, run 1                   0ms        0ms      0     123  74 (60.16%)   65ms   73ms
+operations-week: quick ×10 back, run 2                     61ms       61ms      1     123  76 (61.79%)   65ms   85ms
+operations-week: quick ×10 forward, run 2                  50ms       50ms      1     125  74 (59.20%)   65ms   81ms
+operations-week: quick ×10 back, run 3                      0ms        0ms      0     119  70 (58.82%)   65ms   81ms
+operations-week: quick ×10 forward, run 3                   0ms        0ms      0     125  72 (57.60%)   65ms   77ms
+operations-week: reverse back/forward ×6                  160ms       59ms      3      92  59 (64.13%)   77ms   89ms
+operations-week: revisit 10 back, 10 forward (1 s ap      148ms       83ms      2     247 158 (63.97%)   61ms   81ms
+operations-day: normal ×5 back, run 1                     116ms       64ms      2      52  50 (96.15%)   93ms  121ms
+operations-day: normal ×5 forward, run 1                    0ms        0ms      0      65  43 (66.15%)   65ms   85ms
+operations-day: normal ×5 back, run 2                       0ms        0ms      0      63  36 (57.14%)   57ms   65ms
+operations-day: normal ×5 forward, run 2                    0ms        0ms      0      61  35 (57.38%)   57ms   73ms
+operations-day: normal ×5 back, run 3                       0ms        0ms      0      63  41 (65.08%)   61ms   73ms
+operations-day: normal ×5 forward, run 3                    0ms        0ms      0      61  34 (55.74%)   57ms   73ms
+operations-day: quick ×10 back, run 1                     437ms       89ms      7     110  96 (87.27%)   97ms  121ms
+operations-day: quick ×10 forward, run 1                   52ms       52ms      1     126  67 (53.17%)   57ms   65ms
+operations-day: quick ×10 back, run 2                       0ms        0ms      0     124  73 (58.87%)   61ms   73ms
+operations-day: quick ×10 forward, run 2                    0ms        0ms      0     120  72 (60.00%)   65ms   73ms
+operations-day: quick ×10 back, run 3                       0ms        0ms      0     118  66 (55.93%)   65ms   77ms
+operations-day: quick ×10 forward, run 3                    0ms        0ms      0     121  68 (56.20%)   61ms   73ms
+operations-day: reverse back/forward ×6                     0ms        0ms      0      74  44 (59.46%)   69ms   93ms
+operations-day: revisit 10 back, 10 forward (1 s apa       92ms       92ms      1     253 150 (59.29%)   53ms   69ms
+categories-month: normal ×5 back, run 1                   368ms       73ms      6      56  53 (94.64%)  117ms  150ms
+categories-month: normal ×5 forward, run 1                  0ms        0ms      0      65  44 (67.69%)   65ms   81ms
+categories-month: normal ×5 back, run 2                     0ms        0ms      0      61  40 (65.57%)   65ms   85ms
+categories-month: normal ×5 forward, run 2                  0ms        0ms      0      59  42 (71.19%)   65ms   93ms
+categories-month: normal ×5 back, run 3                    58ms       58ms      1      61  39 (63.93%)   65ms   81ms
+categories-month: normal ×5 forward, run 3                  0ms        0ms      0      63  39 (61.90%)   61ms   93ms
+categories-month: quick ×10 back, run 1                   489ms       60ms      9     121 112 (92.56%)  105ms  129ms
+categories-month: quick ×10 forward, run 1                  0ms        0ms      0     118  77 (65.25%)   65ms   77ms
+categories-month: quick ×10 back, run 2                    55ms       55ms      1     120  81 (67.50%)   69ms   77ms
+categories-month: quick ×10 forward, run 2                 67ms       67ms      1     117  75 (64.10%)   65ms   85ms
+categories-month: quick ×10 back, run 3                    52ms       52ms      1     118  78 (66.10%)   73ms   93ms
+categories-month: quick ×10 forward, run 3                 58ms       58ms      1     118  84 (71.19%)   65ms   81ms
+categories-month: reverse back/forward ×6                   0ms        0ms      0      80  57 (71.25%)   77ms   97ms
+categories-month: revisit 10 back, 10 forward (1 s a      115ms       63ms      2     242 168 (69.42%)   65ms   89ms
+statistics-month: normal ×5 back, run 1                   241ms       67ms      4      54  48 (88.89%)  113ms  133ms
+statistics-month: normal ×5 forward, run 1                 68ms       68ms      1      62  43 (69.35%)   65ms   81ms
+statistics-month: normal ×5 back, run 2                     0ms        0ms      0      62  36 (58.06%)   61ms   73ms
+statistics-month: normal ×5 forward, run 2                  0ms        0ms      0      62  43 (69.35%)   65ms   85ms
+statistics-month: normal ×5 back, run 3                     0ms        0ms      0      63  41 (65.08%)   61ms   85ms
+statistics-month: normal ×5 forward, run 3                  0ms        0ms      0      61  37 (60.66%)   57ms   77ms
+statistics-month: quick ×10 back, run 1                   895ms      162ms     12     114  98 (85.96%)  109ms  150ms
+statistics-month: quick ×10 forward, run 1                  0ms        0ms      0     138  86 (62.32%)   69ms   93ms
+statistics-month: quick ×10 back, run 2                    52ms       52ms      1     118  72 (61.02%)   65ms   77ms
+statistics-month: quick ×10 forward, run 2                  0ms        0ms      0     116  76 (65.52%)   65ms   85ms
+statistics-month: quick ×10 back, run 3                     0ms        0ms      0     120  73 (60.83%)   69ms   77ms
+statistics-month: quick ×10 forward, run 3                  0ms        0ms      0     118  72 (61.02%)   65ms   77ms
+statistics-month: reverse back/forward ×6                   0ms        0ms      0      77  51 (66.23%)   69ms   93ms
+statistics-month: revisit 10 back, 10 forward (1 s a        0ms        0ms      0     255 164 (64.31%)   65ms   81ms
+all moves                                                5611ms
+
+operations-month: 5 quick swipes, tab St | tab press statistics
+operations-month: 5 quick swipes, tab St | deck reach 2
+operations-month: 5 quick swipes, tab St | route mounted statistics
+operations-month: 5 quick swipes, tab St | slot committed page 50 current
+operations-month: 5 quick swipes, tab St | slot committed page 51
+operations-month: 5 quick swipes, tab St | slot committed page 52
+operations-month: 5 quick swipes, tab St | slot committed page 48
+operations-month: 5 quick swipes, tab St | slot committed page 49
+operations-month: 5 quick swipes, tab St | deck content mounted
+operations-month: 5 quick swipes, tab St | tab press operations
+operations-month: 5 quick swipes, tab St | deck reach 2
+operations-month: 5 quick swipes, tab St | route mounted operations
+operations-month: 5 quick swipes, tab St | fab collapsed false
+operations-month: 5 quick swipes, tab St | slot committed page 50 current
+operations-month: 5 quick swipes, tab St | slot committed page 51
+operations-month: 5 quick swipes, tab St | slot committed page 52
+operations-month: 5 quick swipes, tab St | slot committed page 48
+operations-month: 5 quick swipes, tab St | slot committed page 49
+operations-month: 5 quick swipes, tab St | deck content mounted
+operations-day: revisit 10 back, 10 forw | tab press categories
+operations-day: revisit 10 back, 10 forw | deck reach 2
+operations-day: revisit 10 back, 10 forw | route mounted categories
+operations-day: revisit 10 back, 10 forw | slot committed page 50 current
+operations-day: revisit 10 back, 10 forw | slot committed page 51
+operations-day: revisit 10 back, 10 forw | slot committed page 52
+operations-day: revisit 10 back, 10 forw | slot committed page 48
+operations-day: revisit 10 back, 10 forw | slot committed page 49
+operations-day: revisit 10 back, 10 forw | deck content mounted
+categories-month: revisit 10 back, 10 fo | tab press statistics
+
+tab moves                                                      presses dropped pill p50 pill p90 frame p50 frame p90 shown     p50     p90  JS busy  longest
+operations-month: 5 quick swipes, tab Statistics, tab Operatio       2       0        -        -         -         -     0       -       -     625ms     125ms
+operations-day: revisit 10 back, 10 forward (1 s apart)              1       0        -        -         -         -     0       -       -      92ms      92ms
+categories-month: revisit 10 back, 10 forward (1 s apart)            1       0        -        -         -         -     0       -       -     115ms      63ms
+
+eye moves                                                      taps text p50 text max  apply  write notify  JS busy  longest
+
+layers                                                          sheet shown  dialog gone, old  dialog gone, new
+
+pictures (one tab each)                                         JS busy  frames        janky    p90   shown
+
+Component bodies (own time)                                              part  draws    total
+
+profile x series (median of runs)                runs  JS busy         range  listeners called
+
+away: return to Operations after 6 s              JS busy pauses  longest
+
+swipes back by volume (median of runs)           runs  JS busy         range  longest page built ops of period
+
+tabs again, repeated (c: known places, d: dump)  runs  JS busy         range  pauses
+
+save the operation                                JS busy  longest
+
+save the operation by volume (median of runs)    runs  JS busy         range
+
+swipe timeline (ms after the page was taken)                      how    n  median   min   max
