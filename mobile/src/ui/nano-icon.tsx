@@ -4,4 +4,4 @@ import { createNanoIconSet } from "react-native-nano-icons";
 import glyphMap from "../../assets/icons/nanoicons/app.glyphmap.json";
 
 export const NanoIcon = createNanoIconSet(glyphMap);
-export const NANO_NAMES: Record<string, unknown> = glyphMap as Record<string, unknown>;
+export const NANO_NAMES: Record<string, unknown> = glyphMap as unknown as Record<string, unknown>;
