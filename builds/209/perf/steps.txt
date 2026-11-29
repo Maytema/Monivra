@@ -1,0 +1,182 @@
+installed
+tapped: Start
+empty profile, tab centres: accounts 108 2263, categories 324 2263, operations 540 2263, statistics 756 2263, more 972 2263
+empty, after Accounts → Statistics → Accounts: shown Accounts (expected Accounts)
+empty, after Categories → Operations → Categories: shown Categories (expected Categories)
+empty, after 12 random taps: shown Operations (expected index 2 of Accounts, Categories, Operations, Statistics, More)
+empty, after 12 taps every 0.2 s: shown Operations (expected index 2)
+tapped: Add
+tapped: Next period
+tapped: Add
+tapped: Month
+tapped: Month
+tapped: Month
+tapped: Month
+tapped: More
+tapped: Data
+tapped: Data file
+tapped: Restore from file
+tapped: perf-data.json
+tapped: Replace data
+tapped: Confirm
+launch none: TotalTime: 2423 WaitTime: 2431 
+series 3000 ab_base tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch stagger: TotalTime: 1775 WaitTime: 1796 
+series 3000 ab_stagger tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch noheight: TotalTime: 1973 WaitTime: 1991 
+series 3000 ab_noheight tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch transition: TotalTime: 2017 WaitTime: 2044 
+series 3000 ab_transition tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch stable: TotalTime: 1925 WaitTime: 1953 
+series 3000 ab_stable tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch transition: TotalTime: 1639 WaitTime: 1646 
+series 3000 ab_transition tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch noheight: TotalTime: 1987 WaitTime: 1988 
+series 3000 ab_noheight tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch stagger: TotalTime: 2032 WaitTime: 2041 
+series 3000 ab_stagger tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch none: TotalTime: 1867 WaitTime: 1872 
+series 3000 ab_base tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch stable: TotalTime: 1540 WaitTime: 1555 
+series 3000 ab_stable tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch noheight: TotalTime: 1876 WaitTime: 1910 
+series 3000 ab_noheight tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch transition: TotalTime: 1716 WaitTime: 1718 
+series 3000 ab_transition tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch stable: TotalTime: 1937 WaitTime: 1953 
+series 3000 ab_stable tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch none: TotalTime: 1709 WaitTime: 1850 
+series 3000 ab_base tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch stagger: TotalTime: 1746 WaitTime: 1759 
+series 3000 ab_stagger tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch stagger: TotalTime: 2049 WaitTime: 2066 
+series 3000 ab_stagger tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch none: TotalTime: 1108 WaitTime: 1109 
+series 3000 ab_base tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch stable: TotalTime: 1817 WaitTime: 1834 
+series 3000 ab_stable tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch transition: TotalTime: 1802 WaitTime: 1822 
+series 3000 ab_transition tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch noheight: TotalTime: 1037 WaitTime: 1070 
+series 3000 ab_noheight tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch stable: TotalTime: 1516 WaitTime: 1530 
+series 3000 ab_stable tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch none: TotalTime: 2189 WaitTime: 2194 
+series 3000 ab_base tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch stagger: TotalTime: 1798 WaitTime: 1807 
+series 3000 ab_stagger tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch noheight: TotalTime: 2232 WaitTime: 2258 
+series 3000 ab_noheight tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch transition: TotalTime: 1832 WaitTime: 1843 
+series 3000 ab_transition tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch stable: TotalTime: 1675 WaitTime: 1680 
+series 3000 ab_stable tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch transition: TotalTime: 1624 WaitTime: 1628 
+series 3000 ab_transition tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch noheight: TotalTime: 1949 WaitTime: 1961 
+series 3000 ab_noheight tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch stagger: TotalTime: 1849 WaitTime: 1865 
+series 3000 ab_stagger tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch none: TotalTime: 1717 WaitTime: 1738 
+series 3000 ab_base tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch transition: TotalTime: 1672 WaitTime: 1699 
+fast ab_transition rep 1: shown Statistics (expected index 3)
+launch noheight: TotalTime: 2029 WaitTime: 2046 
+fast ab_noheight rep 1: shown Statistics (expected index 3)
+launch stagger: TotalTime: 1765 WaitTime: 1766 
+fast ab_stagger rep 1: shown Statistics (expected index 3)
+launch none: TotalTime: 1930 WaitTime: 1936 
+fast ab_base rep 1: shown Statistics (expected index 3)
+launch stable: TotalTime: 1707 WaitTime: 1714 
+fast ab_stable rep 1: shown Statistics (expected index 3)
+launch noheight: TotalTime: 2099 WaitTime: 2114 
+fast ab_noheight rep 2: shown Statistics (expected index 3)
+launch transition: TotalTime: 1643 WaitTime: 1670 
+fast ab_transition rep 2: shown Statistics (expected index 3)
+launch stable: TotalTime: 1745 WaitTime: 1756 
+fast ab_stable rep 2: shown Statistics (expected index 3)
+launch none: TotalTime: 1678 WaitTime: 1691 
+fast ab_base rep 2: shown Statistics (expected index 3)
+launch stagger: TotalTime: 1625 WaitTime: 1649 
+fast ab_stagger rep 2: shown Statistics (expected index 3)
+launch stagger: TotalTime: 1716 WaitTime: 1752 
+fast ab_stagger rep 3: shown Statistics (expected index 3)
+launch none: TotalTime: 1775 WaitTime: 1797 
+fast ab_base rep 3: shown Statistics (expected index 3)
+launch stable: TotalTime: 1131 WaitTime: 1159 
+fast ab_stable rep 3: shown Statistics (expected index 3)
+launch transition: WaitTime: 1734 
+fast ab_transition rep 3: shown none (expected index 3)
+launch noheight: TotalTime: 938 WaitTime: 945 
+fast ab_noheight rep 3: shown Statistics (expected index 3)
+launch stable: TotalTime: 828 WaitTime: 830 
+fast ab_stable rep 4: shown Statistics (expected index 3)
+launch none: TotalTime: 786 WaitTime: 803 
+fast ab_base rep 4: shown Statistics (expected index 3)
+launch stagger: TotalTime: 821 WaitTime: 824 
+fast ab_stagger rep 4: shown Statistics (expected index 3)
+launch noheight: TotalTime: 904 WaitTime: 912 
+fast ab_noheight rep 4: shown Statistics (expected index 3)
+launch transition: TotalTime: 777 WaitTime: 784 
+fast ab_transition rep 4: shown Statistics (expected index 3)
+launch stable: TotalTime: 849 WaitTime: 850 
+fast ab_stable rep 5: shown Statistics (expected index 3)
+launch transition: TotalTime: 854 WaitTime: 862 
+fast ab_transition rep 5: shown Statistics (expected index 3)
+launch noheight: TotalTime: 756 WaitTime: 762 
+fast ab_noheight rep 5: shown Statistics (expected index 3)
+launch stagger: TotalTime: 790 WaitTime: 796 
+fast ab_stagger rep 5: shown Statistics (expected index 3)
+launch none: TotalTime: 834 WaitTime: 848 
+fast ab_base rep 5: shown Statistics (expected index 3)
+launch stagger: TotalTime: 844 WaitTime: 847 
+fast ab_stagger rep 6: shown Statistics (expected index 3)
+launch noheight: TotalTime: 957 WaitTime: 973 
+fast ab_noheight rep 6: shown Statistics (expected index 3)
+launch transition: TotalTime: 798 WaitTime: 826 
+fast ab_transition rep 6: shown Statistics (expected index 3)
+launch stable: TotalTime: 823 WaitTime: 829 
+fast ab_stable rep 6: shown Statistics (expected index 3)
+launch none: TotalTime: 862 WaitTime: 878 
+fast ab_base rep 6: shown Statistics (expected index 3)
+launch noheight: TotalTime: 946 WaitTime: 947 
+fast ab_noheight rep 7: shown Statistics (expected index 3)
+launch stagger: TotalTime: 814 WaitTime: 823 
+fast ab_stagger rep 7: shown Statistics (expected index 3)
+launch none: TotalTime: 844 WaitTime: 845 
+fast ab_base rep 7: shown Statistics (expected index 3)
+launch stable: TotalTime: 831 WaitTime: 844 
+fast ab_stable rep 7: shown Statistics (expected index 3)
+launch transition: TotalTime: 835 WaitTime: 856 
+fast ab_transition rep 7: shown Categories (expected index 3)
+launch transition: TotalTime: 848 WaitTime: 863 
+fast ab_transition rep 8: shown Statistics (expected index 3)
+launch stable: TotalTime: 842 WaitTime: 844 
+fast ab_stable rep 8: shown Statistics (expected index 3)
+launch none: TotalTime: 781 WaitTime: 787 
+fast ab_base rep 8: shown Statistics (expected index 3)
+launch stagger: TotalTime: 837 WaitTime: 844 
+fast ab_stagger rep 8: shown Statistics (expected index 3)
+launch noheight: TotalTime: 967 WaitTime: 996 
+fast ab_noheight rep 8: shown Statistics (expected index 3)
+launch none: TotalTime: 948 WaitTime: 954 
+fast ab_base rep 9: shown Statistics (expected index 3)
+launch stable: TotalTime: 819 WaitTime: 821 
+fast ab_stable rep 9: shown Statistics (expected index 3)
+launch transition: TotalTime: 772 WaitTime: 795 
+fast ab_transition rep 9: shown Statistics (expected index 3)
+launch noheight: TotalTime: 964 WaitTime: 972 
+fast ab_noheight rep 9: shown Statistics (expected index 3)
+launch stagger: TotalTime: 856 WaitTime: 858 
+fast ab_stagger rep 9: shown Statistics (expected index 3)
+launch none: TotalTime: 968 WaitTime: 973 
+fast ab_base rep 10: shown Statistics (expected index 3)
+launch stagger: TotalTime: 792 WaitTime: 806 
+fast ab_stagger rep 10: shown Statistics (expected index 3)
+launch noheight: TotalTime: 959 WaitTime: 977 
+fast ab_noheight rep 10: shown Statistics (expected index 3)
+launch transition: TotalTime: 835 WaitTime: 843 
+fast ab_transition rep 10: shown Statistics (expected index 3)
+launch stable: TotalTime: 894 WaitTime: 904 
+fast ab_stable rep 10: shown Statistics (expected index 3)
+result: measured
