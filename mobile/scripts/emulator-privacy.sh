@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # "Hide preview" on the Android emulator: what the recent-apps card shows after the usual ways of leaving the
-# application. Runs after the smoke test on a fresh application. For every scenario: Home, then Recents, a
+# application. Runs on its own emulator (job "privacy" of mobile.yml) on a fresh application. For every scenario: Home, then Recents, a
 # screenshot of the Recents screen, and the system's own word about the window (dumpsys window: secure flags).
 # A card that shows the screen as it is = not hidden. Results: emulator-results/privacy/ (steps.txt, *.png).
 set -u

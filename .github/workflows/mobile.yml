@@ -129,13 +129,85 @@ jobs:
           disk-size: 6144M
           disable-animations: true
           emulator-options: -no-window -no-snapshot-save -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: bash mobile/scripts/emulator-smoke.sh; status=$?; bash mobile/scripts/emulator-keyboard.sh || true; bash mobile/scripts/emulator-privacy.sh || true; exit $status
+          script: bash mobile/scripts/emulator-smoke.sh; status=$?; bash mobile/scripts/emulator-keyboard.sh || true; exit $status
       - name: Keep the results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: emulator-results
           path: emulator-results
+
+  # "Hide preview" on its own emulator (mobile/scripts/emulator-privacy.sh): the recent-apps card after the usual ways of
+  # leaving the application. Short, and published on its own as soon as it is done (builds/N/privacy on `mobile-builds`).
+  privacy:
+    name: Hide preview on the Android emulator
+    needs: build
+    if: needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: monivra-rn-apk-x86_64
+          path: results-apk
+      - name: Allow the emulator to use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install and run
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          ram-size: 4096M
+          disk-size: 6144M
+          disable-animations: true
+          emulator-options: -no-window -no-snapshot-save -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: adb install -r results-apk/*.apk && bash mobile/scripts/emulator-privacy.sh
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: privacy-results
+          path: emulator-results
+
+  publish-privacy:
+    name: Publish the Hide preview frames
+    needs: privacy
+    if: always() && needs.privacy.result != 'skipped' && needs.privacy.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: privacy-results
+          path: results
+        continue-on-error: true
+      - name: Commit the frames
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          REPO_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          [ -d results/privacy ] || exit 0
+          for i in 1 2 3 4 5; do
+            rm -rf out && git clone --quiet --depth 1 --branch mobile-builds "$REPO_URL" out || exit 1
+            mkdir -p "out/builds/${GITHUB_RUN_NUMBER}/privacy" && cp -r results/privacy/* "out/builds/${GITHUB_RUN_NUMBER}/privacy"/
+            cd out
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit --quiet -m "privacy frames of build ${GITHUB_RUN_NUMBER} from ${GITHUB_SHA}" || exit 0
+            git push --quiet origin HEAD:mobile-builds && exit 0
+            cd ..; sleep $((RANDOM % 10 + 3))
+          done
+          exit 1
 
   # A separate job publishes the results to the `mobile-builds` branch (new commits only, never a
   # forced push). It runs no npm code, so only it holds a token that can write.
