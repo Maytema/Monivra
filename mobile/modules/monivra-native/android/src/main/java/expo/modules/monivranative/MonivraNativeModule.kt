@@ -18,8 +18,6 @@ import java.io.ByteArrayOutputStream
 import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
-import android.os.Handler
-import android.os.Looper
 import android.os.ParcelFileDescriptor
 import android.os.Process
 import android.os.SystemClock
@@ -202,7 +200,7 @@ class MonivraNativeModule : Module() {
     }
 
     // Speed-check lab only: a real cold start. The launch screen is handed to RestartActivity, which runs in another process, and this
-    // process ends itself: the next start is a new process.
+    // other process ends this one and starts the launch screen: the next start is a new process.
     Function("restartApp") {
       val context = appContext.reactContext ?: return@Function false
       val launch = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return@Function false
@@ -210,8 +208,8 @@ class MonivraNativeModule : Module() {
       val phoenix = Intent(context, RestartActivity::class.java)
       phoenix.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
       phoenix.putExtra("next", launch)
+      phoenix.putExtra("pid", Process.myPid())
       context.startActivity(phoenix)
-      Handler(Looper.getMainLooper()).postDelayed({ Runtime.getRuntime().exit(0) }, 300)
       true
     }
 

@@ -62,8 +62,10 @@ async function runStep(state: LabState): Promise<void> {
     next = { ...next, inflight: { step: next.next, phase: "restarting", at: new Date().toISOString() } };
     await saveState(next);
     await sleep(1000);
-    if (labRestart()) return;
-    await saveState(addLog({ ...next, inflight: undefined, note: "The application could not restart itself. Close it in the list of recent apps and open it again: the test goes on from the next step." }, "restart: the system did not accept the request"));
+    const asked = labRestart();
+    // The other process ends this one: nothing below runs when it works. Still here after a while = it did not.
+    if (asked) await sleep(8000);
+    await saveState(addLog({ ...next, inflight: undefined, note: "The application could not restart itself. Close it in the list of recent apps and open it again: the test goes on from the next step." }, asked ? "restart: asked for, but this process was still alive 8 s later" : "restart: the system did not accept the request"));
   } else {
     await saveState(next);
     mark("autotest done");

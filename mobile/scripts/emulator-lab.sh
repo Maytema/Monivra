@@ -45,25 +45,34 @@ grep -q 'Overall balance' /tmp/ui.xml || { dismiss; dump; }
 grep -q 'Overall balance' /tmp/ui.xml || { log "FAIL: the application did not get past the first screen"; shot fail-first-screen; exit 1; }
 log "started: the main screen is shown (pid $(adb shell pidof $PKG))"
 
-# The test is started by the link: the Lab page fills the ledger and asks for the autotest, which restarts the application.
-adb shell am start -a android.intent.action.VIEW -d "monivralab:///lab?auto=1&fill=100" $PKG >/dev/null 2>&1
-log "autotest asked for by link"
-last=0; idle=0; pids=""
-for i in $(seq 160); do
-  sleep 8
-  adb logcat -d -s ReactNativeJS:V > "$OUT/js-log.txt" 2>&1
-  steps=$(grep -c "\[perf\] autotest step" "$OUT/js-log.txt")
-  pid=$(adb shell pidof $PKG | tr -d '\r')
-  case " $pids " in *" $pid "*) ;; *) pids="$pids $pid";; esac
-  grep -q "\[perf\] autotest done" "$OUT/js-log.txt" && { log "autotest done after $steps steps; processes seen:$pids"; break; }
-  if [ "$steps" = "$last" ]; then idle=$((idle + 1)); else idle=0; last=$steps; log "step lines: $steps, process $pid"; fi
-  if [ $idle -ge 24 ]; then log "FAIL: no progress for 3 minutes (steps $steps, process '$pid')"; shot stuck; adb shell dumpsys activity activities 2>/dev/null | grep -m3 "mResumedActivity\|topResumedActivity" | tee -a "$OUT/steps.txt"; break; fi
-done
-adb logcat -d -b crash > "$OUT/crash.txt" 2>&1
-adb logcat -d -s ReactNativeJS:V > "$OUT/js-log.txt" 2>&1
-grep "\[perf\]" "$OUT/js-log.txt" > "$OUT/perf.txt"
-grep -c "FATAL" "$OUT/crash.txt" | sed 's/^/crash lines: /' | tee -a "$OUT/steps.txt"
-sleep 3; shot final
+# The test is started by the link: the Lab page fills the ledger and asks for the autotest, which restarts the application. Twice in a
+# row; the second time from a stopped application (a cold start by the link). The whole system log of each run is kept.
+chain() { # $1 run number
+  local n=$1 last=0 idle=0 pids="" steps pid
+  adb logcat -c
+  adb shell am start -a android.intent.action.VIEW -d "monivralab:///lab?auto=1&fill=100" $PKG >/dev/null 2>&1
+  log "run $n: autotest asked for by link"
+  for i in $(seq 160); do
+    sleep 8
+    adb logcat -d -s ReactNativeJS:V > "$OUT/js-log-$n.txt" 2>&1
+    steps=$(grep -c "\[perf\] autotest step" "$OUT/js-log-$n.txt")
+    pid=$(adb shell pidof $PKG | tr -d '\r')
+    case " $pids " in *" $pid "*) ;; *) pids="$pids $pid";; esac
+    grep -q "\[perf\] autotest done" "$OUT/js-log-$n.txt" && { log "run $n: autotest done after $steps step lines; processes seen:$pids"; break; }
+    if [ "$steps" = "$last" ]; then idle=$((idle + 1)); else idle=0; last=$steps; log "run $n: step lines $steps, process $pid"; fi
+    if [ $idle -ge 24 ]; then log "FAIL run $n: no progress for 3 minutes (steps $steps, process '$pid')"; shot stuck-$n; adb shell dumpsys activity activities 2>/dev/null | grep -m3 "mResumedActivity\|topResumedActivity" | tee -a "$OUT/steps.txt"; break; fi
+  done
+  adb logcat -d -b all > "$OUT/logcat-full-$n.txt" 2>&1
+  adb logcat -d -b crash > "$OUT/crash-$n.txt" 2>&1
+  grep "\[perf\]" "$OUT/js-log-$n.txt" > "$OUT/perf-$n.txt"
+  log "run $n: crash lines $(grep -c FATAL "$OUT/crash-$n.txt"), restarts seen in the log: $(grep -c 'START u0.*RestartActivity' "$OUT/logcat-full-$n.txt")"
+  shot final-$n
+  grep -q "\[perf\] autotest done" "$OUT/perf-$n.txt"
+}
+ok=1
+chain 1 || { log "FAIL: run 1 did not finish"; ok=0; }
+adb shell am force-stop $PKG; sleep 2
+chain 2 || { log "FAIL: run 2 did not finish"; ok=0; }
 dump; cp /tmp/ui.xml "$OUT/final-ui.xml"
-grep -q "\[perf\] autotest done" "$OUT/perf.txt" || { log "FAIL: the autotest did not finish"; exit 1; }
-log "result: the chain went to the end"
+[ $ok = 1 ] || exit 1
+log "result: the chain went to the end, twice"
