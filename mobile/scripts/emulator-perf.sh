@@ -266,7 +266,7 @@ collect() {
 # ---- noheight+stagger against base (this run only): first showings, the series, swipes of periods, the eye, cold start, fast pairs --
 # A B B A in rounds (base, ns, ns, base, ...), eight rounds; every start: ab_cold (cold start, first tap on three tabs, 12 taps), ten swipes
 # of the period back and forward on Operations, six taps of the eye on Accounts and on Operations; then ten pairs of taps 100 ms apart.
-ns_names=(base ns); ns_flags=(none noheight,stagger)
+ns_names=(base nsr); ns_flags=(none noheight,stagger,ringref)
 ab_more() { # $1 name: swipes of the period and the eye, in the application ab_cold left running
   adb shell input tap $accs; sleep 1.5; adb shell input tap $ops; sleep 2
   begin "series 3000 ab_$1 swipes: 10 fast swipes back"; for i in $(seq 10); do adb shell input swipe 250 1500 900 1500 90; sleep 0.25; done; finish 2
@@ -275,13 +275,13 @@ ab_more() { # $1 name: swipes of the period and the eye, in the application ab_c
   eye6 "$ops" "ab_$1 eye Operations"
 }
 if [ "${LAB_NS:-1}" = 1 ]; then
-  for round in 1 2 3 4 5 6 7 8; do
+  for round in 1 2 3 4; do
     for k in 0 1; do
       if [ $((round % 2)) = 1 ]; then v=$k; else v=$((1 - k)); fi
       ab_cold "${ns_names[$v]}" "${ns_flags[$v]}"; ab_more "${ns_names[$v]}"
     done
   done
-  for rep in 1 2 3 4 5 6 7 8 9 10; do
+  for rep in 1 2 3 4 5 6 7 8; do
     for k in 0 1; do
       if [ $((rep % 2)) = 1 ]; then v=$k; else v=$((1 - k)); fi
       ab_fast "${ns_names[$v]}" "${ns_flags[$v]}" $rep

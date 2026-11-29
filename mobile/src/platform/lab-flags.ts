@@ -2,7 +2,7 @@
 // `monivra:///?lab=far` (the flag is read from the start link before anything is drawn) and the variant is on for the whole run.
 import { Linking } from "react-native";
 
-export const lab = { stagger: false, noheight: false, transition: false, stable: false };
+export const lab = { stagger: false, noheight: false, transition: false, stable: false, ringref: false };
 
 export async function readLabFlags(): Promise<void> {
   try {

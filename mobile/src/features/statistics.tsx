@@ -13,6 +13,7 @@ import { convert, shownPercent } from "../domain/money.ts";
 import { firstDay, operationsInIndexed, periodIndex } from "../domain/period-index.ts";
 import { periodBounds, type Period } from "../domain/periods.ts";
 import { useLedgerView, usePalette, useT } from "../ui/app-context.tsx";
+import { lab } from "../platform/lab-flags.ts";
 import { Icon } from "../ui/kit.tsx";
 import { mix } from "../ui/theme.ts";
 import { SumTabs, ToneBadge, WithMoney } from "../ui/parts.tsx";
@@ -64,7 +65,8 @@ const StatisticsPage = memo(function StatisticsPage({ period, openFilters }: { p
   const [pick, setPick] = useState<{ key: string; id: string | null }>({ key: pageKey, id: null });
   const selected = pick.key === pageKey ? pick.id : null;
   const setSelected = (id: string | null) => setPick({ key: pageKey, id });
-  const [ringSize, setRingSize] = useState(0);
+  const [ringState, setRingState] = useState(0);
+  const ringRef = useRef(0);
   const today = systemClock.today();
   const rows = useMemo(() => reportRows(data, operationsInIndexed(data, period, filters)), [data, period, filters]);
   const income = totalByType(rows, "income");
@@ -207,6 +209,7 @@ const StatisticsPage = memo(function StatisticsPage({ period, openFilters }: { p
       const arcs = donutArcs(slices);
       const label = (g: Group) => (g.id === OTHER_SLICE ? t.t(g.name) : g.name);
       const touch = (x: number, y: number) => {
+        const ringSize = lab.ringref ? ringRef.current : ringState;
         if (!ringSize) return;
         const scale = 190 / ringSize; // the drawing is 190 units wide
         const id = sliceAt(arcs, x * scale - 95, y * scale - 95, radius - ring * 2, radius + ring * 1.6);
@@ -214,7 +217,7 @@ const StatisticsPage = memo(function StatisticsPage({ period, openFilters }: { p
       };
       return (
         <Card key="donut">
-          <View style={{ aspectRatio: 1 }} onLayout={(e) => setRingSize(e.nativeEvent.layout.width)}>
+          <View style={{ aspectRatio: 1 }} onLayout={(e) => (lab.ringref ? (ringRef.current = e.nativeEvent.layout.width) : setRingState(e.nativeEvent.layout.width))}>
             <Svg accessibilityLabel="Category distribution" viewBox="0 0 190 190" style={{ width: "100%", height: "100%" }}>
               <Circle cx={95} cy={95} r={radius} fill="none" stroke={p.line} strokeWidth={ring} />
               {arcs.map((a, i) => {
