@@ -343,8 +343,6 @@ PY
         # Whatever stayed typed is cleared with the backspace key before the right PIN.
         adb shell "input tap $kb; input tap $kb; input tap $kb; input tap $kb; input tap $kb" >/dev/null 2>&1; sleep 1
         for k in 1 2 3 4; do tap "$k"; done
-        shot 15q6f-after-more-digits 1
-        for k in 1 2 3 4; do tap "$k"; done
         shot 15q7-unlocked 3
         tap "PIN code" && {
           shot 15q8-pin-turn-off 2
@@ -382,9 +380,10 @@ tap "Categories" && shot 15t5-categories-two-columns 3
 tap "More"
 elements_switch "Category selection in one column"
 tap "Operations"; sleep 2
-tap "New operation" && tap "Food" && sleep 3 && tap "Food" && shot 15t6-picker-one-column 3
-back; back; back
-tap "More"
+tap "New operation" && tap "Food" && sleep 3 && tap "Category" && shot 15t6-picker-one-column 3
+# Two backs: the selection closes, then the editor (a third would leave the application).
+back; back
+tap "More" || { adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 5; tap "More"; }
 elements_switch "Category selection in one column"
 # The other pages of "More", for a side by side look with the first application.
 more_page() { # page, shot name
