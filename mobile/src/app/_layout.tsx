@@ -24,6 +24,8 @@ import { SheetHost } from "../ui/sheets.tsx";
 import { NotificationAsk } from "../features/notification-ask.tsx";
 import { CoachHost } from "../ui/coach.tsx";
 import { NoticeHost, ToastHost } from "../ui/dialogs.tsx";
+import { LAB_BUILD } from "../platform/lab.ts";
+import { LabRunner } from "../features/lab-runner.tsx";
 
 setAppVersion(Constants.expoConfig?.version ?? "0.0.0");
 
@@ -81,6 +83,7 @@ function Ready() {
     <>
       <StatusBar style={p.dark ? "light" : "dark"} />
       <KeepCurrent />
+      {LAB_BUILD ? <LabRunner /> : null}
       <KeyboardFollowsPage />
       <LockGate>
       {/* The keyboard shortens the whole window, as adjustResize did in the first application: every
@@ -111,6 +114,7 @@ function Ready() {
         <Stack.Screen name="settings" options={{ title: t.t("Settings") }} />
         <Stack.Screen name="settings-page" options={{ title: t.t("Settings") }} />
         <Stack.Screen name="filtered" options={{ title: t.t("Filtered") }} />
+        <Stack.Screen name="lab" options={{ title: "Lab" }} />
       </Stack>
       <SheetHost />
       <CoachHost />

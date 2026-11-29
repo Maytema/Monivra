@@ -15,6 +15,8 @@ interface MonivraNative {
   haptic?(kind: string): boolean;
   renderPdfPages?(uri: string, from: number, count: number, widthPx: number, id: string): Promise<string[]>;
   dropReportPreviews?(keep: string[]): boolean;
+  processAge?(): number;
+  restartApp?(): boolean;
 }
 const native = requireOptionalNativeModule<MonivraNative>("MonivraNative");
 
@@ -113,3 +115,19 @@ export async function choosePhoto(): Promise<string | null> {
   if (asset.size > MAX_PHOTO_BYTES) throw new PhotoError("size");
   return shrink(asset.uri);
 }
+
+// Speed-check lab only: milliseconds since the process started, and a real cold start (a new process).
+export const labProcessAge = (): number => {
+  try {
+    return native?.processAge?.() ?? 0;
+  } catch {
+    return 0;
+  }
+};
+export const labRestart = (): boolean => {
+  try {
+    return native?.restartApp?.() ?? false;
+  } catch {
+    return false;
+  }
+};

@@ -18,7 +18,11 @@ import java.io.ByteArrayOutputStream
 import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
+import android.os.Handler
+import android.os.Looper
 import android.os.ParcelFileDescriptor
+import android.os.Process
+import android.os.SystemClock
 import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
@@ -189,6 +193,22 @@ class MonivraNativeModule : Module() {
           focusWatcher = watcher
         }
       }
+      true
+    }
+
+    // Speed-check lab only: milliseconds since this process started (a cold start is read against it).
+    Function("processAge") {
+      SystemClock.elapsedRealtime() - Process.getStartElapsedRealtime()
+    }
+
+    // Speed-check lab only: a real cold start. The launch screen is asked for in a new task, then the process is ended, so the
+    // next start is a new process (a plain reload would keep the engine and the caches).
+    Function("restartApp") {
+      val context = appContext.reactContext ?: return@Function false
+      val intent = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return@Function false
+      intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+      context.startActivity(intent)
+      Handler(Looper.getMainLooper()).postDelayed({ Process.killProcess(Process.myPid()) }, 250)
       true
     }
 

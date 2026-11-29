@@ -7,17 +7,20 @@ import type { ExpoConfig } from "expo/config";
 const { version } = require("./package.json") as { version: string };
 const versionCode = Number(process.env.MONIVRA_VERSION_CODE ?? "1");
 
+// The speed-check lab application (MONIVRA_LAB=1): another id, name and link scheme, so it lives beside the real one on a phone.
+const labBuild = process.env.MONIVRA_LAB === "1";
+
 const config: ExpoConfig = {
-  name: "Monivra",
+  name: labBuild ? "Monivra Lab" : "Monivra",
   slug: "monivra",
-  scheme: "monivra",
+  scheme: labBuild ? "monivralab" : "monivra",
   version,
   orientation: "portrait",
   icon: "./assets/icon.png",
   userInterfaceStyle: "automatic",
   backgroundColor: "#FFFAFE",
   android: {
-    package: "app.monivra.finance.next",
+    package: labBuild ? "app.monivra.finance.next.lab" : "app.monivra.finance.next",
     versionCode,
     adaptiveIcon: {
       foregroundImage: "./assets/adaptive-foreground.png",
@@ -30,7 +33,7 @@ const config: ExpoConfig = {
     allowBackup: false,
   },
   ios: {
-    bundleIdentifier: "app.monivra.finance.next",
+    bundleIdentifier: labBuild ? "app.monivra.finance.next.lab" : "app.monivra.finance.next",
     supportsTablet: false,
   },
   plugins: [

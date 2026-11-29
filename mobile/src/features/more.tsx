@@ -10,6 +10,7 @@ import { openSharedAccess } from "./shared-access.tsx";
 import { HintBanner } from "../ui/hint-banner.tsx";
 import { Icon, Screen } from "../ui/kit.tsx";
 import { BrandMark } from "../ui/brand-mark.tsx";
+import { LAB_BUILD } from "../platform/lab.ts";
 
 // The groups of the menu (js/screens/more/menu.js). Pages that are not built yet are not listed.
 const GROUPS = [
@@ -33,11 +34,14 @@ const GROUPS = [
     ["Terms of use", "checklist", "terms"],
   ],
 ] as const;
+// The speed-check lab application has one more page (features/lab-screen.tsx).
+const LAB_GROUP = [["Lab: speed check", "gear", "/lab"]] as const;
 
 export function MoreScreen() {
   const t = useT();
   const p = usePalette();
   const insets = useSafeAreaInsets();
+  const groups: readonly (readonly (readonly [string, string, string])[])[] = LAB_BUILD ? [...GROUPS, LAB_GROUP] : GROUPS;
   return (
     <View style={{ flex: 1, paddingTop: insets.top, backgroundColor: p.bg }}>
       <Screen padded={false} bar={false}>
@@ -54,9 +58,9 @@ export function MoreScreen() {
           <Icon name="cloud" size={23} color={p.positive} />
           <Text style={{ color: p.muted, fontSize: 14 }}>{t.t("Local data · Closed Beta")}</Text>
         </View>
-        {GROUPS.map((group, i) => (
+        {groups.map((group, i) => (
           <Fragment key={i}>
-          <View style={{ paddingVertical: 9, borderBottomWidth: i === GROUPS.length - 1 ? 0 : 1, borderBottomColor: p.line }}>
+          <View style={{ paddingVertical: 9, borderBottomWidth: i === groups.length - 1 ? 0 : 1, borderBottomColor: p.line }}>
             {group.map(([label, icon, href]) => (
               <Pressable key={href} accessibilityRole="button" onPress={() => (href.startsWith("/") ? router.push(href as "/settings") : router.push({ pathname: "/info", params: { kind: href } }))} style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 18, height: 56, paddingHorizontal: 18, backgroundColor: pressed ? p.sheet : "transparent" })}>
                 <Icon name={icon} size={24} color={p.ink} />

@@ -1,0 +1,194 @@
+// Speed-check lab application only: the test that runs inside the phone. It is mounted in the root (app/_layout.tsx) so it
+// goes on while any page is open. Two kinds of test:
+//  - the autotest: every step of the plan is a new process (a real cold start, with the variant of the step); the step waits for
+//    the application to be drawn, presses the five tabs one after another by the tab bar's own press function, then twelve
+//    quick presses 200 ms apart; the numbers come from the "[perf]" lines (platform/lab.ts) and the step is saved
+//    before the next process is started;
+//  - the touch test: the person taps the tabs by hand for a while; the presses, the screens that came and the presses
+//    that brought nothing are counted from the same lines.
+import { useEffect, useState } from "react";
+import { Text, View } from "react-native";
+import { router, usePathname } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { now } from "../platform/perf.ts";
+import { labProcessAge, labRestart } from "../platform/native.ts";
+import { Pressable } from "../ui/pressable.tsx";
+import { appStore } from "../ui/app-context.tsx";
+import {
+  bundleAge, currentFlags, deviceName, firstAfter, linesSince, loadState, makePlan, mark, pathOf, running, saveState, stallsIn, tabPress, VARIANTS,
+  type LabState, type Line, type StepResult, type TabResult, type TouchResult,
+} from "../platform/lab.ts";
+
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+const FIRST = ["categories", "operations", "statistics", "more", "index"];
+const MIX = ["operations", "statistics", "index", "categories", "more", "statistics", "operations", "categories", "index", "statistics", "more", "operations"];
+
+async function runStep(state: LabState): Promise<void> {
+  const step = state.plan[state.next];
+  if (!step) return;
+  const ready = await new Promise<number>((resolve) => requestAnimationFrame(() => resolve(labProcessAge())));
+  mark(`autotest step ${state.next + 1}/${state.plan.length} ${step.variant} round ${step.round}`);
+  await sleep(3000);
+  const tabs: Record<string, TabResult> = {};
+  for (const tab of FIRST) {
+    const t0 = now();
+    tabPress[tab]?.();
+    await sleep(2500);
+    const t1 = now();
+    const ls = linesSince(t0);
+    tabs[tab] = {
+      reached: firstAfter(ls, t0, t1, new RegExp(`^path ${pathOf(tab)}$`)),
+      content: firstAfter(ls, t0, t1, /^deck content mounted/),
+      current: firstAfter(ls, t0, t1, /^slot committed page \d+ current/),
+      stalls: stallsIn(ls, t0, t1),
+    };
+  }
+  const t0 = now();
+  for (const tab of MIX) {
+    tabPress[tab]?.();
+    await sleep(200);
+  }
+  await sleep(3000);
+  const t1 = now();
+  const ls = linesSince(t0);
+  const shown = [...ls].reverse().find((l) => l.text.startsWith("path "))?.text.slice(5) ?? "";
+  const fast = { stalls: stallsIn(ls, t0, t1), shown, expected: pathOf(MIX[MIX.length - 1] ?? ""), dropped: ls.filter((l) => l.text.startsWith("tab press dropped")).length };
+  const result: StepResult = { variant: step.variant, round: step.round, ready: Math.round(ready), bundle: Math.round(bundleAge), tabs, fast };
+  const next: LabState = { ...state, results: [...state.results, result], next: state.next + 1, note: undefined };
+  await saveState(next);
+  if (next.next < next.plan.length) {
+    await sleep(1000);
+    if (labRestart()) return;
+    await saveState({ ...next, note: "The application could not restart itself. Close it in the list of recent apps and open it again: the test goes on from the next step." });
+  }
+  router.navigate("/lab");
+}
+
+// ---- The touch test -------------------------------------------------------------------------------------------------------------------
+interface TouchRun {
+  t0: number;
+  seconds: number;
+}
+let touchRun: TouchRun | null = null;
+const listeners = new Set<() => void>();
+const changed = () => listeners.forEach((l) => l());
+export const touching = (): boolean => !!touchRun;
+
+export async function startTouchTest(seconds = 40): Promise<void> {
+  try {
+    router.dismissAll();
+  } catch {
+    // already at the root
+  }
+  touchRun = { t0: now(), seconds };
+  changed();
+}
+
+function readTouch(list: Line[], variant: string, seconds: number, t0: number, t1: number): TouchResult {
+  const presses = list.filter((l) => /^tab press \w+$/.test(l.text));
+  const paths = list.filter((l) => l.text.startsWith("path "));
+  const reached: number[] = [];
+  const content: number[] = [];
+  let lost = 0;
+  presses.forEach((press, i) => {
+    const tab = press.text.slice(10);
+    const end = Math.min(presses[i + 1]?.t ?? Number.POSITIVE_INFINITY, press.t + 3000);
+    const hit = paths.find((l) => l.t >= press.t && l.t <= end && l.text === `path ${pathOf(tab)}`);
+    if (hit) reached.push(Math.round(hit.t - press.t));
+    else if (!presses[i + 1] || presses[i + 1]!.t - press.t > 3000) lost += 1;
+    const c = list.find((l) => l.t >= press.t && l.t <= end && l.text.startsWith("deck content mounted"));
+    if (c) content.push(Math.round(c.t - press.t));
+  });
+  return { variant, seconds, presses: presses.length, dropped: list.filter((l) => l.text.startsWith("tab press dropped")).length, lost, reached, content, stalls: stallsIn(list, t0, t1) };
+}
+
+// The countdown above the tabs while the touch test runs; it takes no touches.
+function TouchBanner() {
+  const insets = useSafeAreaInsets();
+  const [, tick] = useState(0);
+  useEffect(() => {
+    const update = () => tick((n) => n + 1);
+    listeners.add(update);
+    const timer = setInterval(update, 500);
+    return () => {
+      listeners.delete(update);
+      clearInterval(timer);
+    };
+  }, []);
+  const run = touchRun;
+  useEffect(() => {
+    if (!run) return;
+    const left = run.t0 + run.seconds * 1000 - now();
+    const done = setTimeout(async () => {
+      const t1 = now();
+      const state = (await loadState()) ?? { flags: "", plan: [], next: 0, results: [], touch: [], startedAt: "", ops: 0, device: deviceName() };
+      const flags = currentFlags(state);
+      const variant = VARIANTS.find((v) => v.flags === flags)?.id ?? "base";
+      const result = readTouch(linesSince(run.t0), variant, run.seconds, run.t0, t1);
+      touchRun = null;
+      changed();
+      await saveState({ ...state, touch: [...state.touch, result] });
+      router.navigate("/lab");
+    }, Math.max(0, left));
+    return () => clearTimeout(done);
+  }, [run]);
+  if (!run) return null;
+  const left = Math.max(0, Math.round((run.t0 + run.seconds * 1000 - now()) / 1000));
+  const taps = linesSince(run.t0).filter((l) => /^tab press \w+$/.test(l.text)).length;
+  return (
+    <View pointerEvents="none" style={{ position: "absolute", top: insets.top + 6, alignSelf: "center", backgroundColor: "#000000cc", borderRadius: 12, paddingHorizontal: 12, paddingVertical: 6 }}>
+      <Text style={{ color: "#ffffff", fontSize: 14 }}>{`Touch test: ${left} s left, taps ${taps}`}</Text>
+    </View>
+  );
+}
+
+// A step of the plan shows a bar with the progress and a way to stop.
+function StepBar({ state, stop }: { state: LabState; stop: () => void }) {
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={{ position: "absolute", bottom: insets.bottom + 90, left: 12, right: 12, backgroundColor: "#000000cc", borderRadius: 12, padding: 10, flexDirection: "row", alignItems: "center", gap: 10 }}>
+      <Text style={{ color: "#ffffff", fontSize: 14, flex: 1 }}>{`Autotest: step ${state.next + 1} of ${state.plan.length} (${state.plan[state.next]?.variant}). Do not touch the screen.`}</Text>
+      <Pressable accessibilityRole="button" onPress={stop}>
+        <Text style={{ color: "#ffd24a", fontSize: 15, fontWeight: "600" }}>Stop</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+export function LabRunner() {
+  const path = usePathname();
+  const [active, setActive] = useState<LabState | null>(null);
+  useEffect(() => mark(`path ${path}`), [path]);
+  useEffect(() => {
+    void (async () => {
+      const state = await loadState();
+      if (!state || !running(state)) return;
+      setActive(state);
+      await runStep(state);
+      setActive(null);
+    })();
+  }, []);
+  const stop = () => {
+    void (async () => {
+      const state = await loadState();
+      if (state) await saveState({ ...state, next: state.plan.length });
+      router.navigate("/lab");
+    })();
+  };
+  return (
+    <>
+      {active ? <StepBar state={active} stop={stop} /> : null}
+      <TouchBanner />
+    </>
+  );
+}
+
+// The plan the Lab page starts: the ledger's size is noted, the plan is saved, the process is replaced (the first step runs in the new one).
+export async function startAutotest(): Promise<boolean> {
+  const store = appStore().getState();
+  const ops = store.status === "ready" ? store.data.ops.length : 0;
+  const old = await loadState();
+  const state: LabState = { flags: old?.flags ?? "", plan: makePlan(3), next: 0, results: [], touch: old?.touch ?? [], startedAt: new Date().toISOString(), ops, device: deviceName() };
+  await saveState(state);
+  return labRestart();
+}

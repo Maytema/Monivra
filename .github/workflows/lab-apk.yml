@@ -1,0 +1,95 @@
+# The "Monivra Lab" application for a phone: the speed-check lab (mobile/src/features/lab-screen.tsx) with the test ledger, the
+# autotest and the touch test. Another application id (app.monivra.finance.next.lab), so it lives beside the real one. One build
+# (arm64-v8a), published re-sign-only to the `mobile-builds` branch as builds/lab-<run number>/ (the owner's key signs it outside CI).
+name: Lab APK (phone)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [perf-lab]
+    paths: ["mobile/**", "!mobile/**/*.md", ".github/workflows/lab-apk.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build the Lab APK (arm64-v8a)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+            npx expo install expo-router expo-sqlite expo-document-picker expo-file-system expo-sharing expo-crypto \
+              expo-localization expo-status-bar expo-splash-screen expo-constants expo-linking react-native-svg \
+              react-native-safe-area-context react-native-screens expo-notifications expo-task-manager expo-background-task expo-secure-store expo-local-authentication expo-build-properties react react-dom react-native \
+              react-native-reanimated react-native-worklets
+          fi
+      - name: Icon font library (lab variant "iconfont")
+        run: npm install --no-save --no-audit --no-fund react-native-nano-icons
+      - name: Android project
+        run: npx expo prebuild --platform android --no-install --clean
+        env:
+          MONIVRA_LAB: "1"
+          MONIVRA_VERSION_CODE: ${{ github.run_number }}
+      - name: Build release APK
+        working-directory: mobile/android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a
+        env:
+          EXPO_PUBLIC_LAB: "1"
+          EXPO_PUBLIC_PERF: "1"
+      - name: Keep the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: monivra-lab-apk
+          path: mobile/android/app/build/outputs/apk/release/*.apk
+
+  publish:
+    name: Publish the Lab APK to the mobile-builds branch
+    needs: build
+    if: needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: monivra-lab-apk
+          path: apk
+      - name: Commit the APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.run_number }}
+        run: |
+          set -e
+          REPO_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone --quiet --depth 1 --branch mobile-builds "$REPO_URL" out
+          cd out
+          dir="builds/lab-${RUN}"
+          mkdir -p "$dir"
+          cp ../apk/*.apk "$dir/RESIGN-ONLY-monivra-lab-${RUN}.apk"
+          (cd "$dir" && sha256sum *.apk > SHA256SUMS && printf 'commit %s\nMonivra Lab, applicationId app.monivra.finance.next.lab, arm64-v8a, RE-SIGN ONLY\n' "$GITHUB_SHA" > BUILD.txt)
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add "$dir"
+          git commit -qm "Monivra Lab APK, run ${RUN}"
+          for i in 1 2 3 4 5; do git push "$REPO_URL" HEAD:mobile-builds && break; git pull --rebase --quiet "$REPO_URL" mobile-builds; done

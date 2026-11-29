@@ -1,0 +1,90 @@
+// The Lab page of the speed-check lab application (More → "Lab: speed check", or monivralab:///lab): the variant, the test ledger,
+// the autotest, the touch test and the result, which is shared as a file.
+import { useCallback, useEffect, useState } from "react";
+import { Text, View } from "react-native";
+import { Stack } from "expo-router";
+import { Button, Screen } from "../ui/kit.tsx";
+import { appStore, usePalette } from "../ui/app-context.tsx";
+import { shareTextFile } from "../platform/files.ts";
+import { demoLedger } from "../platform/lab-data.ts";
+import { labRestart } from "../platform/native.ts";
+import { currentFlags, deviceName, emptyState, loadState, running, saveState, summarize, VARIANTS, type LabState } from "../platform/lab.ts";
+import { lab } from "../platform/lab-flags.ts";
+import { startAutotest, startTouchTest } from "./lab-runner.tsx";
+
+export function LabScreen() {
+  const p = usePalette();
+  const [state, setState] = useState<LabState | null>(null);
+  const [message, setMessage] = useState("");
+  const reload = useCallback(() => void loadState().then((s) => setState(s ?? emptyState())), []);
+  useEffect(reload, [reload]);
+  const ledger = appStore().getState();
+  const ops = ledger.status === "ready" ? ledger.data.ops.length : 0;
+  const flags = currentFlags(state);
+  const here = Object.entries(lab).filter(([, on]) => on).map(([name]) => name).join(",") || "none";
+
+  const fill = (count: number) => {
+    setMessage(`Filling: ${count} operations…`);
+    // Drawn first, then the (blocking) import: the message is on the screen while it runs.
+    setTimeout(() => {
+      try {
+        const counts = appStore().importDataFile(demoLedger(count));
+        setMessage(`Ledger: ${counts.ops} operations`);
+      } catch (error) {
+        setMessage(`Could not fill: ${String(error)}`);
+      }
+    }, 50);
+  };
+  const choose = async (id: string, variantFlags: string) => {
+    await saveState({ ...(state ?? emptyState()), flags: variantFlags, plan: [], next: 0, note: undefined });
+    setMessage(`Variant ${id}: restarting…`);
+    if (!labRestart()) setMessage("It could not restart itself: close the application in the list of recent apps and open it again.");
+  };
+  const auto = async () => {
+    setMessage("Autotest: restarting…");
+    if (!(await startAutotest())) setMessage("It could not restart itself: close the application in the list of recent apps and open it again, the test starts then.");
+  };
+  const share = async () => {
+    if (!state) return;
+    const text = JSON.stringify({ device: deviceName(), build: "lab", summary: summarize(state), state }, null, 1);
+    await shareTextFile("monivra-lab-result.json", text);
+  };
+  const clear = async () => {
+    await saveState({ ...emptyState(flags), flags });
+    reload();
+  };
+
+  const text = { color: p.ink, fontSize: 15, lineHeight: 21 };
+  return (
+    <>
+      <Stack.Screen options={{ title: "Lab: speed check" }} />
+      <Screen>
+        <View style={{ gap: 14, paddingBottom: 30 }}>
+          <Text style={text}>{`Variant in this process: ${here}\nOperations in the ledger: ${ops}\n${deviceName()}`}</Text>
+          {message ? <Text style={{ ...text, color: p.accentInk }}>{message}</Text> : null}
+          {state?.note ? <Text style={{ ...text, color: p.negative }}>{state.note}</Text> : null}
+          {running(state) && state ? <Text style={text}>{`The autotest stopped at step ${state.next + 1} of ${state.plan.length}.`}</Text> : null}
+
+          <Text style={{ ...text, fontWeight: "600" }}>1. The test ledger (replaces all data in this application)</Text>
+          <Button label="Empty" kind="outline" onPress={() => fill(0)} />
+          <Button label="100 operations" kind="outline" onPress={() => fill(100)} />
+          <Button label="1000 operations" kind="outline" onPress={() => fill(1000)} />
+
+          <Text style={{ ...text, fontWeight: "600" }}>2. Autotest (about 6 minutes, restarts the application 9 times; do not touch the screen)</Text>
+          <Button label="Start the autotest" onPress={() => void auto()} />
+
+          <Text style={{ ...text, fontWeight: "600" }}>3. Touch test: switch the tabs by hand for 40 seconds, as usual</Text>
+          {VARIANTS.map((v) => (
+            <Button key={v.id} label={`${flags === v.flags ? "✓ " : ""}${v.title}`} kind="outline" onPress={() => void choose(v.id, v.flags)} />
+          ))}
+          <Button label="Start the touch test (40 s)" onPress={() => void startTouchTest(40)} />
+
+          <Text style={{ ...text, fontWeight: "600" }}>Result</Text>
+          <Text selectable style={{ ...text, fontSize: 13, lineHeight: 18 }}>{state && (state.results.length || state.touch.length) ? summarize(state) : "No result yet."}</Text>
+          <Button label="Share the result" onPress={() => void share()} disabled={!state || !(state.results.length || state.touch.length)} />
+          <Button label="Clear the results" kind="text" onPress={() => void clear()} />
+        </View>
+      </Screen>
+    </>
+  );
+}

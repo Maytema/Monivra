@@ -1,14 +1,20 @@
 // Speed-check lab only: the variant that is compared inside one build. The emulator script starts the application with
 // `monivra:///?lab=far` (the flag is read from the start link before anything is drawn) and the variant is on for the whole run.
 import { Linking } from "react-native";
+import { currentFlags, LAB_BUILD, loadState } from "./lab.ts";
 
 export const lab = { stagger: false, noheight: false, transition: false, stable: false, ringref: false, noicon: false, bare: false, iconfont: false };
 
 export async function readLabFlags(): Promise<void> {
   try {
-    const url = await Linking.getInitialURL();
-    const found = url ? /[?&]lab=([a-z,]*)/.exec(url) : null;
-    for (const name of (found?.[1] ?? "").split(",")) if (name in lab) (lab as Record<string, boolean>)[name] = true;
+    // The lab application takes its variant from the saved plan; the emulator scripts pass it in the start link.
+    let flags = "";
+    if (LAB_BUILD) flags = currentFlags(await loadState());
+    else {
+      const url = await Linking.getInitialURL();
+      flags = (url ? /[?&]lab=([a-z,]*)/.exec(url) : null)?.[1] ?? "";
+    }
+    for (const name of flags.split(",")) if (name in lab) (lab as Record<string, boolean>)[name] = true;
   } catch {
     // no start link: the flag stays off
   }
