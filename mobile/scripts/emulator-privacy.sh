@@ -23,7 +23,23 @@ PY
   [ -z "$xy" ] && { log "NOT FOUND: $1"; return 1; }
   adb shell input tap $xy; sleep 1.5
 }
-launch() { adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep "${1:-3}"; }
+launch() { adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep "${1:-3}"; dump; grep -q 'text="Later"' /tmp/ui.xml && tap "Later" >/dev/null 2>&1; }
+# The switch of a row: tapped at the right edge of the row of the label (the label itself does not switch it).
+tap_switch() {
+  dump
+  local xy w
+  w=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f1)
+  xy=$(python3 - "$1" "$w" <<'PY'
+import re, sys, xml.etree.ElementTree as ET
+for n in ET.parse("/tmp/ui.xml").iter("node"):
+    if n.get("text") == sys.argv[1]:
+        a, b, c, d = map(int, re.findall(r"\d+", n.get("bounds")))
+        print(int(sys.argv[2]) - 130, (b + d) // 2); break
+PY
+)
+  [ -z "$xy" ] && { log "NOT FOUND: switch $1"; return 1; }
+  adb shell input tap $xy; sleep 1.5
+}
 # Home, then Recents; $2 = seconds spent in the application before leaving is not needed: the caller waits.
 recents() {
   adb shell input keyevent KEYCODE_HOME; sleep "${2:-1.5}"
@@ -45,7 +61,8 @@ tap "Start"; sleep 4
 recents p0-off
 launch 3
 # 1: the setting is switched on, and the application is left at once (no restart).
-tap "More"; tap "Settings"; tap "Privacy"; tap "Hide preview"; sleep 1
+tap "More"; tap "Settings"; tap "Privacy"; tap_switch "Hide preview"; sleep 1
+dump; log "switch checked after tap: $(grep -c "checked=\"true\"" /tmp/ui.xml)"
 adb exec-out screencap -p > "$OUT/p1-setting-on.png"
 recents p1-just-switched-on 0.3
 launch 3
@@ -66,7 +83,7 @@ recents p4b-cold-start-leave-at-once 0.2
 launch 3; sleep 20
 recents p5-after-long-stay
 # 6: with a PIN: set, leave (locked), return, unlock, leave.
-launch 3
+adb shell am force-stop $PKG; sleep 1; launch 6
 tap "More"; tap "Settings"; tap "Security"; tap "PIN code"
 for k in 1 2 3 4; do tap "$k"; done; tap "Save"
 for k in 1 2 3 4; do tap "$k"; done; tap "Save"; sleep 2
