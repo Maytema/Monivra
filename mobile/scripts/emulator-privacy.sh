@@ -10,9 +10,10 @@ PKG=app.monivra.finance.next
 log() { echo "$(date +%T) $*" | tee -a "$OUT/steps.txt"; }
 dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1; }
 tap() {
-  dump
-  local xy
-  xy=$(python3 - "$1" <<'PY'
+  local xy try
+  for try in 1 2 3; do
+    dump
+    xy=$(python3 - "$1" <<'PY'
 import re, sys, xml.etree.ElementTree as ET
 for n in ET.parse("/tmp/ui.xml").iter("node"):
     if n.get("text") == sys.argv[1] or n.get("content-desc") == sys.argv[1]:
@@ -20,6 +21,9 @@ for n in ET.parse("/tmp/ui.xml").iter("node"):
         print((a + c) // 2, (b + d) // 2); break
 PY
 )
+    [ -n "$xy" ] && break
+    sleep 2
+  done
   [ -z "$xy" ] && { log "NOT FOUND: $1"; return 1; }
   adb shell input tap $xy; sleep 1.5
 }
@@ -54,8 +58,12 @@ cur() { adb shell dumpsys window | grep -m1 mCurrentFocus; }
 adb shell pm clear $PKG >/dev/null 2>&1
 adb shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
 launch 8
-for i in $(seq 10); do dump; grep -q 'text="Start"' /tmp/ui.xml && break; sleep 3; done
-tap "Start"; sleep 4
+# The first screen, waited for up to two minutes (the busy emulator starts slowly after the other scripts), then the way past it.
+for i in $(seq 40); do dump; grep -q 'text="Start"' /tmp/ui.xml && break; sleep 3; done
+tap "Start" || { log "FAIL: no first screen"; exit 1; }
+for i in $(seq 20); do dump; grep -q 'Overall balance' /tmp/ui.xml && break; sleep 2; done
+grep -q 'Overall balance' /tmp/ui.xml || { log "FAIL: the application did not get past the first screen"; adb exec-out screencap -p > "$OUT/fail-first-screen.png"; exit 1; }
+log "started: the main screen is shown"
 
 # 0: the setting is off (the card shows the screen).
 recents p0-off
