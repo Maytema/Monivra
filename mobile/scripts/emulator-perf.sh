@@ -263,7 +263,29 @@ collect() {
   if grep -q "FATAL\|AndroidRuntime" "$OUT/crash.txt"; then log "FAIL: crash (see crash.txt)"; exit 1; fi
   log "result: measured"
 }
-if [ "${LAB_TABS:-1}" = 1 ]; then
+# ---- The size of the ledger (this run only): does the cost of a tab's first showing grow with the number of operations? ----------
+# Books of 0, 1000 and 10000 operations (perf-data.mjs, same accounts and categories) in the order 0 1000 10000 10000 1000 0 (A B B A);
+# at each size three cold starts with the first tap on Categories, Operations, Statistics and the series of 12 taps (ab_cold, no flags).
+restore_size() { # $1 operations
+  node "$HERE/perf-data.mjs" "$1" 18 > /tmp/perf-data.json && adb push /tmp/perf-data.json /sdcard/Download/perf-data.json >/dev/null 2>&1
+  adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file:///sdcard/Download/perf-data.json" >/dev/null 2>&1
+  adb shell am force-stop $PKG; sleep 2
+  adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 12
+  tap "More"; tap "Data"; tap "Data file"; tap "Restore from file" 4
+  tap "perf-data.json" 6 || { tap "Show roots"; tap "Downloads"; tap "List view"; tap "perf-data.json" 6; }
+  tap "Replace data" 1.5 last; tap "Confirm" 1
+  sleep "${2:-30}"
+  log "restored a book of $1 operations"
+}
+if [ "${LAB_SIZES:-1}" = 1 ]; then
+  for size in 0 1000 10000 10000 1000 0; do
+    restore_size $size 40
+    for rep in 1 2 3; do ab_cold "s$size" none; done
+  done
+  collect
+  exit 0
+fi
+if [ "${LAB_TABS:-0}" = 1 ]; then
   names=(base noheight stagger noheight_stagger)
   flags=(none noheight stagger noheight,stagger)
   for round in 0 1 2 3 4 5 6 7; do
