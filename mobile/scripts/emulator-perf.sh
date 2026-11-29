@@ -264,17 +264,17 @@ collect() {
   log "result: measured"
 }
 if [ "${LAB_TABS:-1}" = 1 ]; then
-  names=(base stagger noheight transition stable)
-  flags=(none stagger noheight transition stable)
-  for round in 0 1 2 3 4 5; do
-    for k in 0 1 2 3 4; do
-      if [ $((round % 2)) = 0 ]; then v=$(( (k + round) % 5 )); else v=$(( (19 - k - round) % 5 )); fi
+  names=(base noheight stagger noheight_stagger)
+  flags=(none noheight stagger noheight,stagger)
+  for round in 0 1 2 3 4 5 6 7; do
+    for k in 0 1 2 3; do
+      if [ $((round % 2)) = 0 ]; then v=$(( (k + round) % 4 )); else v=$(( (3 - k + round) % 4 )); fi
       ab_cold "${names[$v]}" "${flags[$v]}"
     done
   done
   for rep in 1 2 3 4 5 6 7 8 9 10; do
-    for k in 0 1 2 3 4; do
-      if [ $((rep % 2)) = 0 ]; then v=$(( (k + rep) % 5 )); else v=$(( (19 - k - rep) % 5 )); fi
+    for k in 0 1 2 3; do
+      if [ $((rep % 2)) = 0 ]; then v=$(( (k + rep) % 4 )); else v=$(( (3 - k + rep) % 4 )); fi
       ab_fast "${names[$v]}" "${flags[$v]}" $rep
     done
   done

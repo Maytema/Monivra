@@ -5,8 +5,8 @@
 set -u
 OUT="$PWD/fab-results"; mkdir -p "$OUT" apks
 PKG=app.monivra.finance.next
-BUILDS="${BUILDS:-159 194 200 207}"
-REPEATS="${REPEATS:-3}"
+BUILDS="${BUILDS:-207 159}"
+REPEATS="${REPEATS:-1}"
 log() { echo "$(date +%T) $*" | tee -a "$OUT/steps.txt"; }
 
 git fetch --depth=1 --filter=blob:none origin mobile-builds >/dev/null 2>&1 || { log "FAIL: fetch mobile-builds"; exit 1; }
