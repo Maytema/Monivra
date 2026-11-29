@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# "Hide preview" on the Android emulator: what the recent-apps card shows after the usual ways of leaving the
+# application. Runs after the smoke test on a fresh application. For every scenario: Home, then Recents, a
+# screenshot of the Recents screen, and the system's own word about the window (dumpsys window: secure flags).
+# A card that shows the screen as it is = not hidden. Results: emulator-results/privacy/ (steps.txt, *.png).
+set -u
+OUT="$PWD/emulator-results/privacy"
+mkdir -p "$OUT"
+PKG=app.monivra.finance.next
+log() { echo "$(date +%T) $*" | tee -a "$OUT/steps.txt"; }
+dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1; }
+tap() {
+  dump
+  local xy
+  xy=$(python3 - "$1" <<'PY'
+import re, sys, xml.etree.ElementTree as ET
+for n in ET.parse("/tmp/ui.xml").iter("node"):
+    if n.get("text") == sys.argv[1] or n.get("content-desc") == sys.argv[1]:
+        a, b, c, d = map(int, re.findall(r"\d+", n.get("bounds")))
+        print((a + c) // 2, (b + d) // 2); break
+PY
+)
+  [ -z "$xy" ] && { log "NOT FOUND: $1"; return 1; }
+  adb shell input tap $xy; sleep 1.5
+}
+launch() { adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep "${1:-3}"; }
+# Home, then Recents; $2 = seconds spent in the application before leaving is not needed: the caller waits.
+recents() {
+  adb shell input keyevent KEYCODE_HOME; sleep "${2:-1.5}"
+  adb shell input keyevent KEYCODE_APP_SWITCH; sleep 2.5
+  adb exec-out screencap -p > "$OUT/$1.png"
+  adb shell dumpsys window windows 2>/dev/null | grep -i -A0 "FLAG_SECURE\|isSecure\|SECURE" | head -3 > "$OUT/$1-secure.txt"
+  log "recents: $1 (secure lines: $(wc -l < "$OUT/$1-secure.txt"))"
+  adb shell input keyevent KEYCODE_HOME; sleep 1
+}
+cur() { adb shell dumpsys window | grep -m1 mCurrentFocus; }
+
+adb shell pm clear $PKG >/dev/null 2>&1
+adb shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
+launch 8
+for i in $(seq 10); do dump; grep -q 'text="Start"' /tmp/ui.xml && break; sleep 3; done
+tap "Start"; sleep 4
+
+# 0: the setting is off (the card shows the screen).
+recents p0-off
+launch 3
+# 1: the setting is switched on, and the application is left at once (no restart).
+tap "More"; tap "Settings"; tap "Privacy"; tap "Hide preview"; sleep 1
+adb exec-out screencap -p > "$OUT/p1-setting-on.png"
+recents p1-just-switched-on 0.3
+launch 3
+# 2: back to the first screen, a pass over the tabs, then leave.
+adb shell input keyevent 4; adb shell input keyevent 4; sleep 1
+for t in Accounts Categories Operations Statistics More Accounts; do tap "$t" >/dev/null 2>&1; done
+recents p2-after-tabs
+# 3: return from Recents, leave again, three times.
+for k in 1 2 3; do launch 2; recents p3-again-$k 1; done
+# 4: cold start (process killed): the stored setting must apply before the first leave.
+adb shell am force-stop $PKG; sleep 1
+launch 6
+recents p4-cold-start 1
+adb shell am force-stop $PKG; sleep 1
+launch 6
+recents p4b-cold-start-leave-at-once 0.2
+# 5: a long stay, then leave.
+launch 3; sleep 20
+recents p5-after-long-stay
+# 6: with a PIN: set, leave (locked), return, unlock, leave.
+launch 3
+tap "More"; tap "Settings"; tap "Security"; tap "PIN code"
+for k in 1 2 3 4; do tap "$k"; done; tap "Save"
+for k in 1 2 3 4; do tap "$k"; done; tap "Save"; sleep 2
+adb exec-out screencap -p > "$OUT/p6a-pin-on.png"
+recents p6b-pin-leave 1
+launch 3
+adb exec-out screencap -p > "$OUT/p6c-locked.png"
+for k in 1 2 3 4; do tap "$k"; done; sleep 2
+adb exec-out screencap -p > "$OUT/p6d-unlocked.png"
+recents p6e-after-unlock 1
+adb logcat -d -t 500 > "$OUT/logcat-tail.txt" 2>&1 || true
+log "done"

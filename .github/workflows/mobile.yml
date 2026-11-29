@@ -129,7 +129,7 @@ jobs:
           disk-size: 6144M
           disable-animations: true
           emulator-options: -no-window -no-snapshot-save -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: bash mobile/scripts/emulator-smoke.sh; status=$?; bash mobile/scripts/emulator-keyboard.sh || true; exit $status
+          script: bash mobile/scripts/emulator-smoke.sh; status=$?; bash mobile/scripts/emulator-keyboard.sh || true; bash mobile/scripts/emulator-privacy.sh || true; exit $status
       - name: Keep the results
         if: always()
         uses: actions/upload-artifact@v4
