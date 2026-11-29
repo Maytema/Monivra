@@ -27,7 +27,6 @@ import android.print.PrintAttributes
 import android.print.PrintDocumentAdapter
 import android.print.PrintDocumentInfo
 import android.print.PrintManager
-import android.view.WindowManager
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import java.io.File
@@ -37,6 +36,8 @@ import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.PBEKeySpec
 
 private const val REQUEST_PHOTO = 46071
+private const val PREFS = "monivra-native"
+private const val HIDE_PREVIEW = "hide-preview"
 private val PHOTO_TYPES = setOf("image/jpeg", "image/png", "image/webp")
 
 // Box blur of a bitmap: three passes of a running average along rows and columns.
@@ -76,8 +77,37 @@ private fun blur(source: Bitmap, radius: Int): Bitmap {
 }
 
 class MonivraNativeModule : Module() {
-  private var focusWatcher: android.view.ViewTreeObserver.OnWindowFocusChangeListener? = null
+  private var hidePreview = false
   private var cover: android.view.View? = null
+
+  private fun removeCover() {
+    cover?.let { (it.parent as? android.view.ViewGroup)?.removeView(it) }
+    cover = null
+  }
+
+  // A small copy of the screen, blurred (box blur, three passes of about a Gaussian), shown stretched over the screen with smooth
+  // filtering: the layout stays recognisable, the text and the numbers do not.
+  private fun showCover(activity: Activity) {
+    val decor = activity.window.decorView as? android.view.ViewGroup ?: return
+    removeCover()
+    if (decor.width <= 0 || decor.height <= 0) return
+    try {
+      val w = maxOf(8, decor.width / 10)
+      val h = maxOf(8, decor.height / 10)
+      val small = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+      val canvas = android.graphics.Canvas(small)
+      canvas.scale(w.toFloat() / decor.width, h.toFloat() / decor.height)
+      decor.draw(canvas)
+      val view = android.widget.ImageView(activity)
+      view.scaleType = android.widget.ImageView.ScaleType.FIT_XY
+      view.setImageBitmap(blur(small, 4))
+      view.setColorFilter(Color.argb(60, 255, 255, 255), android.graphics.PorterDuff.Mode.SRC_OVER)
+      decor.addView(view, android.view.ViewGroup.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT))
+      cover = view
+    } catch (error: Throwable) {
+      // No cover is better than a crash: the card then shows the screen as it is.
+    }
+  }
 
   private var pendingPhoto: Promise? = null
   private var photoFile: File? = null
@@ -146,50 +176,27 @@ class MonivraNativeModule : Module() {
       "data:image/jpeg;base64," + Base64.encodeToString(bytes, Base64.NO_WRAP)
     }
 
-    // While on, the recent-apps preview shows the screen blurred instead of a blank white card: the moment the window
-    // loses focus (before the system takes its snapshot) a blurred copy of it is laid over the screen, and it is taken
-    // away when focus returns. (FLAG_SECURE made the preview blank and refused screenshots; a blank card looks broken.)
+    // "Hide preview": while on, the recent-apps card shows the screen blurred instead of its contents. The flag lives in the module
+    // (and in the phone's preferences, so it is known from the first moment of a new process, before any JavaScript runs); the cover is laid
+    // over the activity that is current when the application goes to the background (before the system takes its snapshot) and taken away
+    // when it comes back. Nothing is tied to one window, so a new activity (after a change of configuration or of the process) is covered too.
+    OnCreate {
+      hidePreview = appContext.reactContext?.getSharedPreferences(PREFS, Context.MODE_PRIVATE)?.getBoolean(HIDE_PREVIEW, false) ?: false
+    }
+
     Function("setSecure") { on: Boolean ->
-      val activity = appContext.currentActivity ?: return@Function false
-      activity.runOnUiThread {
-        val decor = activity.window.decorView as? android.view.ViewGroup ?: return@runOnUiThread
-        activity.window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        focusWatcher?.let { decor.viewTreeObserver.removeOnWindowFocusChangeListener(it) }
-        focusWatcher = null
-        cover?.let { decor.removeView(it) }
-        cover = null
-        if (on) {
-          val watcher = android.view.ViewTreeObserver.OnWindowFocusChangeListener { focused ->
-            if (focused) {
-              cover?.let { decor.removeView(it) }
-              cover = null
-            } else if (cover == null && decor.width > 0 && decor.height > 0) {
-              try {
-                // A small copy of the screen, blurred (box blur, three passes ≈ Gaussian), shown stretched over the screen
-                // with smooth filtering: the layout stays recognisable, the text and the numbers do not.
-                val w = maxOf(8, decor.width / 10)
-                val h = maxOf(8, decor.height / 10)
-                val small = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-                val canvas = android.graphics.Canvas(small)
-                canvas.scale(w.toFloat() / decor.width, h.toFloat() / decor.height)
-                decor.draw(canvas)
-                val blurred = blur(small, 4)
-                val view = android.widget.ImageView(activity)
-                view.scaleType = android.widget.ImageView.ScaleType.FIT_XY
-                view.setImageBitmap(blurred)
-                view.setColorFilter(Color.argb(60, 255, 255, 255), android.graphics.PorterDuff.Mode.SRC_OVER)
-                decor.addView(view, android.view.ViewGroup.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT))
-                cover = view
-              } catch (error: Throwable) {
-                // No cover is better than a crash: the preview then shows the screen as it is.
-              }
-            }
-          }
-          decor.viewTreeObserver.addOnWindowFocusChangeListener(watcher)
-          focusWatcher = watcher
-        }
-      }
+      hidePreview = on
+      appContext.reactContext?.getSharedPreferences(PREFS, Context.MODE_PRIVATE)?.edit()?.putBoolean(HIDE_PREVIEW, on)?.apply()
+      if (!on) appContext.currentActivity?.runOnUiThread { removeCover() }
       true
+    }
+
+    OnActivityEntersBackground {
+      if (hidePreview) appContext.currentActivity?.let { activity -> activity.runOnUiThread { showCover(activity) } }
+    }
+
+    OnActivityEntersForeground {
+      appContext.currentActivity?.runOnUiThread { removeCover() }
     }
 
     // PBKDF2-HMAC-SHA256, 32 bytes, as hex: the PIN check. The system's implementation takes milliseconds
