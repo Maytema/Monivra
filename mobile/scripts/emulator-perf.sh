@@ -263,6 +263,33 @@ collect() {
   if grep -q "FATAL\|AndroidRuntime" "$OUT/crash.txt"; then log "FAIL: crash (see crash.txt)"; exit 1; fi
   log "result: measured"
 }
+# ---- noheight+stagger against base (this run only): first showings, the series, swipes of periods, the eye, cold start, fast pairs --
+# A B B A in rounds (base, ns, ns, base, ...), eight rounds; every start: ab_cold (cold start, first tap on three tabs, 12 taps), ten swipes
+# of the period back and forward on Operations, six taps of the eye on Accounts and on Operations; then ten pairs of taps 100 ms apart.
+ns_names=(base ns); ns_flags=(none noheight,stagger)
+ab_more() { # $1 name: swipes of the period and the eye, in the application ab_cold left running
+  adb shell input tap $accs; sleep 1.5; adb shell input tap $ops; sleep 2
+  begin "series 3000 ab_$1 swipes: 10 fast swipes back"; for i in $(seq 10); do adb shell input swipe 250 1500 900 1500 90; sleep 0.25; done; finish 2
+  begin "series 3000 ab_$1 return: 10 swipes forward"; for i in $(seq 10); do adb shell input swipe 900 1500 250 1500 90; sleep 0.25; done; finish 2
+  eye6 "$accs" "ab_$1 eye Accounts"
+  eye6 "$ops" "ab_$1 eye Operations"
+}
+if [ "${LAB_NS:-1}" = 1 ]; then
+  for round in 1 2 3 4 5 6 7 8; do
+    for k in 0 1; do
+      if [ $((round % 2)) = 1 ]; then v=$k; else v=$((1 - k)); fi
+      ab_cold "${ns_names[$v]}" "${ns_flags[$v]}"; ab_more "${ns_names[$v]}"
+    done
+  done
+  for rep in 1 2 3 4 5 6 7 8 9 10; do
+    for k in 0 1; do
+      if [ $((rep % 2)) = 1 ]; then v=$k; else v=$((1 - k)); fi
+      ab_fast "${ns_names[$v]}" "${ns_flags[$v]}" $rep
+    done
+  done
+  collect
+  exit 0
+fi
 # ---- The size of the ledger (this run only): does the cost of a tab's first showing grow with the number of operations? ----------
 # Books of 0, 1000 and 10000 operations (perf-data.mjs, same accounts and categories) in the order 0 1000 10000 10000 1000 0 (A B B A);
 # at each size three cold starts with the first tap on Categories, Operations, Statistics and the series of 12 taps (ab_cold, no flags).
@@ -277,7 +304,7 @@ restore_size() { # $1 operations
   sleep "${2:-30}"
   log "restored a book of $1 operations"
 }
-if [ "${LAB_SIZES:-1}" = 1 ]; then
+if [ "${LAB_SIZES:-0}" = 1 ]; then
   for size in 0 1000 10000 10000 1000 0; do
     restore_size $size 40
     for rep in 1 2 3; do ab_cold "s$size" none; done
