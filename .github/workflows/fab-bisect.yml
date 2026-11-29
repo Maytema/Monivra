@@ -1,0 +1,43 @@
+name: fab-bisect
+# Perf-lab only: the "New operation" button on first visit, old builds side by side.
+on:
+  push:
+    branches: [perf-lab]
+    paths: [".github/scripts/fab-*", ".github/workflows/fab-bisect.yml"]
+  workflow_dispatch:
+concurrency:
+  group: fab-bisect-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  fab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: sudo apt-get install -y ffmpeg python3-pil python3-numpy >/dev/null
+      - name: Allow the emulator to use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Old builds on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          ram-size: 4096M
+          disk-size: 6144M
+          disable-animations: false
+          emulator-options: -no-window -no-snapshot-save -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: bash .github/scripts/fab-bisect.sh
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fab-results
+          path: fab-results
