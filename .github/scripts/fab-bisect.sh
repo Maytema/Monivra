@@ -47,7 +47,12 @@ for n in $BUILDS; do
     adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
     ok=0
     for i in $(seq 25); do sleep 3; dump; grep -q 'text="Start"' /tmp/ui.xml && { ok=1; break; }; grep -q "isn't responding" /tmp/ui.xml && { p=$(xy Wait); [ -n "$p" ] && adb shell input tap $p; }; done
-    [ $ok = 1 ] || { log "FAIL: $n r$r no Start screen"; adb exec-out screencap -p > "$T/nostart.png"; continue; }
+    [ $ok = 1 ] || {
+      log "FAIL: $n r$r no Start screen; pid='$(adb shell pidof $PKG)' abi='$(adb shell getprop ro.product.cpu.abilist)' focus='$(adb shell dumpsys window | grep -m1 mCurrentFocus)'"
+      adb exec-out screencap -p > "$T/nostart.png"
+      echo "--- texts on screen:"; grep -o 'text="[^"]\+"' /tmp/ui.xml | head -12
+      echo "--- logcat (errors, crashes, this app):"; adb logcat -d -t 4000 | grep -E "FATAL|AndroidRuntime|DEBUG|libc|monivra|ReactNative|Fatal signal|ndk_translation|houdini|UnsatisfiedLink|dlopen|abi" | tail -25 | cut -c1-220
+      continue; }
     adb shell input tap $(xy Start); sleep 6; dump
     P_OPS=$(xy Operations); P_CAT=$(xy Categories)
     [ -n "$P_OPS" ] && [ -n "$P_CAT" ] || { log "FAIL: $n r$r tab positions (ops='$P_OPS' cat='$P_CAT')"; cp /tmp/ui.xml "$T/ui.xml"; continue; }
