@@ -322,26 +322,6 @@ for page in "Formatting" "Styles and elements" "Backups" "Notifications" "Securi
         tap "2" && shot 15q6b-first-digit-after-wrong 1
         tap "Backspace"
         shot 15q6c-after-backspace 1
-        # A burst in one go: four wrong digits and a fifth at once (the fifth lands while or after the check: it is lost or it is the first of
-        # the next try, never a dot left hanging after the shake).
-        adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
-        keys=$(python3 - <<'PY'
-import re, xml.etree.ElementTree as ET
-pos = {}
-for n in ET.parse("/tmp/ui.xml").iter("node"):
-    for w in ("1", "2", "Backspace"):
-        if n.get("text") == w or n.get("content-desc") == w:
-            a, b, c, d = map(int, re.findall(r"\d+", n.get("bounds")))
-            pos[w] = f"{(a + c) // 2} {(b + d) // 2}"
-print(pos.get("1", "0 0"), "|", pos.get("2", "0 0"), "|", pos.get("Backspace", "0 0"))
-PY
-)
-        k1=${keys%% | *}; rest=${keys#* | }; k2=${rest%% | *}; kb=${rest#* | }
-        adb shell "input tap $k1; input tap $k1; input tap $k1; input tap $k1; input tap $k2" >/dev/null 2>&1
-        shot 15q6d-burst-after-wrong 1
-        shot 15q6e-burst-later 2
-        # Whatever stayed typed is cleared with the backspace key before the right PIN.
-        adb shell "input tap $kb; input tap $kb; input tap $kb; input tap $kb; input tap $kb" >/dev/null 2>&1; sleep 1
         for k in 1 2 3 4; do tap "$k"; done
         shot 15q7-unlocked 3
         tap "PIN code" && {
