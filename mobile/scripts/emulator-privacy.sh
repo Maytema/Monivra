@@ -27,9 +27,16 @@ PY
   [ -z "$xy" ] && { log "NOT FOUND: $1"; return 1; }
   adb shell input tap $xy; sleep 1.5
 }
+# Closes a question that stands over the page: the system one about notifications, or the application's own.
+dismiss() {
+  dump
+  if grep -q 'send you notifications' /tmp/ui.xml; then adb shell input keyevent 4; sleep 1.5; fi
+  if grep -q 'text="Later"' /tmp/ui.xml; then tap "Later" >/dev/null 2>&1; fi
+}
 launch() { adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep "${1:-3}"; dump; grep -q 'text="Later"' /tmp/ui.xml && tap "Later" >/dev/null 2>&1; }
 # The switch of a row (class Switch, described as "label, hint"): tapped at the right edge of its row.
 tap_switch() {
+  dismiss
   dump
   local xy w
   w=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f1)
@@ -56,6 +63,8 @@ recents() {
 cur() { adb shell dumpsys window | grep -m1 mCurrentFocus; }
 
 adb shell pm clear $PKG >/dev/null 2>&1
+# The system question about notifications (and the application's own "Later" one) must not stand over the pages.
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1 || true
 adb shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
 launch 8
 # The first screen, waited for up to two minutes (the busy emulator starts slowly after the other scripts), then the way past it.
