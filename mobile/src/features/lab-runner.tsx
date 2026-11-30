@@ -14,9 +14,10 @@ import { now } from "../platform/perf.ts";
 import { labExitReasons, labProcessAge, labRestart } from "../platform/native.ts";
 import { Pressable } from "../ui/pressable.tsx";
 import { appStore } from "../ui/app-context.tsx";
+import { activeVariant } from "../platform/lab-flags.ts";
 import {
-  addLog, bundleAge, currentFlags, deviceName, emptyState, firstAfter, getBarAt, labCall, linesSince, loadState, makePlan, mark, pathOf, running, saveState, stallsIn, tabPress, VARIANTS,
-  type EarlyResult, type EyeResult, type LabState, type Line, type PlanStep, type StepResult, type SwipeResult, type TabResult, type TouchResult,
+  addLog, bundleAge, deviceName, emptyState, firstAfter, getBarAt, labCall, linesSince, loadState, logCost, makePlan, mark, pathOf, running, saveState, stallsIn, tabPress,
+  type ChaosKind, type ChaosResult, type EarlyResult, type EyeResult, type LabState, type Line, type PlanStep, type StepResult, type SwipeResult, type TabResult, type TouchResult,
 } from "../platform/lab.ts";
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
@@ -165,14 +166,113 @@ async function runEarly(state: LabState, step: PlanStep): Promise<void> {
   await advance({ ...state, early: [...state.early, result] }, `step ${state.next + 1}/${state.plan.length} (${step.variant}, tap ${offset} ms after the bar) done`);
 }
 
+// ---- Chaos from the first frame ---------------------------------------------------------------------------------------------------------
+// 40 s of random actions at the pace of a hurried person (100–400 ms apart), from the moment the application is drawn, with no calm walk round the
+// tabs before: tab presses in any order, swipes of the period, the eye, the switch between expenses and income, a vertical scroll. The
+// random numbers are drawn from a fixed seed, the same count for every action, and what an action is depends on the tab it was aimed at (not
+// on the tab reached), so every variant gets the same actions.
+function seeded(seed: number): () => number {
+  let a = seed;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+interface Done {
+  kind: string;
+  t: number;
+  tab?: string;
+  na: boolean;
+}
+
+async function runChaos(state: LabState, step: PlanStep): Promise<void> {
+  const ready = await new Promise<number>((resolve) => requestAnimationFrame(() => resolve(labProcessAge())));
+  const random = seeded(20261201);
+  const tabs = ["index", "categories", "operations", "statistics", "more"];
+  let aimed = "index";
+  const done: Done[] = [];
+  const t0 = now();
+  while (now() - t0 < 40000) {
+    const r1 = random();
+    const r2 = random();
+    const r3 = random();
+    const at = now();
+    const deck = aimed === "operations" || aimed === "statistics";
+    let kind = "tab";
+    if (r1 < 0.4) kind = "tab";
+    else if (deck && r1 < 0.7) kind = "swipe";
+    else if (aimed === "statistics" && r1 < 0.8) kind = "sum";
+    else if (aimed === "operations" && r1 < 0.8) kind = "scroll";
+    else if ((aimed === "index" || aimed === "operations") && r1 < 0.9) kind = "eye";
+    if (kind === "tab") {
+      const others = tabs.filter((x) => x !== aimed);
+      const tab = others[Math.floor(r3 * others.length)] ?? "index";
+      tabPress[tab]?.();
+      aimed = tab;
+      done.push({ kind, t: at, tab, na: false });
+    } else if (kind === "swipe") done.push({ kind, t: at, na: !labCall("deck", r3 < 0.5 ? -1 : 1) });
+    else if (kind === "eye") done.push({ kind, t: at, na: !labCall("eye") });
+    else if (kind === "sum") done.push({ kind, t: at, na: !labCall("sum") });
+    else done.push({ kind, t: at, na: !labCall("scroll", Math.round(r3 * 1500), true) });
+    await sleep(100 + Math.round(r2 * 300));
+  }
+  const t1 = now();
+  await sleep(1500);
+  const ls = linesSince(t0);
+  const kinds: Record<string, ChaosKind> = {};
+  const expected: Record<string, RegExp> = { swipe: /^deck page /, eye: /^eye hidden /, sum: /^sum content /, scroll: /^list scroll / };
+  done.forEach((a, i) => {
+    const k = (kinds[a.kind] ??= { n: 0, na: 0, superseded: 0, missed: 0, latency: [], content: [] });
+    k.n += 1;
+    if (a.na) {
+      k.na += 1;
+      return;
+    }
+    const end = a.t + 1000;
+    if (a.kind === "tab") {
+      const nextTab = done.slice(i + 1).find((b) => b.kind === "tab");
+      const limit = Math.min(end, nextTab?.t ?? Number.POSITIVE_INFINITY);
+      const hit = firstAfter(ls, a.t, limit, new RegExp(`^path ${pathOf(a.tab ?? "")}$`));
+      if (hit !== null) {
+        k.latency.push(hit);
+        const c = firstAfter(ls, a.t, end, /^deck content mounted/);
+        if (c !== null) k.content.push(c);
+      } else if (nextTab && nextTab.t < end) k.superseded += 1;
+      else k.missed += 1;
+      return;
+    }
+    const hit = firstAfter(ls, a.t, end, expected[a.kind] ?? /^$/);
+    if (hit === null) k.missed += 1;
+    else k.latency.push(hit);
+  });
+  const logLines = ls.length;
+  const cost = logCost();
+  const result: ChaosResult = {
+    variant: step.variant,
+    round: step.round,
+    flags: activeVariant().flags,
+    ready: Math.round(ready),
+    kinds,
+    stalls: stallsIn(ls, t0, t1),
+    logLines,
+    logMs: Math.round(logLines * cost.wrapped),
+    fabLines: ls.filter((l) => l.text.startsWith("fab ")).length,
+  };
+  mark(`chaos result ${activeVariant().id} actions ${done.length} line cost ${cost.wrapped} ms (plain ${cost.raw} ms)`);
+  await advance({ ...state, chaos: [...state.chaos, result] }, `step ${state.next + 1}/${state.plan.length} (${step.variant}, chaos) done`);
+}
+
 async function runStep(state: LabState): Promise<void> {
   const step = state.plan[state.next];
   if (!step) return;
-  // (An early-tap step saves nothing first: the write would delay the tap it measures.)
-  if (step.kind !== "early") await saveState({ ...state, inflight: { step: state.next, phase: "step", at: new Date().toISOString() } });
+  // (An early-tap or chaos step saves nothing first: the write would delay what it measures.)
+  if (step.kind === "auto" || step.kind === "touch") await saveState({ ...state, inflight: { step: state.next, phase: "step", at: new Date().toISOString() } });
   mark(`autotest step ${state.next + 1}/${state.plan.length} ${step.variant} ${step.kind}${step.kind === "early" ? ` ${step.offset}` : ""} round ${step.round}`);
   if (step.kind === "early") return runEarly(state, step);
   if (step.kind === "touch") return runTouchStep();
+  if (step.kind === "chaos") return runChaos(state, step);
   return runAuto(state, step);
 }
 
@@ -196,6 +296,7 @@ async function runTouchStep(): Promise<void> {
   }
   readyUntil = now() + 5000;
   changed();
+  touchCost = logCost().wrapped;
   await sleep(5000);
   readyUntil = 0;
   await startTouchTest(40);
@@ -211,6 +312,7 @@ export async function startTouchTest(seconds = 40): Promise<void> {
   changed();
 }
 
+let touchCost = 0;
 function readTouch(list: Line[], variant: string, seconds: number, t0: number, t1: number): TouchResult {
   const presses = list.filter((l) => /^tab press \w+$/.test(l.text));
   const paths = list.filter((l) => l.text.startsWith("path "));
@@ -226,7 +328,7 @@ function readTouch(list: Line[], variant: string, seconds: number, t0: number, t
     const c = list.find((l) => l.t >= press.t && l.t <= end && l.text.startsWith("deck content mounted"));
     if (c) content.push(Math.round(c.t - press.t));
   });
-  return { variant, seconds, presses: presses.length, dropped: list.filter((l) => l.text.startsWith("tab press dropped")).length, lost, reached, content, stalls: stallsIn(list, t0, t1) };
+  return { variant, seconds, presses: presses.length, dropped: list.filter((l) => l.text.startsWith("tab press dropped")).length, lost, reached, content, stalls: stallsIn(list, t0, t1), flags: activeVariant().flags, logLines: list.length, logMs: Math.round(list.length * touchCost) };
 }
 
 // The countdown above the tabs while the touch test runs; it takes no touches.
@@ -249,11 +351,13 @@ function TouchBanner() {
     const done = setTimeout(async () => {
       const t1 = now();
       const state = (await loadState()) ?? emptyState();
-      const flags = currentFlags(state);
-      const variant = VARIANTS.find((v) => v.flags === flags)?.id ?? "base";
+      // The variant that is really running (the flags that are on), not the one the file says.
+      const variant = activeVariant().id;
+      if (!touchCost) touchCost = logCost().wrapped;
       const result = readTouch(linesSince(run.t0), variant, run.seconds, run.t0, t1);
       touchRun = null;
       changed();
+      mark(`touch result ${variant} taps ${result.presses} lines ${result.logLines} line cost ${touchCost} ms`);
       const step = state.plan[state.next];
       if (running(state) && step?.kind === "touch") await advance({ ...state, touch: [...state.touch, result] }, `step ${state.next + 1}/${state.plan.length} (${step.variant}, touch test) done`);
       else {
@@ -351,11 +455,11 @@ export function LabRunner() {
 }
 
 // The plan the Lab page starts: the ledger's size is noted, the plan is saved, the process is replaced (the first step runs in the new one).
-export async function startAutotest(kind: "full" | "touch" = "full", runs = 3): Promise<boolean> {
+export async function startAutotest(kind: "full" | "touch" | "chaos" = "full", runs = 3): Promise<boolean> {
   const store = appStore().getState();
   const ops = store.status === "ready" ? store.data.ops.length : 0;
   const old = await loadState();
-  const state = addLog({ flags: old?.flags ?? "", plan: makePlan(kind, runs), next: 0, results: kind === "full" ? [] : old?.results ?? [], touch: kind === "touch" ? [] : old?.touch ?? [], early: kind === "full" ? [] : old?.early ?? [], startedAt: new Date().toISOString(), ops, device: deviceName(), inflight: { step: 0, phase: "restarting", at: new Date().toISOString() } }, kind === "full" ? "autotest started" : "touch tests started");
+  const state = addLog({ flags: old?.flags ?? "", plan: makePlan(kind, runs), next: 0, results: kind === "full" ? [] : old?.results ?? [], touch: kind === "touch" ? [] : old?.touch ?? [], early: kind === "full" ? [] : old?.early ?? [], chaos: kind === "chaos" ? [] : old?.chaos ?? [], startedAt: new Date().toISOString(), ops, device: deviceName(), inflight: { step: 0, phase: "restarting", at: new Date().toISOString() } }, kind === "full" ? "autotest started" : kind === "chaos" ? "chaos tests started" : "touch tests started");
   await saveState(state);
   return labRestart();
 }

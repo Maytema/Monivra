@@ -13,8 +13,8 @@ import { usePagerMotion, WIDE_RETENTION } from "./pager-motion.ts";
 import type { PagerMotion } from "./pager-motion.ts";
 import Reanimated, { useAnimatedStyle } from "react-native-reanimated";
 import { alpha, chrome, mix } from "./theme.ts";
-import { useNavigation } from "expo-router";
-import { LAB_BUILD, labRegister } from "../platform/lab.ts";
+import { lab } from "../platform/lab-flags.ts";
+import { useLabRegister } from "./lab-hooks.ts";
 
 // Header of a root screen: a caption with the eye, the figure, and one round action at the right.
 // It starts below the status bar (the application is drawn edge to edge).
@@ -42,13 +42,7 @@ export function Hero({
   const insets = useSafeAreaInsets();
   // Speed-check lab: the eye drawn (the time from the tap to this line is what the person waits for), and the autotest's way to press it.
   useLayoutEffect(() => console.log(`[perf] eye hidden ${hidden}`), [hidden]);
-  let navigation: { isFocused(): boolean } | null = null;
-  try {
-    navigation = useNavigation();
-  } catch {
-    navigation = null;
-  }
-  useEffect(() => (LAB_BUILD ? labRegister("eye", () => onToggleHidden(), () => { try { return navigation ? navigation.isFocused() : true; } catch { return true; } }) : undefined), [onToggleHidden]); // eslint-disable-line react-hooks/exhaustive-deps
+  useLabRegister("eye", () => onToggleHidden());
   return (
     <View style={{ paddingTop: insets.top + 12, paddingBottom: 8, alignItems: "center", backgroundColor: p.bg }}>
       <Pressable
@@ -225,6 +219,17 @@ export function Fab({ label, collapsed, onPress }: { label: string; collapsed: b
   const p = usePalette();
   const t = useT();
   const [labelWidth, setLabelWidth] = useState(0);
+  // Lab variant "fabsync": the name's width is read in the commit that draws the button (the element's own size, known at once in Fabric)
+  // instead of waiting for the layout event, which reaches the JavaScript thread only when it is free.
+  const measure = useRef<{ getBoundingClientRect?: () => { width: number } } | null>(null);
+  useLayoutEffect(() => {
+    if (!lab.fabsync) return;
+    const w = Math.ceil(measure.current?.getBoundingClientRect?.().width ?? 0);
+    if (w) {
+      console.log("[perf] fab measured");
+      setLabelWidth(w);
+    }
+  }, []);
   const progress = useRef(new Animated.Value(collapsed ? 0 : 1)).current;
   useEffect(() => {
     console.log(`[perf] fab collapsed ${collapsed}`);
@@ -246,7 +251,7 @@ export function Fab({ label, collapsed, onPress }: { label: string; collapsed: b
         </Text>
       </Animated.View>
       {/* The name's own width, measured apart from the button (inside it, it would be squeezed to nothing while collapsed). */}
-      <Text pointerEvents="none" onLayout={(e) => { console.log("[perf] fab measured"); setLabelWidth(Math.ceil(e.nativeEvent.layout.width)); }} style={{ position: "absolute", opacity: 0, fontSize: 19, fontWeight: "600" }}>
+      <Text ref={(node) => { measure.current = node as unknown as typeof measure.current; }} pointerEvents="none" onLayout={(e) => { if (!(lab.fabsync && labelWidth)) console.log("[perf] fab measured"); setLabelWidth(Math.ceil(e.nativeEvent.layout.width)); }} style={{ position: "absolute", opacity: 0, fontSize: 19, fontWeight: "600" }}>
         {t.t(label)}
       </Text>
       <Icon name="plus" size={26} color={p.ink} />
@@ -293,6 +298,10 @@ export function SumTabs({ active, expense, income, onChange, tinted = false }: {
   const coach = useCoachTarget("sum-tabs");
   const [shown, setShown] = useState(active);
   useEffect(() => setShown(active), [active]);
+  // Speed-check lab: the press drawn, and the heavy part (the other type's tiles and charts) drawn.
+  useLayoutEffect(() => console.log(`[perf] sum shown ${shown}`), [shown]);
+  useLayoutEffect(() => console.log(`[perf] sum content ${active}`), [active]);
+  useLabRegister("sum", () => choose(shown === "expense" ? "income" : "expense"));
   const choose = (type: "expense" | "income") => {
     setShown(type);
     startTransition(() => onChange(type));

@@ -15,6 +15,7 @@ import { appStore, useCommand, useLedgerParts, useLedgerView, usePalette, useT }
 import { openCalendar } from "../ui/calendar-sheet.tsx";
 import { Icon } from "../ui/kit.tsx";
 import { Fab, MoneyAmount, useFabCollapse } from "../ui/parts.tsx";
+import { useLabRegister } from "../ui/lab-hooks.ts";
 import { useSpotlit } from "../ui/spotlight.tsx";
 import { chrome } from "../ui/theme.ts";
 import { openAddMenu } from "./add-menu.tsx";
@@ -194,6 +195,7 @@ export const OperationsPage = memo(function OperationsPage({ period, query, acti
   const { items, sticky, balances } = useMemo(() => operationsPage(data, period, filters, query), [data, period, filters, query]);
 
   const list = useRef<FlashListRef<Item>>(null);
+  useLabRegister("scroll", (y) => list.current?.scrollToOffset({ offset: y ?? 0, animated: true }));
   // A page of the deck is told a new period and keeps its list: the list starts at the top for the new period.
   useLayoutEffect(() => {
     list.current?.scrollToOffset({ offset: 0, animated: false });

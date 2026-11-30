@@ -19,7 +19,7 @@ export function LabScreen() {
   const reload = useCallback(() => void loadState().then((s) => setState(s ?? emptyState())), []);
   useEffect(reload, [reload]);
   // The emulator check starts the test by a link: monivralab:///lab?auto=1&fill=100&runs=1 (fills the ledger first when fill is given; runs = rounds per variant, 3 by default).
-  const params = useLocalSearchParams<{ auto?: string; fill?: string; runs?: string }>();
+  const params = useLocalSearchParams<{ auto?: string; fill?: string; runs?: string; plan?: string }>();
   const started = useRef(false);
   const ledger = appStore().getState();
   const ops = ledger.status === "ready" ? ledger.data.ops.length : 0;
@@ -43,7 +43,7 @@ export function LabScreen() {
     setMessage(`Variant ${id}: restarting…`);
     if (!labRestart()) setMessage("It could not restart itself: close the application in the list of recent apps and open it again.");
   };
-  const auto = async (kind: "full" | "touch" = "full", runs = 3) => {
+  const auto = async (kind: "full" | "touch" | "chaos" = "full", runs = 3) => {
     setMessage("Autotest: restarting…");
     if (!(await startAutotest(kind, runs))) setMessage("It could not restart itself: close the application in the list of recent apps and open it again, the test starts then.");
   };
@@ -59,7 +59,7 @@ export function LabScreen() {
     if (count > 0) {
       appStore().importDataFile(demoLedger(count));
     }
-    setTimeout(() => void auto("full", Number(params.runs) || 3), 500);
+    setTimeout(() => void auto(params.plan === "chaos" ? "chaos" : params.plan === "touch" ? "touch" : "full", Number(params.runs) || 3), 500);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params.auto]);
   const clear = async () => {
@@ -86,7 +86,10 @@ export function LabScreen() {
           <Text style={{ ...text, fontWeight: "600" }}>2. Autotest (about 20 minutes, restarts the application 24 times; do not touch the screen): cold start, first visits, quick taps, swipes of the periods, the eye, taps right after the start</Text>
           <Button label="Start the autotest" onPress={() => void auto()} />
 
-          <Text style={{ ...text, fontWeight: "600" }}>3. Touch tests: switch the tabs and swipe the periods by hand for 40 seconds, as usual</Text>
+          <Text style={{ ...text, fontWeight: "600" }}>3. Chaos from the first frame: 40 s of random taps, swipes, the eye, the expenses/income switch and scrolling right after the start, 3 runs of each of the 4 variants (about 15 minutes; do not touch the screen)</Text>
+          <Button label="Chaos test (4 variants)" onPress={() => void auto("chaos")} />
+
+          <Text style={{ ...text, fontWeight: "600" }}>4. Touch tests: switch the tabs and swipe the periods by hand for 40 seconds, as usual</Text>
           <Button label="Touch tests of all variants (4 × 40 s)" onPress={() => void auto("touch")} />
           {VARIANTS.map((v) => (
             <Button key={v.id} label={`${flags === v.flags ? "✓ " : ""}${v.title}`} kind="outline" onPress={() => void choose(v.id, v.flags)} />

@@ -13,7 +13,7 @@ export const VARIANTS = [
   { id: "base", title: "Base (as in the application)", flags: "" },
   { id: "nhs", title: "No height gate + staggered neighbours", flags: "noheight,stagger" },
   { id: "iconfont", title: "Icons as a font", flags: "iconfont" },
-  { id: "both", title: "No height gate + staggered neighbours + icons as a font", flags: "noheight,stagger,iconfont" },
+  { id: "both", title: "No height gate + staggered neighbours + icons as a font + Add button measured at once", flags: "noheight,stagger,iconfont,fabsync" },
 ] as const;
 export type VariantId = (typeof VARIANTS)[number]["id"];
 export const variantOf = (id: string) => VARIANTS.find((v) => v.id === id) ?? VARIANTS[0];
@@ -24,12 +24,14 @@ export interface Line {
   text: string;
 }
 const lines: Line[] = [];
+let rawLog: (...args: unknown[]) => void = () => undefined; // the original console.log (set by installCapture)
 let installed = false;
 // console.log is wrapped once: a "[perf] …" line is kept and still goes on to the system log.
 export function installCapture(): void {
   if (!LAB_BUILD || installed) return;
   installed = true;
   const original = console.log.bind(console);
+  rawLog = original;
   console.log = (...args: unknown[]) => {
     const first = args[0];
     if (typeof first === "string" && first.startsWith("[perf] ")) {
@@ -55,22 +57,38 @@ export function registerTab(name: string, press: () => void): void {
   tabPress[name] = press;
 }
 
-// Things the autotest presses by the code a finger reaches: the swipe of the period deck in front, the eye of the header in front.
+// Things the autotest presses by the code a finger reaches: the swipe of the period deck in front, the eye of the header, the switch between
+// expenses and income, the vertical scroll of a list.
+export type LabKind = "deck" | "eye" | "sum" | "scroll";
 type Entry = { call: (n?: number) => void; focused: () => boolean };
-const entries: Record<"deck" | "eye", Set<Entry>> = { deck: new Set(), eye: new Set() };
-export function labRegister(kind: "deck" | "eye", call: (n?: number) => void, focused: () => boolean): () => void {
+const entries: Record<LabKind, Set<Entry>> = { deck: new Set(), eye: new Set(), sum: new Set(), scroll: new Set() };
+export function labRegister(kind: LabKind, call: (n?: number) => void, focused: () => boolean): () => void {
   const entry = { call, focused };
   entries[kind].add(entry);
   return () => void entries[kind].delete(entry);
 }
-// False when nothing of that kind is in front.
-export function labCall(kind: "deck" | "eye", n?: number): boolean {
+// False when nothing of that kind is in front. `all`: every one in front (the pages of a deck each have a list), else the newest.
+export function labCall(kind: LabKind, n?: number, all = false): boolean {
+  let found = false;
   for (const e of [...entries[kind]].reverse())
     if (e.focused()) {
       e.call(n);
-      return true;
+      found = true;
+      if (!all) break;
     }
-  return false;
+  return found;
+}
+
+// What a line costs: a "[perf]" line through the capturing wrapper and a plain one through the original console.log (ms each).
+export function logCost(): { wrapped: number; raw: number } {
+  const before = lines.length;
+  let t0 = now();
+  for (let i = 0; i < 200; i++) console.log("[perf] logcost probe");
+  const wrapped = (now() - t0) / 200;
+  lines.length = before;
+  t0 = now();
+  for (let i = 0; i < 200; i++) rawLog("logcost probe");
+  return { wrapped: Math.round(wrapped * 1000) / 1000, raw: Math.round(((now() - t0) / 200) * 1000) / 1000 };
 }
 
 // ---- Numbers read from the lines -----------------------------------------------------------------------------------------------------
@@ -152,8 +170,32 @@ export interface TouchResult {
   reached: number[];
   content: number[];
   stalls: Stalls;
+  flags: string; // the flags that were really on in the process (not a label kept in a file)
+  logLines: number; // "[perf]" lines written during the test, and what they cost (lines × the measured cost of a line, ms)
+  logMs: number;
 }
-export type StepKind = "auto" | "early" | "touch";
+// 40 s of random actions from the first frame (fixed seed: the same actions for every variant). Per kind of action: how many, how many the
+// screen did not follow within a second, the time until it followed.
+export interface ChaosKind {
+  n: number;
+  na: number; // nothing of that kind was on the screen
+  superseded: number; // a newer tab press came before the second ran out
+  missed: number;
+  latency: number[];
+  content: number[];
+}
+export interface ChaosResult {
+  variant: string;
+  round: number;
+  flags: string;
+  ready: number;
+  kinds: Record<string, ChaosKind>;
+  stalls: Stalls;
+  logLines: number;
+  logMs: number;
+  fabLines: number;
+}
+export type StepKind = "auto" | "early" | "touch" | "chaos";
 export interface PlanStep {
   variant: string;
   round: number;
@@ -167,6 +209,7 @@ export interface LabState {
   results: StepResult[];
   touch: TouchResult[];
   early: EarlyResult[];
+  chaos: ChaosResult[];
   startedAt: string;
   ops: number; // operations in the ledger when the test started
   device: string;
@@ -185,7 +228,7 @@ export async function loadState(): Promise<LabState | null> {
     if (!file.exists) return (mark("lab state: no file"), null);
     // A file of an older build: results of the old shape are dropped, the plan's steps are autotest steps.
     const raw = JSON.parse(await file.text()) as LabState;
-    const state: LabState = { ...raw, early: raw.early ?? [], touch: raw.touch ?? [], results: (raw.results ?? []).filter((r) => r.eye && r.swipes), plan: (raw.plan ?? []).map((x) => ({ ...x, kind: x.kind ?? "auto" })) };
+    const state: LabState = { ...raw, early: raw.early ?? [], chaos: raw.chaos ?? [], touch: raw.touch ?? [], results: (raw.results ?? []).filter((r) => r.eye && r.swipes), plan: (raw.plan ?? []).map((x) => ({ ...x, kind: x.kind ?? "auto" })) };
     mark(`lab state loaded: step ${state.next}/${state.plan.length}, results ${state.results.length}, inflight ${state.inflight ? `${state.inflight.phase} ${state.inflight.step}` : "none"}`);
     return state;
   } catch (error) {
@@ -204,7 +247,7 @@ export function addLog(state: LabState, text: string): LabState {
   const at = new Date().toTimeString().slice(0, 8);
   return { ...state, log: [...(state.log ?? []), `${at} ${text}`].slice(-40) };
 }
-export const emptyState = (flags = ""): LabState => ({ flags, plan: [], next: 0, results: [], touch: [], early: [], startedAt: "", ops: 0, device: deviceName() });
+export const emptyState = (flags = ""): LabState => ({ flags, plan: [], next: 0, results: [], touch: [], early: [], chaos: [], startedAt: "", ops: 0, device: deviceName() });
 
 export function deviceName(): string {
   const c = (Platform.constants ?? {}) as unknown as Record<string, unknown>;
@@ -220,10 +263,14 @@ export const running = (s: LabState | null): boolean => !!s && s.next < s.plan.l
 
 // Every variant three times in an order that balances drift (round 1 in the list's order, round 2 reversed, round 3 as round 1): the full
 // run of the autotest, then the taps in the first second after the start (three delays); or four touch tests, one per variant.
-export function makePlan(kind: "full" | "touch", runs = 3): PlanStep[] {
+export function makePlan(kind: "full" | "touch" | "chaos", runs = 3): PlanStep[] {
   const ids = VARIANTS.map((v) => v.id as string);
   const order = (r: number) => (r % 2 ? ids : [...ids].reverse());
   const plan: PlanStep[] = [];
+  if (kind === "chaos") {
+    for (let r = 1; r <= runs; r++) for (const id of order(r)) plan.push({ variant: id, round: r, kind: "chaos" });
+    return plan;
+  }
   if (kind === "touch") {
     for (const id of ids) plan.push({ variant: id, round: 1, kind: "touch" });
     return plan;
@@ -274,8 +321,20 @@ export function summarize(state: LabState): string {
       if (e.length) out.push(`  tap ${offset} ms after the bar (made ${range(e.map((x) => x.at))}): bar drawn at ${range(e.map((x) => x.bar))}, tab shown ${range(nums(e.map((x) => x.reached)))}, content ${range(nums(e.map((x) => x.content)))}, no tab change ${e.filter((x) => x.reached === null).length}/${e.length}`);
     }
   }
+  for (const v of VARIANTS) {
+    const cs = state.chaos.filter((c) => c.variant === v.id);
+    if (!cs.length) continue;
+    out.push("", `Chaos from the first frame, ${v.title} — ${cs.length} runs of 40 s`);
+    out.push(`  JS busy ${range(cs.map((c) => c.stalls.sum))} ms, longest pause ${range(cs.map((c) => c.stalls.max))} ms, "[perf]" lines ${range(cs.map((c) => c.logLines))} (≈ ${range(cs.map((c) => c.logMs))} ms), Add button lines ${range(cs.map((c) => c.fabLines))}`);
+    for (const kind of ["tab", "swipe", "eye", "sum", "scroll"]) {
+      const ks = cs.map((c) => c.kinds[kind]).filter((k): k is ChaosKind => !!k);
+      if (!ks.length) continue;
+      const n = ks.reduce((a, k) => a + k.n, 0);
+      out.push(`  ${kind}: ${n} actions, missed ${ks.reduce((a, k) => a + k.missed, 0)}, superseded ${ks.reduce((a, k) => a + k.superseded, 0)}, not on the screen ${ks.reduce((a, k) => a + k.na, 0)}; shown ${range(ks.flatMap((k) => k.latency))}${kind === "tab" ? `, content ${range(ks.flatMap((k) => k.content))}` : ""}`);
+    }
+  }
   for (const t of state.touch) {
-    out.push("", `Touch, ${variantOf(t.variant).title}, ${t.seconds} s: taps ${t.presses}, dropped as repeats ${t.dropped}, no tab change ${t.lost}, shown ${range(t.reached)} ms, content ${range(t.content)} ms, JS busy ${t.stalls.sum} ms in ${t.stalls.count} pauses (longest ${t.stalls.max})`);
+    out.push("", `Touch, ${variantOf(t.variant).title} (flags in the process: ${t.flags || "none"}), ${t.seconds} s: taps ${t.presses}, dropped as repeats ${t.dropped}, no tab change ${t.lost}, shown ${range(t.reached)} ms, content ${range(t.content)} ms, JS busy ${t.stalls.sum} ms in ${t.stalls.count} pauses (longest ${t.stalls.max}); "[perf]" lines ${t.logLines ?? "?"} ≈ ${t.logMs ?? "?"} ms`);
   }
   return out.join("\n");
 }

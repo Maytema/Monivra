@@ -47,11 +47,11 @@ log "started: the main screen is shown (pid $(adb shell pidof $PKG))"
 
 # The test is started by the link: the Lab page fills the ledger and asks for the autotest, which restarts the application. Twice in a
 # row; the second time from a stopped application (a cold start by the link). The whole system log of each run is kept.
-chain() { # $1 run number, $2 rounds per variant (the phone runs 3)
-  local n=$1 runs=$2 last=0 idle=0 pids="" steps pid
+chain() { # $1 run number, $2 rounds per variant (the phone runs 3), $3 plan: full, chaos or touch
+  local n=$1 runs=$2 plan=${3:-full} last=0 idle=0 pids="" steps pid
   adb logcat -c
-  adb shell am start -a android.intent.action.VIEW -d "monivralab:///lab?auto=1\&fill=100\&runs=$runs" $PKG >/dev/null 2>&1
-  log "run $n: autotest asked for by link"
+  adb shell am start -a android.intent.action.VIEW -d "monivralab:///lab?auto=1\&fill=100\&runs=$runs\&plan=$plan" $PKG >/dev/null 2>&1
+  log "run $n: $plan plan asked for by link"
   for i in $(seq 300); do
     sleep 8
     adb logcat -d -s ReactNativeJS:V > "$OUT/js-log-$n.txt" 2>&1
@@ -70,9 +70,18 @@ chain() { # $1 run number, $2 rounds per variant (the phone runs 3)
   grep -q "\[perf\] autotest done" "$OUT/perf-$n.txt"
 }
 ok=1
-chain 1 2 || { log "FAIL: run 1 did not finish"; ok=0; }
+chain 1 2 full || { log "FAIL: run 1 did not finish"; ok=0; }
 adb shell am force-stop $PKG; sleep 2
-chain 2 1 || { log "FAIL: run 2 did not finish"; ok=0; }
+chain 2 1 full || { log "FAIL: run 2 did not finish"; ok=0; }
+# The chaos plan and the touch plan: four steps each, one per variant; every variant has to leave its own record.
+chain 3 1 chaos || { log "FAIL: run 3 (chaos) did not finish"; ok=0; }
+got=$(grep -o "chaos result [a-z]*" "$OUT/perf-3.txt" | sort -u | tr '\n' ' ')
+log "run 3: chaos records: $got"
+[ "$(echo $got | grep -o 'chaos result' | wc -l)" = 4 ] || { log "FAIL: run 3 did not leave four chaos records"; ok=0; }
+chain 4 1 touch || { log "FAIL: run 4 (touch) did not finish"; ok=0; }
+got=$(grep -o "touch result [a-z]*" "$OUT/perf-4.txt" | sort -u | tr '\n' ' ')
+log "run 4: touch records: $got"
+[ "$(echo $got | grep -o 'touch result' | wc -l)" = 4 ] || { log "FAIL: run 4 did not leave four touch records (base, nhs, iconfont, both)"; ok=0; }
 dump; cp /tmp/ui.xml "$OUT/final-ui.xml"
 [ $ok = 1 ] || exit 1
-log "result: the chain went to the end, twice"
+log "result: the chains went to the end (autotest twice, chaos, touch)"
