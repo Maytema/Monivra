@@ -8,13 +8,11 @@ import { useRevealFocusedField } from "./keyboard.tsx";
 import { usePalette, useT } from "./app-context.tsx";
 import { font, radius, space } from "./theme.ts";
 import { lab } from "../platform/lab-flags.ts";
-import { NanoIcon, NANO_NAMES } from "./nano-icon.tsx";
 
 export function Icon({ name, size = 22, color, filled = false }: { name: string; size?: number; color?: ColorValue; filled?: boolean }) {
   const p = usePalette();
   const heavy = name === "more" || name === "apps";
   if (lab.noicon) return <View style={{ width: size, height: size }} />;
-  if (lab.iconfont && !filled) return <NanoIcon name={(name in NANO_NAMES ? name : "wallet") as never} size={size} color={color ?? p.ink} tintMode="currentColor" />;
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill={filled ? (color ?? p.ink) : "none"} stroke={color ?? p.ink} strokeWidth={heavy ? 3.8 : 1.7} strokeLinecap="round" strokeLinejoin="round">
       <Path d={ICONS[name] ?? ICONS.wallet ?? ""} />

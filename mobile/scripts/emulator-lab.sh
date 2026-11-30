@@ -73,15 +73,15 @@ ok=1
 chain 1 2 full || { log "FAIL: run 1 did not finish"; ok=0; }
 adb shell am force-stop $PKG; sleep 2
 chain 2 1 full || { log "FAIL: run 2 did not finish"; ok=0; }
-# The chaos plan and the touch plan: four steps each, one per variant; every variant has to leave its own record.
+# The chaos plan and the touch plan: three steps each, one per variant; every variant has to leave its own record.
 chain 3 1 chaos || { log "FAIL: run 3 (chaos) did not finish"; ok=0; }
 got=$(grep -o "chaos result [a-z]*" "$OUT/perf-3.txt" | sort -u | tr '\n' ' ')
 log "run 3: chaos records: $got"
-[ "$(echo $got | grep -o 'chaos result' | wc -l)" = 4 ] || { log "FAIL: run 3 did not leave four chaos records"; ok=0; }
+[ "$(echo $got | grep -o 'chaos result' | wc -l)" = 3 ] || { log "FAIL: run 3 did not leave a chaos record of each of the three variants (base, nhs, nf)"; ok=0; }
 chain 4 1 touch || { log "FAIL: run 4 (touch) did not finish"; ok=0; }
 got=$(grep -o "touch result [a-z]*" "$OUT/perf-4.txt" | sort -u | tr '\n' ' ')
 log "run 4: touch records: $got"
-[ "$(echo $got | grep -o 'touch result' | wc -l)" = 4 ] || { log "FAIL: run 4 did not leave four touch records (base, nhs, iconfont, both)"; ok=0; }
+[ "$(echo $got | grep -o 'touch result' | wc -l)" = 3 ] || { log "FAIL: run 4 did not leave a touch record of each of the three variants (base, nhs, nf)"; ok=0; }
 dump; cp /tmp/ui.xml "$OUT/final-ui.xml"
 # The rules of a baseline profile, from what the runtime saw during the chains (the application is exercised the way the person uses it):
 # the profile installer's broadcast makes ART write the methods it found hot, profman writes them in the rules' own syntax.

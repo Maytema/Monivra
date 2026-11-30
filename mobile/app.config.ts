@@ -38,7 +38,6 @@ const config: ExpoConfig = {
   },
   plugins: [
     "expo-router",
-    ["react-native-nano-icons", { iconSets: [{ inputDir: "./assets/icons/app" }] }],
     "expo-sqlite",
     "expo-sharing",
     "expo-localization",

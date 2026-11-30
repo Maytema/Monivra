@@ -3,7 +3,7 @@
 import { Linking } from "react-native";
 import { currentFlags, LAB_BUILD, loadState, VARIANTS } from "./lab.ts";
 
-export const lab = { stagger: false, noheight: false, transition: false, stable: false, ringref: false, noicon: false, bare: false, iconfont: false, fabsync: false };
+export const lab = { stagger: false, noheight: false, transition: false, stable: false, ringref: false, noicon: false, bare: false, fabsync: false };
 
 export async function readLabFlags(): Promise<void> {
   try {

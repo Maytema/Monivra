@@ -12,8 +12,7 @@ export const LAB_BUILD = process.env.EXPO_PUBLIC_LAB === "1";
 export const VARIANTS = [
   { id: "base", title: "Base (as in the application)", flags: "" },
   { id: "nhs", title: "No height gate + staggered neighbours", flags: "noheight,stagger" },
-  { id: "iconfont", title: "Icons as a font", flags: "iconfont" },
-  { id: "both", title: "No height gate + staggered neighbours + icons as a font + Add button measured at once", flags: "noheight,stagger,iconfont,fabsync" },
+  { id: "nf", title: "No height gate + staggered neighbours + Add button measured at once", flags: "noheight,stagger,fabsync" },
 ] as const;
 export type VariantId = (typeof VARIANTS)[number]["id"];
 export const variantOf = (id: string) => VARIANTS.find((v) => v.id === id) ?? VARIANTS[0];

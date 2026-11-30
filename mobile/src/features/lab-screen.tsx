@@ -83,14 +83,14 @@ export function LabScreen() {
           <Button label="100 operations" kind="outline" onPress={() => fill(100)} />
           <Button label="1000 operations" kind="outline" onPress={() => fill(1000)} />
 
-          <Text style={{ ...text, fontWeight: "600" }}>2. Autotest (about 20 minutes, restarts the application 24 times; do not touch the screen): cold start, first visits, quick taps, swipes of the periods, the eye, taps right after the start</Text>
+          <Text style={{ ...text, fontWeight: "600" }}>2. Autotest (about 15 minutes, restarts the application 18 times; do not touch the screen): cold start, first visits, quick taps, swipes of the periods, the eye, taps right after the start</Text>
           <Button label="Start the autotest" onPress={() => void auto()} />
 
-          <Text style={{ ...text, fontWeight: "600" }}>3. Chaos from the first frame: 40 s of random taps, swipes, the eye, the expenses/income switch and scrolling right after the start, 3 runs of each of the 4 variants (about 15 minutes; do not touch the screen)</Text>
-          <Button label="Chaos test (4 variants)" onPress={() => void auto("chaos")} />
+          <Text style={{ ...text, fontWeight: "600" }}>3. Chaos from the first frame: 40 s of random taps, swipes, the eye, the expenses/income switch and scrolling right after the start, 3 runs of each of the 3 variants (about 10 minutes; do not touch the screen)</Text>
+          <Button label="Chaos test (3 variants)" onPress={() => void auto("chaos")} />
 
           <Text style={{ ...text, fontWeight: "600" }}>4. Touch tests: switch the tabs and swipe the periods by hand for 40 seconds, as usual</Text>
-          <Button label="Touch tests of all variants (4 × 40 s)" onPress={() => void auto("touch")} />
+          <Button label="Touch tests of all variants (3 × 40 s)" onPress={() => void auto("touch")} />
           {VARIANTS.map((v) => (
             <Button key={v.id} label={`${flags === v.flags ? "✓ " : ""}${v.title}`} kind="outline" onPress={() => void choose(v.id, v.flags)} />
           ))}
