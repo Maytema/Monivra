@@ -8,6 +8,7 @@ import { budgetOperations, budgetState, deleteBudget, saveBudget } from "../doma
 import { categoryById } from "../domain/ledger.ts";
 import { convert, shownPercent } from "../domain/money.ts";
 import type { Budget, BudgetPeriod, Category } from "../domain/types.ts";
+import type { Period } from "../domain/periods.ts";
 import { showError, useCommand, useLedger, useMoney, usePalette, useT } from "../ui/app-context.tsx";
 import { appStore } from "../ui/app-context.tsx";
 import { openAmountSheet } from "../ui/amount-sheet.tsx";
@@ -25,7 +26,7 @@ import { periodTitle } from "../ui/period-title.ts";
 import { compactText, numberText } from "../ui/number-text.ts";
 import { EmptyState } from "../ui/empty-state.tsx";
 import { DayHead, OperationRow } from "./operation-row.tsx";
-import { PeriodBar } from "./period-bar.tsx";
+import { PeriodBar, PeriodPager } from "./period-bar.tsx";
 import { openEditor } from "./editor/editor-sheet.tsx";
 import { getView, setView, useViewPeriod } from "./ui-state.ts";
 
@@ -136,10 +137,8 @@ export function BudgetsScreen() {
   const t = useT();
   const money = useMoney();
   useMonthPeriod("month");
-  const period = useViewPeriod();
   const run = useCommand();
   const selection = useSelection();
-  const states = data.budgets.map((b) => budgetState(data, b, period.anchor));
   const main = data.settings.currency;
   const remove = (ids: string[]) =>
     confirmDialog("Delete the selected budgets?", () => run((tx) => (ids.forEach((id) => deleteBudget(tx, id)), true)) && (toast("Budget deleted"), selection.clear()), true, "Delete");
@@ -151,14 +150,12 @@ export function BudgetsScreen() {
       </Pressable>
     ),
   });
-  return (
-    <View style={{ flex: 1, backgroundColor: p.bg }}>
-      <Stack.Screen options={header} />
-      {/* With no budgets there is nothing to page through: no period bar over the empty screen. */}
-      {data.budgets.length ? <PeriodBar dayPicker /> : null}
+  // One page of the pager: the budgets of the period the page stands for.
+  const page = (pg: Period) => {
+    const states = data.budgets.map((b) => budgetState(data, b, pg.anchor));
+    return (
       <ScrollView contentContainerStyle={{ padding: space.l, gap: 18 }}>
-        {states.length ? (
-          PERIODS.map((kind) => ({ kind, list: states.filter((s) => s.b.period === kind) }))
+        {PERIODS.map((kind) => ({ kind, list: states.filter((s) => s.b.period === kind) }))
             .filter(({ list }) => list.length)
             .map(({ kind, list }) => {
               const sum = (pick: (s: (typeof list)[number]) => number) => list.reduce((total, s) => total + convert(pick(s), s.b.currency, main, data.rates), 0);
@@ -168,7 +165,7 @@ export function BudgetsScreen() {
                     <PeriodIcon period={kind} />
                     <View style={{ flex: 1 }}>
                       <Text style={{ color: p.ink, fontSize: 16, fontWeight: "600" }}>{t.t(NAMES[kind])}</Text>
-                      <Text style={{ color: p.muted, fontSize: 13 }}>{periodTitle({ mode: kind, anchor: period.anchor }, t, data.settings)}</Text>
+                      <Text style={{ color: p.muted, fontSize: 13 }}>{periodTitle({ mode: kind, anchor: pg.anchor }, t, data.settings)}</Text>
                     </View>
                     <View style={{ alignItems: "flex-end" }}>
                       <Text style={{ color: p.muted, fontSize: 12 }}>{`${money(sum((s) => s.used))} / ${money(sum((s) => s.b.amount))}`}</Text>
@@ -191,11 +188,21 @@ export function BudgetsScreen() {
                   ))}
                 </View>
               );
-            })
-        ) : (
-          <EmptyState kind="budgets" title="Budgets will be here" hint="So far, it's empty. Create your first budget?" action="Create a budget" onAction={() => router.push("/budget")} />
-        )}
+            })}
       </ScrollView>
+    );
+  };
+  return (
+    <View style={{ flex: 1, backgroundColor: p.bg }}>
+      <Stack.Screen options={header} />
+      {/* With no budgets there is nothing to page through: no period bar over the empty screen. */}
+      {data.budgets.length ? (
+        <PeriodPager header={<PeriodBar dayPicker />} render={(pg) => page(pg)} />
+      ) : (
+        <ScrollView contentContainerStyle={{ padding: space.l, gap: 18 }}>
+          <EmptyState kind="budgets" title="Budgets will be here" hint="So far, it's empty. Create your first budget?" action="Create a budget" onAction={() => router.push("/budget")} />
+        </ScrollView>
+      )}
     </View>
   );
 }
@@ -209,24 +216,11 @@ export function BudgetDetails() {
   useMonthPeriod(b?.period ?? "month");
   const period = useViewPeriod();
   if (!b) return null;
-  const ops = budgetOperations(data, b, period.anchor);
-  const dates = [...new Set(ops.map((o) => o.date))];
-  return (
-    <View style={{ flex: 1, backgroundColor: p.bg }}>
-      <Stack.Screen
-        options={{
-          title: t.t("Budget"),
-          headerRight: () => (
-            <Pressable accessibilityRole="button" accessibilityLabel={t.t("Edit budget")} onPress={() => router.push({ pathname: "/budget", params: { id: b.id } })} style={{ width: 48, height: 48, alignItems: "center", justifyContent: "center" }}>
-              <Icon name="edit" size={24} color={p.ink} />
-            </Pressable>
-          ),
-        }}
-      />
-      <PeriodBar dayPicker />
-      <View style={{ marginHorizontal: space.l, marginBottom: 8, padding: 16, borderWidth: 1, borderColor: p.line, borderRadius: 16, backgroundColor: p.key }}>
-        <BudgetBody state={budgetState(data, b, period.anchor)} pinned exact />
-      </View>
+  // One page of the pager: the operations of the budget in the period the page stands for.
+  const page = (pg: Period) => {
+    const ops = budgetOperations(data, b, pg.anchor);
+    const dates = [...new Set(ops.map((o) => o.date))];
+    return (
       <ScrollView contentContainerStyle={{ paddingHorizontal: 11, paddingBottom: 32 }}>
         {ops.length ? (
           dates.map((date) => (
@@ -241,6 +235,31 @@ export function BudgetDetails() {
           <EmptyState kind="operations" title="Empty" hint="No expenses of this budget in the period" />
         )}
       </ScrollView>
+    );
+  };
+  return (
+    <View style={{ flex: 1, backgroundColor: p.bg }}>
+      <Stack.Screen
+        options={{
+          title: t.t("Budget"),
+          headerRight: () => (
+            <Pressable accessibilityRole="button" accessibilityLabel={t.t("Edit budget")} onPress={() => router.push({ pathname: "/budget", params: { id: b.id } })} style={{ width: 48, height: 48, alignItems: "center", justifyContent: "center" }}>
+              <Icon name="edit" size={24} color={p.ink} />
+            </Pressable>
+          ),
+        }}
+      />
+      <PeriodPager
+        header={
+          <>
+            <PeriodBar dayPicker />
+            <View style={{ marginHorizontal: space.l, marginBottom: 8, padding: 16, borderWidth: 1, borderColor: p.line, borderRadius: 16, backgroundColor: p.key }}>
+              <BudgetBody state={budgetState(data, b, period.anchor)} pinned exact />
+            </View>
+          </>
+        }
+        render={(pg) => page(pg)}
+      />
     </View>
   );
 }

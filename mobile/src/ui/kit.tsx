@@ -1,6 +1,6 @@
 // Reusable pieces of every screen, built only from the theme tokens.
 import type { ReactNode } from "react";
-import { ScrollView, StyleSheet, Text, TextInput, View, type ColorValue, type NativeScrollEvent, type NativeSyntheticEvent, type StyleProp, type ViewStyle } from "react-native";
+import { ActivityIndicator, ScrollView, StyleSheet, Text, TextInput, View, type ColorValue, type NativeScrollEvent, type NativeSyntheticEvent, type StyleProp, type ViewStyle } from "react-native";
 import { Pressable } from "./pressable.tsx";
 import Svg, { Path } from "react-native-svg";
 import { ICON_FILLS, ICONS } from "./icon-paths.ts";
@@ -68,7 +68,7 @@ export function Card({ children, style, onPress }: { children: ReactNode; style?
   );
 }
 
-export function Button({ label, onPress, kind = "primary", disabled = false }: { label: string; onPress: () => void; kind?: "primary" | "outline" | "danger" | "text"; disabled?: boolean }) {
+export function Button({ label, onPress, kind = "primary", disabled = false, busy = false }: { label: string; onPress: () => void; kind?: "primary" | "outline" | "danger" | "text"; disabled?: boolean; busy?: boolean }) {
   const p = usePalette();
   const t = useT();
   const bg = kind === "primary" ? p.accent : kind === "danger" ? p.negative : "transparent";
@@ -76,7 +76,7 @@ export function Button({ label, onPress, kind = "primary", disabled = false }: {
   return (
     <Pressable
       accessibilityRole="button"
-      disabled={disabled}
+      disabled={disabled || busy}
       onPress={onPress}
       style={({ pressed }) => [
         { backgroundColor: bg, borderRadius: radius.pill, paddingVertical: 17, paddingHorizontal: space.xl, alignItems: "center" },
@@ -84,7 +84,13 @@ export function Button({ label, onPress, kind = "primary", disabled = false }: {
         (pressed || disabled) && { opacity: disabled ? 0.4 : 0.75 },
       ]}
     >
-      <Text style={{ color: fg, fontSize: 17, fontWeight: "500" }}>{t.t(label)}</Text>
+      {/* While the action runs (`busy`) a small spinner covers the label, which stays in place (hidden), so the button keeps its size. */}
+      <Text style={{ color: fg, fontSize: 17, fontWeight: "500", opacity: busy ? 0 : 1 }}>{t.t(label)}</Text>
+      {busy ? (
+        <View pointerEvents="none" style={{ position: "absolute", top: 0, bottom: 0, left: 0, right: 0, alignItems: "center", justifyContent: "center" }}>
+          <ActivityIndicator size="small" color={fg} />
+        </View>
+      ) : null}
     </Pressable>
   );
 }

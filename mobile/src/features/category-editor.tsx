@@ -149,6 +149,22 @@ export function CategoryEditor() {
     if (actions.some((a) => ["moveSub", "mergeSub", "promoteSub"].includes(a.mode))) confirmDialog("Apply changes?", go, true, "Confirm", t.t("The planned actions on subcategories will be applied."));
     else go();
   };
+  // Archiving takes effect at once, in one press, as with accounts: the category is stored with the other mark and its page closes (the changes typed in
+  // this page and not saved are not part of it). The spinner on the button is drawn before the work starts.
+  const [archiving, setArchiving] = useState(false);
+  const archive = () => {
+    if (!existing || archiving) return;
+    setArchiving(true);
+    setTimeout(() => {
+      try {
+        if (run((tx, env) => (storeCategory(tx, { ...existing, archived: !existing.archived }, env), true))) router.back();
+        else setArchiving(false);
+      } catch (e) {
+        setArchiving(false);
+        showError(t, e);
+      }
+    }, 30);
+  };
   const save = () => {
     try {
       apply(null);
@@ -277,7 +293,7 @@ export function CategoryEditor() {
           <Button label={editing ? "Save" : "Create"} onPress={save} />
           {editing && !draft.parent ? <Button label="Nest into category" kind="outline" onPress={() => target("nest")} /> : null}
           {editing && !draft.parent ? <Button label="Move into category" kind="outline" onPress={() => target("merge")} /> : null}
-          {editing ? <Button label={draft.archived ? "Return from archive" : "Move to archive"} kind="outline" onPress={() => set({ archived: !draft.archived })} /> : null}
+          {existing ? <Button label={existing.archived ? "Return from archive" : "Move to archive"} kind="outline" busy={archiving} onPress={archive} /> : null}
           {existing ? (
             <Button
               label="Delete"
