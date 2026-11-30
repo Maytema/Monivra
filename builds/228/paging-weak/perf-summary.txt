@@ -1,0 +1,954 @@
+move                                                   JS busy   longest pauses  frames        janky    p90    p99
+operations-month: normal ×5 back, run 1                     0ms        0ms      0       0            -      -      -
+operations-month: normal ×5 forward, run 1                  0ms        0ms      0       0            -      -      -
+operations-month: normal ×5 back, run 2                     0ms        0ms      0       0            -      -      -
+operations-month: normal ×5 forward, run 2                  0ms        0ms      0       0            -      -      -
+operations-month: normal ×5 back, run 3                     0ms        0ms      0       0            -      -      -
+operations-month: normal ×5 forward, run 3                  0ms        0ms      0       0            -      -      -
+operations-month: quick ×10 back, run 1                     0ms        0ms      0       0            -      -      -
+operations-month: quick ×10 forward, run 1                  0ms        0ms      0       0            -      -      -
+operations-month: quick ×10 back, run 2                     0ms        0ms      0       0            -      -      -
+operations-month: quick ×10 forward, run 2                  0ms        0ms      0       0            -      -      -
+operations-month: quick ×10 back, run 3                     0ms        0ms      0       0            -      -      -
+operations-month: quick ×10 forward, run 3                  0ms        0ms      0       0            -      -      -
+operations-month: reverse back/forward ×6                   0ms        0ms      0       0            -      -      -
+operations-month: revisit 10 back, 10 forward (1 s a        0ms        0ms      0       0            -      -      -
+operations-month: stress ×30 back, no pause                 0ms        0ms      0       0            -      -      -
+operations-month: stress ×30 forward, no pause              0ms        0ms      0       0            -      -      -
+operations-month: quick ×10 into empty future months        0ms        0ms      0       0            -      -      -
+operations-month: back from the future                      0ms        0ms      0       0            -      -      -
+operations-month: 5 quick swipes, tab Statistics, ta      777ms      138ms      9     100  68 (68.00%)   97ms  200ms
+operations-week: normal ×5 back, run 1                    137ms       87ms      2      57  46 (80.70%)   85ms  101ms
+operations-week: normal ×5 forward, run 1                   0ms        0ms      0      61  33 (54.10%)   48ms   65ms
+operations-week: normal ×5 back, run 2                      0ms        0ms      0      95  53 (55.79%)   61ms   85ms
+operations-week: normal ×5 forward, run 2                   0ms        0ms      0      64  38 (59.38%)   61ms   69ms
+operations-week: normal ×5 back, run 3                      0ms        0ms      0      61  35 (57.38%)   61ms   73ms
+operations-week: normal ×5 forward, run 3                   0ms        0ms      0      61  34 (55.74%)   48ms   85ms
+operations-week: quick ×10 back, run 1                    360ms       89ms      5     123 101 (82.11%)   89ms  109ms
+operations-week: quick ×10 forward, run 1                 112ms       59ms      2     123  71 (57.72%)   57ms   81ms
+operations-week: quick ×10 back, run 2                    108ms       56ms      2     163  90 (55.21%)   65ms   81ms
+operations-week: quick ×10 forward, run 2                  54ms       54ms      1     126  70 (55.56%)   57ms   69ms
+operations-week: quick ×10 back, run 3                      0ms        0ms      0     116  61 (52.59%)   53ms   69ms
+operations-week: quick ×10 forward, run 3                   0ms        0ms      0     116  66 (56.90%)   61ms   81ms
+operations-week: reverse back/forward ×6                    0ms        0ms      0      83  44 (53.01%)   65ms   97ms
+operations-week: revisit 10 back, 10 forward (1 s ap      212ms       78ms      3     258 148 (57.36%)   57ms   81ms
+operations-day: normal ×5 back, run 1                     115ms       63ms      2      96  76 (79.17%)   89ms  117ms
+operations-day: normal ×5 forward, run 1                    0ms        0ms      0      59  32 (54.24%)   53ms   73ms
+operations-day: normal ×5 back, run 2                       0ms        0ms      0      58  30 (51.72%)   53ms   65ms
+operations-day: normal ×5 forward, run 2                    0ms        0ms      0      59  31 (52.54%)   53ms   85ms
+operations-day: normal ×5 back, run 3                       0ms        0ms      0      64  33 (51.56%)   48ms   69ms
+operations-day: normal ×5 forward, run 3                    0ms        0ms      0      61  32 (52.46%)   48ms   73ms
+operations-day: quick ×10 back, run 1                     284ms      134ms      3     141 107 (75.89%)   85ms  109ms
+operations-day: quick ×10 forward, run 1                    0ms        0ms      0     131  72 (54.96%)   65ms   77ms
+operations-day: quick ×10 back, run 2                      50ms       50ms      1     124  67 (54.03%)   53ms   69ms
+operations-day: quick ×10 forward, run 2                    0ms        0ms      0     125  66 (52.80%)   61ms   69ms
+operations-day: quick ×10 back, run 3                       0ms        0ms      0     116  63 (54.31%)   53ms   69ms
+operations-day: quick ×10 forward, run 3                  143ms       78ms      2     137  69 (50.36%)   61ms   81ms
+operations-day: reverse back/forward ×6                     0ms        0ms      0      70  39 (55.71%)   65ms   81ms
+operations-day: revisit 10 back, 10 forward (1 s apa      349ms       87ms      5     250 148 (59.20%)   48ms   65ms
+categories-month: normal ×5 back, run 1                   488ms       78ms      8     126 105 (83.33%)   97ms  117ms
+categories-month: normal ×5 forward, run 1                  0ms        0ms      0      64  41 (64.06%)   65ms   85ms
+categories-month: normal ×5 back, run 2                     0ms        0ms      0      61  38 (62.30%)   65ms   89ms
+categories-month: normal ×5 forward, run 2                 55ms       55ms      1      61  38 (62.30%)   53ms   81ms
+categories-month: normal ×5 back, run 3                     0ms        0ms      0      62  37 (59.68%)   57ms   81ms
+categories-month: normal ×5 forward, run 3                  0ms        0ms      0      60  38 (63.33%)   61ms   81ms
+categories-month: quick ×10 back, run 1                   608ms      222ms      7     131 110 (83.97%)   93ms  109ms
+categories-month: quick ×10 forward, run 1                143ms       88ms      2     127  79 (62.20%)   65ms   85ms
+categories-month: quick ×10 back, run 2                   106ms       53ms      2     119  73 (61.34%)   65ms   85ms
+categories-month: quick ×10 forward, run 2                  0ms        0ms      0     114  70 (61.40%)   61ms   85ms
+categories-month: quick ×10 back, run 3                   221ms       64ms      4     126  79 (62.70%)   65ms   89ms
+categories-month: quick ×10 forward, run 3                 60ms       60ms      1     124  80 (64.52%)   65ms   85ms
+categories-month: reverse back/forward ×6                   0ms        0ms      0      67  47 (70.15%)   77ms   85ms
+categories-month: revisit 10 back, 10 forward (1 s a      174ms       66ms      3     279 177 (63.44%)   65ms   81ms
+statistics-month: normal ×5 back, run 1                   402ms       85ms      6      65  54 (83.08%)   85ms  109ms
+statistics-month: normal ×5 forward, run 1                  0ms        0ms      0      63  34 (53.97%)   61ms   81ms
+statistics-month: normal ×5 back, run 2                    54ms       54ms      1      61  36 (59.02%)   53ms   77ms
+statistics-month: normal ×5 forward, run 2                  0ms        0ms      0      59  37 (62.71%)   57ms   85ms
+statistics-month: normal ×5 back, run 3                    57ms       57ms      1      59  38 (64.41%)   61ms   89ms
+statistics-month: normal ×5 forward, run 3                 52ms       52ms      1      59  36 (61.02%)   65ms   85ms
+statistics-month: quick ×10 back, run 1                   740ms      284ms      7     128 111 (86.72%)   97ms  150ms
+statistics-month: quick ×10 forward, run 1                  0ms        0ms      0     113  63 (55.75%)   61ms   69ms
+statistics-month: quick ×10 back, run 2                   110ms       57ms      2     109  65 (59.63%)   65ms   89ms
+statistics-month: quick ×10 forward, run 2                 63ms       63ms      1     109  62 (56.88%)   61ms   85ms
+statistics-month: quick ×10 back, run 3                    54ms       54ms      1     118  69 (58.47%)   65ms   85ms
+statistics-month: quick ×10 forward, run 3                  0ms        0ms      0     111  61 (54.95%)   57ms   81ms
+statistics-month: reverse back/forward ×6                  57ms       57ms      1      66  42 (63.64%)   69ms   89ms
+statistics-month: revisit 10 back, 10 forward (1 s a      104ms       52ms      2     240 148 (61.67%)   65ms   77ms
+all moves                                                6249ms
+
+operations-month: 5 quick swipes, tab St | tab press statistics
+operations-month: 5 quick swipes, tab St | eye hidden false
+operations-month: 5 quick swipes, tab St | deck reach 2
+operations-month: 5 quick swipes, tab St | deck page 50
+operations-month: 5 quick swipes, tab St | route mounted statistics
+operations-month: 5 quick swipes, tab St | slot committed page 50 current
+operations-month: 5 quick swipes, tab St | slot committed page 51
+operations-month: 5 quick swipes, tab St | slot committed page 52
+operations-month: 5 quick swipes, tab St | slot committed page 48
+operations-month: 5 quick swipes, tab St | slot committed page 49
+operations-month: 5 quick swipes, tab St | deck content mounted
+operations-month: 5 quick swipes, tab St | tab press operations
+operations-month: 5 quick swipes, tab St | eye hidden false
+operations-month: 5 quick swipes, tab St | deck reach 2
+operations-month: 5 quick swipes, tab St | deck page 50
+operations-month: 5 quick swipes, tab St | route mounted operations
+operations-month: 5 quick swipes, tab St | fab collapsed false
+operations-month: 5 quick swipes, tab St | fab measured
+operations-month: 5 quick swipes, tab St | slot committed page 50 current
+operations-month: 5 quick swipes, tab St | slot committed page 51
+operations-month: 5 quick swipes, tab St | slot committed page 52
+operations-month: 5 quick swipes, tab St | slot committed page 48
+operations-month: 5 quick swipes, tab St | slot committed page 49
+operations-month: 5 quick swipes, tab St | deck content mounted
+operations-month: 5 quick swipes, tab St | deck moved 2
+operations-month: 5 quick swipes, tab St | deck page 52
+operations-month: 5 quick swipes, tab St | deck moved 1
+operations-month: 5 quick swipes, tab St | deck page 53
+operations-month: 5 quick swipes, tab St | deck moved 1
+operations-month: 5 quick swipes, tab St | deck page 54
+operations-month: 5 quick swipes, tab St | deck moved 1
+operations-month: 5 quick swipes, tab St | deck page 55
+operations-month: 5 quick swipes, tab St | deck page 50
+operations-week: normal ×5 back, run 1   | deck moved -1
+operations-week: normal ×5 back, run 1   | deck page 49
+operations-week: normal ×5 back, run 1   | deck moved -1
+operations-week: normal ×5 back, run 1   | deck page 48
+operations-week: normal ×5 back, run 1   | deck moved -1
+operations-week: normal ×5 back, run 1   | deck page 47
+operations-week: normal ×5 back, run 1   | deck moved -1
+operations-week: normal ×5 back, run 1   | deck page 46
+operations-week: normal ×5 back, run 1   | deck moved -1
+operations-week: normal ×5 back, run 1   | deck page 45
+operations-week: normal ×5 forward, run  | deck moved 1
+operations-week: normal ×5 forward, run  | deck page 46
+operations-week: normal ×5 forward, run  | deck moved 1
+operations-week: normal ×5 forward, run  | deck page 47
+operations-week: normal ×5 forward, run  | deck moved 1
+operations-week: normal ×5 forward, run  | deck page 48
+operations-week: normal ×5 forward, run  | deck moved 1
+operations-week: normal ×5 forward, run  | deck page 49
+operations-week: normal ×5 forward, run  | deck moved 1
+operations-week: normal ×5 forward, run  | deck page 50
+operations-week: normal ×5 back, run 2   | deck moved -1
+operations-week: normal ×5 back, run 2   | deck page 49
+operations-week: normal ×5 back, run 2   | deck moved -1
+operations-week: normal ×5 back, run 2   | deck page 48
+operations-week: normal ×5 back, run 2   | deck moved -1
+operations-week: normal ×5 back, run 2   | deck page 47
+operations-week: normal ×5 back, run 2   | deck moved -1
+operations-week: normal ×5 back, run 2   | deck page 46
+operations-week: normal ×5 back, run 2   | deck moved -1
+operations-week: normal ×5 back, run 2   | deck page 45
+operations-week: normal ×5 forward, run  | deck moved 1
+operations-week: normal ×5 forward, run  | deck page 46
+operations-week: normal ×5 forward, run  | deck moved 1
+operations-week: normal ×5 forward, run  | deck page 47
+operations-week: normal ×5 forward, run  | deck moved 1
+operations-week: normal ×5 forward, run  | deck page 48
+operations-week: normal ×5 forward, run  | deck moved 1
+operations-week: normal ×5 forward, run  | deck page 49
+operations-week: normal ×5 forward, run  | deck moved 1
+operations-week: normal ×5 forward, run  | deck page 50
+operations-week: normal ×5 back, run 3   | deck moved -1
+operations-week: normal ×5 back, run 3   | deck page 49
+operations-week: normal ×5 back, run 3   | deck moved -1
+operations-week: normal ×5 back, run 3   | deck page 48
+operations-week: normal ×5 back, run 3   | deck moved -1
+operations-week: normal ×5 back, run 3   | deck page 47
+operations-week: normal ×5 back, run 3   | deck moved -1
+operations-week: normal ×5 back, run 3   | deck page 46
+operations-week: normal ×5 back, run 3   | deck moved -1
+operations-week: normal ×5 back, run 3   | deck page 45
+operations-week: normal ×5 forward, run  | deck moved 1
+operations-week: normal ×5 forward, run  | deck page 46
+operations-week: normal ×5 forward, run  | deck moved 1
+operations-week: normal ×5 forward, run  | deck page 47
+operations-week: normal ×5 forward, run  | deck moved 1
+operations-week: normal ×5 forward, run  | deck page 48
+operations-week: normal ×5 forward, run  | deck moved 1
+operations-week: normal ×5 forward, run  | deck page 49
+operations-week: normal ×5 forward, run  | deck moved 1
+operations-week: normal ×5 forward, run  | deck page 50
+operations-week: quick ×10 back, run 1   | deck moved -1
+operations-week: quick ×10 back, run 1   | deck page 49
+operations-week: quick ×10 back, run 1   | deck moved -1
+operations-week: quick ×10 back, run 1   | deck page 48
+operations-week: quick ×10 back, run 1   | deck moved -1
+operations-week: quick ×10 back, run 1   | deck page 47
+operations-week: quick ×10 back, run 1   | deck moved -1
+operations-week: quick ×10 back, run 1   | deck page 46
+operations-week: quick ×10 back, run 1   | deck moved -2
+operations-week: quick ×10 back, run 1   | deck page 44
+operations-week: quick ×10 back, run 1   | deck moved -3
+operations-week: quick ×10 back, run 1   | deck page 41
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 42
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 43
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 44
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 45
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 46
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 47
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 48
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 49
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 50
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 51
+operations-week: quick ×10 back, run 2   | deck moved -1
+operations-week: quick ×10 back, run 2   | deck page 50
+operations-week: quick ×10 back, run 2   | deck moved -1
+operations-week: quick ×10 back, run 2   | deck page 49
+operations-week: quick ×10 back, run 2   | deck moved -1
+operations-week: quick ×10 back, run 2   | deck page 48
+operations-week: quick ×10 back, run 2   | deck moved -1
+operations-week: quick ×10 back, run 2   | deck page 47
+operations-week: quick ×10 back, run 2   | deck moved -1
+operations-week: quick ×10 back, run 2   | deck page 46
+operations-week: quick ×10 back, run 2   | deck moved -1
+operations-week: quick ×10 back, run 2   | deck page 45
+operations-week: quick ×10 back, run 2   | deck moved -1
+operations-week: quick ×10 back, run 2   | deck page 44
+operations-week: quick ×10 back, run 2   | deck moved -2
+operations-week: quick ×10 back, run 2   | deck page 42
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 43
+operations-week: quick ×10 forward, run  | deck moved 2
+operations-week: quick ×10 forward, run  | deck page 45
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 46
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 47
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 48
+operations-week: quick ×10 forward, run  | deck moved 2
+operations-week: quick ×10 forward, run  | deck page 50
+operations-week: quick ×10 forward, run  | deck moved -1
+operations-week: quick ×10 forward, run  | deck page 49
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 50
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 51
+operations-week: quick ×10 back, run 3   | deck moved -1
+operations-week: quick ×10 back, run 3   | deck page 50
+operations-week: quick ×10 back, run 3   | deck moved -2
+operations-week: quick ×10 back, run 3   | deck page 48
+operations-week: quick ×10 back, run 3   | deck moved -1
+operations-week: quick ×10 back, run 3   | deck page 47
+operations-week: quick ×10 back, run 3   | deck moved -1
+operations-week: quick ×10 back, run 3   | deck page 46
+operations-week: quick ×10 back, run 3   | deck moved -1
+operations-week: quick ×10 back, run 3   | deck page 45
+operations-week: quick ×10 back, run 3   | deck moved -1
+operations-week: quick ×10 back, run 3   | deck page 44
+operations-week: quick ×10 back, run 3   | deck moved -1
+operations-week: quick ×10 back, run 3   | deck page 43
+operations-week: quick ×10 back, run 3   | deck moved -1
+operations-week: quick ×10 back, run 3   | deck page 42
+operations-week: quick ×10 back, run 3   | deck moved -1
+operations-week: quick ×10 back, run 3   | deck page 41
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 42
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 43
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 44
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 45
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 46
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 47
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 48
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 49
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 50
+operations-week: quick ×10 forward, run  | deck moved 1
+operations-week: quick ×10 forward, run  | deck page 51
+operations-week: reverse back/forward ×6 | deck moved -3
+operations-week: reverse back/forward ×6 | deck page 48
+operations-week: revisit 10 back, 10 for | deck moved -1
+operations-week: revisit 10 back, 10 for | deck page 47
+operations-week: revisit 10 back, 10 for | deck moved -1
+operations-week: revisit 10 back, 10 for | deck page 46
+operations-week: revisit 10 back, 10 for | deck moved -1
+operations-week: revisit 10 back, 10 for | deck page 45
+operations-week: revisit 10 back, 10 for | deck moved -1
+operations-week: revisit 10 back, 10 for | deck page 44
+operations-week: revisit 10 back, 10 for | deck moved -1
+operations-week: revisit 10 back, 10 for | deck page 43
+operations-week: revisit 10 back, 10 for | deck moved -1
+operations-week: revisit 10 back, 10 for | deck page 42
+operations-week: revisit 10 back, 10 for | deck moved -1
+operations-week: revisit 10 back, 10 for | deck page 41
+operations-week: revisit 10 back, 10 for | deck moved -1
+operations-week: revisit 10 back, 10 for | deck page 40
+operations-week: revisit 10 back, 10 for | deck moved -1
+operations-week: revisit 10 back, 10 for | deck page 39
+operations-week: revisit 10 back, 10 for | deck moved -1
+operations-week: revisit 10 back, 10 for | deck page 38
+operations-week: revisit 10 back, 10 for | deck moved 1
+operations-week: revisit 10 back, 10 for | deck page 39
+operations-week: revisit 10 back, 10 for | deck moved 1
+operations-week: revisit 10 back, 10 for | deck page 40
+operations-week: revisit 10 back, 10 for | deck moved 1
+operations-week: revisit 10 back, 10 for | deck page 41
+operations-week: revisit 10 back, 10 for | deck moved 1
+operations-week: revisit 10 back, 10 for | deck page 42
+operations-week: revisit 10 back, 10 for | deck moved 1
+operations-week: revisit 10 back, 10 for | deck page 43
+operations-week: revisit 10 back, 10 for | deck moved 1
+operations-week: revisit 10 back, 10 for | deck page 44
+operations-week: revisit 10 back, 10 for | deck moved 1
+operations-week: revisit 10 back, 10 for | deck page 45
+operations-week: revisit 10 back, 10 for | deck moved 1
+operations-week: revisit 10 back, 10 for | deck page 46
+operations-week: revisit 10 back, 10 for | deck moved 1
+operations-week: revisit 10 back, 10 for | deck page 47
+operations-week: revisit 10 back, 10 for | deck moved 1
+operations-week: revisit 10 back, 10 for | deck page 48
+operations-week: revisit 10 back, 10 for | deck page 50
+operations-day: normal ×5 back, run 1    | deck moved -1
+operations-day: normal ×5 back, run 1    | deck page 49
+operations-day: normal ×5 back, run 1    | deck moved -1
+operations-day: normal ×5 back, run 1    | deck page 48
+operations-day: normal ×5 back, run 1    | deck moved -1
+operations-day: normal ×5 back, run 1    | deck page 47
+operations-day: normal ×5 forward, run 1 | deck moved 1
+operations-day: normal ×5 forward, run 1 | deck page 48
+operations-day: normal ×5 forward, run 1 | deck moved 1
+operations-day: normal ×5 forward, run 1 | deck page 49
+operations-day: normal ×5 forward, run 1 | deck moved 1
+operations-day: normal ×5 forward, run 1 | deck page 50
+operations-day: normal ×5 forward, run 1 | deck moved 1
+operations-day: normal ×5 forward, run 1 | deck page 51
+operations-day: normal ×5 forward, run 1 | deck moved 1
+operations-day: normal ×5 forward, run 1 | deck page 52
+operations-day: normal ×5 back, run 2    | deck moved -1
+operations-day: normal ×5 back, run 2    | deck page 51
+operations-day: normal ×5 back, run 2    | deck moved -1
+operations-day: normal ×5 back, run 2    | deck page 50
+operations-day: normal ×5 back, run 2    | deck moved -1
+operations-day: normal ×5 back, run 2    | deck page 49
+operations-day: normal ×5 back, run 2    | deck moved -1
+operations-day: normal ×5 back, run 2    | deck page 48
+operations-day: normal ×5 back, run 2    | deck moved -1
+operations-day: normal ×5 back, run 2    | deck page 47
+operations-day: normal ×5 forward, run 2 | deck moved 1
+operations-day: normal ×5 forward, run 2 | deck page 48
+operations-day: normal ×5 forward, run 2 | deck moved 1
+operations-day: normal ×5 forward, run 2 | deck page 49
+operations-day: normal ×5 forward, run 2 | deck moved 1
+operations-day: normal ×5 forward, run 2 | deck page 50
+operations-day: normal ×5 forward, run 2 | deck moved 1
+operations-day: normal ×5 forward, run 2 | deck page 51
+operations-day: normal ×5 forward, run 2 | deck moved 1
+operations-day: normal ×5 forward, run 2 | deck page 52
+operations-day: normal ×5 back, run 3    | deck moved -1
+operations-day: normal ×5 back, run 3    | deck page 51
+operations-day: normal ×5 back, run 3    | deck moved -1
+operations-day: normal ×5 back, run 3    | deck page 50
+operations-day: normal ×5 back, run 3    | deck moved -1
+operations-day: normal ×5 back, run 3    | deck page 49
+operations-day: normal ×5 back, run 3    | deck moved -1
+operations-day: normal ×5 back, run 3    | deck page 48
+operations-day: normal ×5 back, run 3    | deck moved -1
+operations-day: normal ×5 back, run 3    | deck page 47
+operations-day: normal ×5 forward, run 3 | deck moved 1
+operations-day: normal ×5 forward, run 3 | deck page 48
+operations-day: normal ×5 forward, run 3 | deck moved 1
+operations-day: normal ×5 forward, run 3 | deck page 49
+operations-day: normal ×5 forward, run 3 | deck moved 1
+operations-day: normal ×5 forward, run 3 | deck page 50
+operations-day: normal ×5 forward, run 3 | deck moved 1
+operations-day: normal ×5 forward, run 3 | deck page 51
+operations-day: normal ×5 forward, run 3 | deck moved 1
+operations-day: normal ×5 forward, run 3 | deck page 52
+operations-day: quick ×10 back, run 1    | deck moved -1
+operations-day: quick ×10 back, run 1    | deck page 51
+operations-day: quick ×10 back, run 1    | deck moved -8
+operations-day: quick ×10 back, run 1    | deck page 43
+operations-day: quick ×10 forward, run 1 | deck moved 1
+operations-day: quick ×10 forward, run 1 | deck page 44
+operations-day: quick ×10 forward, run 1 | deck moved 1
+operations-day: quick ×10 forward, run 1 | deck page 45
+operations-day: quick ×10 forward, run 1 | deck moved 1
+operations-day: quick ×10 forward, run 1 | deck page 46
+operations-day: quick ×10 forward, run 1 | deck moved 1
+operations-day: quick ×10 forward, run 1 | deck page 47
+operations-day: quick ×10 forward, run 1 | deck moved 2
+operations-day: quick ×10 forward, run 1 | deck page 49
+operations-day: quick ×10 forward, run 1 | deck moved 1
+operations-day: quick ×10 forward, run 1 | deck page 50
+operations-day: quick ×10 forward, run 1 | deck moved 1
+operations-day: quick ×10 forward, run 1 | deck page 51
+operations-day: quick ×10 forward, run 1 | deck moved 1
+operations-day: quick ×10 forward, run 1 | deck page 52
+operations-day: quick ×10 back, run 2    | deck moved -1
+operations-day: quick ×10 back, run 2    | deck page 51
+operations-day: quick ×10 back, run 2    | deck moved -1
+operations-day: quick ×10 back, run 2    | deck page 50
+operations-day: quick ×10 back, run 2    | deck moved -1
+operations-day: quick ×10 back, run 2    | deck page 49
+operations-day: quick ×10 back, run 2    | deck moved -1
+operations-day: quick ×10 back, run 2    | deck page 48
+operations-day: quick ×10 back, run 2    | deck moved -1
+operations-day: quick ×10 back, run 2    | deck page 47
+operations-day: quick ×10 back, run 2    | deck moved -1
+operations-day: quick ×10 back, run 2    | deck page 46
+operations-day: quick ×10 back, run 2    | deck moved -1
+operations-day: quick ×10 back, run 2    | deck page 45
+operations-day: quick ×10 back, run 2    | deck moved -1
+operations-day: quick ×10 back, run 2    | deck page 44
+operations-day: quick ×10 back, run 2    | deck moved -1
+operations-day: quick ×10 back, run 2    | deck page 43
+operations-day: quick ×10 back, run 2    | deck moved -1
+operations-day: quick ×10 back, run 2    | deck page 42
+operations-day: quick ×10 forward, run 2 | deck moved 1
+operations-day: quick ×10 forward, run 2 | deck page 43
+operations-day: quick ×10 forward, run 2 | deck moved 1
+operations-day: quick ×10 forward, run 2 | deck page 44
+operations-day: quick ×10 forward, run 2 | deck moved 1
+operations-day: quick ×10 forward, run 2 | deck page 45
+operations-day: quick ×10 forward, run 2 | deck moved 1
+operations-day: quick ×10 forward, run 2 | deck page 46
+operations-day: quick ×10 forward, run 2 | deck moved 1
+operations-day: quick ×10 forward, run 2 | deck page 47
+operations-day: quick ×10 forward, run 2 | deck moved 1
+operations-day: quick ×10 forward, run 2 | deck page 48
+operations-day: quick ×10 forward, run 2 | deck moved 1
+operations-day: quick ×10 forward, run 2 | deck page 49
+operations-day: quick ×10 forward, run 2 | deck moved 1
+operations-day: quick ×10 forward, run 2 | deck page 50
+operations-day: quick ×10 forward, run 2 | deck moved 1
+operations-day: quick ×10 forward, run 2 | deck page 51
+operations-day: quick ×10 forward, run 2 | deck moved 1
+operations-day: quick ×10 forward, run 2 | deck page 52
+operations-day: quick ×10 back, run 3    | deck moved -1
+operations-day: quick ×10 back, run 3    | deck page 51
+operations-day: quick ×10 back, run 3    | deck moved -1
+operations-day: quick ×10 back, run 3    | deck page 50
+operations-day: quick ×10 back, run 3    | deck moved -1
+operations-day: quick ×10 back, run 3    | deck page 49
+operations-day: quick ×10 back, run 3    | deck moved -1
+operations-day: quick ×10 back, run 3    | deck page 48
+operations-day: quick ×10 back, run 3    | deck moved -1
+operations-day: quick ×10 back, run 3    | deck page 47
+operations-day: quick ×10 back, run 3    | deck moved -1
+operations-day: quick ×10 back, run 3    | deck page 46
+operations-day: quick ×10 back, run 3    | deck moved -1
+operations-day: quick ×10 back, run 3    | deck page 45
+operations-day: quick ×10 back, run 3    | deck moved -1
+operations-day: quick ×10 back, run 3    | deck page 44
+operations-day: quick ×10 back, run 3    | deck moved -1
+operations-day: quick ×10 back, run 3    | deck page 43
+operations-day: quick ×10 back, run 3    | deck moved -1
+operations-day: quick ×10 back, run 3    | deck page 42
+operations-day: quick ×10 forward, run 3 | deck moved 1
+operations-day: quick ×10 forward, run 3 | deck page 43
+operations-day: quick ×10 forward, run 3 | deck moved 1
+operations-day: quick ×10 forward, run 3 | deck page 44
+operations-day: quick ×10 forward, run 3 | deck moved 1
+operations-day: quick ×10 forward, run 3 | deck page 45
+operations-day: quick ×10 forward, run 3 | deck moved 1
+operations-day: quick ×10 forward, run 3 | deck page 46
+operations-day: quick ×10 forward, run 3 | deck moved 1
+operations-day: quick ×10 forward, run 3 | deck page 47
+operations-day: quick ×10 forward, run 3 | deck moved 2
+operations-day: quick ×10 forward, run 3 | deck page 49
+operations-day: quick ×10 forward, run 3 | deck moved 1
+operations-day: quick ×10 forward, run 3 | deck page 50
+operations-day: quick ×10 forward, run 3 | deck moved 1
+operations-day: quick ×10 forward, run 3 | deck page 51
+operations-day: quick ×10 forward, run 3 | deck moved -1
+operations-day: quick ×10 forward, run 3 | deck page 50
+operations-day: quick ×10 forward, run 3 | deck moved 1
+operations-day: quick ×10 forward, run 3 | deck page 51
+operations-day: reverse back/forward ×6  | deck moved -1
+operations-day: reverse back/forward ×6  | deck page 50
+operations-day: revisit 10 back, 10 forw | deck moved -1
+operations-day: revisit 10 back, 10 forw | deck page 49
+operations-day: revisit 10 back, 10 forw | deck moved -1
+operations-day: revisit 10 back, 10 forw | deck page 48
+operations-day: revisit 10 back, 10 forw | deck moved -1
+operations-day: revisit 10 back, 10 forw | deck page 47
+operations-day: revisit 10 back, 10 forw | deck moved -1
+operations-day: revisit 10 back, 10 forw | deck page 46
+operations-day: revisit 10 back, 10 forw | deck moved -1
+operations-day: revisit 10 back, 10 forw | deck page 45
+operations-day: revisit 10 back, 10 forw | deck moved -1
+operations-day: revisit 10 back, 10 forw | deck page 44
+operations-day: revisit 10 back, 10 forw | deck moved -1
+operations-day: revisit 10 back, 10 forw | deck page 43
+operations-day: revisit 10 back, 10 forw | deck moved -1
+operations-day: revisit 10 back, 10 forw | deck page 42
+operations-day: revisit 10 back, 10 forw | deck moved -1
+operations-day: revisit 10 back, 10 forw | deck page 41
+operations-day: revisit 10 back, 10 forw | deck moved -1
+operations-day: revisit 10 back, 10 forw | deck page 40
+operations-day: revisit 10 back, 10 forw | deck moved 1
+operations-day: revisit 10 back, 10 forw | deck page 41
+operations-day: revisit 10 back, 10 forw | deck moved 1
+operations-day: revisit 10 back, 10 forw | deck page 42
+operations-day: revisit 10 back, 10 forw | deck moved 1
+operations-day: revisit 10 back, 10 forw | deck page 43
+operations-day: revisit 10 back, 10 forw | deck moved 1
+operations-day: revisit 10 back, 10 forw | deck page 44
+operations-day: revisit 10 back, 10 forw | deck moved 1
+operations-day: revisit 10 back, 10 forw | deck page 45
+operations-day: revisit 10 back, 10 forw | deck moved 1
+operations-day: revisit 10 back, 10 forw | deck page 46
+operations-day: revisit 10 back, 10 forw | deck moved 1
+operations-day: revisit 10 back, 10 forw | deck page 47
+operations-day: revisit 10 back, 10 forw | deck moved 1
+operations-day: revisit 10 back, 10 forw | deck page 48
+operations-day: revisit 10 back, 10 forw | deck moved 1
+operations-day: revisit 10 back, 10 forw | deck page 49
+operations-day: revisit 10 back, 10 forw | deck moved 1
+operations-day: revisit 10 back, 10 forw | deck page 50
+operations-day: revisit 10 back, 10 forw | tab press categories
+operations-day: revisit 10 back, 10 forw | eye hidden false
+operations-day: revisit 10 back, 10 forw | deck reach 2
+operations-day: revisit 10 back, 10 forw | deck page 50
+operations-day: revisit 10 back, 10 forw | route mounted categories
+operations-day: revisit 10 back, 10 forw | slot committed page 50 current
+operations-day: revisit 10 back, 10 forw | slot committed page 51
+operations-day: revisit 10 back, 10 forw | slot committed page 52
+operations-day: revisit 10 back, 10 forw | slot committed page 48
+operations-day: revisit 10 back, 10 forw | slot committed page 49
+operations-day: revisit 10 back, 10 forw | deck content mounted
+categories-month: normal ×5 back, run 1  | deck moved -1
+categories-month: normal ×5 back, run 1  | deck page 49
+categories-month: normal ×5 back, run 1  | deck moved -1
+categories-month: normal ×5 back, run 1  | deck page 48
+categories-month: normal ×5 back, run 1  | deck moved -1
+categories-month: normal ×5 back, run 1  | deck page 47
+categories-month: normal ×5 back, run 1  | deck moved -1
+categories-month: normal ×5 back, run 1  | deck page 46
+categories-month: normal ×5 forward, run | deck moved 1
+categories-month: normal ×5 forward, run | deck page 47
+categories-month: normal ×5 forward, run | deck moved 1
+categories-month: normal ×5 forward, run | deck page 48
+categories-month: normal ×5 forward, run | deck moved 1
+categories-month: normal ×5 forward, run | deck page 49
+categories-month: normal ×5 forward, run | deck moved 1
+categories-month: normal ×5 forward, run | deck page 50
+categories-month: normal ×5 forward, run | deck moved 1
+categories-month: normal ×5 forward, run | deck page 51
+categories-month: normal ×5 back, run 2  | deck moved -1
+categories-month: normal ×5 back, run 2  | deck page 50
+categories-month: normal ×5 back, run 2  | deck moved -1
+categories-month: normal ×5 back, run 2  | deck page 49
+categories-month: normal ×5 back, run 2  | deck moved -1
+categories-month: normal ×5 back, run 2  | deck page 48
+categories-month: normal ×5 back, run 2  | deck moved -1
+categories-month: normal ×5 back, run 2  | deck page 47
+categories-month: normal ×5 back, run 2  | deck moved -1
+categories-month: normal ×5 back, run 2  | deck page 46
+categories-month: normal ×5 forward, run | deck moved 1
+categories-month: normal ×5 forward, run | deck page 47
+categories-month: normal ×5 forward, run | deck moved 1
+categories-month: normal ×5 forward, run | deck page 48
+categories-month: normal ×5 forward, run | deck moved 1
+categories-month: normal ×5 forward, run | deck page 49
+categories-month: normal ×5 forward, run | deck moved 1
+categories-month: normal ×5 forward, run | deck page 50
+categories-month: normal ×5 forward, run | deck moved 1
+categories-month: normal ×5 forward, run | deck page 51
+categories-month: normal ×5 back, run 3  | deck moved -1
+categories-month: normal ×5 back, run 3  | deck page 50
+categories-month: normal ×5 back, run 3  | deck moved -1
+categories-month: normal ×5 back, run 3  | deck page 49
+categories-month: normal ×5 back, run 3  | deck moved -1
+categories-month: normal ×5 back, run 3  | deck page 48
+categories-month: normal ×5 back, run 3  | deck moved -1
+categories-month: normal ×5 back, run 3  | deck page 47
+categories-month: normal ×5 back, run 3  | deck moved -1
+categories-month: normal ×5 back, run 3  | deck page 46
+categories-month: normal ×5 forward, run | deck moved 1
+categories-month: normal ×5 forward, run | deck page 47
+categories-month: normal ×5 forward, run | deck moved 1
+categories-month: normal ×5 forward, run | deck page 48
+categories-month: normal ×5 forward, run | deck moved 1
+categories-month: normal ×5 forward, run | deck page 49
+categories-month: normal ×5 forward, run | deck moved 1
+categories-month: normal ×5 forward, run | deck page 50
+categories-month: normal ×5 forward, run | deck moved 1
+categories-month: normal ×5 forward, run | deck page 51
+categories-month: quick ×10 back, run 1  | deck moved -1
+categories-month: quick ×10 back, run 1  | deck page 50
+categories-month: quick ×10 back, run 1  | deck moved -7
+categories-month: quick ×10 back, run 1  | deck page 43
+categories-month: quick ×10 back, run 1  | deck moved -1
+categories-month: quick ×10 back, run 1  | deck page 42
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 43
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 44
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 45
+categories-month: quick ×10 forward, run | deck moved 3
+categories-month: quick ×10 forward, run | deck page 48
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 49
+categories-month: quick ×10 forward, run | deck moved -1
+categories-month: quick ×10 forward, run | deck page 48
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 49
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 50
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 51
+categories-month: quick ×10 back, run 2  | deck moved -1
+categories-month: quick ×10 back, run 2  | deck page 50
+categories-month: quick ×10 back, run 2  | deck moved -2
+categories-month: quick ×10 back, run 2  | deck page 48
+categories-month: quick ×10 back, run 2  | deck moved -1
+categories-month: quick ×10 back, run 2  | deck page 47
+categories-month: quick ×10 back, run 2  | deck moved -1
+categories-month: quick ×10 back, run 2  | deck page 46
+categories-month: quick ×10 back, run 2  | deck moved -1
+categories-month: quick ×10 back, run 2  | deck page 45
+categories-month: quick ×10 back, run 2  | deck moved -1
+categories-month: quick ×10 back, run 2  | deck page 44
+categories-month: quick ×10 back, run 2  | deck moved -1
+categories-month: quick ×10 back, run 2  | deck page 43
+categories-month: quick ×10 back, run 2  | deck moved -1
+categories-month: quick ×10 back, run 2  | deck page 42
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 43
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 44
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 45
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 46
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 47
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 48
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 49
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 50
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 51
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 52
+categories-month: quick ×10 back, run 3  | deck moved -1
+categories-month: quick ×10 back, run 3  | deck page 51
+categories-month: quick ×10 back, run 3  | deck moved -1
+categories-month: quick ×10 back, run 3  | deck page 50
+categories-month: quick ×10 back, run 3  | deck moved -1
+categories-month: quick ×10 back, run 3  | deck page 49
+categories-month: quick ×10 back, run 3  | deck moved -1
+categories-month: quick ×10 back, run 3  | deck page 48
+categories-month: quick ×10 back, run 3  | deck moved -1
+categories-month: quick ×10 back, run 3  | deck page 47
+categories-month: quick ×10 back, run 3  | deck moved -3
+categories-month: quick ×10 back, run 3  | deck page 44
+categories-month: quick ×10 back, run 3  | deck moved -1
+categories-month: quick ×10 back, run 3  | deck page 43
+categories-month: quick ×10 back, run 3  | deck moved 1
+categories-month: quick ×10 back, run 3  | deck page 44
+categories-month: quick ×10 back, run 3  | deck moved -1
+categories-month: quick ×10 back, run 3  | deck page 43
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 44
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 45
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 46
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 47
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 48
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 49
+categories-month: quick ×10 forward, run | deck moved 2
+categories-month: quick ×10 forward, run | deck page 51
+categories-month: quick ×10 forward, run | deck moved -1
+categories-month: quick ×10 forward, run | deck page 50
+categories-month: quick ×10 forward, run | deck moved 1
+categories-month: quick ×10 forward, run | deck page 51
+categories-month: reverse back/forward × | deck moved 1
+categories-month: reverse back/forward × | deck page 52
+categories-month: revisit 10 back, 10 fo | deck moved -1
+categories-month: revisit 10 back, 10 fo | deck page 51
+categories-month: revisit 10 back, 10 fo | deck moved -1
+categories-month: revisit 10 back, 10 fo | deck page 50
+categories-month: revisit 10 back, 10 fo | deck moved -1
+categories-month: revisit 10 back, 10 fo | deck page 49
+categories-month: revisit 10 back, 10 fo | deck moved -1
+categories-month: revisit 10 back, 10 fo | deck page 48
+categories-month: revisit 10 back, 10 fo | deck moved -1
+categories-month: revisit 10 back, 10 fo | deck page 47
+categories-month: revisit 10 back, 10 fo | deck moved -1
+categories-month: revisit 10 back, 10 fo | deck page 46
+categories-month: revisit 10 back, 10 fo | deck moved -1
+categories-month: revisit 10 back, 10 fo | deck page 45
+categories-month: revisit 10 back, 10 fo | deck moved -1
+categories-month: revisit 10 back, 10 fo | deck page 44
+categories-month: revisit 10 back, 10 fo | deck moved -1
+categories-month: revisit 10 back, 10 fo | deck page 43
+categories-month: revisit 10 back, 10 fo | deck moved 1
+categories-month: revisit 10 back, 10 fo | deck page 44
+categories-month: revisit 10 back, 10 fo | deck moved 1
+categories-month: revisit 10 back, 10 fo | deck page 45
+categories-month: revisit 10 back, 10 fo | deck moved 1
+categories-month: revisit 10 back, 10 fo | deck page 46
+categories-month: revisit 10 back, 10 fo | deck moved 1
+categories-month: revisit 10 back, 10 fo | deck page 47
+categories-month: revisit 10 back, 10 fo | deck moved 1
+categories-month: revisit 10 back, 10 fo | deck page 48
+categories-month: revisit 10 back, 10 fo | deck moved 1
+categories-month: revisit 10 back, 10 fo | deck page 49
+categories-month: revisit 10 back, 10 fo | deck moved 1
+categories-month: revisit 10 back, 10 fo | deck page 50
+categories-month: revisit 10 back, 10 fo | deck moved 1
+categories-month: revisit 10 back, 10 fo | deck page 51
+categories-month: revisit 10 back, 10 fo | deck moved 1
+categories-month: revisit 10 back, 10 fo | deck page 52
+categories-month: revisit 10 back, 10 fo | deck moved 1
+categories-month: revisit 10 back, 10 fo | deck page 53
+categories-month: revisit 10 back, 10 fo | tab press statistics
+categories-month: revisit 10 back, 10 fo | deck page 53
+statistics-month: normal ×5 back, run 1  | deck moved -1
+statistics-month: normal ×5 back, run 1  | deck page 52
+statistics-month: normal ×5 back, run 1  | deck moved -1
+statistics-month: normal ×5 back, run 1  | deck page 51
+statistics-month: normal ×5 back, run 1  | deck moved -1
+statistics-month: normal ×5 back, run 1  | deck page 50
+statistics-month: normal ×5 back, run 1  | deck moved -1
+statistics-month: normal ×5 back, run 1  | deck page 49
+statistics-month: normal ×5 forward, run | deck moved 1
+statistics-month: normal ×5 forward, run | deck page 50
+statistics-month: normal ×5 forward, run | deck moved 1
+statistics-month: normal ×5 forward, run | deck page 51
+statistics-month: normal ×5 forward, run | deck moved 1
+statistics-month: normal ×5 forward, run | deck page 52
+statistics-month: normal ×5 forward, run | deck moved 1
+statistics-month: normal ×5 forward, run | deck page 53
+statistics-month: normal ×5 forward, run | deck moved 1
+statistics-month: normal ×5 forward, run | deck page 54
+statistics-month: normal ×5 back, run 2  | deck moved -1
+statistics-month: normal ×5 back, run 2  | deck page 53
+statistics-month: normal ×5 back, run 2  | deck moved -1
+statistics-month: normal ×5 back, run 2  | deck page 52
+statistics-month: normal ×5 back, run 2  | deck moved -1
+statistics-month: normal ×5 back, run 2  | deck page 51
+statistics-month: normal ×5 back, run 2  | deck moved -1
+statistics-month: normal ×5 back, run 2  | deck page 50
+statistics-month: normal ×5 back, run 2  | deck moved -1
+statistics-month: normal ×5 back, run 2  | deck page 49
+statistics-month: normal ×5 forward, run | deck moved 1
+statistics-month: normal ×5 forward, run | deck page 50
+statistics-month: normal ×5 forward, run | deck moved 1
+statistics-month: normal ×5 forward, run | deck page 51
+statistics-month: normal ×5 forward, run | deck moved 1
+statistics-month: normal ×5 forward, run | deck page 52
+statistics-month: normal ×5 forward, run | deck moved 1
+statistics-month: normal ×5 forward, run | deck page 53
+statistics-month: normal ×5 forward, run | deck moved 1
+statistics-month: normal ×5 forward, run | deck page 54
+statistics-month: normal ×5 back, run 3  | deck moved -1
+statistics-month: normal ×5 back, run 3  | deck page 53
+statistics-month: normal ×5 back, run 3  | deck moved -1
+statistics-month: normal ×5 back, run 3  | deck page 52
+statistics-month: normal ×5 back, run 3  | deck moved -1
+statistics-month: normal ×5 back, run 3  | deck page 51
+statistics-month: normal ×5 back, run 3  | deck moved -1
+statistics-month: normal ×5 back, run 3  | deck page 50
+statistics-month: normal ×5 back, run 3  | deck moved -1
+statistics-month: normal ×5 back, run 3  | deck page 49
+statistics-month: normal ×5 forward, run | deck moved 1
+statistics-month: normal ×5 forward, run | deck page 50
+statistics-month: normal ×5 forward, run | deck moved 1
+statistics-month: normal ×5 forward, run | deck page 51
+statistics-month: normal ×5 forward, run | deck moved 1
+statistics-month: normal ×5 forward, run | deck page 52
+statistics-month: normal ×5 forward, run | deck moved 1
+statistics-month: normal ×5 forward, run | deck page 53
+statistics-month: normal ×5 forward, run | deck moved 1
+statistics-month: normal ×5 forward, run | deck page 54
+statistics-month: quick ×10 back, run 1  | deck moved -4
+statistics-month: quick ×10 back, run 1  | deck page 50
+statistics-month: quick ×10 back, run 1  | deck moved -1
+statistics-month: quick ×10 back, run 1  | deck page 49
+statistics-month: quick ×10 back, run 1  | deck moved -3
+statistics-month: quick ×10 back, run 1  | deck page 46
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 47
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 48
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 49
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 50
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 51
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 52
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 53
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 54
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 55
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 56
+statistics-month: quick ×10 back, run 2  | deck moved -1
+statistics-month: quick ×10 back, run 2  | deck page 55
+statistics-month: quick ×10 back, run 2  | deck moved -1
+statistics-month: quick ×10 back, run 2  | deck page 54
+statistics-month: quick ×10 back, run 2  | deck moved -1
+statistics-month: quick ×10 back, run 2  | deck page 53
+statistics-month: quick ×10 back, run 2  | deck moved -1
+statistics-month: quick ×10 back, run 2  | deck page 52
+statistics-month: quick ×10 back, run 2  | deck moved -1
+statistics-month: quick ×10 back, run 2  | deck page 51
+statistics-month: quick ×10 back, run 2  | deck moved -1
+statistics-month: quick ×10 back, run 2  | deck page 50
+statistics-month: quick ×10 back, run 2  | deck moved -1
+statistics-month: quick ×10 back, run 2  | deck page 49
+statistics-month: quick ×10 back, run 2  | deck moved -1
+statistics-month: quick ×10 back, run 2  | deck page 48
+statistics-month: quick ×10 back, run 2  | deck moved -1
+statistics-month: quick ×10 back, run 2  | deck page 47
+statistics-month: quick ×10 back, run 2  | deck moved -1
+statistics-month: quick ×10 back, run 2  | deck page 46
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 47
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 48
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 49
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 50
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 51
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 52
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 53
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 54
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 55
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 56
+statistics-month: quick ×10 back, run 3  | deck moved -1
+statistics-month: quick ×10 back, run 3  | deck page 55
+statistics-month: quick ×10 back, run 3  | deck moved -1
+statistics-month: quick ×10 back, run 3  | deck page 54
+statistics-month: quick ×10 back, run 3  | deck moved -1
+statistics-month: quick ×10 back, run 3  | deck page 53
+statistics-month: quick ×10 back, run 3  | deck moved -1
+statistics-month: quick ×10 back, run 3  | deck page 52
+statistics-month: quick ×10 back, run 3  | deck moved -1
+statistics-month: quick ×10 back, run 3  | deck page 51
+statistics-month: quick ×10 back, run 3  | deck moved -1
+statistics-month: quick ×10 back, run 3  | deck page 50
+statistics-month: quick ×10 back, run 3  | deck moved -1
+statistics-month: quick ×10 back, run 3  | deck page 49
+statistics-month: quick ×10 back, run 3  | deck moved -1
+statistics-month: quick ×10 back, run 3  | deck page 48
+statistics-month: quick ×10 back, run 3  | deck moved -1
+statistics-month: quick ×10 back, run 3  | deck page 47
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 48
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 49
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 50
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 51
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 52
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 53
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 54
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 55
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 56
+statistics-month: quick ×10 forward, run | deck moved 1
+statistics-month: quick ×10 forward, run | deck page 57
+statistics-month: reverse back/forward × | deck moved -1
+statistics-month: reverse back/forward × | deck page 56
+statistics-month: revisit 10 back, 10 fo | deck moved -1
+statistics-month: revisit 10 back, 10 fo | deck page 55
+statistics-month: revisit 10 back, 10 fo | deck moved -1
+statistics-month: revisit 10 back, 10 fo | deck page 54
+statistics-month: revisit 10 back, 10 fo | deck moved -1
+statistics-month: revisit 10 back, 10 fo | deck page 53
+statistics-month: revisit 10 back, 10 fo | deck moved -1
+statistics-month: revisit 10 back, 10 fo | deck page 52
+statistics-month: revisit 10 back, 10 fo | deck moved -1
+statistics-month: revisit 10 back, 10 fo | deck page 51
+statistics-month: revisit 10 back, 10 fo | deck moved -1
+statistics-month: revisit 10 back, 10 fo | deck page 50
+statistics-month: revisit 10 back, 10 fo | deck moved -1
+statistics-month: revisit 10 back, 10 fo | deck page 49
+statistics-month: revisit 10 back, 10 fo | deck moved -1
+statistics-month: revisit 10 back, 10 fo | deck page 48
+statistics-month: revisit 10 back, 10 fo | deck moved -1
+statistics-month: revisit 10 back, 10 fo | deck page 47
+statistics-month: revisit 10 back, 10 fo | deck moved -1
+statistics-month: revisit 10 back, 10 fo | deck page 46
+statistics-month: revisit 10 back, 10 fo | deck moved 1
+statistics-month: revisit 10 back, 10 fo | deck page 47
+statistics-month: revisit 10 back, 10 fo | deck moved 1
+statistics-month: revisit 10 back, 10 fo | deck page 48
+statistics-month: revisit 10 back, 10 fo | deck moved 1
+statistics-month: revisit 10 back, 10 fo | deck page 49
+statistics-month: revisit 10 back, 10 fo | deck moved 1
+statistics-month: revisit 10 back, 10 fo | deck page 50
+statistics-month: revisit 10 back, 10 fo | deck moved 1
+statistics-month: revisit 10 back, 10 fo | deck page 51
+statistics-month: revisit 10 back, 10 fo | deck moved 1
+statistics-month: revisit 10 back, 10 fo | deck page 52
+statistics-month: revisit 10 back, 10 fo | deck moved 1
+statistics-month: revisit 10 back, 10 fo | deck page 53
+statistics-month: revisit 10 back, 10 fo | deck moved 1
+statistics-month: revisit 10 back, 10 fo | deck page 54
+statistics-month: revisit 10 back, 10 fo | deck moved 1
+statistics-month: revisit 10 back, 10 fo | deck page 55
+statistics-month: revisit 10 back, 10 fo | deck moved 1
+statistics-month: revisit 10 back, 10 fo | deck page 56
+
+tab moves                                                      presses dropped pill p50 pill p90 frame p50 frame p90 shown     p50     p90  JS busy  longest
+operations-month: 5 quick swipes, tab Statistics, tab Operatio       2       0        -        -         -         -     0       -       -     777ms     138ms
+operations-day: revisit 10 back, 10 forward (1 s apart)              1       0        -        -         -         -     0       -       -     349ms      87ms
+categories-month: revisit 10 back, 10 forward (1 s apart)            1       0        -        -         -         -     0       -       -     174ms      66ms
+
+eye moves                                                      taps text p50 text max  apply  write notify  JS busy  longest
+
+layers                                                          sheet shown  dialog gone, old  dialog gone, new
+
+pictures (one tab each)                                         JS busy  frames        janky    p90   shown
+
+Component bodies (own time)                                              part  draws    total
+
+profile x series (median of runs)                runs  JS busy         range  listeners called
+
+away: return to Operations after 6 s              JS busy pauses  longest
+
+swipes back by volume (median of runs)           runs  JS busy         range  longest page built ops of period
+
+tabs again, repeated (c: known places, d: dump)  runs  JS busy         range  pauses
+
+save the operation                                JS busy  longest
+
+save the operation by volume (median of runs)    runs  JS busy         range
+
+swipe timeline (ms after the page was taken)                      how    n  median   min   max

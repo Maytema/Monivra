@@ -1,0 +1,57 @@
+installed
+tapped: Start
+empty profile, tab centres: accounts 108 2263, categories 324 2263, operations 540 2263, statistics 756 2263, more 972 2263
+empty, after Accounts → Statistics → Accounts: shown Accounts (expected Accounts)
+empty, after Categories → Operations → Categories: shown Categories (expected Categories)
+empty, after 12 random taps: shown Operations (expected index 2 of Accounts, Categories, Operations, Statistics, More)
+empty, after 12 taps every 0.2 s: shown Operations (expected index 2)
+tapped: Add
+tapped: Next period
+tapped: Add
+tapped: Month
+tapped: Month
+tapped: Month
+tapped: Month
+tapped: More
+tapped: Data
+tapped: Data file
+tapped: Restore from file
+tapped: perf-data.json
+tapped: Replace data
+tapped: Confirm
+launch none: TotalTime: 2123 WaitTime: 2129 
+launch none: TotalTime: 1338 WaitTime: 1342 
+launch iconfont: TotalTime: 2747 WaitTime: 2799 
+cmp base vs base2 accounts: differ 0 of 2423520 (0.000%), by more than 32: 0 (0.000%)
+cmp base vs base2 operations: differ 0 of 2423520 (0.000%), by more than 32: 0 (0.000%)
+cmp base vs base2 categories: differ 0 of 2423520 (0.000%), by more than 32: 0 (0.000%)
+cmp base vs base2 statistics: differ 688758 of 2423520 (28.420%), by more than 32: 96463 (3.980%)
+cmp base vs iconfont accounts: differ 13913 of 2423520 (0.574%), by more than 32: 12447 (0.514%)
+cmp base vs iconfont operations: differ 20617 of 2423520 (0.851%), by more than 32: 18797 (0.776%)
+cmp base vs iconfont categories: differ 17542 of 2423520 (0.724%), by more than 32: 15799 (0.652%)
+cmp base vs iconfont statistics: differ 17542 of 2423520 (0.724%), by more than 32: 15799 (0.652%)
+launch none: TotalTime: 3126 WaitTime: 3138 
+series 3000 ab_base tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch iconfont: TotalTime: 2872 WaitTime: 2879 
+series 3000 ab_iconfont tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch iconfont: TotalTime: 2163 WaitTime: 2182 
+series 3000 ab_iconfont tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch none: TotalTime: 2927 WaitTime: 2941 
+series 3000 ab_base tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch none: TotalTime: 3065 WaitTime: 3114 
+series 3000 ab_base tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch iconfont: TotalTime: 2678 WaitTime: 2687 
+series 3000 ab_iconfont tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch iconfont: TotalTime: 3193 WaitTime: 3207 
+series 3000 ab_iconfont tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch none: TotalTime: 2855 WaitTime: 2896 
+series 3000 ab_base tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch none: TotalTime: 3124 WaitTime: 3125 
+series 3000 ab_base tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch iconfont: TotalTime: 2261 WaitTime: 2286 
+series 3000 ab_iconfont tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch iconfont: TotalTime: 2524 WaitTime: 2592 
+series 3000 ab_iconfont tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+launch none: TotalTime: 1798 WaitTime: 1814 
+series 3000 ab_base tabs, after 12 taps every 0.2 s: shown Operations (expected index 2)
+result: measured
