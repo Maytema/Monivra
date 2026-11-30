@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { router, usePathname } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { now } from "../platform/perf.ts";
+import { now, toggleProfile } from "../platform/perf.ts";
 import { labExitReasons, labProcessAge, labRestart } from "../platform/native.ts";
 import { Pressable } from "../ui/pressable.tsx";
 import { appStore } from "../ui/app-context.tsx";
@@ -187,6 +187,22 @@ interface Done {
   na: boolean;
 }
 
+// The first visit of one tab in a fresh process, with the engine's sampling profiler on (speed-check build): where the JavaScript time of the first
+// visit goes. The profile is written to the log in pieces after the visit (scripts/perf-profile.py folds it by function); nothing is measured meanwhile.
+async function runProfile(state: LabState, step: PlanStep): Promise<void> {
+  while (!getBarAt()) await sleep(5);
+  await sleep(3000);
+  const tab = step.tab ?? "categories";
+  await toggleProfile();
+  const t0 = now();
+  tabPress[tab]?.();
+  await sleep(3500);
+  const st = stallsIn(linesSince(t0), t0, now());
+  mark(`profile first visit ${tab} ${step.variant}: stalls ${st.count}, sum ${st.sum} ms, longest ${st.max} ms`);
+  await toggleProfile();
+  await advance(state, `step ${state.next + 1}/${state.plan.length} (${step.variant}, profile ${tab}) done`);
+}
+
 async function runChaos(state: LabState, step: PlanStep): Promise<void> {
   const ready = await new Promise<number>((resolve) => requestAnimationFrame(() => resolve(labProcessAge())));
   const random = seeded(20261201);
@@ -260,6 +276,7 @@ async function runChaos(state: LabState, step: PlanStep): Promise<void> {
     logMs: Math.round(logLines * cost.wrapped),
     fabLines: ls.filter((l) => l.text.startsWith("fab ")).length,
   };
+  mark(`chaos titles hidden ${linesSince(t0).filter((l) => l.text.startsWith("title hidden")).length} times`);
   mark(`chaos result ${activeVariant().id} actions ${done.length} line cost ${cost.wrapped} ms (plain ${cost.raw} ms)`);
   await advance({ ...state, chaos: [...state.chaos, result] }, `step ${state.next + 1}/${state.plan.length} (${step.variant}, chaos) done`);
 }
@@ -273,6 +290,7 @@ async function runStep(state: LabState): Promise<void> {
   if (step.kind === "early") return runEarly(state, step);
   if (step.kind === "touch") return runTouchStep();
   if (step.kind === "chaos") return runChaos(state, step);
+  if (step.kind === "profile") return runProfile(state, step);
   return runAuto(state, step);
 }
 
@@ -455,11 +473,11 @@ export function LabRunner() {
 }
 
 // The plan the Lab page starts: the ledger's size is noted, the plan is saved, the process is replaced (the first step runs in the new one).
-export async function startAutotest(kind: "full" | "touch" | "chaos" = "full", runs = 3): Promise<boolean> {
+export async function startAutotest(kind: "full" | "touch" | "chaos" | "profile" = "full", runs = 3): Promise<boolean> {
   const store = appStore().getState();
   const ops = store.status === "ready" ? store.data.ops.length : 0;
   const old = await loadState();
-  const state = addLog({ flags: old?.flags ?? "", plan: makePlan(kind, runs), next: 0, results: kind === "full" ? [] : old?.results ?? [], touch: kind === "touch" ? [] : old?.touch ?? [], early: kind === "full" ? [] : old?.early ?? [], chaos: kind === "chaos" ? [] : old?.chaos ?? [], startedAt: new Date().toISOString(), ops, device: deviceName(), inflight: { step: 0, phase: "restarting", at: new Date().toISOString() } }, kind === "full" ? "autotest started" : kind === "chaos" ? "chaos tests started" : "touch tests started");
+  const state = addLog({ flags: old?.flags ?? "", plan: makePlan(kind, runs), next: 0, results: kind === "full" ? [] : old?.results ?? [], touch: kind === "touch" ? [] : old?.touch ?? [], early: kind === "full" ? [] : old?.early ?? [], chaos: kind === "chaos" ? [] : old?.chaos ?? [], startedAt: new Date().toISOString(), ops, device: deviceName(), inflight: { step: 0, phase: "restarting", at: new Date().toISOString() } }, kind === "full" ? "autotest started" : kind === "chaos" ? "chaos tests started" : kind === "profile" ? "profile started" : "touch tests started");
   await saveState(state);
   return labRestart();
 }

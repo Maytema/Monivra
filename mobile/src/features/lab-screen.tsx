@@ -43,7 +43,7 @@ export function LabScreen() {
     setMessage(`Variant ${id}: restarting…`);
     if (!labRestart()) setMessage("It could not restart itself: close the application in the list of recent apps and open it again.");
   };
-  const auto = async (kind: "full" | "touch" | "chaos" = "full", runs = 3) => {
+  const auto = async (kind: "full" | "touch" | "chaos" | "profile" = "full", runs = 3) => {
     setMessage("Autotest: restarting…");
     if (!(await startAutotest(kind, runs))) setMessage("It could not restart itself: close the application in the list of recent apps and open it again, the test starts then.");
   };
@@ -59,7 +59,7 @@ export function LabScreen() {
     if (count > 0) {
       appStore().importDataFile(demoLedger(count));
     }
-    setTimeout(() => void auto(params.plan === "chaos" ? "chaos" : params.plan === "touch" ? "touch" : "full", Number(params.runs) || 3), 500);
+    setTimeout(() => void auto(params.plan === "chaos" ? "chaos" : params.plan === "profile" ? "profile" : params.plan === "touch" ? "touch" : "full", Number(params.runs) || 3), 500);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params.auto]);
   const clear = async () => {

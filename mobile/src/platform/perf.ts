@@ -120,13 +120,15 @@ export async function toggleProfile(): Promise<void> {
   profiling = false;
   try {
     hermes?.disableSamplingProfiler?.();
+    // The number of a profile in the log is the time (seconds), so profiles of different processes (the Lab starts one per step) do not share a number.
+    const id = Math.floor(Date.now() / 1000);
     const file = new File(Paths.cache, `hermes-${++profiles}.cpuprofile`);
     hermes?.dumpSampledTraceToFile?.(file.uri.replace(/^file:\/\//, ""));
     const text = await file.text();
     const piece = 3000;
     const parts = Math.ceil(Math.min(text.length, 16_000_000) / piece);
-    console.log(`[perf] profiler: stopped, ${text.length} characters in ${parts} parts`);
-    for (let i = 0; i < parts; i++) console.log(`[perf-profile] ${profiles} ${i + 1}/${parts} ${text.slice(i * piece, (i + 1) * piece)}`);
+    console.log(`[perf] profiler: stopped id ${id}, ${text.length} characters in ${parts} parts`);
+    for (let i = 0; i < parts; i++) console.log(`[perf-profile] ${id} ${i + 1}/${parts} ${text.slice(i * piece, (i + 1) * piece)}`);
   } catch (error) {
     console.log(`[perf] profiler: failed ${String(error)}`);
   }

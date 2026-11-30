@@ -36,6 +36,7 @@ shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 adb shell pm clear $PKG >/dev/null 2>&1
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1 || true
 adb shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
+adb logcat -G 64M >/dev/null 2>&1 || true
 adb logcat -c
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 8
 for i in $(seq 40); do dump; grep -q 'text="Start"' /tmp/ui.xml && break; sleep 3; done
@@ -82,6 +83,14 @@ chain 4 1 touch || { log "FAIL: run 4 (touch) did not finish"; ok=0; }
 got=$(grep -o "touch result [a-z]*" "$OUT/perf-4.txt" | sort -u | tr '\n' ' ')
 log "run 4: touch records: $got"
 [ "$(echo $got | grep -o 'touch result' | wc -l)" = 3 ] || { log "FAIL: run 4 did not leave a touch record of each of the three variants (base, nhs, nf)"; ok=0; }
+# The first visit of Categories and of Statistics in a fresh process, with the engine profiler on (base and nhs): where the JavaScript time goes.
+chain 5 1 profile || log "WARN: run 5 (profile) did not finish"
+python3 "$(dirname "$0")/perf-profile.py" "$OUT/js-log-5.txt" "$OUT" > "$OUT/profile-summary.txt" 2>&1 || true
+grep -E "profile first visit|profiler:" "$OUT/perf-5.txt" | tee -a "$OUT/steps.txt"
+log "run 5: profiles read: $(grep -c '^Hermes profile' "$OUT/profile-summary.txt")"
+grep -v "\[perf-profile\]" "$OUT/js-log-5.txt" > "$OUT/js-log-5.tmp" && mv "$OUT/js-log-5.tmp" "$OUT/js-log-5.txt"
+# The period title seen hidden (the speed-check build's reaction in the period bar), per chaos run.
+log "titles hidden in the chaos run: $(grep -c 'title hidden' "$OUT/perf-3.txt") lines; $(grep 'chaos titles hidden' "$OUT/perf-3.txt" | tr '\n' ' ')"
 dump; cp /tmp/ui.xml "$OUT/final-ui.xml"
 # The rules of a baseline profile, from what the runtime saw during the chains (the application is exercised the way the person uses it):
 # the profile installer's broadcast makes ART write the methods it found hot, profman writes them in the rules' own syntax.

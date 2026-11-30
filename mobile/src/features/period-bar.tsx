@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { lab } from "../platform/lab-flags.ts";
 import { Text, View } from "react-native";
-import Reanimated, { Extrapolation, interpolate, useAnimatedStyle, type SharedValue } from "react-native-reanimated";
+import Reanimated, { Extrapolation, interpolate, useAnimatedReaction, useAnimatedStyle, useSharedValue, type SharedValue } from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
+import { PERF_BUILD, perfNote } from "../platform/perf.ts";
 import { Pressable } from "../ui/pressable.tsx";
 import { canShiftPeriod, periodBounds, shiftPeriod } from "../domain/periods.ts";
 import type { Period } from "../domain/periods.ts";
@@ -74,6 +76,34 @@ function MovingTitles({ motion, room, children }: { motion: PagerMotion; room: n
   const { x, base, width: w } = motion;
   const rest = -base * w;
   const slide = useAnimatedStyle(() => ({ transform: [{ translateX: (x.value * room) / w }] }), [room, w]);
+  // Speed-check build: a moment when none of the three titles can be seen although the offset is not in the gap the crossfade leaves on purpose
+  // (about half a page from rest): "[perf] title hidden …". The title is placed by React's `base` (rest) while `x` is written by the UI thread, so
+  // the two can disagree between a write of `x` and the next draw; the line gives the offset from rest this bar was drawn with. One line for each
+  // change into the hidden state.
+  const wasHidden = useSharedValue(false);
+  useAnimatedReaction(
+    () => {
+      if (!PERF_BUILD || !w) return null;
+      const delta = (x.value - rest) / w;
+      let seen = false;
+      for (let k = -1; k <= 1; k++) {
+        const opacity =
+          k === 0
+            ? interpolate(x.value, [rest - w * 0.45, rest, rest + w * 0.45], [0, 1, 0], Extrapolation.CLAMP)
+            : interpolate(x.value, k === -1 ? [rest + w * 0.55, rest + w] : [rest - w, rest - w * 0.55], k === -1 ? [0, 1] : [1, 0], Extrapolation.CLAMP);
+        if (opacity > 0.05 && Math.abs(k + delta) < 0.8) seen = true;
+      }
+      const frac = Math.abs(delta) - Math.floor(Math.abs(delta));
+      return seen || (frac > 0.4 && frac < 0.6) ? 0 : delta;
+    },
+    (now) => {
+      if (now === null) return;
+      const hiddenNow = now !== 0;
+      if (hiddenNow && !wasHidden.value) scheduleOnRN(perfNote, `title hidden offset ${now.toFixed(2)} pages (x ${Math.round(x.value)}, rest ${Math.round(rest)}, width ${Math.round(w)})`);
+      wasHidden.value = hiddenNow;
+    },
+    [rest, w],
+  );
   return (
     <Reanimated.View style={[{ position: "absolute", left: 0, top: 0, bottom: 0, width: room }, slide]}>
       {children.map((child, i) => (

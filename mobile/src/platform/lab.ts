@@ -194,12 +194,13 @@ export interface ChaosResult {
   logMs: number;
   fabLines: number;
 }
-export type StepKind = "auto" | "early" | "touch" | "chaos";
+export type StepKind = "auto" | "early" | "touch" | "chaos" | "profile";
 export interface PlanStep {
   variant: string;
   round: number;
   kind: StepKind;
   offset?: number;
+  tab?: string; // profile step: the tab visited for the first time while the engine profiler runs
 }
 export interface LabState {
   flags: string; // the variant the next process runs
@@ -262,10 +263,15 @@ export const running = (s: LabState | null): boolean => !!s && s.next < s.plan.l
 
 // Every variant three times in an order that balances drift (round 1 in the list's order, round 2 reversed, round 3 as round 1): the full
 // run of the autotest, then the taps in the first second after the start (three delays); or four touch tests, one per variant.
-export function makePlan(kind: "full" | "touch" | "chaos", runs = 3): PlanStep[] {
+export function makePlan(kind: "full" | "touch" | "chaos" | "profile", runs = 3): PlanStep[] {
   const ids = VARIANTS.map((v) => v.id as string);
   const order = (r: number) => (r % 2 ? ids : [...ids].reverse());
   const plan: PlanStep[] = [];
+  if (kind === "profile") {
+    // A new process for each: the first visit of the tab, with the engine profiler on (base and nhs; the profile is only for the emulator).
+    for (const id of ids.slice(0, 2)) for (const tab of ["categories", "statistics"]) plan.push({ variant: id, round: 1, kind: "profile", tab });
+    return plan;
+  }
   if (kind === "chaos") {
     for (let r = 1; r <= runs; r++) for (const id of order(r)) plan.push({ variant: id, round: r, kind: "chaos" });
     return plan;
