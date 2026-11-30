@@ -118,8 +118,6 @@ export function PeriodDeck<K extends string>({
 
   // The offset of the pages in px for whatever moves with them (the period bar, the tabs): page `index` at rest is at (origin − index) × width.
   const x = useSharedValue((row.origin - index) * width);
-  // The page the deck has decided on, counted from the row's first page of the current layout (see PagerMotion.baseSv).
-  const baseSv = useSharedValue(index - row.origin);
   // Where the row's first page of the current layout is: x = shift − offset.
   const shift = useSharedValue(row.origin * width);
   const onScroll = useAnimatedScrollHandler((e) => {
@@ -136,7 +134,6 @@ export function PeriodDeck<K extends string>({
       }, 1500);
     } else {
       scroller.current?.scrollTo({ x: page * width, animated: false });
-      baseSv.value = page - row.origin;
       x.value = (row.origin - page) * width;
     }
   };
@@ -156,7 +153,6 @@ export function PeriodDeck<K extends string>({
     const near = instant ? undefined : [here - 1, here + 1].find((i) => row.keys[i] === current);
     if (near !== undefined) {
       at.current = near;
-      baseSv.value = near - row.origin;
       setIndex(near);
       goTo(near, true);
       return;
@@ -164,7 +160,6 @@ export function PeriodDeck<K extends string>({
     const found = row.keys.indexOf(current);
     if (found >= 0) {
       at.current = found;
-      baseSv.value = found - row.origin;
       setIndex(found);
       goTo(found, false);
       return;
@@ -178,7 +173,6 @@ export function PeriodDeck<K extends string>({
   // A row laid out again starts at rest on its page.
   useLayoutEffect(() => {
     shift.value = row.origin * width;
-    baseSv.value = at.current - row.origin;
     x.value = (row.origin - at.current) * width;
     scroller.current?.scrollTo({ x: at.current * width, animated: false });
   }, [row, width]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -203,7 +197,6 @@ export function PeriodDeck<K extends string>({
     if (page !== reached) goTo(page, Math.abs(page - reached) <= 1);
     if (page !== from) {
       at.current = page;
-      baseSv.value = page - row.origin;
       passed.current.add(String(row.keys[page]));
       unstable_batchedUpdates(() => {
         setIndex(page);
@@ -222,7 +215,7 @@ export function PeriodDeck<K extends string>({
     }
   };
 
-  const motion = useMemo(() => ({ x, base: index - row.origin, baseSv, width }), [x, baseSv, index, row.origin, width]);
+  const motion = useMemo(() => ({ x, base: index - row.origin, width }), [x, index, row.origin, width]);
   // The five places: the page number p stands in place p mod 5 (the five consecutive pages around `index` have five different places).
   const places = Array.from({ length: SLOTS }, (_, s) => {
     const first = index - AROUND;

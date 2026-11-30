@@ -10,9 +10,6 @@ import type { SharedValue } from "react-native-reanimated";
 export interface PagerMotion {
   x: SharedValue<number>;
   base: number;
-  // `base` again, but a shared value the deck writes in the same breath as `x` (where it decides a page and where it puts the pages back), so what is
-  // placed on the UI thread by both (the period titles) never reads one from before a move and the other from after it, however late React draws.
-  baseSv: SharedValue<number>;
   width: number;
 }
 export const PagerContext = createContext<PagerMotion | null>(null);

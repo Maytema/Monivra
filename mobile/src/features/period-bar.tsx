@@ -67,38 +67,27 @@ function useScreenPeriod(): { period: Period; caughtUp: boolean } {
 }
 
 // While a swipe moves the pages, the titles move along between the arrows and fade out before they reach them; the arrows stay where they
-// are. The titles are placed by the pager's count of moves and follow its offset on the UI thread (a shared value), so after a move nothing
-// is put back (no flash of the previous title).
+// are. A title belongs to ITS OWN page: it stands at that page's place (page number times the width of the room) and its opacity comes from how far
+// the pages' offset (`x`, on the UI thread) is from that page. Nothing about a title depends on how many moves React has drawn, so the text of
+// a title and its place are always from the same draw: after a move the offset is put back and the title of the new page is simply the one at the
+// centre, with no moment in which the title of the old page is shown for the new one (or no title at all).
 function MovingTitles({ motion, room, children }: { motion: PagerMotion; room: number; children: ReactNode[] }) {
-  const { x, baseSv, width: w } = motion;
+  const { x, base, width: w } = motion;
   const slide = useAnimatedStyle(() => ({ transform: [{ translateX: (x.value * room) / w }] }), [room, w]);
   return (
     <Reanimated.View style={[{ position: "absolute", left: 0, top: 0, bottom: 0, width: room }, slide]}>
       {children.map((child, i) => (
-        <Fade key={i} k={(i - 1) as -1 | 0 | 1} x={x} baseSv={baseSv} w={w} room={room}>
+        <Fade key={base + i - 1} page={base + i - 1} x={x} w={w} room={room}>
           {child}
         </Fade>
       ))}
     </Reanimated.View>
   );
 }
-// Place and opacity of the title `k` places away (-1 previous, 0 this, 1 next) from the offset of the pages from rest: both come from the UI thread's
-// own values (`x` and the deck's `baseSv`), nothing from React's last draw, so a title is never placed by a count of moves that the offset has left behind.
-function Fade({ k, x, baseSv, w, room, children }: { k: -1 | 0 | 1; x: SharedValue<number>; baseSv: SharedValue<number>; w: number; room: number; children: ReactNode }) {
-  const style = useAnimatedStyle(
-    () => {
-      const rest = -baseSv.value * w;
-      return {
-        left: (baseSv.value + k) * room,
-        opacity:
-          k === 0
-            ? interpolate(x.value, [rest - w * 0.45, rest, rest + w * 0.45], [0, 1, 0], Extrapolation.CLAMP)
-            : interpolate(x.value, k === -1 ? [rest + w * 0.55, rest + w] : [rest - w, rest - w * 0.55], k === -1 ? [0, 1] : [1, 0], Extrapolation.CLAMP),
-      };
-    },
-    [k, w, room],
-  );
-  return <Reanimated.View style={[{ position: "absolute", top: 0, bottom: 0, width: room, justifyContent: "center" }, style]}>{children}</Reanimated.View>;
+// The title of page `page` is fully shown while the offset has that page at the centre and gone when the page is 0.45 of a page away.
+function Fade({ page, x, w, room, children }: { page: number; x: SharedValue<number>; w: number; room: number; children: ReactNode }) {
+  const style = useAnimatedStyle(() => ({ opacity: interpolate(Math.abs(-x.value / w - page), [0, 0.45], [1, 0], Extrapolation.CLAMP) }), [page, w]);
+  return <Reanimated.View style={[{ position: "absolute", top: 0, bottom: 0, left: page * room, width: room, justifyContent: "center" }, style]}>{children}</Reanimated.View>;
 }
 
 // `dayPicker`: the title opens the calendar and the period of the same kind around the chosen day is
