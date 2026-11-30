@@ -325,17 +325,22 @@ const StatisticsPage = memo(function StatisticsPage({ period, openFilters }: { p
     },
   };
 
-  const hasOperations = data.ops.length > 0 || filtersActive(filters);
+  // A period with no operations (under the filters) shows the picture of an empty screen, as the other screens do, not blocks of zeros.
+  const hasOperations = rows.length > 0;
+  const banner = filtersActive(filters) ? <FilteredBanner onChange={() => openFilters()} onClear={() => setView({ filters: { ...filters, accounts: null, categories: null, types: null, tags: null, origin: null } })} /> : null;
   return (
       <View style={{ flex: 1 }}>
         {hasOperations ? (
           <>
             <SumTabs active={asked} expense={<WithMoney>{(money) => money(expense, main)}</WithMoney>} income={<WithMoney>{(money) => money(income, main)}</WithMoney>} onChange={(v) => (setView({ catType: v }), setSelected(null))} />
-            {filtersActive(filters) ? <FilteredBanner onChange={() => openFilters()} onClear={() => setView({ filters: { ...filters, accounts: null, categories: null, types: null, tags: null, origin: null } })} /> : null}
+            {banner}
             <ScrollBlocks>{data.settings.stats.map((k) => blocks[k]?.() ?? null)}</ScrollBlocks>
           </>
         ) : (
-          <EmptyState kind="statistics" title="Statistics would be here" hint="Start adding expenses or income and the data will appear" />
+          <>
+            {banner}
+            <EmptyState kind="statistics" title="Empty" hint={data.ops.length > 0 ? "No operations in this period" : "Start adding expenses or income and the data will appear"} />
+          </>
         )}
       </View>
   );

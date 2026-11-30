@@ -48,7 +48,7 @@ function rateText(t: Translate, from: string, to: string, ratio: number): string
 
 // Memoised: the list passes stable handlers (they receive the id) and the parts of the ledger the row shows, so it is drawn again only when
 // its own operation, its selection or those parts change — not on every scroll, selection of another row or saved operation.
-export const OperationRow = memo(function OperationRow({ op, data, selecting = false, selected = false, spot = true, onPress, onLongPress }: { op: Operation; data: RowData; selecting?: boolean; selected?: boolean; spot?: boolean; onPress: (id: string) => void; onLongPress?: (id: string) => void }) {
+export const OperationRow = memo(function OperationRow({ op, data, selecting = false, selected = false, tinted = true, spot = true, onPress, onLongPress }: { op: Operation; data: RowData; selecting?: boolean; selected?: boolean; tinted?: boolean; spot?: boolean; onPress: (id: string) => void; onLongPress?: (id: string) => void }) {
   const p = usePalette();
   const t = useT();
   const compact = useWindowDimensions().width <= 360;
@@ -72,7 +72,7 @@ export const OperationRow = memo(function OperationRow({ op, data, selecting = f
       pressRetentionOffset={WIDE_RETENTION}
       onPress={() => onPress(op.id)}
       onLongPress={onLongPress ? () => onLongPress(op.id) : undefined}
-      style={{ flexDirection: "row", alignItems: "center", gap: 16, minHeight: 70, paddingVertical: 13, marginHorizontal: -12, marginVertical: 2, paddingHorizontal: 12, borderRadius: 18, backgroundColor: selected ? alpha(p.accent, 0.13) : "transparent" }}
+      style={{ flexDirection: "row", alignItems: "center", gap: 16, minHeight: 70, paddingVertical: 13, marginHorizontal: -12, marginVertical: 2, paddingHorizontal: 12, borderRadius: 18, backgroundColor: selected && tinted ? alpha(p.accent, 0.13) : "transparent" }}
     >
       {selecting && selected ? (
         <View style={{ width: 48, height: 48, borderRadius: 9, alignItems: "center", justifyContent: "center", backgroundColor: p.accent }}>

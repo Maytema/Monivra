@@ -21,7 +21,7 @@ import { Fab, useFabCollapse } from "../ui/parts.tsx";
 import { sheets, useCloseLayer } from "../ui/sheets.tsx";
 import { timeLabel } from "../ui/time-dialog.tsx";
 import { Spot } from "../ui/spotlight.tsx";
-import { mix } from "../ui/theme.ts";
+import { alpha, mix } from "../ui/theme.ts";
 import { EmptyState } from "../ui/empty-state.tsx";
 import { openAddMenu } from "./add-menu.tsx";
 import { openEditor } from "./editor/editor-sheet.tsx";
@@ -199,18 +199,22 @@ export function ScheduledScreen() {
                   .filter((o) => o.date === date)
                   .map((o) => (
                     <Spot key={o.id} id={o.id} reach={8}>
-                      <OperationRow
-                        op={o}
-                        data={data}
-                        spot={false}
-                        selecting={selection.on}
-                        selected={selection.chosen.has(o.id)}
-                        onPress={() => (selection.on ? selection.toggle(o.id) : openEditor({ id: o.id, scheduled: true }))}
-                        onLongPress={() => selection.hold(o.id)}
-                      />
-                      <Pressable accessibilityRole="button" onPress={() => (selection.on ? selection.toggle(o.id) : openEditor({ id: o.id, scheduled: true }))} onLongPress={() => selection.hold(o.id)}>
-                        <Details item={o} />
-                      </Pressable>
+                      {/* The tint of a chosen payment covers all of it: the row, its fees and its schedule lines. */}
+                      <View style={{ marginHorizontal: -12, paddingHorizontal: 12, borderRadius: 18, backgroundColor: selection.chosen.has(o.id) ? alpha(p.accent, 0.13) : "transparent" }}>
+                        <OperationRow
+                          op={o}
+                          data={data}
+                          spot={false}
+                          tinted={false}
+                          selecting={selection.on}
+                          selected={selection.chosen.has(o.id)}
+                          onPress={() => (selection.on ? selection.toggle(o.id) : openEditor({ id: o.id, scheduled: true }))}
+                          onLongPress={() => selection.hold(o.id)}
+                        />
+                        <Pressable accessibilityRole="button" onPress={() => (selection.on ? selection.toggle(o.id) : openEditor({ id: o.id, scheduled: true }))} onLongPress={() => selection.hold(o.id)}>
+                          <Details item={o} />
+                        </Pressable>
+                      </View>
                     </Spot>
                   ))}
               </View>
