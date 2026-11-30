@@ -12,6 +12,8 @@ import { useNavigation } from "expo-router";
 import { pagerState } from "./swipe-busy.ts";
 import { MaskScope } from "./mask-scope.tsx";
 import { CurrentPageContext, PagerContext } from "./pager-motion.ts";
+import { usePalette } from "./app-context.tsx";
+import { mix } from "./theme.ts";
 
 const SPAN = 50;
 // A row laid out again this close to its end (so a quick run of swipes never reaches the end).
@@ -46,10 +48,25 @@ interface Scroller {
 }
 
 // One of the five places. `page` is the page (its number in the row) that stands here now; the place is the page's number times the width.
+// What the page in front shows while its content is still being built (the first commit of a screen holds only its frame): quiet blocks where
+// the content will be, in the screen's own colour family, so the screen is not blank.
+function Placeholder() {
+  const p = usePalette();
+  const block = mix(p.ink, p.bg, 0.05);
+  return (
+    <View pointerEvents="none" style={{ flex: 1, paddingHorizontal: 16, paddingTop: 14, gap: 12 }}>
+      <View style={{ height: 92, borderRadius: 20, backgroundColor: block }} />
+      <View style={{ height: 64, borderRadius: 16, backgroundColor: block }} />
+      <View style={{ height: 64, borderRadius: 16, backgroundColor: block }} />
+      <View style={{ height: 64, borderRadius: 16, backgroundColor: block }} />
+    </View>
+  );
+}
+
 const Slot = memo(function Slot({ id, page, width, current, render }: { id: string | undefined; page: number; width: number; current: boolean; render: (key: string) => ReactNode }) {
   return (
     <View collapsable={false} style={{ position: "absolute", top: 0, bottom: 0, left: page * width, width }}>
-      {id === undefined ? null : (
+      {id === undefined ? current ? <Placeholder /> : null : (
         <CurrentPageContext.Provider value={current}>
           <MaskScope active={current}>{render(id)}</MaskScope>
         </CurrentPageContext.Provider>

@@ -25,22 +25,35 @@ import { NoticeHost, ToastHost } from "../ui/dialogs.tsx";
 
 setAppVersion(Constants.expoConfig?.version ?? "0.0.0");
 
+// How long after the start the work that is not about the first screen waits.
+const START_QUIET_MS = 4000;
+
 function KeepCurrent() {
   useEffect(() => {
     const store = appStore();
-    const refresh = () => {
-      store.postDueNow();
+    // What is not needed to show the first screen waits until the start is over: the copy, the rates and the background task are not what a person
+    // presses in the first seconds, and the thread they take (the copy parses and writes the whole ledger) is the thread that takes the presses.
+    const later = () => {
       // The daily copy when "Save locally" is on (js/app/startup.js).
       try {
         store.dailyBackup();
       } catch (error) {
         console.error(error);
       }
-      askAboutMissed();
       void store.updateRates(fetcher).catch(() => undefined);
     };
-    refresh();
-    void registerBackgroundPosting();
+    const refresh = () => {
+      store.postDueNow();
+      askAboutMissed();
+      later();
+    };
+    // The start: the payments that are due are posted at once; the rest after the first seconds.
+    store.postDueNow();
+    askAboutMissed();
+    const afterStart = setTimeout(() => {
+      later();
+      void registerBackgroundPosting();
+    }, START_QUIET_MS);
     const timer = setInterval(() => (store.postDueNow(), askAboutMissed()), 60_000);
     const subscription = SystemAppState.addEventListener("change", (s) => s === "active" && refresh());
     // The system's reminders follow every change, once a burst of changes is over.
@@ -55,11 +68,12 @@ function KeepCurrent() {
       pending = setTimeout(() => {
         const now = store.getState();
         if (now.status === "ready") void rebuildReminders(now.data, store.env.clock.today(), store.env.clock.time());
-      }, 1500);
+      }, Math.max(1500, START_QUIET_MS + 1000 - (Date.now() - startedAt)));
     };
     plan();
     const unsubscribe = store.subscribe(plan);
     return () => {
+      clearTimeout(afterStart);
       clearInterval(timer);
       subscription.remove();
       unsubscribe();
