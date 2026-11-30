@@ -3,15 +3,16 @@
 // the tinted badge, the progress meter and the round action tiles of a sheet.
 import { useCoachTarget } from "./coach.tsx";
 import { RollingFigure } from "./rolling.tsx";
-import { createContext, memo, startTransition, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { Animated, Easing, Text, View, type NativeScrollEvent, type NativeSyntheticEvent, type StyleProp, type TextStyle } from "react-native";
+import { createContext, memo, startTransition, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Text, View, type NativeScrollEvent, type NativeSyntheticEvent, type StyleProp, type TextStyle } from "react-native";
 import { Pressable } from "./pressable.tsx";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useMoney, usePalette, useT } from "./app-context.tsx";
 import { Icon } from "./kit.tsx";
 import { usePagerMotion, WIDE_RETENTION } from "./pager-motion.ts";
 import type { PagerMotion } from "./pager-motion.ts";
-import Reanimated, { useAnimatedStyle } from "react-native-reanimated";
+import Reanimated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import { fabAt, fabStart, trackFab } from "./fab-collapse.ts";
 import { alpha, chrome, mix } from "./theme.ts";
 
 // Header of a root screen: a caption with the eye, the figure, and one round action at the right.
@@ -214,11 +215,21 @@ export function Fab({ label, collapsed, onPress }: { label: string; collapsed: b
   const p = usePalette();
   const t = useT();
   const [labelWidth, setLabelWidth] = useState(0);
-  const progress = useRef(new Animated.Value(collapsed ? 0 : 1)).current;
+  // The name's width is read in the commit that draws the button (an element knows its own size at once in Fabric), not from the layout event, which
+  // reaches the JavaScript thread only when it is free (about 100 ms after the button when the tab was busy building its first page). The layout
+  // event stays for a later change of size (the language, the font scale).
+  const measure = useRef<{ getBoundingClientRect?: () => { width: number } } | null>(null);
+  useLayoutEffect(() => {
+    const w = Math.ceil(measure.current?.getBoundingClientRect?.().width ?? 0);
+    if (w) setLabelWidth(w);
+  }, []);
+  // The fold runs on the UI thread (a shared value and an animated style): a JavaScript thread that is busy does not make it stutter.
+  const progress = useSharedValue(collapsed ? 0 : 1);
   useEffect(() => {
-    Animated.timing(progress, { toValue: collapsed ? 0 : 1, duration: 280, easing: Easing.inOut(Easing.ease), useNativeDriver: false }).start();
+    progress.value = withTiming(collapsed ? 0 : 1, { duration: 280, easing: Easing.inOut(Easing.ease) });
   }, [collapsed, progress]);
-  const width = progress.interpolate({ inputRange: [0, 1], outputRange: [0, labelWidth + 11] });
+  const fold = useAnimatedStyle(() => ({ width: progress.value * (labelWidth + 11), opacity: progress.value }), [labelWidth]);
+  const fade = useAnimatedStyle(() => ({ opacity: progress.value }));
   return (
     <Pressable
       accessibilityRole="button"
@@ -228,13 +239,13 @@ export function Fab({ label, collapsed, onPress }: { label: string; collapsed: b
     >
       {/* Until the name has been measured (a frame after the button, later when the JavaScript thread is busy) an open button takes the
           name's own width, so the name is there together with the button instead of arriving after it. */}
-      <Animated.View style={{ width: labelWidth || collapsed ? width : undefined, paddingRight: labelWidth ? 0 : 1, overflow: "hidden", opacity: progress }}>
+      <Reanimated.View style={[{ paddingRight: labelWidth ? 0 : 1, overflow: "hidden" }, labelWidth || collapsed ? fold : fade]}>
         <Text numberOfLines={1} style={{ marginRight: 10, color: p.ink, fontSize: 19, fontWeight: "600", width: labelWidth ? labelWidth + 1 : undefined }}>
           {t.t(label)}
         </Text>
-      </Animated.View>
+      </Reanimated.View>
       {/* The name's own width, measured apart from the button (inside it, it would be squeezed to nothing while collapsed). */}
-      <Text pointerEvents="none" onLayout={(e) => setLabelWidth(Math.ceil(e.nativeEvent.layout.width))} style={{ position: "absolute", opacity: 0, fontSize: 19, fontWeight: "600" }}>
+      <Text ref={(node) => { measure.current = node as unknown as typeof measure.current; }} pointerEvents="none" onLayout={(e) => setLabelWidth(Math.ceil(e.nativeEvent.layout.width))} style={{ position: "absolute", opacity: 0, fontSize: 19, fontWeight: "600" }}>
         {t.t(label)}
       </Text>
       <Icon name="plus" size={26} color={p.ink} />
@@ -242,13 +253,19 @@ export function Fab({ label, collapsed, onPress }: { label: string; collapsed: b
   );
 }
 
-// "Is the list at its top?" for a list that has the Add button: pass `onScroll` to the list and `collapsed`
-// to the button. One rule for all of them.
-export function useFabCollapse(): { collapsed: boolean; onScroll: (e: NativeSyntheticEvent<NativeScrollEvent>) => void; setAtTop: (top: boolean) => void } {
+// The Add button of a list: `onScroll` goes to the list (or `feed` with the offset, for a list that reports it itself), `collapsed` to the button. One rule
+// for all of them (ui/fab-collapse.ts). `settle(y)`: the list that has just come in front, whose own offset says how the button stands.
+export function useFabCollapse(): { collapsed: boolean; onScroll: (e: NativeSyntheticEvent<NativeScrollEvent>) => void; feed: (y: number) => void; settle: (y: number) => void } {
   const [collapsed, setCollapsed] = useState(false);
-  const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => setCollapsed(e.nativeEvent.contentOffset.y >= 12), []);
-  const setAtTop = useCallback((top: boolean) => setCollapsed(!top), []);
-  return { collapsed, onScroll, setAtTop };
+  const track = useRef(fabStart);
+  const put = useCallback((next: typeof fabStart) => {
+    track.current = next;
+    setCollapsed(next.collapsed);
+  }, []);
+  const feed = useCallback((y: number) => put(trackFab(track.current, y)), [put]);
+  const settle = useCallback((y: number) => put(fabAt(y)), [put]);
+  const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => feed(e.nativeEvent.contentOffset.y), [feed]);
+  return { collapsed, onScroll, feed, settle };
 }
 
 // Two tabs as one segmented block (the page "Change categories", CT 005): a tinted band, the open tab

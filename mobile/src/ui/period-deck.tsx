@@ -5,13 +5,13 @@
 //
 // The finger and the settling are the platform's scroll view; the offset goes to a shared value on the UI thread (`x`, read by the period
 // bar and the tabs). JavaScript hears of the end of a swipe only (`settle`).
-import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { memo, startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Dimensions, View, unstable_batchedUpdates } from "react-native";
 import Reanimated, { useAnimatedScrollHandler, useSharedValue } from "react-native-reanimated";
 import { useNavigation } from "expo-router";
 import { pagerState } from "./swipe-busy.ts";
 import { MaskScope } from "./mask-scope.tsx";
-import { PagerContext } from "./pager-motion.ts";
+import { CurrentPageContext, PagerContext } from "./pager-motion.ts";
 
 const SPAN = 50;
 // A row laid out again this close to its end (so a quick run of swipes never reaches the end).
@@ -46,10 +46,14 @@ interface Scroller {
 }
 
 // One of the five places. `page` is the page (its number in the row) that stands here now; the place is the page's number times the width.
-const Slot = memo(function Slot({ id, page, width, height, current, render }: { id: string | undefined; page: number; width: number; height: number; current: boolean; render: (key: string) => ReactNode }) {
+const Slot = memo(function Slot({ id, page, width, current, render }: { id: string | undefined; page: number; width: number; current: boolean; render: (key: string) => ReactNode }) {
   return (
-    <View collapsable={false} style={{ position: "absolute", top: 0, left: page * width, width, height }}>
-      {id === undefined ? null : <MaskScope active={current}>{render(id)}</MaskScope>}
+    <View collapsable={false} style={{ position: "absolute", top: 0, bottom: 0, left: page * width, width }}>
+      {id === undefined ? null : (
+        <CurrentPageContext.Provider value={current}>
+          <MaskScope active={current}>{render(id)}</MaskScope>
+        </CurrentPageContext.Provider>
+      )}
     </View>
   );
 });
@@ -73,12 +77,17 @@ export function PeriodDeck<K extends string>({
   header?: ReactNode;
 }) {
   const [width, setWidth] = useState(Dimensions.get("window").width);
-  // The height of the room under the header (the pages are as high as it is).
-  const [height, setHeight] = useState(0);
   const live = useRef({ step, onMove });
   live.current = { step, onMove };
   const [row, setRow] = useState<Row<K>>(() => layRow(current, step));
   const [index, setIndex] = useState(row.origin);
+  // How far from the current page the pages are drawn: the current page first, then the pages next to it and the ones beyond, each in a transition
+  // after the commit before, so the page in front is on the screen before the pages that wait at its sides are built.
+  const [reach, setReach] = useState(0);
+  useEffect(() => {
+    if (reach >= AROUND) return;
+    startTransition(() => setReach((r) => Math.min(AROUND, r + 1)));
+  }, [reach]);
   // The page the deck is on, set at the moment it changes (not from a render, which may be behind).
   const at = useRef(index);
   // The pages chosen by the person's own swipes since the deck was last quiet: a period the screen draws late is not a change from outside.
@@ -109,6 +118,8 @@ export function PeriodDeck<K extends string>({
 
   // The offset of the pages in px for whatever moves with them (the period bar, the tabs): page `index` at rest is at (origin − index) × width.
   const x = useSharedValue((row.origin - index) * width);
+  // The page the deck has decided on, counted from the row's first page of the current layout (see PagerMotion.baseSv).
+  const baseSv = useSharedValue(index - row.origin);
   // Where the row's first page of the current layout is: x = shift − offset.
   const shift = useSharedValue(row.origin * width);
   const onScroll = useAnimatedScrollHandler((e) => {
@@ -125,6 +136,7 @@ export function PeriodDeck<K extends string>({
       }, 1500);
     } else {
       scroller.current?.scrollTo({ x: page * width, animated: false });
+      baseSv.value = page - row.origin;
       x.value = (row.origin - page) * width;
     }
   };
@@ -144,6 +156,7 @@ export function PeriodDeck<K extends string>({
     const near = instant ? undefined : [here - 1, here + 1].find((i) => row.keys[i] === current);
     if (near !== undefined) {
       at.current = near;
+      baseSv.value = near - row.origin;
       setIndex(near);
       goTo(near, true);
       return;
@@ -151,6 +164,7 @@ export function PeriodDeck<K extends string>({
     const found = row.keys.indexOf(current);
     if (found >= 0) {
       at.current = found;
+      baseSv.value = found - row.origin;
       setIndex(found);
       goTo(found, false);
       return;
@@ -164,6 +178,7 @@ export function PeriodDeck<K extends string>({
   // A row laid out again starts at rest on its page.
   useLayoutEffect(() => {
     shift.value = row.origin * width;
+    baseSv.value = at.current - row.origin;
     x.value = (row.origin - at.current) * width;
     scroller.current?.scrollTo({ x: at.current * width, animated: false });
   }, [row, width]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -188,6 +203,7 @@ export function PeriodDeck<K extends string>({
     if (page !== reached) goTo(page, Math.abs(page - reached) <= 1);
     if (page !== from) {
       at.current = page;
+      baseSv.value = page - row.origin;
       passed.current.add(String(row.keys[page]));
       unstable_batchedUpdates(() => {
         setIndex(page);
@@ -206,7 +222,7 @@ export function PeriodDeck<K extends string>({
     }
   };
 
-  const motion = useMemo(() => ({ x, base: index - row.origin, width }), [x, index, row.origin, width]);
+  const motion = useMemo(() => ({ x, base: index - row.origin, baseSv, width }), [x, baseSv, index, row.origin, width]);
   // The five places: the page number p stands in place p mod 5 (the five consecutive pages around `index` have five different places).
   const places = Array.from({ length: SLOTS }, (_, s) => {
     const first = index - AROUND;
@@ -230,46 +246,44 @@ export function PeriodDeck<K extends string>({
         }}
       >
         {header}
-        <View style={{ flex: 1 }} onLayout={(e: { nativeEvent: { layout: { height: number } } }) => e.nativeEvent.layout.height && setHeight(e.nativeEvent.layout.height)}>
-          {height > 0 ? (
-            <Reanimated.ScrollView
-              ref={(node: unknown) => {
-                scroller.current = node as Scroller | null;
-              }}
-              horizontal
-              // One page to a swipe: the interval is a page and a fling does not pass the next stop.
-              snapToInterval={width}
-              snapToAlignment="start"
-              disableIntervalMomentum
-              decelerationRate="fast"
-              showsHorizontalScrollIndicator={false}
-              overScrollMode="never"
-              scrollEnabled={row.keys.length > 1}
-              scrollEventThrottle={16}
-              onScroll={onScroll}
-              onScrollBeginDrag={(e: { nativeEvent: { contentOffset: { x: number } } }) => {
-                dragFrom.current = e.nativeEvent.contentOffset.x;
-                sliding.current = null;
-                pagerState("dragging");
-              }}
-              onScrollEndDrag={(e: { nativeEvent: { contentOffset: { x: number }; velocity?: { x: number } } }) => {
-                // a swipe that moved the pages a third of a page, or flicked them, counts, in the direction it moved them.
-                const moved = e.nativeEvent.contentOffset.x - dragFrom.current;
-                const flick = e.nativeEvent.velocity?.x ?? 0;
-                if (Math.abs(moved) > width * 0.35 || Math.abs(flick) > 0.3) swipes.current += (Math.abs(moved) > 2 ? moved : flick) > 0 ? 1 : -1;
-              }}
-              onMomentumScrollEnd={(e: { nativeEvent: { contentOffset: { x: number } } }) => settle(e.nativeEvent.contentOffset.x)}
-              onContentSizeChange={() => {
-                scroller.current?.scrollTo({ x: at.current * width, animated: false });
-              }}
-              contentContainerStyle={{ width: row.keys.length * width }}
-              style={{ flex: 1 }}
-            >
-              {places.map(({ s, page }) => (
-                <Slot key={`slot${s}`} id={row.keys[page]} page={page} width={width} height={height} current={page === index} render={render as (key: string) => ReactNode} />
-              ))}
-            </Reanimated.ScrollView>
-          ) : null}
+        <View style={{ flex: 1 }}>
+          <Reanimated.ScrollView
+            ref={(node: unknown) => {
+              scroller.current = node as Scroller | null;
+            }}
+            horizontal
+            // One page to a swipe: the interval is a page and a fling does not pass the next stop.
+            snapToInterval={width}
+            snapToAlignment="start"
+            disableIntervalMomentum
+            decelerationRate="fast"
+            showsHorizontalScrollIndicator={false}
+            overScrollMode="never"
+            scrollEnabled={row.keys.length > 1}
+            scrollEventThrottle={16}
+            onScroll={onScroll}
+            onScrollBeginDrag={(e: { nativeEvent: { contentOffset: { x: number } } }) => {
+              dragFrom.current = e.nativeEvent.contentOffset.x;
+              sliding.current = null;
+              pagerState("dragging");
+            }}
+            onScrollEndDrag={(e: { nativeEvent: { contentOffset: { x: number }; velocity?: { x: number } } }) => {
+              // a swipe that moved the pages a third of a page, or flicked them, counts, in the direction it moved them.
+              const moved = e.nativeEvent.contentOffset.x - dragFrom.current;
+              const flick = e.nativeEvent.velocity?.x ?? 0;
+              if (Math.abs(moved) > width * 0.35 || Math.abs(flick) > 0.3) swipes.current += (Math.abs(moved) > 2 ? moved : flick) > 0 ? 1 : -1;
+            }}
+            onMomentumScrollEnd={(e: { nativeEvent: { contentOffset: { x: number } } }) => settle(e.nativeEvent.contentOffset.x)}
+            onContentSizeChange={() => {
+              scroller.current?.scrollTo({ x: at.current * width, animated: false });
+            }}
+            contentContainerStyle={{ width: row.keys.length * width, height: "100%" }}
+            style={{ flex: 1 }}
+          >
+            {places.map(({ s, page }) => (
+              <Slot key={`slot${s}`} id={Math.abs(page - index) <= reach ? row.keys[page] : undefined} page={page} width={width} current={page === index} render={render as (key: string) => ReactNode} />
+            ))}
+          </Reanimated.ScrollView>
         </View>
       </View>
     </PagerContext.Provider>

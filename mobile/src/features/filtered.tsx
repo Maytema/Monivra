@@ -48,7 +48,7 @@ export function FilteredOperations() {
             {single ? <CategoryCard id={single.id} /> : null}
           </>
         }
-        render={(period) => <OperationsPage period={period} query="" active selection={false} selectedSet={noSelection} onPress={openOne} onLongPress={nothing} onTop={fab.setAtTop} />}
+        render={(period) => <OperationsPage period={period} query="" active selection={false} selectedSet={noSelection} onPress={openOne} onLongPress={nothing} onOffset={fab.feed} onSettle={fab.settle} />}
       />
       <Fab label="Add" collapsed={fab.collapsed} onPress={() => openAddMenu(undefined, dateOfShownPeriod())} />
     </View>

@@ -70,31 +70,35 @@ function useScreenPeriod(): { period: Period; caughtUp: boolean } {
 // are. The titles are placed by the pager's count of moves and follow its offset on the UI thread (a shared value), so after a move nothing
 // is put back (no flash of the previous title).
 function MovingTitles({ motion, room, children }: { motion: PagerMotion; room: number; children: ReactNode[] }) {
-  const { x, base, width: w } = motion;
-  const rest = -base * w;
+  const { x, baseSv, width: w } = motion;
   const slide = useAnimatedStyle(() => ({ transform: [{ translateX: (x.value * room) / w }] }), [room, w]);
   return (
     <Reanimated.View style={[{ position: "absolute", left: 0, top: 0, bottom: 0, width: room }, slide]}>
       {children.map((child, i) => (
-        <Fade key={i} k={(i - 1) as -1 | 0 | 1} x={x} rest={rest} w={w} left={(base + i - 1) * room} room={room}>
+        <Fade key={i} k={(i - 1) as -1 | 0 | 1} x={x} baseSv={baseSv} w={w} room={room}>
           {child}
         </Fade>
       ))}
     </Reanimated.View>
   );
 }
-// Opacity of the title `k` places away (-1 previous, 0 this, 1 next) by the offset from rest.
-function Fade({ k, x, rest, w, left, room, children }: { k: -1 | 0 | 1; x: SharedValue<number>; rest: number; w: number; left: number; room: number; children: ReactNode }) {
+// Place and opacity of the title `k` places away (-1 previous, 0 this, 1 next) from the offset of the pages from rest: both come from the UI thread's
+// own values (`x` and the deck's `baseSv`), nothing from React's last draw, so a title is never placed by a count of moves that the offset has left behind.
+function Fade({ k, x, baseSv, w, room, children }: { k: -1 | 0 | 1; x: SharedValue<number>; baseSv: SharedValue<number>; w: number; room: number; children: ReactNode }) {
   const style = useAnimatedStyle(
-    () => ({
-      opacity:
-        k === 0
-          ? interpolate(x.value, [rest - w * 0.45, rest, rest + w * 0.45], [0, 1, 0], Extrapolation.CLAMP)
-          : interpolate(x.value, k === -1 ? [rest + w * 0.55, rest + w] : [rest - w, rest - w * 0.55], k === -1 ? [0, 1] : [1, 0], Extrapolation.CLAMP),
-    }),
-    [k, rest, w],
+    () => {
+      const rest = -baseSv.value * w;
+      return {
+        left: (baseSv.value + k) * room,
+        opacity:
+          k === 0
+            ? interpolate(x.value, [rest - w * 0.45, rest, rest + w * 0.45], [0, 1, 0], Extrapolation.CLAMP)
+            : interpolate(x.value, k === -1 ? [rest + w * 0.55, rest + w] : [rest - w, rest - w * 0.55], k === -1 ? [0, 1] : [1, 0], Extrapolation.CLAMP),
+      };
+    },
+    [k, w, room],
   );
-  return <Reanimated.View style={[{ position: "absolute", top: 0, bottom: 0, left, width: room, justifyContent: "center" }, style]}>{children}</Reanimated.View>;
+  return <Reanimated.View style={[{ position: "absolute", top: 0, bottom: 0, width: room, justifyContent: "center" }, style]}>{children}</Reanimated.View>;
 }
 
 // `dayPicker`: the title opens the calendar and the period of the same kind around the chosen day is
