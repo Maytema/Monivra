@@ -47,6 +47,7 @@ function KeepCurrent() {
       askAboutMissed();
       later();
     };
+    const startedAt = Date.now();
     // The start: the payments that are due are posted at once; the rest after the first seconds.
     store.postDueNow();
     askAboutMissed();
