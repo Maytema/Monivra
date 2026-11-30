@@ -83,5 +83,20 @@ got=$(grep -o "touch result [a-z]*" "$OUT/perf-4.txt" | sort -u | tr '\n' ' ')
 log "run 4: touch records: $got"
 [ "$(echo $got | grep -o 'touch result' | wc -l)" = 4 ] || { log "FAIL: run 4 did not leave four touch records (base, nhs, iconfont, both)"; ok=0; }
 dump; cp /tmp/ui.xml "$OUT/final-ui.xml"
+# The rules of a baseline profile, from what the runtime saw during the chains (the application is exercised the way the person uses it):
+# the profile installer's broadcast makes ART write the methods it found hot, profman writes them in the rules' own syntax.
+adb shell am broadcast -a androidx.profileinstaller.action.SAVE_PROFILE $PKG/androidx.profileinstaller.ProfileInstallReceiver >/dev/null 2>&1
+sleep 6
+if adb root >/dev/null 2>&1; then
+  sleep 3
+  prof=/data/misc/profiles/cur/0/$PKG/primary.prof
+  apk=$(adb shell pm path $PKG | head -1 | cut -d: -f2 | tr -d '\r')
+  adb shell "ls -la /data/misc/profiles/cur/0/$PKG/" > "$OUT/profile-files.txt" 2>&1
+  adb pull $prof "$OUT/primary.prof" >/dev/null 2>&1
+  adb shell "/apex/com.android.art/bin/profman --dump-classes-and-methods --profile-file=$prof --apk=$apk --dex-location=$apk" > "$OUT/baseline-prof.txt" 2> "$OUT/profman-errors.txt"
+  log "baseline rules: $(wc -l < "$OUT/baseline-prof.txt") lines, $(grep -c '^[HSP]*L.*->' "$OUT/baseline-prof.txt") methods ($(wc -c < "$OUT/primary.prof") bytes of profile)"
+else
+  log "no root on this emulator: the profile was not taken"
+fi
 [ $ok = 1 ] || exit 1
 log "result: the chains went to the end (autotest twice, chaos, touch)"
