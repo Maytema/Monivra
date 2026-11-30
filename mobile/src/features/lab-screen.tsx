@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Text, View } from "react-native";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { Button, Screen } from "../ui/kit.tsx";
+import { APP_VERSION } from "../application/store.ts";
 import { appStore, usePalette } from "../ui/app-context.tsx";
 import { shareTextFile } from "../platform/files.ts";
 import { demoLedger } from "../platform/lab-data.ts";
@@ -49,7 +50,7 @@ export function LabScreen() {
   };
   const share = async () => {
     if (!state) return;
-    const text = JSON.stringify({ device: deviceName(), build: "lab", summary: summarize(state), state }, null, 1);
+    const text = JSON.stringify({ device: deviceName(), build: APP_VERSION, summary: summarize(state), state }, null, 1);
     await shareTextFile("monivra-lab-result.json", text);
   };
   useEffect(() => {
@@ -73,7 +74,7 @@ export function LabScreen() {
       <Stack.Screen options={{ title: "Lab: speed check" }} />
       <Screen>
         <View style={{ gap: 14, paddingBottom: 30 }}>
-          <Text style={text}>{`Variant in this process: ${here}\nOperations in the ledger: ${ops}\n${deviceName()}`}</Text>
+          <Text style={text}>{`Build: ${APP_VERSION}\nVariant in this process: ${here}\nOperations in the ledger: ${ops}\n${deviceName()}`}</Text>
           {message ? <Text style={{ ...text, color: p.accentInk }}>{message}</Text> : null}
           {state?.note ? <Text style={{ ...text, color: p.negative }}>{state.note}</Text> : null}
           {running(state) && state ? <Text style={text}>{`The autotest stopped at step ${state.next + 1} of ${state.plan.length}.`}</Text> : null}

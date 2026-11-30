@@ -5,6 +5,7 @@ import { Platform } from "react-native";
 import { File, Paths } from "expo-file-system";
 import { now } from "./perf.ts";
 import { labProcessAge } from "./native.ts";
+import { APP_VERSION } from "../application/store.ts";
 
 export const LAB_BUILD = process.env.EXPO_PUBLIC_LAB === "1";
 
@@ -222,6 +223,7 @@ export interface LabState {
   startedAt: string;
   ops: number; // operations in the ledger when the test started
   device: string;
+  build?: string; // the build that wrote this state: results of another build are never shown as this build's
   note?: string; // what the person should know (the restart did not work)
   // The step that is being run and where it was: a process that finds this still set did not finish it (the step was cut off, or the
   // restart it asked for did not bring the next process up).
@@ -237,6 +239,8 @@ export async function loadState(): Promise<LabState | null> {
     if (!file.exists) return (mark("lab state: no file"), null);
     // A file of an older build: results of the old shape are dropped, the plan's steps are autotest steps.
     const raw = JSON.parse(await file.text()) as LabState;
+    // The file survives an update of the application: a state written by another build is dropped, so a result is never taken for this build's.
+    if (raw.build !== APP_VERSION) return (mark(`lab state: dropped, written by build ${raw.build ?? "unknown"}`), null);
     const state: LabState = { ...raw, early: raw.early ?? [], chaos: raw.chaos ?? [], touch: raw.touch ?? [], results: (raw.results ?? []).filter((r) => r.eye && r.swipes), plan: (raw.plan ?? []).map((x) => ({ ...x, kind: x.kind ?? "auto" })) };
     mark(`lab state loaded: step ${state.next}/${state.plan.length}, results ${state.results.length}, inflight ${state.inflight ? `${state.inflight.phase} ${state.inflight.step}` : "none"}`);
     return state;
@@ -249,7 +253,7 @@ export async function saveState(state: LabState): Promise<void> {
   const file = stateFile();
   if (file.exists) file.delete();
   file.create();
-  await file.write(JSON.stringify(state));
+  await file.write(JSON.stringify({ ...state, build: APP_VERSION }));
   mark(`lab state saved: step ${state.next}/${state.plan.length}, results ${state.results.length}, inflight ${state.inflight ? `${state.inflight.phase} ${state.inflight.step}` : "none"}`);
 }
 export function addLog(state: LabState, text: string): LabState {
