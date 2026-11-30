@@ -13,6 +13,7 @@ export const VARIANTS = [
   { id: "base", title: "Base (as in the application)", flags: "" },
   { id: "nhs", title: "No height gate + staggered neighbours", flags: "noheight,stagger" },
   { id: "iconfont", title: "Icons as a font", flags: "iconfont" },
+  { id: "both", title: "No height gate + staggered neighbours + icons as a font", flags: "noheight,stagger,iconfont" },
 ] as const;
 export type VariantId = (typeof VARIANTS)[number]["id"];
 export const variantOf = (id: string) => VARIANTS.find((v) => v.id === id) ?? VARIANTS[0];
@@ -46,6 +47,31 @@ export const bundleAge = LAB_BUILD ? labProcessAge() : 0;
 
 // The tab bar gives its press functions here, so the test presses a tab by the same code a finger does.
 export const tabPress: Record<string, () => void> = {};
+// When the tab bar first gave its presses: before this moment a finger has nothing to press.
+let barAt = 0;
+export const getBarAt = (): number => barAt;
+export function registerTab(name: string, press: () => void): void {
+  if (!barAt) barAt = now();
+  tabPress[name] = press;
+}
+
+// Things the autotest presses by the code a finger reaches: the swipe of the period deck in front, the eye of the header in front.
+type Entry = { call: (n?: number) => void; focused: () => boolean };
+const entries: Record<"deck" | "eye", Set<Entry>> = { deck: new Set(), eye: new Set() };
+export function labRegister(kind: "deck" | "eye", call: (n?: number) => void, focused: () => boolean): () => void {
+  const entry = { call, focused };
+  entries[kind].add(entry);
+  return () => void entries[kind].delete(entry);
+}
+// False when nothing of that kind is in front.
+export function labCall(kind: "deck" | "eye", n?: number): boolean {
+  for (const e of [...entries[kind]].reverse())
+    if (e.focused()) {
+      e.call(n);
+      return true;
+    }
+  return false;
+}
 
 // ---- Numbers read from the lines -----------------------------------------------------------------------------------------------------
 export interface Stalls {
@@ -74,10 +100,27 @@ export function firstAfter(list: Line[], from: number, to: number, re: RegExp): 
 export const pathOf = (tab: string): string => (tab === "index" ? "/" : `/${tab}`);
 
 // ---- The saved state ----------------------------------------------------------------------------------------------------------------
+export interface FabResult {
+  lines: number; // lines about the Add button while the tab came (more than two = it changed more than once)
+  gap: number | null; // the button drawn → its name measured (the time it looks unfinished)
+}
 export interface TabResult {
   reached: number | null; // press → the tab is the current route
   content: number | null; // press → the deck's content is mounted (tabs with a period deck)
   current: number | null; // press → the page in front is committed
+  stalls: Stalls;
+  fab: FabResult;
+}
+// Period swipes on a deck: ten calm ones back, then ten quick ones forward.
+export interface SwipeResult {
+  calm: { shown: number[]; missed: number; stalls: Stalls };
+  quick: { moved: number; expected: number; last: number | null; stalls: Stalls };
+  fabLines: number;
+}
+// Ten taps of the eye 400 ms apart.
+export interface EyeResult {
+  latency: number[];
+  missed: number;
   stalls: Stalls;
 }
 export interface StepResult {
@@ -87,6 +130,18 @@ export interface StepResult {
   bundle: number; // process start → the bundle starts running
   tabs: Record<string, TabResult>;
   fast: { stalls: Stalls; shown: string; expected: string; dropped: number };
+  swipes: Record<string, SwipeResult>;
+  eye: Record<string, EyeResult>;
+}
+// A tap on a tab `offset` ms after the tab bar was drawn in a new process.
+export interface EarlyResult {
+  variant: string;
+  offset: number;
+  bar: number; // process start → the bar drawn
+  at: number; // the bar drawn → the tap (about `offset`, a little later by what the process had to do first)
+  reached: number | null;
+  content: number | null;
+  stalls: Stalls;
 }
 export interface TouchResult {
   variant: string;
@@ -98,12 +153,20 @@ export interface TouchResult {
   content: number[];
   stalls: Stalls;
 }
+export type StepKind = "auto" | "early" | "touch";
+export interface PlanStep {
+  variant: string;
+  round: number;
+  kind: StepKind;
+  offset?: number;
+}
 export interface LabState {
   flags: string; // the variant the next process runs
-  plan: { variant: string; round: number }[];
+  plan: PlanStep[];
   next: number; // the step the next process runs (== plan.length: finished)
   results: StepResult[];
   touch: TouchResult[];
+  early: EarlyResult[];
   startedAt: string;
   ops: number; // operations in the ledger when the test started
   device: string;
@@ -120,7 +183,9 @@ export async function loadState(): Promise<LabState | null> {
   try {
     const file = stateFile();
     if (!file.exists) return (mark("lab state: no file"), null);
-    const state = JSON.parse(await file.text()) as LabState;
+    // A file of an older build: results of the old shape are dropped, the plan's steps are autotest steps.
+    const raw = JSON.parse(await file.text()) as LabState;
+    const state: LabState = { ...raw, early: raw.early ?? [], touch: raw.touch ?? [], results: (raw.results ?? []).filter((r) => r.eye && r.swipes), plan: (raw.plan ?? []).map((x) => ({ ...x, kind: x.kind ?? "auto" })) };
     mark(`lab state loaded: step ${state.next}/${state.plan.length}, results ${state.results.length}, inflight ${state.inflight ? `${state.inflight.phase} ${state.inflight.step}` : "none"}`);
     return state;
   } catch (error) {
@@ -139,7 +204,7 @@ export function addLog(state: LabState, text: string): LabState {
   const at = new Date().toTimeString().slice(0, 8);
   return { ...state, log: [...(state.log ?? []), `${at} ${text}`].slice(-40) };
 }
-export const emptyState = (flags = ""): LabState => ({ flags, plan: [], next: 0, results: [], touch: [], startedAt: "", ops: 0, device: deviceName() });
+export const emptyState = (flags = ""): LabState => ({ flags, plan: [], next: 0, results: [], touch: [], early: [], startedAt: "", ops: 0, device: deviceName() });
 
 export function deviceName(): string {
   const c = (Platform.constants ?? {}) as unknown as Record<string, unknown>;
@@ -153,11 +218,19 @@ export function currentFlags(state: LabState | null): string {
 }
 export const running = (s: LabState | null): boolean => !!s && s.next < s.plan.length;
 
-// Three runs of each variant in an order that balances drift: round 1 base, nhs, iconfont; round 2 reversed; round 3 as round 1.
-export function makePlan(runs = 3): { variant: string; round: number }[] {
+// Every variant three times in an order that balances drift (round 1 in the list's order, round 2 reversed, round 3 as round 1): the full
+// run of the autotest, then the taps in the first second after the start (three delays); or four touch tests, one per variant.
+export function makePlan(kind: "full" | "touch", runs = 3): PlanStep[] {
   const ids = VARIANTS.map((v) => v.id as string);
-  const plan: { variant: string; round: number }[] = [];
-  for (let r = 1; r <= runs; r++) for (const id of r % 2 ? ids : [...ids].reverse()) plan.push({ variant: id, round: r });
+  const order = (r: number) => (r % 2 ? ids : [...ids].reverse());
+  const plan: PlanStep[] = [];
+  if (kind === "touch") {
+    for (const id of ids) plan.push({ variant: id, round: 1, kind: "touch" });
+    return plan;
+  }
+  for (let r = 1; r <= runs; r++) for (const id of order(r)) plan.push({ variant: id, round: r, kind: "auto" });
+  const offsets = [0, 400, 900];
+  for (let r = 1; r <= runs; r++) for (const id of order(r)) plan.push({ variant: id, round: r, kind: "early", offset: offsets[(r - 1) % offsets.length] });
   return plan;
 }
 
@@ -174,15 +247,32 @@ export function summarize(state: LabState): string {
   const out: string[] = [`${state.device}`, `Operations in the ledger: ${state.ops}`, ""];
   for (const v of VARIANTS) {
     const rs = state.results.filter((r) => r.variant === v.id);
-    if (!rs.length) continue;
+    const es = state.early.filter((r) => r.variant === v.id);
+    if (!rs.length && !es.length) continue;
     out.push(`${v.title} — ${rs.length} runs, median (min–max), ms`);
-    out.push(`  cold start to drawn: ${range(rs.map((r) => r.ready))}`);
-    for (const tab of ["categories", "operations", "statistics", "more", "index"]) {
-      const t = rs.map((r) => r.tabs[tab]);
-      const first = tab !== "index";
-      out.push(`  ${first ? "first visit" : "revisit"} ${tab}: shown ${range(nums(t.map((x) => x?.reached)))}, content ${range(nums(t.map((x) => x?.content)))}, JS busy ${range(t.map((x) => x?.stalls.sum ?? 0))}`);
+    if (rs.length) {
+      out.push(`  cold start to drawn: ${range(rs.map((r) => r.ready))}`);
+      for (const tab of ["categories", "operations", "statistics", "more", "index"]) {
+        const t = rs.map((r) => r.tabs[tab]);
+        const first = tab !== "index";
+        out.push(`  ${first ? "first visit" : "revisit"} ${tab}: shown ${range(nums(t.map((x) => x?.reached)))}, content ${range(nums(t.map((x) => x?.content)))}, JS busy ${range(t.map((x) => x?.stalls.sum ?? 0))}, Add button lines ${range(t.map((x) => x?.fab.lines ?? 0))}, unfinished ${range(nums(t.map((x) => x?.fab.gap)))}`);
+      }
+      out.push(`  12 quick taps: JS busy ${range(rs.map((r) => r.fast.stalls.sum))}, longest pause ${range(rs.map((r) => r.fast.stalls.max))}, wrong tab at the end ${rs.filter((r) => r.fast.shown !== r.fast.expected).length}/${rs.length}, taps dropped ${rs.reduce((a, r) => a + r.fast.dropped, 0)}`);
+      for (const tab of ["operations", "statistics"]) {
+        const w = rs.map((r) => r.swipes[tab]).filter((x): x is SwipeResult => !!x);
+        if (!w.length) continue;
+        out.push(`  swipes ${tab}: calm shown ${range(w.flatMap((x) => x.calm.shown))}, missed ${w.reduce((a, x) => a + x.calm.missed, 0)}/${10 * w.length}, JS busy ${range(w.map((x) => x.calm.stalls.sum))}; quick: pages moved ${range(w.map((x) => x.quick.moved))} of 10, last shown ${range(nums(w.map((x) => x.quick.last)))}, JS busy ${range(w.map((x) => x.quick.stalls.sum))}, longest ${range(w.map((x) => x.quick.stalls.max))}, Add button lines ${range(w.map((x) => x.fabLines))}`);
+      }
+      for (const tab of ["index", "operations"]) {
+        const w = rs.map((r) => r.eye[tab]).filter((x): x is EyeResult => !!x);
+        if (!w.length) continue;
+        out.push(`  eye ${tab}: drawn after ${range(w.flatMap((x) => x.latency))}, missed ${w.reduce((a, x) => a + x.missed, 0)}/${10 * w.length}, JS busy ${range(w.map((x) => x.stalls.sum))}, longest ${range(w.map((x) => x.stalls.max))}`);
+      }
     }
-    out.push(`  12 quick taps: JS busy ${range(rs.map((r) => r.fast.stalls.sum))}, longest pause ${range(rs.map((r) => r.fast.stalls.max))}, wrong tab at the end ${rs.filter((r) => r.fast.shown !== r.fast.expected).length}/${rs.length}, taps dropped ${rs.reduce((a, r) => a + r.fast.dropped, 0)}`);
+    for (const offset of [0, 400, 900]) {
+      const e = es.filter((x) => x.offset === offset);
+      if (e.length) out.push(`  tap ${offset} ms after the bar (made ${range(e.map((x) => x.at))}): bar drawn at ${range(e.map((x) => x.bar))}, tab shown ${range(nums(e.map((x) => x.reached)))}, content ${range(nums(e.map((x) => x.content)))}, no tab change ${e.filter((x) => x.reached === null).length}/${e.length}`);
+    }
   }
   for (const t of state.touch) {
     out.push("", `Touch, ${variantOf(t.variant).title}, ${t.seconds} s: taps ${t.presses}, dropped as repeats ${t.dropped}, no tab change ${t.lost}, shown ${range(t.reached)} ms, content ${range(t.content)} ms, JS busy ${t.stalls.sum} ms in ${t.stalls.count} pauses (longest ${t.stalls.max})`);

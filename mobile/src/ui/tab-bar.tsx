@@ -3,7 +3,7 @@
 // padding is the larger of the design's minimum and the system's inset (gesture bar or three buttons).
 import { startTransition, useEffect, useRef, useState } from "react";
 import { lab } from "../platform/lab-flags.ts";
-import { LAB_BUILD, tabPress } from "../platform/lab.ts";
+import { LAB_BUILD, registerTab } from "../platform/lab.ts";
 import { StyleSheet, Text, View } from "react-native";
 import { Pressable } from "./pressable.tsx";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -112,7 +112,7 @@ export function TabBar({ state, descriptors, emitter, navigateToTab }: TabBarPro
           if (lab.transition) startTransition(go);
           else requestAnimationFrame(go);
         };
-        if (LAB_BUILD) tabPress[route.name] = press;
+        if (LAB_BUILD) registerTab(route.name, press);
         return (
           <Pressable
             key={route.key}

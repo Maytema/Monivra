@@ -47,12 +47,12 @@ log "started: the main screen is shown (pid $(adb shell pidof $PKG))"
 
 # The test is started by the link: the Lab page fills the ledger and asks for the autotest, which restarts the application. Twice in a
 # row; the second time from a stopped application (a cold start by the link). The whole system log of each run is kept.
-chain() { # $1 run number
-  local n=$1 last=0 idle=0 pids="" steps pid
+chain() { # $1 run number, $2 rounds per variant (the phone runs 3)
+  local n=$1 runs=$2 last=0 idle=0 pids="" steps pid
   adb logcat -c
-  adb shell am start -a android.intent.action.VIEW -d "monivralab:///lab?auto=1&fill=100" $PKG >/dev/null 2>&1
+  adb shell am start -a android.intent.action.VIEW -d "monivralab:///lab?auto=1\&fill=100\&runs=$runs" $PKG >/dev/null 2>&1
   log "run $n: autotest asked for by link"
-  for i in $(seq 160); do
+  for i in $(seq 300); do
     sleep 8
     adb logcat -d -s ReactNativeJS:V > "$OUT/js-log-$n.txt" 2>&1
     steps=$(grep -c "\[perf\] autotest step" "$OUT/js-log-$n.txt")
@@ -70,9 +70,9 @@ chain() { # $1 run number
   grep -q "\[perf\] autotest done" "$OUT/perf-$n.txt"
 }
 ok=1
-chain 1 || { log "FAIL: run 1 did not finish"; ok=0; }
+chain 1 2 || { log "FAIL: run 1 did not finish"; ok=0; }
 adb shell am force-stop $PKG; sleep 2
-chain 2 || { log "FAIL: run 2 did not finish"; ok=0; }
+chain 2 1 || { log "FAIL: run 2 did not finish"; ok=0; }
 dump; cp /tmp/ui.xml "$OUT/final-ui.xml"
 [ $ok = 1 ] || exit 1
 log "result: the chain went to the end, twice"

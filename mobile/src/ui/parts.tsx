@@ -3,7 +3,7 @@
 // the tinted badge, the progress meter and the round action tiles of a sheet.
 import { useCoachTarget } from "./coach.tsx";
 import { RollingFigure } from "./rolling.tsx";
-import { createContext, memo, startTransition, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, memo, startTransition, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Animated, Easing, Text, View, type NativeScrollEvent, type NativeSyntheticEvent, type StyleProp, type TextStyle } from "react-native";
 import { Pressable } from "./pressable.tsx";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -13,6 +13,8 @@ import { usePagerMotion, WIDE_RETENTION } from "./pager-motion.ts";
 import type { PagerMotion } from "./pager-motion.ts";
 import Reanimated, { useAnimatedStyle } from "react-native-reanimated";
 import { alpha, chrome, mix } from "./theme.ts";
+import { useNavigation } from "expo-router";
+import { LAB_BUILD, labRegister } from "../platform/lab.ts";
 
 // Header of a root screen: a caption with the eye, the figure, and one round action at the right.
 // It starts below the status bar (the application is drawn edge to edge).
@@ -38,6 +40,15 @@ export function Hero({
   const p = usePalette();
   const t = useT();
   const insets = useSafeAreaInsets();
+  // Speed-check lab: the eye drawn (the time from the tap to this line is what the person waits for), and the autotest's way to press it.
+  useLayoutEffect(() => console.log(`[perf] eye hidden ${hidden}`), [hidden]);
+  let navigation: { isFocused(): boolean } | null = null;
+  try {
+    navigation = useNavigation();
+  } catch {
+    navigation = null;
+  }
+  useEffect(() => (LAB_BUILD ? labRegister("eye", () => onToggleHidden(), () => { try { return navigation ? navigation.isFocused() : true; } catch { return true; } }) : undefined), [onToggleHidden]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <View style={{ paddingTop: insets.top + 12, paddingBottom: 8, alignItems: "center", backgroundColor: p.bg }}>
       <Pressable
@@ -235,7 +246,7 @@ export function Fab({ label, collapsed, onPress }: { label: string; collapsed: b
         </Text>
       </Animated.View>
       {/* The name's own width, measured apart from the button (inside it, it would be squeezed to nothing while collapsed). */}
-      <Text pointerEvents="none" onLayout={(e) => setLabelWidth(Math.ceil(e.nativeEvent.layout.width))} style={{ position: "absolute", opacity: 0, fontSize: 19, fontWeight: "600" }}>
+      <Text pointerEvents="none" onLayout={(e) => { console.log("[perf] fab measured"); setLabelWidth(Math.ceil(e.nativeEvent.layout.width)); }} style={{ position: "absolute", opacity: 0, fontSize: 19, fontWeight: "600" }}>
         {t.t(label)}
       </Text>
       <Icon name="plus" size={26} color={p.ink} />

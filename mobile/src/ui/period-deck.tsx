@@ -12,6 +12,7 @@ import { useNavigation } from "expo-router";
 import { pagerState } from "./swipe-busy.ts";
 import { MaskScope } from "./mask-scope.tsx";
 import { lab } from "../platform/lab-flags.ts";
+import { LAB_BUILD, labRegister } from "../platform/lab.ts";
 import { PagerContext } from "./pager-motion.ts";
 
 const SPAN = 50;
@@ -124,6 +125,19 @@ export function PeriodDeck<K extends string>({
     x.value = shift.value - e.contentOffset.x;
   });
 
+  // Speed-check lab: the page the deck is on, drawn (the time from a swipe to this line), and the autotest's swipes: counted like the person's
+  // (one page each, in their direction, several when quick), the scroll view slides, and the end of the slide settles the deck as a swipe's end does.
+  useLayoutEffect(() => console.log(`[perf] deck page ${index}`), [index]);
+  const labSwipe = (n: number) => {
+    swipes.current += n;
+    sliding.current = null;
+    const target = Math.max(0, Math.min(row.keys.length - 1, at.current + swipes.current));
+    scroller.current?.scrollTo({ x: target * width, animated: true });
+  };
+  const labLive = useRef(labSwipe);
+  labLive.current = labSwipe;
+  useEffect(() => (LAB_BUILD ? labRegister("deck", (n) => labLive.current(n ?? 1), focused) : undefined), []); // eslint-disable-line react-hooks/exhaustive-deps
+
   const goTo = (page: number, animated: boolean) => {
     sliding.current = animated ? page : null;
     if (animated) {
@@ -199,6 +213,7 @@ export function PeriodDeck<K extends string>({
     if (page !== from) {
       at.current = page;
       passed.current.add(String(row.keys[page]));
+      console.log(`[perf] deck moved ${page - from}`);
       unstable_batchedUpdates(() => {
         setIndex(page);
         live.current.onMove(page - from);
