@@ -1,7 +1,7 @@
 // The Operations tab (js/screens/operations/list.js): the header with the search, the period bar,
 // the filter banner, the opening and closing balance, days with their operations, the round Add
 // button, and the selection mode with its own header and actions.
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import { BackHandler, Text, TextInput, View, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
 import { Pressable } from "../ui/pressable.tsx";
@@ -16,6 +16,7 @@ import { openCalendar } from "../ui/calendar-sheet.tsx";
 import { Icon } from "../ui/kit.tsx";
 import { Fab, MoneyAmount, useFabCollapse } from "../ui/parts.tsx";
 import { useLabRegister } from "../ui/lab-hooks.ts";
+import { CurrentPageContext } from "../ui/pager-motion.ts";
 import { useSpotlit } from "../ui/spotlight.tsx";
 import { chrome } from "../ui/theme.ts";
 import { openAddMenu } from "./add-menu.tsx";
@@ -164,7 +165,8 @@ export function OperationsScreen() {
             selectedSet={selectedSet}
             onPress={pressRow}
             onLongPress={holdRow}
-            onTop={fab.setAtTop}
+            onOffset={fab.feed}
+            onSettle={fab.settle}
           />
         )}
       />
@@ -186,7 +188,7 @@ export function OperationsScreen() {
 
 // The list of one period: drawn for the current period and, beforehand, for its neighbours, all alike (nothing on a
 // page depends on whether it is the current one, so a swipe does not draw the pages that are already there).
-export const OperationsPage = memo(function OperationsPage({ period, query, active, selection, selectedSet, onPress, onLongPress, onTop }: { period: Period; query: string; active: boolean; selection: boolean; selectedSet: Set<string>; onPress: (id: string) => void; onLongPress: (id: string) => void; onTop?: (top: boolean) => void }) {
+export const OperationsPage = memo(function OperationsPage({ period, query, active, selection, selectedSet, onPress, onLongPress, onOffset, onSettle }: { period: Period; query: string; active: boolean; selection: boolean; selectedSet: Set<string>; onPress: (id: string) => void; onLongPress: (id: string) => void; onOffset?: (y: number) => void; onSettle?: (y: number) => void }) {
   const data = useLedgerView();
   const parts = useLedgerParts("accounts", "categories", "rates", "settings");
   const p = usePalette();
@@ -209,13 +211,24 @@ export const OperationsPage = memo(function OperationsPage({ period, query, acti
     const timer = setTimeout(() => list.current?.scrollToIndex({ index: found[0]!, viewPosition: found.length > 1 ? 0 : 0.5, animated: true }), 120);
     return () => clearTimeout(timer);
   }, [active, lit, items]);
+  // Only the page in front tells the Add button where the list is: the pages at the sides are scrolled to the top by the deck when a swipe gives them
+  // a new period, and those scrolls opened the button while the page in front was scrolled down. A page that comes in front tells where its list is.
+  const front = useContext(CurrentPageContext);
+  const frontNow = useRef(front);
+  frontNow.current = front;
+  const offset = useRef(0);
   const scrolled = useCallback(
     (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-      console.log(`[perf] list scroll y=${Math.round(e.nativeEvent.contentOffset.y)} page ${period.anchor}`);
-      onTop?.(e.nativeEvent.contentOffset.y < 12);
+      const y = e.nativeEvent.contentOffset.y;
+      offset.current = y;
+      console.log(`[perf] list scroll y=${Math.round(y)} page ${period.anchor}`);
+      if (frontNow.current) onOffset?.(y);
     },
-    [onTop, period],
+    [onOffset, period],
   );
+  useEffect(() => {
+    if (front) onSettle?.(offset.current);
+  }, [front, onSettle]);
   // The list is given the same pieces while nothing in them changed, so a scroll or the tick of the Add
   // button does not make it go through its rows again.
   const header = useMemo(

@@ -13,6 +13,8 @@ export interface PagerMotion {
   width: number;
 }
 export const PagerContext = createContext<PagerMotion | null>(null);
+// Whether the page that reads this is the one in front of the deck (the others are drawn at its sides, ready for a swipe).
+export const CurrentPageContext = createContext(true);
 export const usePagerMotion = (): PagerMotion | null => useContext(PagerContext);
 
 // After a swipe moved the pages with the native driver, the layout the touch system measures for a row still

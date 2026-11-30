@@ -13,7 +13,7 @@ import { pagerState } from "./swipe-busy.ts";
 import { MaskScope } from "./mask-scope.tsx";
 import { lab } from "../platform/lab-flags.ts";
 import { LAB_BUILD, labRegister } from "../platform/lab.ts";
-import { PagerContext } from "./pager-motion.ts";
+import { CurrentPageContext, PagerContext } from "./pager-motion.ts";
 
 const SPAN = 50;
 // A row laid out again this close to its end (so a quick run of swipes never reaches the end).
@@ -52,7 +52,11 @@ const Slot = memo(function Slot({ id, page, width, height, current, render }: { 
   useLayoutEffect(() => { if (id !== undefined) console.log(`[perf] slot committed page ${page}${current ? " current" : ""}`); }, [id !== undefined]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <View collapsable={false} style={lab.noheight ? { position: "absolute", top: 0, bottom: 0, left: page * width, width } : { position: "absolute", top: 0, left: page * width, width, height }}>
-      {id === undefined ? null : <MaskScope active={current}>{render(id)}</MaskScope>}
+      {id === undefined ? null : (
+        <CurrentPageContext.Provider value={current}>
+          <MaskScope active={current}>{render(id)}</MaskScope>
+        </CurrentPageContext.Provider>
+      )}
     </View>
   );
 });
