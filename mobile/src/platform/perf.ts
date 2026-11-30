@@ -3,6 +3,7 @@
 // only in the build made for the speed check (EXPO_PUBLIC_PERF=1, the emulator leg of CI), never on a phone.
 import { AppState } from "react-native";
 import { File, Paths } from "expo-file-system";
+import { labProfilerStart, labProfilerStop } from "./native.ts";
 
 export const now = (): number => (globalThis.performance?.now ? globalThis.performance.now() : Date.now());
 
@@ -103,27 +104,34 @@ export function nextPerfSetting(): string {
 // puts together and folds by function. The names are readable because the speed-check build is not minified (metro.config.js).
 type HermesProfiler = { enableSamplingProfiler?: () => void; disableSamplingProfiler?: () => void; dumpSampledTraceToFile?: (path: string) => void };
 let profiling = false;
+let native = false; // started through the native module
 let profiles = 0;
 export async function toggleProfile(): Promise<void> {
   if (!PERF_BUILD) return;
   const hermes = (globalThis as { HermesInternal?: HermesProfiler }).HermesInternal;
   if (!profiling) {
-    if (!hermes?.enableSamplingProfiler || !hermes.dumpSampledTraceToFile || !hermes.disableSamplingProfiler) {
+    if (hermes?.enableSamplingProfiler && hermes.dumpSampledTraceToFile && hermes.disableSamplingProfiler) hermes.enableSamplingProfiler();
+    else if (!labProfilerStart()) {
       console.log("[perf] profiler: not available in this engine");
       return;
-    }
-    hermes.enableSamplingProfiler();
+    } else native = true;
     profiling = true;
     console.log("[perf] profiler: started");
     return;
   }
   profiling = false;
   try {
-    hermes?.disableSamplingProfiler?.();
     // The number of a profile in the log is the time (seconds), so profiles of different processes (the Lab starts one per step) do not share a number.
     const id = Math.floor(Date.now() / 1000);
     const file = new File(Paths.cache, `hermes-${++profiles}.cpuprofile`);
-    hermes?.dumpSampledTraceToFile?.(file.uri.replace(/^file:\/\//, ""));
+    const path = file.uri.replace(/^file:\/\//, "");
+    if (native) {
+      native = false;
+      if (!labProfilerStop(path)) console.log("[perf] profiler: the native dump failed");
+    } else {
+      hermes?.disableSamplingProfiler?.();
+      hermes?.dumpSampledTraceToFile?.(path);
+    }
     const text = await file.text();
     const piece = 3000;
     const parts = Math.ceil(Math.min(text.length, 16_000_000) / piece);

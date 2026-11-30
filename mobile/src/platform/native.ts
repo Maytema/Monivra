@@ -17,6 +17,8 @@ interface MonivraNative {
   dropReportPreviews?(keep: string[]): boolean;
   processAge?(): number;
   restartApp?(): boolean;
+  profilerStart?(): boolean;
+  profilerStop?(path: string): boolean;
   exitReasons?(): string;
 }
 const native = requireOptionalNativeModule<MonivraNative>("MonivraNative");
@@ -137,5 +139,21 @@ export const labExitReasons = (): string => {
     return native?.exitReasons?.() ?? "";
   } catch {
     return "";
+  }
+};
+
+// Speed-check lab only: the engine's sampling profiler through the native module (perf.ts toggleProfile).
+export const labProfilerStart = (): boolean => {
+  try {
+    return native?.profilerStart?.() ?? false;
+  } catch {
+    return false;
+  }
+};
+export const labProfilerStop = (path: string): boolean => {
+  try {
+    return native?.profilerStop?.(path) ?? false;
+  } catch {
+    return false;
   }
 };

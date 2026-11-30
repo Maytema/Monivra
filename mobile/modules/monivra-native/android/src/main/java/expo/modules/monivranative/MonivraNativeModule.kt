@@ -199,6 +199,27 @@ class MonivraNativeModule : Module() {
       SystemClock.elapsedRealtime() - Process.getStartElapsedRealtime()
     }
 
+    // Speed-check lab only: the engine's sampling profiler (the JavaScript side of Hermes has no such functions in a release build; the Java class
+    // of the engine has them). Found by name so that a build without the class still works.
+    Function("profilerStart") {
+      try {
+        Class.forName("com.facebook.hermes.instrumentation.HermesSamplingProfiler").getMethod("enable").invoke(null)
+        true
+      } catch (e: Throwable) {
+        false
+      }
+    }
+    Function("profilerStop") { path: String ->
+      try {
+        val profiler = Class.forName("com.facebook.hermes.instrumentation.HermesSamplingProfiler")
+        profiler.getMethod("disable").invoke(null)
+        profiler.getMethod("dumpSampledTraceToFile", String::class.java).invoke(null, path)
+        true
+      } catch (e: Throwable) {
+        false
+      }
+    }
+
     // Speed-check lab only: a real cold start. The launch screen is handed to RestartActivity, which runs in another process, and this
     // other process ends this one and starts the launch screen: the next start is a new process.
     Function("restartApp") {
