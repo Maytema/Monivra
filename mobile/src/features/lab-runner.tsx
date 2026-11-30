@@ -16,7 +16,7 @@ import { Pressable } from "../ui/pressable.tsx";
 import { appStore } from "../ui/app-context.tsx";
 import { activeVariant } from "../platform/lab-flags.ts";
 import {
-  addLog, bundleAge, deviceName, emptyState, firstAfter, getBarAt, labCall, linesSince, loadState, logCost, makePlan, mark, pathOf, running, saveState, stallsIn, tabPress,
+  addLog, bundleAge, setQuiet, deviceName, emptyState, firstAfter, getBarAt, labCall, linesSince, loadState, logCost, makePlan, mark, pathOf, running, saveState, stallsIn, tabPress,
   type ChaosKind, type ChaosResult, type EarlyResult, type EyeResult, type LabState, type Line, type PlanStep, type StepResult, type SwipeResult, type TabResult, type TouchResult,
 } from "../platform/lab.ts";
 
@@ -183,6 +183,7 @@ function seeded(seed: number): () => number {
 interface Done {
   kind: string;
   t: number;
+  dir?: number;
   tab?: string;
   na: boolean;
 }
@@ -209,6 +210,7 @@ async function runChaos(state: LabState, step: PlanStep): Promise<void> {
   const tabs = ["index", "categories", "operations", "statistics", "more"];
   let aimed = "index";
   const done: Done[] = [];
+  setQuiet(true);
   const t0 = now();
   while (now() - t0 < 40000) {
     const r1 = random();
@@ -228,7 +230,10 @@ async function runChaos(state: LabState, step: PlanStep): Promise<void> {
       tabPress[tab]?.();
       aimed = tab;
       done.push({ kind, t: at, tab, na: false });
-    } else if (kind === "swipe") done.push({ kind, t: at, na: !labCall("deck", r3 < 0.5 ? -1 : 1) });
+    } else if (kind === "swipe") {
+      const dir = r3 < 0.5 ? -1 : 1;
+      done.push({ kind, t: at, dir, na: !labCall("deck", dir) });
+    }
     else if (kind === "eye") done.push({ kind, t: at, na: !labCall("eye") });
     else if (kind === "sum") done.push({ kind, t: at, na: !labCall("sum") });
     else done.push({ kind, t: at, na: !labCall("scroll", Math.round(r3 * 1500), true) });
@@ -259,12 +264,42 @@ async function runChaos(state: LabState, step: PlanStep): Promise<void> {
       else k.missed += 1;
       return;
     }
+    if (a.kind === "swipe") {
+      // Swipes close together (under 0.8 s apart, no tab press between) are one move for the deck: it adds them up (a left and a right swipe
+      // while the slide runs cancel out and the page does not change, so no "deck page" line is due). A run is judged once, at its first swipe:
+      // due when the sum is not 0 and the next swipes are not in the way; the others of the run are `superseded`.
+      const before = done.slice(0, i).reverse().find((b) => b.kind === "swipe" || b.kind === "tab");
+      if (before && before.kind === "swipe" && !before.na && a.t - before.t < 800) {
+        k.superseded += 1;
+        return;
+      }
+      let sum = a.dir ?? 0;
+      let last = a.t;
+      for (let j = i + 1; j < done.length; j++) {
+        const b = done[j]!;
+        if (b.kind === "tab") break;
+        if (b.kind !== "swipe" || b.na) continue;
+        if (b.t - last >= 800) break;
+        sum += b.dir ?? 0;
+        last = b.t;
+      }
+      if (sum === 0) {
+        k.superseded += 1;
+        return;
+      }
+      const hit = firstAfter(ls, a.t, last + 1000, expected.swipe!);
+      if (hit === null) k.missed += 1;
+      else k.latency.push(hit);
+      return;
+    }
     const hit = firstAfter(ls, a.t, end, expected[a.kind] ?? /^$/);
     if (hit === null) k.missed += 1;
     else k.latency.push(hit);
   });
   const logLines = ls.length;
+  // (Quiet: the lines were kept in memory only; the cost measured now is that of keeping a line.)
   const cost = logCost();
+  setQuiet(false);
   const result: ChaosResult = {
     variant: step.variant,
     round: step.round,
@@ -314,6 +349,7 @@ async function runTouchStep(): Promise<void> {
   }
   readyUntil = now() + 5000;
   changed();
+  setQuiet(true);
   touchCost = logCost().wrapped;
   await sleep(5000);
   readyUntil = 0;
@@ -326,6 +362,7 @@ export async function startTouchTest(seconds = 40): Promise<void> {
   } catch {
     // already at the root
   }
+  setQuiet(true);
   touchRun = { t0: now(), seconds };
   changed();
 }
@@ -373,6 +410,7 @@ function TouchBanner() {
       const variant = activeVariant().id;
       if (!touchCost) touchCost = logCost().wrapped;
       const result = readTouch(linesSince(run.t0), variant, run.seconds, run.t0, t1);
+      setQuiet(false);
       touchRun = null;
       changed();
       mark(`touch result ${variant} taps ${result.presses} lines ${result.logLines} line cost ${touchCost} ms`);

@@ -25,7 +25,12 @@ export interface Line {
 const lines: Line[] = [];
 let rawLog: (...args: unknown[]) => void = () => undefined; // the original console.log (set by installCapture)
 let installed = false;
-// console.log is wrapped once: a "[perf] …" line is kept and still goes on to the system log.
+// While quiet, "[perf] …" lines are kept in memory (the test reads them) but not sent to the system log: a line sent costs ~14 ms of the
+// JavaScript thread, and the chaos and touch tests must not load the thread they measure. `mark` lines (the steps and results) are always sent.
+let quiet = false;
+export const setQuiet = (on: boolean): void => {
+  quiet = on;
+};
 export function installCapture(): void {
   if (!LAB_BUILD || installed) return;
   installed = true;
@@ -36,13 +41,17 @@ export function installCapture(): void {
     if (typeof first === "string" && first.startsWith("[perf] ")) {
       lines.push({ t: now(), text: first.slice(7) });
       if (lines.length > 30000) lines.splice(0, 10000);
+      if (quiet) return;
     }
     original(...args);
   };
 }
 installCapture();
 
-export const mark = (text: string): void => console.log(`[perf] ${text}`);
+export const mark = (text: string): void => {
+  lines.push({ t: now(), text });
+  rawLog(`[perf] ${text}`);
+};
 export const linesSince = (t0: number): Line[] => lines.filter((l) => l.t >= t0);
 export const bundleAge = LAB_BUILD ? labProcessAge() : 0;
 
