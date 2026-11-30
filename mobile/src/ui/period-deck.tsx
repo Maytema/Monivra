@@ -81,9 +81,11 @@ export function PeriodDeck<K extends string>({
   live.current = { step, onMove };
   const [row, setRow] = useState<Row<K>>(() => layRow(current, step));
   const [index, setIndex] = useState(row.origin);
-  // How far from the current page the pages are drawn: the current page first, then the pages next to it and the ones beyond, each in a transition
-  // after the commit before, so the page in front is on the screen before the pages that wait at its sides are built.
-  const [reach, setReach] = useState(0);
+  // How far from the current page the pages are drawn: nothing at first (the commit that opens the screen holds only its frame: the period bar and the
+  // empty deck), then the current page, then the pages next to it and the ones beyond, each in a transition after the commit before. A transition is
+  // drawn in slices that give the thread back between them, so while a tab builds its first page the bar, the touches and the animations stay alive
+  // (one commit that builds a whole page kept the thread for 0.5-1.2 s), and the page in front is on the screen before the pages at its sides.
+  const [reach, setReach] = useState(-1);
   useEffect(() => {
     if (reach >= AROUND) return;
     startTransition(() => setReach((r) => Math.min(AROUND, r + 1)));
