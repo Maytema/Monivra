@@ -1,0 +1,201 @@
+
+Hermes profile 1796041639: 36 of 36 parts, 105473 characters
+  samples 337, time 0 ms (the sum of the weights, microseconds taken as given)
+  top 30 by self time
+          0.3 ms  79.8%  [root]
+          0.0 ms   8.0%  [Native] numberPrototypeToLocaleString
+          0.0 ms   8.0%  [Native] datePrototypeToLocaleStringHelper
+          0.0 ms   0.6%  [HostFunction] nativeLoggingHook
+          0.0 ms   0.6%  [HostFunction] createNode
+          0.0 ms   0.3%  (anonymous JavaScript line None)
+          0.0 ms   0.3%  beginWork
+          0.0 ms   0.3%  categoryTotalIn
+          0.0 ms   0.3%  completeUnitOfWork
+          0.0 ms   0.3%  [Native] regExpPrototypeSymbolReplace
+          0.0 ms   0.3%  render
+          0.0 ms   0.3%  [HostFunction] completeRoot
+          0.0 ms   0.3%  [Native] hermesBuiltinCopyDataProperties
+          0.0 ms   0.3%  enqueueConcurrentHookUpdate
+          0.0 ms   0.3%  [HostFunction] uri
+  top 30 by inclusive time
+          0.3 ms 100.0%  [root]
+          0.1 ms  19.6%  (anonymous JavaScript line None)
+          0.1 ms  16.0%  time
+          0.1 ms  16.0%  probeEngine
+          0.0 ms   8.0%  [Native] numberPrototypeToLocaleString
+          0.0 ms   8.0%  [Native] datePrototypeToLocaleStringHelper
+          0.0 ms   3.3%  performWorkOnRoot
+          0.0 ms   2.7%  workLoopSync
+          0.0 ms   2.7%  renderRootSync
+          0.0 ms   2.4%  flushSyncWorkAcrossRoots_impl
+          0.0 ms   1.8%  beginWork
+          0.0 ms   0.9%  [Native] hermesBuiltinApply
+          0.0 ms   0.9%  performWorkOnRootViaSchedulerTask
+          0.0 ms   0.9%  completeUnitOfWork
+          0.0 ms   0.9%  render
+          0.0 ms   0.9%  finishClassComponent
+          0.0 ms   0.9%  updateClassComponent
+          0.0 ms   0.6%  tryCallTwo
+          0.0 ms   0.6%  spawn
+          0.0 ms   0.6%  step
+          0.0 ms   0.6%  tryCallOne
+          0.0 ms   0.6%  [HostFunction] nativeLoggingHook
+          0.0 ms   0.6%  [Native] generatorPrototypeResume
+          0.0 ms   0.6%  toggleProfile
+          0.0 ms   0.6%  ?anon_0_runProfile
+          0.0 ms   0.6%  ?anon_0_toggleProfile
+          0.0 ms   0.6%  Promise
+          0.0 ms   0.6%  renderWithHooks
+          0.0 ms   0.6%  [Native] arrayPrototypeMap
+          0.0 ms   0.6%  [HostFunction] createNode
+
+Hermes profile 1796041649: 14 of 14 parts, 39150 characters
+  samples 329, time 0 ms (the sum of the weights, microseconds taken as given)
+  top 30 by self time
+          0.3 ms  80.5%  [root]
+          0.0 ms   7.9%  [Native] numberPrototypeToLocaleString
+          0.0 ms   6.7%  [Native] datePrototypeToLocaleStringHelper
+          0.0 ms   1.2%  [HostFunction] createNode
+          0.0 ms   0.6%  propagateParentContextChanges
+          0.0 ms   0.3%  [HostFunction] nativeLoggingHook
+          0.0 ms   0.3%  addNestedProperty
+          0.0 ms   0.3%  reconcileChildFibersImpl
+          0.0 ms   0.3%  [Native] stringPrototypeSlice
+          0.0 ms   0.3%  [GC Young Gen]
+          0.0 ms   0.3%  [HostFunction] completeRoot
+          0.0 ms   0.3%  dispatch
+          0.0 ms   0.3%  get
+          0.0 ms   0.3%  Pressable
+          0.0 ms   0.3%  commitPassiveMountOnFiber
+  top 30 by inclusive time
+          0.3 ms 100.0%  [root]
+          0.1 ms  18.5%  (anonymous JavaScript line None)
+          0.0 ms  14.6%  time
+          0.0 ms  14.6%  probeEngine
+          0.0 ms   7.9%  [Native] numberPrototypeToLocaleString
+          0.0 ms   6.7%  [Native] datePrototypeToLocaleStringHelper
+          0.0 ms   3.6%  performWorkOnRoot
+          0.0 ms   3.3%  workLoopSync
+          0.0 ms   3.3%  renderRootSync
+          0.0 ms   2.7%  flushSyncWorkAcrossRoots_impl
+          0.0 ms   1.8%  beginWork
+          0.0 ms   1.5%  completeUnitOfWork
+          0.0 ms   1.2%  performWorkOnRootViaSchedulerTask
+          0.0 ms   1.2%  [HostFunction] createNode
+          0.0 ms   0.6%  completeRootWhenReady
+          0.0 ms   0.6%  commitRoot
+          0.0 ms   0.6%  updateSimpleMemoComponent
+          0.0 ms   0.6%  renderWithHooks
+          0.0 ms   0.6%  bailoutOnAlreadyFinishedWork
+          0.0 ms   0.6%  propagateParentContextChanges
+          0.0 ms   0.6%  batchedUpdatesImpl
+          0.0 ms   0.6%  dispatchEvent
+          0.0 ms   0.6%  dispatchTrustedEvent
+          0.0 ms   0.6%  dispatchNativeEvent
+          0.0 ms   0.6%  dispatch
+          0.0 ms   0.6%  batchedUpdates$1
+          0.0 ms   0.3%  tryCallTwo
+          0.0 ms   0.3%  spawn
+          0.0 ms   0.3%  step
+          0.0 ms   0.3%  tryCallOne
+
+Hermes profile 1796041659: 13 of 13 parts, 37435 characters
+  samples 324, time 0 ms (the sum of the weights, microseconds taken as given)
+  top 30 by self time
+          0.3 ms  78.4%  [root]
+          0.0 ms   9.0%  [Native] numberPrototypeToLocaleString
+          0.0 ms   8.0%  [Native] datePrototypeToLocaleStringHelper
+          0.0 ms   0.9%  [HostFunction] createNode
+          0.0 ms   0.6%  diffProperties
+          0.0 ms   0.3%  [HostFunction] nativeLoggingHook
+          0.0 ms   0.3%  render
+          0.0 ms   0.3%  updateEffectImpl
+          0.0 ms   0.3%  [HostFunction] unstable_shouldYield
+          0.0 ms   0.3%  [HostFunction] completeRoot
+          0.0 ms   0.3%  __getValueWithStaticProps
+          0.0 ms   0.3%  completeUnitOfWork
+          0.0 ms   0.3%  updateSyncExternalStore
+          0.0 ms   0.3%  [GC Young Gen]
+          0.0 ms   0.3%  (anonymous JavaScript line None)
+  top 30 by inclusive time
+          0.3 ms 100.0%  [root]
+          0.1 ms  18.2%  (anonymous JavaScript line None)
+          0.1 ms  17.3%  time
+          0.1 ms  17.3%  probeEngine
+          0.0 ms   9.0%  [Native] numberPrototypeToLocaleString
+          0.0 ms   8.0%  [Native] datePrototypeToLocaleStringHelper
+          0.0 ms   4.0%  performWorkOnRootViaSchedulerTask
+          0.0 ms   4.0%  performWorkOnRoot
+          0.0 ms   2.8%  workLoopSync
+          0.0 ms   2.8%  renderRootSync
+          0.0 ms   1.9%  completeUnitOfWork
+          0.0 ms   1.5%  beginWork
+          0.0 ms   0.9%  renderWithHooks
+          0.0 ms   0.9%  workLoopConcurrentByScheduler
+          0.0 ms   0.9%  renderRootConcurrent
+          0.0 ms   0.9%  [HostFunction] createNode
+          0.0 ms   0.6%  diffProperties
+          0.0 ms   0.6%  diff
+          0.0 ms   0.6%  updateClassComponent
+          0.0 ms   0.6%  completeRootWhenReady
+          0.0 ms   0.6%  updateSimpleMemoComponent
+          0.0 ms   0.6%  commitRoot
+          0.0 ms   0.3%  tryCallTwo
+          0.0 ms   0.3%  spawn
+          0.0 ms   0.3%  step
+          0.0 ms   0.3%  tryCallOne
+          0.0 ms   0.3%  [HostFunction] nativeLoggingHook
+          0.0 ms   0.3%  [Native] generatorPrototypeResume
+          0.0 ms   0.3%  toggleProfile
+          0.0 ms   0.3%  ?anon_0_runProfile
+
+Hermes profile 1796041669: 15 of 15 parts, 42276 characters
+  samples 340, time 0 ms (the sum of the weights, microseconds taken as given)
+  top 30 by self time
+          0.3 ms  80.3%  [root]
+          0.0 ms   7.4%  [Native] numberPrototypeToLocaleString
+          0.0 ms   7.1%  [Native] datePrototypeToLocaleStringHelper
+          0.0 ms   0.9%  [HostFunction] createNode
+          0.0 ms   0.6%  [GC Young Gen]
+          0.0 ms   0.6%  completeUnitOfWork
+          0.0 ms   0.6%  [HostFunction] completeRoot
+          0.0 ms   0.3%  [HostFunction] nativeLoggingHook
+          0.0 ms   0.3%  [Native] datePrototypeToStringHelper
+          0.0 ms   0.3%  [Native] hermesBuiltinCopyDataProperties
+          0.0 ms   0.3%  beginWork
+          0.0 ms   0.3%  [Native] regExpPrototypeTest
+          0.0 ms   0.3%  donut
+          0.0 ms   0.3%  propagateParentContextChanges
+          0.0 ms   0.3%  createWorkInProgress
+          0.0 ms   0.3%  Pressable
+  top 30 by inclusive time
+          0.3 ms 100.0%  [root]
+          0.1 ms  16.2%  (anonymous JavaScript line None)
+          0.0 ms  14.4%  time
+          0.0 ms  14.4%  probeEngine
+          0.0 ms   7.4%  [Native] numberPrototypeToLocaleString
+          0.0 ms   7.1%  [Native] datePrototypeToLocaleStringHelper
+          0.0 ms   5.0%  performWorkOnRoot
+          0.0 ms   4.1%  performWorkOnRootViaSchedulerTask
+          0.0 ms   2.9%  beginWork
+          0.0 ms   2.4%  workLoopSync
+          0.0 ms   2.4%  renderRootSync
+          0.0 ms   2.1%  workLoopConcurrentByScheduler
+          0.0 ms   2.1%  renderRootConcurrent
+          0.0 ms   1.5%  completeUnitOfWork
+          0.0 ms   1.2%  renderWithHooks
+          0.0 ms   1.2%  flushSyncWorkAcrossRoots_impl
+          0.0 ms   0.9%  updateClassComponent
+          0.0 ms   0.9%  render
+          0.0 ms   0.9%  finishClassComponent
+          0.0 ms   0.9%  completeRootWhenReady
+          0.0 ms   0.9%  commitRoot
+          0.0 ms   0.9%  [HostFunction] createNode
+          0.0 ms   0.6%  step
+          0.0 ms   0.6%  extractProps
+          0.0 ms   0.6%  [GC Young Gen]
+          0.0 ms   0.6%  extract
+          0.0 ms   0.6%  [Native] hermesBuiltinCopyDataProperties
+          0.0 ms   0.6%  commitMutationEffectsOnFiber
+          0.0 ms   0.6%  [HostFunction] completeRoot
+          0.0 ms   0.6%  flushMutationEffects

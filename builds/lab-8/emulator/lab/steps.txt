@@ -1,2 +1,59 @@
-11:51:05 NOT FOUND: Start
-11:51:05 FAIL: no first screen
+12:10:52 started: the main screen is shown (pid 3817)
+12:10:52 run 1: full plan asked for by link
+12:11:00 run 1: step lines 1, process 4817
+12:12:05 run 1: step lines 2, process 6402
+12:13:19 run 1: step lines 3, process 6667
+12:14:24 run 1: step lines 4, process 6816
+12:15:29 run 1: step lines 5, process 6973
+12:16:35 run 1: step lines 6, process 7494
+12:17:40 run 1: step lines 7, process 7622
+12:17:48 run 1: step lines 8, process 7701
+12:17:56 run 1: step lines 9, process 7855
+12:18:05 run 1: step lines 11, process 7934
+12:18:13 run 1: step lines 12, process 8014
+12:18:21 run 1: autotest done after 12 step lines; processes seen: 4817 6402 6667 6816 6973 7494 7622 7701 7855 7934 8014
+12:18:21 run 1: crash lines 0, restarts seen in the log: 12
+12:18:24 run 2: full plan asked for by link
+12:18:32 run 2: step lines 1, process 8184
+12:19:37 run 2: step lines 2, process 8318
+12:20:50 run 2: step lines 3, process 8443
+12:21:54 run 2: step lines 4, process 
+12:22:03 run 2: step lines 5, process 8735
+12:22:11 run 2: autotest done after 6 step lines; processes seen: 8184 8318 8443 8735
+12:22:11 run 2: crash lines 0, restarts seen in the log: 6
+12:22:11 run 3: chaos plan asked for by link
+12:22:19 run 3: step lines 1, process 8839
+12:23:08 run 3: step lines 2, process 8949
+12:23:48 run 3: step lines 3, process 9062
+12:24:36 run 3: autotest done after 3 step lines; processes seen: 8839 8949 9062
+12:24:36 run 3: crash lines 0, restarts seen in the log: 3
+12:24:37 run 3: chaos records: chaos result base chaos result nf chaos result nhs 
+12:24:37 run 4: touch plan asked for by link
+12:24:45 run 4: step lines 1, process 9204
+12:25:33 run 4: step lines 2, process 9310
+12:26:21 run 4: step lines 3, process 9415
+12:27:09 run 4: autotest done after 3 step lines; processes seen: 9204 9310 9415
+12:27:09 run 4: crash lines 0, restarts seen in the log: 3
+12:27:10 run 4: touch records: touch result base touch result nf touch result nhs 
+12:27:10 run 5: profile plan asked for by link
+12:27:18 run 5: step lines 1, process 9552
+12:27:26 run 5: step lines 2, process 9648
+12:27:34 run 5: step lines 3, process 9765
+12:27:50 run 5: autotest done after 4 step lines; processes seen: 9552 9648 9765 9847
+12:27:50 run 5: crash lines 0, restarts seen in the log: 4
+11-30 12:27:16.140  9552  9575 I ReactNativeJS: [perf] profiler: started
+11-30 12:27:19.656  9552  9575 I ReactNativeJS: [perf] profile first visit categories base: stalls 1, sum 109 ms, longest 109 ms
+11-30 12:27:19.665  9552  9575 I ReactNativeJS: [perf] profiler: stopped id 1796041639, 105473 characters in 36 parts
+11-30 12:27:26.056  9648  9672 I ReactNativeJS: [perf] profiler: started
+11-30 12:27:29.573  9648  9672 I ReactNativeJS: [perf] profile first visit statistics base: stalls 3, sum 342 ms, longest 164 ms
+11-30 12:27:29.577  9648  9672 I ReactNativeJS: [perf] profiler: stopped id 1796041649, 39150 characters in 14 parts
+11-30 12:27:36.090  9765  9790 I ReactNativeJS: [perf] profiler: started
+11-30 12:27:39.606  9765  9790 I ReactNativeJS: [perf] profile first visit categories nhs: stalls 2, sum 120 ms, longest 64 ms
+11-30 12:27:39.610  9765  9790 I ReactNativeJS: [perf] profiler: stopped id 1796041659, 37435 characters in 13 parts
+11-30 12:27:45.907  9847  9872 I ReactNativeJS: [perf] profiler: started
+11-30 12:27:49.423  9847  9872 I ReactNativeJS: [perf] profile first visit statistics nhs: stalls 3, sum 318 ms, longest 132 ms
+11-30 12:27:49.427  9847  9872 I ReactNativeJS: [perf] profiler: stopped id 1796041669, 42276 characters in 15 parts
+12:27:51 run 5: profiles read: 4
+12:27:51 titles hidden in the chaos run: 0 lines; 11-30 12:22:56.816  8839  8863 I ReactNativeJS: [perf] chaos titles hidden 2 times 11-30 12:23:42.902  8949  8973 I ReactNativeJS: [perf] chaos titles hidden 3 times 11-30 12:24:29.001  9062  9088 I ReactNativeJS: [perf] chaos titles hidden 2 times 
+12:28:03 baseline rules: 16177 lines, 12018 methods (20032 bytes of profile)
+12:28:03 result: the chains went to the end (autotest twice, chaos, touch)
