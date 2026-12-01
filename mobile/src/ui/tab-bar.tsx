@@ -1,9 +1,11 @@
 // The bottom navigation bar of the first application (css/navbar.css): a tinted bar, an icon in a
 // pill that is filled for the open tab, a label under it. It is drawn edge to edge, so its bottom
 // padding is the larger of the design's minimum and the system's inset (gesture bar or three buttons).
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { Pressable } from "./pressable.tsx";
+import { GestureDetector, useTapGesture } from "react-native-gesture-handler";
+import Reanimated, { useAnimatedStyle, useSharedValue, withTiming, type SharedValue } from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useLedgerPart, usePalette, useT } from "./app-context.tsx";
 import { ICONS } from "./icon-paths.ts";
@@ -57,10 +59,13 @@ export function TabBar({ state, descriptors, emitter, navigateToTab }: TabBarPro
   const asked = useRef(state.routes[state.index]?.name);
   const shown = useRef(state);
   shown.current = state;
-  // The pill moves to the pressed tab at once, in a frame of its own; the screen is built after that frame. Before, the
-  // pill moved only together with the new screen, so for the moment the screen took the press looked lost and was
-  // pressed again.
-  const [pressed, setPressed] = useState<string | null>(null);
+  // The tab that is lit, kept on the UI thread (`lit`, the number of the tab): a touch on a tab lights it in the same frame, from the
+  // gesture handler's own thread, whatever the JavaScript thread is doing (the first visit of a tab, a run of period swipes keep it busy for a
+  // second, and a press that was only heard of then looked lost and was pressed again). The screen follows when the thread is free; the last
+  // press wins.
+  const lit = useSharedValue(state.index);
+  // The tab asked for and not reached yet (its name), or null.
+  const pending = useRef<string | null>(null);
   // The press that is current: a navigation waiting for its frame is dropped when a newer press came meanwhile, and the
   // route key is read from the latest state at that frame (a key captured when the bar was drawn can be stale).
   const pressSeq = useRef(0);
@@ -69,9 +74,39 @@ export function TabBar({ state, descriptors, emitter, navigateToTab }: TabBarPro
     // Take `asked` from the navigator only when no newer target is pending (nothing asked, or the asked tab was reached);
     // a slow navigation to B that commits after the person already asked for A must not overwrite A.
     if (asked.current === undefined || asked.current === name) asked.current = name;
-    // The pill is released only when the navigator reached the pressed tab.
-    setPressed((cur) => (cur === null || cur === name ? null : cur));
-  }, [state.index, state.routes]);
+    // The light follows the navigator only when it reached the tab that was asked for (or nothing is pending).
+    if (pending.current === null || pending.current === name) {
+      pending.current = null;
+      lit.value = state.index;
+    }
+  }, [state.index, state.routes]); // eslint-disable-line react-hooks/exhaustive-deps
+  // A touch on a tab (heard from the gesture handler, on the JavaScript thread; the tab is already lit): the screen is asked for.
+  const doPress = (name: string, key: string) => {
+    if (asked.current === name && shown.current.routes[shown.current.index]?.name === name) {
+      pending.current = null;
+      return;
+    }
+    // The picture of the screen being left stops now, before the new tab is built.
+    stopPictures();
+    const event = emitter.emit({ type: "tabPress", target: key, canPreventDefault: true });
+    if (event.defaultPrevented) {
+      pending.current = null;
+      lit.value = shown.current.index;
+      return;
+    }
+    asked.current = name;
+    pending.current = name;
+    const seq = ++pressSeq.current;
+    requestAnimationFrame(() => {
+      if (seq !== pressSeq.current) return;
+      navigateToTab(shown.current.routes.find((r) => r.name === name)?.key ?? key);
+      // Asked for the tab that is already shown: nothing will change, so nothing is pending.
+      if (shown.current.routes[shown.current.index]?.name === name) pending.current = null;
+    });
+  };
+  const latest = useRef(doPress);
+  latest.current = doPress;
+  const press = useCallback((name: string, key: string) => latest.current(name, key), []);
   // A screen hides the bar while it has its own actions there (the selection of operations).
   const current = state.routes[state.index];
   const style = current ? StyleSheet.flatten(descriptors[current.key]?.options.tabBarStyle as Parameters<typeof StyleSheet.flatten>[0]) : undefined;
@@ -91,58 +126,63 @@ export function TabBar({ state, descriptors, emitter, navigateToTab }: TabBarPro
       {state.routes.map((route, index) => {
         const tab = TABS.find((x) => x.name === route.name);
         if (!tab) return null;
-        const active = pressed ? pressed === route.name : state.index === index;
-        const color = active ? p.accentInk : p.inkSoft;
-        const press = () => {
-          if (asked.current === route.name && shown.current.routes[shown.current.index]?.name === route.name) return;
-          // The picture of the screen being left stops now, before the new tab is built.
-          stopPictures();
-          const event = emitter.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
-          if (event.defaultPrevented) return;
-          asked.current = route.name;
-          setPressed(route.name);
-          const seq = ++pressSeq.current;
-          requestAnimationFrame(() => {
-            if (seq !== pressSeq.current) return;
-            navigateToTab(shown.current.routes.find((r) => r.name === route.name)?.key ?? route.key);
-          });
-        };
-        return (
-          <Pressable
-            key={route.key}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: active }}
-            accessibilityLabel={t.t(tab.title)}
-            onPressIn={press}
-            style={{ flex: 1, minWidth: 0, minHeight: chrome.navItem, alignItems: "center", justifyContent: "center", gap: 4 }}
-          >
-            <View
-              ref={coachRef("tab-" + tab.name)}
-              collapsable={false}
-              style={{
-                width: chrome.navPill.width,
-                height: chrome.navPill.height,
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              {/* Drawn as a shape, not as the view's background: the background lost its rounded corners on some
-                  devices while the tab changed. */}
-              {active ? (
-                <Svg width={chrome.navPill.width} height={chrome.navPill.height} style={{ position: "absolute", left: 0, top: 0 }}>
-                  <Rect x={0} y={0} width={chrome.navPill.width} height={chrome.navPill.height} rx={chrome.navPill.radius} ry={chrome.navPill.radius} fill={p.soft} />
-                </Svg>
-              ) : null}
-              <TabIcon name={tab.icon} active={active} color={color} />
-            </View>
-            {labels === "never" ? null : (
-              <Text numberOfLines={1} style={{ color, fontSize: 12, lineHeight: 16, fontWeight: active ? "600" : "400", opacity: labels === "active" && !active ? 0 : 1 }}>
-                {t.t(tab.title)}
-              </Text>
-            )}
-          </Pressable>
-        );
+        return <BarTab key={route.key} index={index} routeName={route.name} title={t.t(tab.title)} icon={tab.icon} selected={state.index === index} lit={lit} labels={labels} routeKey={route.key} onPress={press} />;
       })}
     </View>
+  );
+}
+
+// One tab of the bar. The light (the pill, the open colour and the open label) is made of layers whose opacity follows `lit` on the UI
+// thread; the touch is taken by the gesture handler and lights the tab at once (`onBegin`, the finger landing, as `onPressIn` did), then asks
+// the JavaScript thread for the screen.
+function BarTab({ index, routeName, routeKey, title, icon, selected, lit, labels, onPress }: { index: number; routeName: string; routeKey: string; title: string; icon: string; selected: boolean; lit: SharedValue<number>; labels: string; onPress: (name: string, key: string) => void }) {
+  const p = usePalette();
+  const on = useAnimatedStyle(() => ({ opacity: withTiming(lit.value === index ? 1 : 0, { duration: 90 }) }));
+  const off = useAnimatedStyle(() => ({ opacity: withTiming(lit.value === index ? 0 : 1, { duration: 90 }) }));
+  const quiet = labels === "active";
+  const offLabel = useAnimatedStyle(() => ({ opacity: quiet ? 0 : withTiming(lit.value === index ? 0 : 1, { duration: 90 }) }));
+  const tap = useTapGesture({
+    onBegin: () => {
+      "worklet";
+      lit.value = index;
+      scheduleOnRN(onPress, routeName, routeKey);
+    },
+  });
+  const layer = { position: "absolute" as const, left: 0, top: 0, right: 0, bottom: 0, alignItems: "center" as const, justifyContent: "center" as const };
+  return (
+    <GestureDetector gesture={tap}>
+      <View
+        accessible
+        accessibilityRole="tab"
+        accessibilityState={{ selected }}
+        accessibilityLabel={title}
+        onAccessibilityTap={() => onPress(routeName, routeKey)}
+        style={{ flex: 1, minWidth: 0, minHeight: chrome.navItem, alignItems: "center", justifyContent: "center", gap: 4 }}
+      >
+        <View ref={coachRef("tab-" + routeName)} collapsable={false} style={{ width: chrome.navPill.width, height: chrome.navPill.height, alignItems: "center", justifyContent: "center" }}>
+          {/* Drawn as a shape, not as the view's background: the background lost its rounded corners on some
+              devices while the tab changed. */}
+          <Reanimated.View pointerEvents="none" style={[layer, on]}>
+            <Svg width={chrome.navPill.width} height={chrome.navPill.height} style={{ position: "absolute", left: 0, top: 0 }}>
+              <Rect x={0} y={0} width={chrome.navPill.width} height={chrome.navPill.height} rx={chrome.navPill.radius} ry={chrome.navPill.radius} fill={p.soft} />
+            </Svg>
+            <TabIcon name={icon} active color={p.accentInk} />
+          </Reanimated.View>
+          <Reanimated.View pointerEvents="none" style={[layer, off]}>
+            <TabIcon name={icon} active={false} color={p.inkSoft} />
+          </Reanimated.View>
+        </View>
+        {labels === "never" ? null : (
+          <View style={{ height: 16, alignSelf: "stretch" }}>
+            <Reanimated.View pointerEvents="none" style={[layer, on]}>
+              <Text numberOfLines={1} style={{ color: p.accentInk, fontSize: 12, lineHeight: 16, fontWeight: "600" }}>{title}</Text>
+            </Reanimated.View>
+            <Reanimated.View pointerEvents="none" style={[layer, offLabel]}>
+              <Text numberOfLines={1} style={{ color: p.inkSoft, fontSize: 12, lineHeight: 16, fontWeight: "400" }}>{title}</Text>
+            </Reanimated.View>
+          </View>
+        )}
+      </View>
+    </GestureDetector>
   );
 }

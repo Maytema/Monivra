@@ -6,6 +6,7 @@ import { dismissKeyboard, KeyboardPad } from "../ui/keyboard.tsx";
 import { Stack, usePathname } from "expo-router";
 import Constants from "expo-constants";
 import { StatusBar } from "expo-status-bar";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import { enableFreeze } from "react-native-screens";
 import { setAppVersion } from "../application/store.ts";
@@ -166,9 +167,11 @@ enableFreeze(true);
 
 export default function Layout() {
   return (
-    <SafeAreaProvider>
-      <Root />
-    </SafeAreaProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <Root />
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }
 
