@@ -71,13 +71,16 @@ function useScreenPeriod(): { period: Period; caughtUp: boolean } {
 // the pages' offset (`x`, on the UI thread) is from that page. Nothing about a title depends on how many moves React has drawn, so the text of
 // a title and its place are always from the same draw: after a move the offset is put back and the title of the new page is simply the one at the
 // centre, with no moment in which the title of the old page is shown for the new one (or no title at all).
+// Titles drawn on each side of the page nearest to the scroll view: a quick run of swipes takes the pages several places ahead of what React has
+// drawn, and a title that is not there yet is a blank or a number that is not the one the bar is on.
+export const TITLE_REACH = 3;
 function MovingTitles({ motion, room, children }: { motion: PagerMotion; room: number; children: ReactNode[] }) {
   const { x, base, width: w } = motion;
   const slide = useAnimatedStyle(() => ({ transform: [{ translateX: (x.value * room) / w }] }), [room, w]);
   return (
     <Reanimated.View style={[{ position: "absolute", left: 0, top: 0, bottom: 0, width: room }, slide]}>
       {children.map((child, i) => (
-        <Fade key={base + i - 1} page={base + i - 1} x={x} w={w} room={room}>
+        <Fade key={base + i - TITLE_REACH} page={base + i - TITLE_REACH} x={x} w={w} room={room}>
           {child}
         </Fade>
       ))}
@@ -122,10 +125,17 @@ export function PeriodBar({ dayPicker = false }: { dayPicker?: boolean } = {}) {
   // its offset on the native side, so after a move nothing is put back (no flash of the previous title).
   let titles: ReactNode = title(period);
   if (motion && room && !fixed) {
-    // Three titles that keep their places in the bar (the previous, this and the next period): a swipe changes their text, not them.
+    // The titles of the pages around the one nearest to the scroll view, each the period of ITS OWN page: `period` is the settled one, and the page
+    // `lead` places from it (the scroll view runs ahead of the settled page during a quick run of swipes) is that many periods away.
+    const lead = motion.base - motion.settled;
+    const around = (n: number): Period => {
+      let q = period;
+      for (let i = 0; i < Math.abs(n); i++) q = shiftPeriod(q, n > 0 ? 1 : -1, data.settings);
+      return q;
+    };
     titles = (
       <MovingTitles motion={motion} room={room}>
-        {([-1, 0, 1] as const).map((k) => title(k === 0 ? period : shiftPeriod(period, k, data.settings)))}
+        {Array.from({ length: TITLE_REACH * 2 + 1 }, (_, i) => title(around(lead + i - TITLE_REACH)))}
       </MovingTitles>
     );
   }
