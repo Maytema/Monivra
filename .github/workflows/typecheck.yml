@@ -1,0 +1,24 @@
+name: Types and tests (quick)
+# A push to a branch named try-… runs the checks that fail first and fastest (tests, structure, types) and nothing else: three minutes
+# instead of the half hour of a build. The branch carries the change that is being tried; rn-migration is not touched.
+on:
+  push:
+    branches: ["try-**"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run boundaries
+      - run: npx tsc --noEmit -p tsconfig.json
