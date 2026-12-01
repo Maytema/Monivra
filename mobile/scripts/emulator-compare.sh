@@ -102,6 +102,10 @@ run_build() {
     adb shell "for i in 1 2 3 4 5 6 7 8 9 10; do input swipe $sa $sy $sb $sy 110; sleep 0.28; done; sleep 1.5; for i in 1 2 3 4 5 6 7 8 9 10; do input swipe $sb $sy $sa $sy 110; sleep 0.28; done"
     sleep 2
   done
+  # Part 4: the three tabs of Accounts, swiped through (the underline is under the finger).
+  adb shell input tap $xa $y; sleep 2
+  adb shell "for i in 1 2 3 4; do input swipe $sa $sy $sb $sy 140; sleep 0.9; done; for i in 1 2 3 4; do input swipe $sb $sy $sa $sy 140; sleep 0.9; done"
+  sleep 2
   adb shell dumpsys gfxinfo $PKG > "$OUT/$label-gfx-3-swipes.txt" 2>&1
   sleep 3
   adb shell pkill -l SIGINT screenrecord >/dev/null 2>&1 || true
