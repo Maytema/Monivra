@@ -9,9 +9,14 @@ import type { SharedValue } from "react-native-reanimated";
 // on the native side: the offset after a move is −width × (number of the move), so nothing has to be put back.
 export interface PagerMotion {
   x: SharedValue<number>;
+  // The moves made as of the page nearest to the scroll view (it follows the finger: what is drawn is laid around it).
   base: number;
+  // The moves made as of the page the deck has settled on. The underline of the tabs is placed from this one: it moves by `x` from the
+  // settled page, so a base that follows the scroll view moved it by a whole tab in the middle of a swipe.
+  settled: number;
   width: number;
 }
+
 export const PagerContext = createContext<PagerMotion | null>(null);
 // Whether the page that reads this is the one in front of the deck (the others are drawn at its sides, ready for a swipe).
 export const CurrentPageContext = createContext(true);

@@ -258,7 +258,7 @@ export function PeriodDeck<K extends string>({
   }, [follow, index]);
 
   const center = follow ?? index;
-  const motion = useMemo(() => ({ x, base: center - row.origin, width }), [x, center, row.origin, width]);
+  const motion = useMemo(() => ({ x, base: center - row.origin, settled: index - row.origin, width }), [x, center, index, row.origin, width]);
   // The five places: the page number p stands in place p mod 5 (the five consecutive pages around `index` have five different places).
   const places = Array.from({ length: SLOTS }, (_, s) => {
     const first = center - AROUND;

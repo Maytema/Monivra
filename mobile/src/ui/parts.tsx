@@ -10,6 +10,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useMoney, usePalette, useT } from "./app-context.tsx";
 import { Icon } from "./kit.tsx";
 import { usePagerMotion, WIDE_RETENTION } from "./pager-motion.ts";
+import { underlineStart } from "./underline.ts";
 import type { PagerMotion } from "./pager-motion.ts";
 import Reanimated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { fabAt, fabStart, trackFab } from "./fab-collapse.ts";
@@ -102,7 +103,7 @@ export function TopTabs<T extends string>({ tabs, active, onChange, followPager 
           <Text style={{ color: p.ink, fontSize: 14, fontWeight: tab.id === active ? "600" : "500" }}>{t.t(tab.label)}</Text>
         </Pressable>
       ))}
-      {moving ? <Underline motion={motion} tabWidth={tabWidth} left={(index - motion.base) * tabWidth} color={p.accent} /> : null}
+      {moving ? <Underline motion={motion} tabWidth={tabWidth} left={underlineStart(index, motion.settled, tabWidth)} color={p.accent} /> : null}
     </View>
   );
 }
