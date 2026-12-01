@@ -382,7 +382,7 @@ export function BudgetEditor() {
   const existing = data.budgets.find((b) => b.id === id);
   const [draft, setDraft] = useState<Draft>(() => (existing ? { ...existing } : { id: null, name: "", currency: data.settings.currency, amount: 0, period: "month", categories: null }));
   // What is missing is shown in its own field (a red frame and the reason); a change in the field clears it.
-  const scroller = useRef<ScrollView>(null);
+  const scroller = useRef<{ scrollTo(o: { y: number; animated?: boolean }): void; scrollToEnd(o?: { animated?: boolean }): void } | null>(null);
   const [problems, setProblems] = useState<{ name?: string; amount?: string }>({});
   const set = (patch: Partial<Draft>) => {
     setDraft((d) => ({ ...d, ...patch }));
@@ -411,7 +411,7 @@ export function BudgetEditor() {
   return (
     <View style={{ flex: 1, backgroundColor: p.bg }}>
       <Stack.Screen options={{ title: t.t(existing ? "Edit budget" : "Create a budget") }} />
-      <ScrollView ref={scroller} contentContainerStyle={{ padding: space.l, gap: 14 }} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={(node: unknown) => { scroller.current = node as typeof scroller.current; }} contentContainerStyle={{ padding: space.l, gap: 14 }} keyboardShouldPersistTaps="handled">
         <FieldText boxed label="Title" value={draft.name} onChange={(name) => set({ name })} placeholder="Enter the title" error={problems.name} />
         <FieldButton
           label="Time period"
