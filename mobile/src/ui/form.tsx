@@ -8,11 +8,17 @@ import { usePalette, useT } from "./app-context.tsx";
 import { mix } from "./theme.ts";
 
 const RADIUS = 16;
-const box = (p: ReturnType<typeof usePalette>, narrow: boolean) => ({ borderWidth: 1, borderColor: p.line, borderRadius: RADIUS, paddingHorizontal: narrow ? 20 : 24, paddingVertical: 24, backgroundColor: p.bg });
+const box = (p: ReturnType<typeof usePalette>, narrow: boolean, error?: string) => ({ borderWidth: error ? 2 : 1, borderColor: error ? p.negative : p.line, borderRadius: RADIUS, paddingHorizontal: narrow ? 20 : 24, paddingVertical: 24, backgroundColor: p.bg });
 const label = { fontSize: 17, lineHeight: 22, fontWeight: "500" as const };
 const useNarrow = () => useWindowDimensions().width < 360;
+// What is wrong in a field is said in the field: a red frame and the reason under it.
+function FieldError({ text }: { text?: string }) {
+  const p = usePalette();
+  const t = useT();
+  return text ? <Text style={{ color: p.negativeInk, fontSize: 13, lineHeight: 18, marginTop: 8 }}>{t.t(text)}</Text> : null;
+}
 
-export function FieldButton({ label: title, value, caption, onPress, right, tone, inline = false, cell }: { label: string; value?: string; caption?: string; onPress: () => void; right?: ReactNode; tone?: "positive" | "negative"; inline?: boolean; cell?: { node: ReactNode; background: string } }) {
+export function FieldButton({ label: title, value, caption, onPress, right, tone, inline = false, cell, error }: { label: string; value?: string; caption?: string; onPress: () => void; right?: ReactNode; tone?: "positive" | "negative"; inline?: boolean; cell?: { node: ReactNode; background: string }; error?: string }) {
   const p = usePalette();
   const t = useT();
   const narrow = useNarrow();
@@ -30,23 +36,27 @@ export function FieldButton({ label: title, value, caption, onPress, right, tone
   // An inline field keeps the title on the left and the value (or a mark) on the right.
   if (inline)
     return (
-      <Pressable accessibilityRole="button" accessibilityLabel={t.t(title)} onPress={onPress} style={({ pressed }) => [box(p, narrow), { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, minHeight: 75, paddingVertical: 20 }, pressed && { backgroundColor: p.soft }]}>
-        <Text style={[label, { color: p.ink, flexShrink: 1 }]}>{t.t(title)}</Text>
-        {right ?? <Text numberOfLines={1} style={{ color, fontSize: 22, flexShrink: 1 }}>{value}</Text>}
+      <Pressable accessibilityRole="button" accessibilityLabel={t.t(title)} onPress={onPress} style={({ pressed }) => [box(p, narrow, error), { minHeight: 75, paddingVertical: 20 }, pressed && { backgroundColor: p.soft }]}>
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+          <Text style={[label, { color: p.ink, flexShrink: 1 }]}>{t.t(title)}</Text>
+          {right ?? <Text numberOfLines={1} style={{ color, fontSize: 22, flexShrink: 1 }}>{value}</Text>}
+        </View>
+        <FieldError text={error} />
       </Pressable>
     );
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={t.t(title)} onPress={onPress} style={({ pressed }) => [box(p, narrow), pressed && { backgroundColor: p.soft }]}>
+    <Pressable accessibilityRole="button" accessibilityLabel={t.t(title)} onPress={onPress} style={({ pressed }) => [box(p, narrow, error), pressed && { backgroundColor: p.soft }]}>
       <Text style={[label, { color: p.ink, marginBottom: right || value ? 16 : 0 }]}>{t.t(title)}</Text>
       {right ?? <Text style={{ color, fontSize: 16, lineHeight: 22 }}>{value}</Text>}
       {caption ? <Text style={{ color: p.muted, fontSize: 13, marginTop: 4 }}>{caption}</Text> : null}
+      <FieldError text={error} />
     </Pressable>
   );
 }
 
 // `boxed` is the framed input of a title; the other one is a line under the text, as long as the text
 // (a short dash while it is empty).
-export function FieldText({ label: title, value, onChange, placeholder, boxed = false }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; boxed?: boolean }) {
+export function FieldText({ label: title, value, onChange, placeholder, boxed = false, error }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; boxed?: boolean; error?: string }) {
   const p = usePalette();
   const t = useT();
   const narrow = useNarrow();
@@ -62,7 +72,7 @@ export function FieldText({ label: title, value, onChange, placeholder, boxed = 
           setTimeout(() => field.focus(), 30);
         } else field.focus();
       }}
-      style={box(p, narrow)}
+      style={box(p, narrow, error)}
     >
       <Text style={[label, { color: p.ink, marginBottom: boxed ? 18 : 12 }]}>{t.t(title)}</Text>
       <TextInput
@@ -80,6 +90,7 @@ export function FieldText({ label: title, value, onChange, placeholder, boxed = 
             : { alignSelf: "stretch", color: p.accentInk, fontSize: 16, paddingVertical: 4, paddingHorizontal: 0, borderBottomWidth: 1, borderBottomColor: p.accentInk }
         }
       />
+      <FieldError text={error} />
     </Pressable>
   );
 }

@@ -1,10 +1,11 @@
 // Budgets (js/screens/budgets.js, category-select.js): the list grouped by period under the period bar,
 // the page of one budget with the operations it counts, the form, and the choice of its categories.
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { Pressable } from "../ui/pressable.tsx";
 import { Stack, router, useLocalSearchParams, useNavigation } from "expo-router";
 import { budgetOperations, budgetState, deleteBudget, saveBudget } from "../domain/categories.ts";
+import { haptic } from "../platform/haptics.ts";
 import { categoryById } from "../domain/ledger.ts";
 import { convert, shownPercent } from "../domain/money.ts";
 import type { Budget, BudgetPeriod, Category } from "../domain/types.ts";
@@ -380,9 +381,24 @@ export function BudgetEditor() {
   const run = useCommand();
   const existing = data.budgets.find((b) => b.id === id);
   const [draft, setDraft] = useState<Draft>(() => (existing ? { ...existing } : { id: null, name: "", currency: data.settings.currency, amount: 0, period: "month", categories: null }));
-  const set = (patch: Partial<Draft>) => setDraft((d) => ({ ...d, ...patch }));
+  // What is missing is shown in its own field (a red frame and the reason); a change in the field clears it.
+  const scroller = useRef<ScrollView>(null);
+  const [problems, setProblems] = useState<{ name?: string; amount?: string }>({});
+  const set = (patch: Partial<Draft>) => {
+    setDraft((d) => ({ ...d, ...patch }));
+    setProblems((e) => ({ ...e, ...("name" in patch ? { name: undefined } : null), ...("amount" in patch ? { amount: undefined } : null) }));
+  };
   const scope = draft.categories ? draft.categories.map((c) => categoryById(data, c)?.name ?? "").join(", ") : t.t("All expense categories");
   const save = () => {
+    const found = { name: draft.name.trim() ? undefined : "Enter a name", amount: Number.isSafeInteger(draft.amount) && draft.amount > 0 ? undefined : "Enter an amount greater than zero" };
+    if (found.name || found.amount) {
+      setProblems(found);
+      haptic("error");
+      // The first field that is wrong is brought into view.
+      if (found.name) scroller.current?.scrollTo({ y: 0, animated: true });
+      else scroller.current?.scrollToEnd({ animated: true });
+      return;
+    }
     try {
       if (run((tx, env) => saveBudget(tx, draft, env))) {
         toast("Budget saved");
@@ -395,8 +411,8 @@ export function BudgetEditor() {
   return (
     <View style={{ flex: 1, backgroundColor: p.bg }}>
       <Stack.Screen options={{ title: t.t(existing ? "Edit budget" : "Create a budget") }} />
-      <ScrollView contentContainerStyle={{ padding: space.l, gap: 14 }} keyboardShouldPersistTaps="handled">
-        <FieldText boxed label="Title" value={draft.name} onChange={(name) => set({ name })} placeholder="Enter the title" />
+      <ScrollView ref={scroller} contentContainerStyle={{ padding: space.l, gap: 14 }} keyboardShouldPersistTaps="handled">
+        <FieldText boxed label="Title" value={draft.name} onChange={(name) => set({ name })} placeholder="Enter the title" error={problems.name} />
         <FieldButton
           label="Time period"
           right={
@@ -409,7 +425,7 @@ export function BudgetEditor() {
         />
         <FieldButton label="Categories" value={scope} caption={t.t(draft.categories ? "(Entirely)" : "(Entire expenses)")} onPress={() => sheets.open(<CategorySelect selected={draft.categories} onDone={(categories) => set({ categories })} />, "sheet")} />
         <FieldButton label="Budget currency" value={currencyName(draft.currency, t.locale)} onPress={() => openCurrencySheet(draft.currency, (currency) => set({ currency }))} />
-        <FieldButton inline label="Budget" value={money(draft.amount, draft.currency)} onPress={() => openAmountSheet("Budget", draft.amount, (amount) => set({ amount }), false, draft.currency)} />
+        <FieldButton inline label="Budget" error={problems.amount} value={money(draft.amount, draft.currency)} onPress={() => openAmountSheet("Budget", draft.amount, (amount) => set({ amount }), false, draft.currency)} />
         <View style={{ gap: 10, paddingTop: 6 }}>
           <Button label={existing ? "Save" : "Create"} onPress={save} />
           {existing ? <Button label="Delete" kind="outline" onPress={() => askDelete(run, existing.id, true)} /> : null}
