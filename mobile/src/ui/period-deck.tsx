@@ -8,6 +8,7 @@
 import { memo, startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Dimensions, View, unstable_batchedUpdates } from "react-native";
 import Reanimated, { useAnimatedScrollHandler, useSharedValue } from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
 import { useNavigation } from "expo-router";
 import { pagerState } from "./swipe-busy.ts";
 import { MaskScope } from "./mask-scope.tsx";
@@ -136,11 +137,23 @@ export function PeriodDeck<K extends string>({
   };
 
   // The offset of the pages in px for whatever moves with them (the period bar, the tabs): page `index` at rest is at (origin − index) × width.
+  // The pages that are drawn follow the scroll view, not only the period that was last settled on: a quick run of swipes (ten in four seconds
+  // in the filmed test) takes the scroll view far past the five pages around the settled one, and the place it reached was blank for a second
+  // and a half. `follow` is the page the scroll view is nearest to while it moves (null at rest); the five places are laid around it.
+  const [follow, setFollow] = useState<number | null>(null);
   const x = useSharedValue((row.origin - index) * width);
+  const span = useSharedValue(width);
+  const seen = useSharedValue(-1);
   // Where the row's first page of the current layout is: x = shift − offset.
   const shift = useSharedValue(row.origin * width);
+  const onNear = (page: number) => setFollow(page);
   const onScroll = useAnimatedScrollHandler((e) => {
     x.value = shift.value - e.contentOffset.x;
+    const near = span.value > 0 ? Math.round(e.contentOffset.x / span.value) : -1;
+    if (near !== seen.value) {
+      seen.value = near;
+      if (near >= 0) scheduleOnRN(onNear, near);
+    }
   });
 
   const goTo = (page: number, animated: boolean) => {
@@ -191,6 +204,7 @@ export function PeriodDeck<K extends string>({
 
   // A row laid out again starts at rest on its page.
   useLayoutEffect(() => {
+    span.value = width;
     shift.value = row.origin * width;
     x.value = (row.origin - at.current) * width;
     scroller.current?.scrollTo({ x: at.current * width, animated: false });
@@ -200,7 +214,10 @@ export function PeriodDeck<K extends string>({
   const settle = (offset: number) => {
     pagerState("idle");
     // A deck on a screen that is not in front never takes a page (its tab was just left and the scroll view lost its size).
-    if (!width || !focused()) return;
+    if (!width || !focused()) {
+      setFollow(null);
+      return;
+    }
     const from = at.current;
     // As many pages as swipes, in their directions (a quick fling must not run on over several periods, and a swipe must not be lost); without
     // a swipe (a slide the deck was asked for) the page reached. When the scroll view stopped elsewhere it is put on the page, sliding for a page.
@@ -232,12 +249,19 @@ export function PeriodDeck<K extends string>({
       at.current = fresh.origin;
       setIndex(fresh.origin);
     }
+    // At rest the pages are laid around the current one again (in the same commit as the new current page).
+    setFollow(null);
   };
+  // A scroll that ended on the current page needs no following.
+  useEffect(() => {
+    if (follow !== null && follow === index) setFollow(null);
+  }, [follow, index]);
 
-  const motion = useMemo(() => ({ x, base: index - row.origin, width }), [x, index, row.origin, width]);
+  const center = follow ?? index;
+  const motion = useMemo(() => ({ x, base: center - row.origin, width }), [x, center, row.origin, width]);
   // The five places: the page number p stands in place p mod 5 (the five consecutive pages around `index` have five different places).
   const places = Array.from({ length: SLOTS }, (_, s) => {
-    const first = index - AROUND;
+    const first = center - AROUND;
     const page = first + ((((s - first) % SLOTS) + SLOTS) % SLOTS);
     return { s, page };
   });
@@ -293,7 +317,7 @@ export function PeriodDeck<K extends string>({
             style={{ flex: 1 }}
           >
             {places.map(({ s, page }) => (
-              <Slot key={`slot${s}`} id={Math.abs(page - index) <= reach ? row.keys[page] : undefined} page={page} width={width} current={page === index} render={render as (key: string) => ReactNode} />
+              <Slot key={`slot${s}`} id={Math.abs(page - center) <= reach && row.keys[page] !== undefined ? row.keys[page] : undefined} page={page} width={width} current={page === index} render={render as (key: string) => ReactNode} />
             ))}
           </Reanimated.ScrollView>
         </View>
