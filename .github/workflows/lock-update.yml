@@ -1,0 +1,42 @@
+name: Add a package to the mobile lock file
+# Starts on a push to the branch lock-update. Installs the package named in mobile/scripts/lock-package.txt at the version of the Expo SDK
+# (`expo install`) and commits package.json and package-lock.json to rn-migration (a push made with the workflow's token starts no other workflow).
+on:
+  push:
+    branches: [lock-update]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: rn-migration
+      - uses: actions/checkout@v4
+        with:
+          ref: lock-update
+          path: control
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the package
+        working-directory: mobile
+        run: |
+          set -e
+          PKG=$(grep -E '^[a-z@]' ../control/mobile/scripts/lock-package.txt | head -1)
+          npm ci --no-audit --no-fund
+          npx expo install "$PKG"
+          git diff --stat
+      - name: Commit to rn-migration
+        run: |
+          set -e
+          PKG=$(grep -E '^[a-z@]' control/mobile/scripts/lock-package.txt | head -1)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mobile/package.json mobile/package-lock.json
+          git commit -m "Add $PKG at the version of the Expo SDK (lock file updated by CI)" || exit 0
+          for i in 1 2 3; do git push origin HEAD:rn-migration && exit 0; git pull --rebase origin rn-migration || true; done
+          exit 1
