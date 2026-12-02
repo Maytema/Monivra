@@ -27,7 +27,16 @@ export function hexToHsv(hex: string): [number, number, number] {
 }
 
 
-export const isHex = (text: string): boolean => /^#[0-9a-f]{6}$/i.test(text);
+// Hue, saturation and value the colour wheel shows for a colour. The colour a finger just picked is shown exactly as it was picked: a colour
+// does not always say where on the wheel it came from (black is the whole bottom corner of the square, any saturation), so working the place out
+// of the hex again moved the thumb to another point of the corner when the finger was lifted. A grey keeps the hue it had.
+export function wheelValues(hex: string, hue: number, picked: { hex: string; hsv: [number, number, number] } | null): [number, number, number] {
+  if (picked && picked.hex.toLowerCase() === hex.toLowerCase()) return picked.hsv;
+  const [h, s, v] = hexToHsv(hex);
+  return [s ? h : hue, s, v];
+}
+
+export const isHex =(text: string): boolean => /^#[0-9a-f]{6}$/i.test(text);
 
 
 // ---- Shades for the row under the colour wheel ----------------------------------------------------

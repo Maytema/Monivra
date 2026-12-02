@@ -4,7 +4,7 @@
 import { memo, useRef, useState } from "react";
 import { PanResponder, View } from "react-native";
 import Svg, { Defs, G, LinearGradient, Path, Rect, Stop } from "react-native-svg";
-import { hexToHsv, hsvToHex } from "./color-tools.ts";
+import { hsvToHex, wheelValues } from "./color-tools.ts";
 
 const RING_INNER = 0.76; // where the ring starts, share of the radius
 const SQUARE_HALF = 0.5; // half a side of the square, share of the radius
@@ -18,16 +18,12 @@ const wedges = Array.from({ length: 360 / STEP }, (_, i) => {
   return { color: hsvToHex(i * STEP, 1, 1), d: `M${point(a, 50)}A50 50 0 0 1 ${point(b, 50)}L${point(b, 37.5)}A37.5 37.5 0 0 0 ${point(a, 37.5)}Z` };
 });
 
-// Hue, saturation and value of a colour (a grey keeps the hue it had).
-const valuesOf = (hex: string, hue: number): [number, number, number] => {
-  const [h, s, v] = hexToHsv(hex);
-  return [s ? h : hue, s, v];
-};
-
 // `onHold` tells the page when a finger is on the wheel, so a scrolling page stays still meanwhile.
 export function ColorWheel({ color, size, onChange, onHold }: { color: string; size: number; onChange: (hex: string) => void; onHold?: (held: boolean) => void }) {
   const hue = useRef(0);
-  const [h, s, v] = valuesOf(color, hue.current);
+  // The last place a finger picked, with the colour it made: while the colour is that one, the thumbs stay where the finger left them.
+  const picked = useRef<{ hex: string; hsv: [number, number, number] } | null>(null);
+  const [h, s, v] = wheelValues(color, hue.current, picked.current);
   hue.current = h;
   const state = useRef({ h, s, v, mode: "hue" as "hue" | "square", size });
   state.current = { ...state.current, h, s, v, size };
@@ -54,7 +50,9 @@ export function ColorWheel({ color, size, onChange, onHold }: { color: string; s
     state.current = { ...state.current, h: nh, s: ns, v: nv };
     hue.current = nh;
     setLive([nh, ns, nv]);
-    latest.current(hsvToHex(nh, ns, nv));
+    const hex = hsvToHex(nh, ns, nv);
+    picked.current = { hex, hsv: [nh, ns, nv] };
+    latest.current(hex);
   };
   const pan = useRef(
     PanResponder.create({

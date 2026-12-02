@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { cleanHexInput, hexToOklch, isHex, parseHex, prettyShades, shadeRow } from "../src/ui/color-tools.ts";
+import { cleanHexInput, hexToOklch, hsvToHex, isHex, parseHex, prettyShades, shadeRow, wheelValues } from "../src/ui/color-tools.ts";
 
 test("HEX input: with or without #, 3 or 6 digits, any case; anything else is not a colour yet", () => {
   assert.equal(parseHex("#1F7AE0"), "#1f7ae0");
@@ -36,4 +36,20 @@ test("the row of shades fits the width", () => {
     assert.ok(count * size + (count - 1) * 8 <= width - 40 + 0.01);
     assert.ok(size >= 34 && size <= 44);
   }
+});
+
+test("wheel: the place a finger picked stays while the colour is the one it made (black in the corner does not move)", () => {
+  // The bottom-left corner of the square: any saturation is black, and the hex alone says saturation 0.
+  const black = hsvToHex(210, 0.8, 0);
+  assert.equal(black, "#000000");
+  const picked = { hex: black, hsv: [210, 0.8, 0] as [number, number, number] };
+  assert.deepEqual(wheelValues("#000000", 0, picked), [210, 0.8, 0]);
+  assert.deepEqual(wheelValues("#000000", 0, { ...picked, hex: "#000000".toUpperCase() }), [210, 0.8, 0]);
+  // Another colour (typed in, a shade tapped): worked out from the colour, a grey keeps the hue it had.
+  assert.deepEqual(wheelValues("#808080", 120, picked), [120, 0, 128 / 255]);
+  const [h, s, v] = wheelValues("#1f7ae0", 0, null);
+  assert.equal(hsvToHex(h, s, v), "#1f7ae0");
+  // The same for a white corner and for the far edge of the square.
+  const white = hsvToHex(40, 0, 1);
+  assert.deepEqual(wheelValues(white, 0, { hex: white, hsv: [40, 0, 1] }), [40, 0, 1]);
 });

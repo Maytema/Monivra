@@ -203,6 +203,7 @@ export function AccountsScreen() {
       {/* The three tabs are pages side by side, all drawn, so a swipe uncovers the next one ready; the tabs
           sit in the pager's header so their underline follows the finger. */}
       <PeriodDeck
+        locked={held}
         header={<TopTabs tabs={tabs.map((id) => ({ id, label: id }))} active={shown} onChange={setTab} followPager />}
         current={shown}
         step={(key, n) => tabs[tabs.indexOf(key) + n] ?? null}

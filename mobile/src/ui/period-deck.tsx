@@ -83,8 +83,12 @@ export function PeriodDeck<K extends string>({
   onMove,
   header,
   instant = false,
+  locked = false,
 }: {
   current: K;
+  // The pages stand still (nothing is swiped) while true: a row of a page is lifted and dragged, and a finger that strays sideways must not
+  // take the touch away from it (the lifted row was dropped from the hand and went back with the finger still down).
+  locked?: boolean;
   // The current page changed while the screen was hidden: go there at once, without sliding.
   instant?: boolean;
   // The page next to a page (n = 1 after, −1 before), or null at an end.
@@ -295,7 +299,7 @@ export function PeriodDeck<K extends string>({
             decelerationRate="fast"
             showsHorizontalScrollIndicator={false}
             overScrollMode="never"
-            scrollEnabled={row.keys.length > 1}
+            scrollEnabled={row.keys.length > 1 && !locked}
             scrollEventThrottle={16}
             onScroll={onScroll}
             onScrollBeginDrag={(e: { nativeEvent: { contentOffset: { x: number } } }) => {
