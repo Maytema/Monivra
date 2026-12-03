@@ -1,12 +1,15 @@
 // The information pages of the More menu (js/screens/more/info-pages.js, support.js): instructions with their
 // guides, support topics, about, privacy and terms. Texts that spoke of a browser say "device" here.
-import { useState, type ReactNode } from "react";
+import { useCallback, useState, type ReactNode } from "react";
 import { Linking, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AboutArt } from "./about-art.tsx";
 import { Pressable } from "../ui/pressable.tsx";
 import Svg, { Circle, G, Path } from "react-native-svg";
-import { Stack, router, useLocalSearchParams } from "expo-router";
+import { Stack, router, useFocusEffect, useLocalSearchParams } from "expo-router";
+import { readLastSync, readSession } from "../platform/auth-session.ts";
+import type { Session } from "../services/auth/gotrue.ts";
+import { maskEmail, signInLayer, signOutHere, syncStamp } from "./account-gate.tsx";
 import { useCommand, usePalette, useT } from "../ui/app-context.tsx";
 import { showInfo } from "../ui/dialogs.tsx";
 import { mix } from "../ui/theme.ts";
@@ -180,24 +183,37 @@ function Shared() {
   );
 }
 
-// The profile (info-pages.js `profilePage`): the orbit picture, the state of the local data, two actions.
+// The profile (info-pages.js `profilePage`): the orbit picture; without an account the way to sign in, with one the
+// state of the copy, the account and the two actions.
 function Profile() {
   const p = usePalette();
   const t = useT();
-  const rows: [string, string][] = [
-    ["Sync status", "Local data · not synced"],
-    ["User ID", "Not connected"],
-    ["Signed in via", "Not signed in"],
-    ["Subscription status", "Closed beta"],
-  ];
-  const action = (label: string, text: string, danger = false) => (
-    <Pressable key={label} accessibilityRole="button" onPress={() => showInfo(text)} style={({ pressed }) => ({ minHeight: 47, borderRadius: 28, borderWidth: 1, borderColor: p.line, alignItems: "center", justifyContent: "center", marginVertical: 12, backgroundColor: pressed ? p.soft : "transparent" })}>
+  const [session, setSession] = useState<Session | null>(null);
+  const [synced, setSynced] = useState<number | null>(null);
+  const [ready, setReady] = useState(false);
+  const load = useCallback(() => {
+    void Promise.all([readSession(), readLastSync()]).then(([found, at]) => {
+      setSession(found);
+      setSynced(at);
+      setReady(true);
+    });
+  }, []);
+  useFocusEffect(load);
+  const rows: [string, string][] = session
+    ? [
+        ["Sync status", synced ? `${t.t("Synced")} · ${syncStamp(synced)}` : t.t("Signed in · not synced yet")],
+        ["User ID", session.userId.slice(0, 8)],
+        ["Signed in via", maskEmail(session.email)],
+        ["Subscription status", t.t("Closed beta")],
+      ]
+    : [];
+  const action = (label: string, onPress: () => void, danger = false) => (
+    <Pressable key={label} accessibilityRole="button" onPress={onPress} style={({ pressed }) => ({ minHeight: 47, borderRadius: 28, borderWidth: 1, borderColor: p.line, alignItems: "center", justifyContent: "center", marginVertical: 12, backgroundColor: pressed ? p.soft : "transparent" })}>
       <Text style={{ color: danger ? p.negativeInk : p.ink, fontSize: 14 }}>{t.t(label)}</Text>
     </Pressable>
   );
   return (
     <ScrollView contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 24, paddingBottom: 25 }}>
-      <SoonPill />
       <View style={{ height: 190, alignItems: "center", justifyContent: "center", marginTop: 2, marginBottom: 8 }}>
         <Svg width={160} height={160} viewBox="0 0 200 200">
           <Circle cx={100} cy={100} r={80} fill="none" stroke="#72a6aa" strokeWidth={1.4} />
@@ -227,15 +243,26 @@ function Profile() {
             <Text style={{ color: p.muted, fontSize: 12, marginTop: 16, marginBottom: 6 }}>{t.t(label)}</Text>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }}>
               {i === 0 ? <Icon name="cloud" size={17} color={p.positive} /> : null}
-              <Text style={{ color: p.ink, fontSize: 15, lineHeight: 20 }}>{t.t(value)}</Text>
+              <Text style={{ color: p.ink, fontSize: 15, lineHeight: 20 }}>{value}</Text>
             </View>
           </View>
         ))}
       </View>
-      <View style={{ marginTop: "auto", paddingTop: 30 }}>
-        {action("Sign out", "This offline beta is not connected to an account.")}
-        {action("Delete account", "No remote account exists. You can manage local data under More → Data.", true)}
-      </View>
+      {ready && !session ? (
+        <View style={{ gap: 12, paddingTop: 12 }}>
+          <Text style={{ color: p.ink, fontSize: 16, lineHeight: 23 }}>{t.t("Sign in to keep a copy of your data in the cloud and restore it on a new phone.")}</Text>
+          <Button label="Sign in to the app" onPress={() => signInLayer(() => load())} />
+          <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/info", params: { kind: "guide:questions" } })} style={{ alignSelf: "center", paddingVertical: 8 }}>
+            <Text style={{ color: p.accentInk, fontSize: 15 }}>{t.t("More details")}</Text>
+          </Pressable>
+        </View>
+      ) : null}
+      {session ? (
+        <View style={{ marginTop: "auto", paddingTop: 30 }}>
+          {action("Sign out", () => void signOutHere().then(() => load()))}
+          {action("Delete account", () => showInfo("Account deletion will be available in a later version. Until then, your data stays on this phone."), true)}
+        </View>
+      ) : null}
     </ScrollView>
   );
 }

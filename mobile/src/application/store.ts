@@ -9,7 +9,7 @@ import { DomainError } from "../domain/errors.ts";
 import { afterDeletion, DELETIONS, planRestore, type ConflictWay, type DeletionWay, type RestoreMode, type RestoreSummary, type ScheduledWay } from "../domain/restore.ts";
 import { postDue, settleMissed } from "../domain/scheduled.ts";
 import type { LedgerData } from "../domain/types.ts";
-import { addBackup, deleteAllBackups, listBackups, readBackup, type BackupInfo, type BackupReason } from "../data/backups.ts";
+import { addBackup, DAILY_BACKUP_AT, deleteAllBackups, listBackups, readBackup, type BackupInfo, type BackupReason } from "../data/backups.ts";
 export type { BackupInfo } from "../data/backups.ts";
 import { loadLedger, persistChange, persistChangeAsync, replaceLedger, replaceLedgerAsync, Cancelled, type Step } from "../data/repository.ts";
 import { DatabaseTooNew, inTransaction, migrate, type SqlDriver } from "../data/schema.ts";
@@ -67,6 +67,8 @@ export interface Store {
   notePosted(ids: string[]): void;
   forgetPosted(): void;
   importDataFile(text: string): { accounts: number; ops: number; scheduled: number };
+  // A data file (the cloud copy) merged into or replacing the data here, with the same safety backup as a restore.
+  restoreFromFile(text: string, options: { mode: RestoreMode; scheduled: ScheduledWay; conflicts: ConflictWay }): Promise<RestoreSummary>;
   exportDataFile(): string;
   // Saved backups (newest first), one backup's data, making one, restoring, deleting.
   backups(): BackupInfo[];
@@ -207,6 +209,11 @@ export function createStore(firstDb: SqlDriver, env: Env, language: () => string
       if (state.status === "ready" && state.posted.length) set({ ...state, posted: [] });
     },
 
+    async restoreFromFile(text, options) {
+      const { data } = readDataFile(text, language());
+      return store.restoreAsync(data, { ...options, safety: true });
+    },
+
     // Replaces everything with a data file, verified record by record before it is kept.
     importDataFile(text) {
       const { data } = readDataFile(text, language());
@@ -229,11 +236,18 @@ export function createStore(firstDb: SqlDriver, env: Env, language: () => string
       return info;
     },
 
-    // The daily backup, when "Save locally" is on and none was made today.
+    // The daily backup, when "Save locally" is on: once a day, at 22:00 or later, and only when the data changed since the
+    // newest backup. The background task calls it, so it runs even when the application is closed.
     dailyBackup() {
       if (state.status !== "ready" || locked || !state.data.settings.autoBackup) return null;
+      if (env.clock.time() < DAILY_BACKUP_AT) return null;
       const day = env.clock.today();
-      if (listBackups(db).some((b) => b.day === day)) return null;
+      if (listBackups(db).some((b) => b.day === day && b.reason === "auto")) return null;
+      const newest = listBackups(db)[0];
+      if (newest) {
+        const saved = readBackup(db, newest.id);
+        if (saved && JSON.stringify(saved) === JSON.stringify({ ...state.data, backups: [] })) return null;
+      }
       return store.createBackup("auto");
     },
 

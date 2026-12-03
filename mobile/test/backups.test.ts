@@ -56,8 +56,14 @@ test("backups: newest first, at most ten, each the whole ledger; the daily one o
   store.run((tx) => tx.setSettings({ autoBackup: true }));
   // Backups made today already count as today's copy.
   assert.equal(store.dailyBackup(), null);
+  // The daily copy waits for 22:00: nothing is copied in the morning.
+  const early = createStore(memoryDb(), testEnv("2026-11-12", "08:00"), () => "en");
+  early.open();
+  early.importDataFile(fixtureText("sample"));
+  early.run((tx) => tx.setSettings({ autoBackup: true }));
+  assert.equal(early.dailyBackup(), null, "before 22:00 nothing is copied");
   const db = memoryDb();
-  const fresh = createStore(db, testEnv("2026-11-12", "08:00"), () => "en");
+  const fresh = createStore(db, testEnv("2026-11-12", "22:30"), () => "en");
   fresh.open();
   fresh.importDataFile(fixtureText("sample"));
   fresh.run((tx) => tx.setSettings({ autoBackup: true }));

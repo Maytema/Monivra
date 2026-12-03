@@ -27,3 +27,20 @@ Write an object with `id`, `name`, `attribution` and `fetchQuote(fetcher, signal
 `{ provider, kgsPerUnit, asOf }` in `src/services/rates/providers.ts`, add a parser test with a saved
 answer, and put it in `RATE_PROVIDERS` where it should stand in the order. Nothing else changes: a source
 that fails or is slow is skipped, the next one fills in, and the rates stay as they were if all fail.
+
+## Account and cloud copy
+
+Sign-in is by a one-time code sent to e-mail (Supabase Auth); there is no password. The code is in
+`src/features/sign-in.tsx`, the rules of the data at sign-in in `src/services/auth/start.ts`, the account
+services (no React, tested in `test/account.test.ts`) in `src/services/auth`.
+
+Build-time settings (Expo public variables, never secret keys):
+
+- `EXPO_PUBLIC_SUPABASE_URL`: the project address, `https://<project>.supabase.co`.
+- `EXPO_PUBLIC_SUPABASE_ANON_KEY`: the project's public (anon) key. Rows are protected by the database rules, not by this key.
+
+Without them the application opens as before and the account screen says that accounts are not set up.
+
+Server: `supabase/migrations/0001_cloud_copy.sql` (run once in the project's SQL editor or with the Supabase CLI).
+Set in the project's Auth settings: a six-digit code in the e-mail template, a short life for the code, and the
+limits on sending and checking codes. Google sign-in is not in this version.

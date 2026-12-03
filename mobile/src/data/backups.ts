@@ -5,6 +5,8 @@ import type { LedgerData } from "../domain/types.ts";
 import type { SqlDriver } from "./schema.ts";
 
 export const MAX_BACKUPS = 10;
+// The local daily backup and the cloud check are made at this local time or later, once a day.
+export const DAILY_BACKUP_AT = "22:00";
 export type BackupReason = "manual" | "auto" | "safety";
 
 export interface BackupInfo {

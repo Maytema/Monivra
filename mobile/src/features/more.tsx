@@ -1,15 +1,46 @@
 // More: budgets, scheduled payments, exchange rates, data, settings; and those pages.
-import { Fragment } from "react";
+import { Fragment, useCallback, useState } from "react";
 import { Text, View } from "react-native";
 import { Pressable } from "../ui/pressable.tsx";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { router } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { APP_VERSION } from "../application/store.ts";
+import { authConfig } from "../platform/auth-config.ts";
+import { syncStamp } from "./account-gate.tsx";
+import { readLastSync, readSession } from "../platform/auth-session.ts";
 import { usePalette, useT } from "../ui/app-context.tsx";
 import { openSharedAccess } from "./shared-access.tsx";
 import { HintBanner } from "../ui/hint-banner.tsx";
 import { Icon, Screen } from "../ui/kit.tsx";
 import { BrandMark } from "../ui/brand-mark.tsx";
+
+// The sync line under the header: red without an account, green with the time of the last copy once signed in.
+// Tapping it opens the profile page, the same one for both states.
+function SyncLine() {
+  const p = usePalette();
+  const t = useT();
+  const [state, setState] = useState<{ signedIn: boolean; at: number | null } | null>(null);
+  useFocusEffect(
+    useCallback(() => {
+      let live = true;
+      void Promise.all([readSession(), readLastSync()]).then(([session, at]) => {
+        if (live) setState({ signedIn: session !== null, at });
+      });
+      return () => {
+        live = false;
+      };
+    }, []),
+  );
+  if (!authConfig || !state) return null;
+  const color = state.signedIn ? p.positive : p.negative;
+  const text = state.signedIn ? (state.at ? `${t.t("Synced")} · ${syncStamp(state.at)}` : t.t("Signed in · not synced yet")) : t.t("Sign in to sync!");
+  return (
+    <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/info", params: { kind: "profile" } })} style={{ flexDirection: "row", alignItems: "center", gap: 15, height: 41, paddingHorizontal: 18, borderBottomWidth: 1, borderBottomColor: p.line }}>
+      <Icon name="cloud" size={23} color={color} />
+      <Text style={{ color, fontSize: 14 }}>{text}</Text>
+    </Pressable>
+  );
+}
 
 // The groups of the menu (js/screens/more/menu.js). Pages that are not built yet are not listed.
 const GROUPS = [
@@ -50,10 +81,7 @@ export function MoreScreen() {
             <Text style={{ color: "#ffffff", fontSize: 18, fontWeight: "500" }}>{t.t("Premium")}</Text>
           </View>
         </View>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 15, height: 41, paddingHorizontal: 18, borderBottomWidth: 1, borderBottomColor: p.line }}>
-          <Icon name="cloud" size={23} color={p.positive} />
-          <Text style={{ color: p.muted, fontSize: 14 }}>{t.t("Local data · Closed Beta")}</Text>
-        </View>
+        <SyncLine />
         {GROUPS.map((group, i) => (
           <Fragment key={i}>
           <View style={{ paddingVertical: 9, borderBottomWidth: i === GROUPS.length - 1 ? 0 : 1, borderBottomColor: p.line }}>

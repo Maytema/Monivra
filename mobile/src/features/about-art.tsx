@@ -1,117 +1,71 @@
-// The picture of the About page: a team at one screen of the app (a finished illustration, assets/about-team.jpg)
-// with a short piece of motion drawn over it that means something: the "+" is pressed (a ring), a check mark
-// confirms it (a ring), and a spark runs along the chart up to the point the colleague is pointing at (a ring
-// there). That plays once, in about five seconds, and stops. After that only a few small specks go on twinkling
-// and drifting, very slowly, so the picture stays alive without drawing the eye from the text.
-// Overlay coordinates are in pixels of the picture (1536 × 1024).
-import { useEffect, useMemo, useRef } from "react";
-import { Animated, Easing, Image, View } from "react-native";
-import Svg, { Circle, Path } from "react-native-svg";
+// The picture of the About page: a team around one window of the app, drawn as vector layers and animated as one
+// short story (team-scene.ts). It plays once in about four seconds and the people stop in the last pose; after that
+// only the small things go on moving, slowly (gears, dotted lines, specks, a blink). A tap plays the story again.
+// Colours come from the palette, so it follows the accent and the dark theme. With "reduce motion" on, the finished
+// picture is shown and nothing moves.
+import { useEffect, useMemo, useRef, useState } from "react";
+import { AccessibilityInfo, View } from "react-native";
+import Svg, { Circle, G, Path, Rect } from "react-native-svg";
+import { Pressable } from "../ui/pressable.tsx";
+import { usePalette } from "../ui/app-context.tsx";
+import { frame, MAIN, VIEW, type Shape } from "./team-scene.ts";
 
-const AnimatedCircle = Animated.createAnimatedComponent(Circle);
-const AnimatedPath = Animated.createAnimatedComponent(Path);
-
-const W = 1536;
-const H = 1024;
-const SCENE_MS = 5200;
-const AMBIENT_MS = 16000;
-
-// Where the line of the chart passes (read from the picture), the spark runs through these points.
-const CHART: readonly (readonly [number, number])[] = [
-  [891, 663],
-  [929, 640],
-  [988, 600],
-  [1043, 621],
-  [1113, 566],
-];
-const PLUS = [920, 420] as const;
-const CHECK = [1051, 408] as const;
-
-// A smooth line through the points (Catmull-Rom), sampled, with its length.
-function route(points: typeof CHART) {
-  const out: [number, number][] = [];
-  for (let i = 0; i < points.length - 1; i++) {
-    const p0 = points[Math.max(0, i - 1)]!;
-    const p1 = points[i]!;
-    const p2 = points[i + 1]!;
-    const p3 = points[Math.min(points.length - 1, i + 2)]!;
-    for (let k = 0; k < 12; k++) {
-      const t = k / 12;
-      const f = (a: number, b: number, c: number, d: number) => 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t * t * t);
-      out.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
-    }
-  }
-  out.push([...points[points.length - 1]!] as [number, number]);
-  let length = 0;
-  for (let i = 1; i < out.length; i++) length += Math.hypot(out[i]![0] - out[i - 1]![0], out[i]![1] - out[i - 1]![1]);
-  return { out, length };
-}
-
-// Specks: position, size, phase of the twinkle. Placed on the plain background, away from the people.
-const SPECKS: readonly (readonly [number, number, number, number])[] = [
-  [150, 150, 5, 0],
-  [300, 80, 4, 0.3],
-  [560, 120, 5, 0.6],
-  [1380, 160, 5, 0.15],
-  [1450, 330, 4, 0.5],
-  [90, 420, 4, 0.75],
-  [1330, 80, 4, 0.9],
-];
+const BUSY_MS = 33; // about 30 frames a second while the story plays
+const CALM_MS = 66; // and half of that for the small things afterwards
 
 export function AboutArt() {
-  const { out, length } = useMemo(() => route(CHART), []);
-  const scene = useRef(new Animated.Value(0)).current; // 0 → 1 once
-  const ambient = useRef(new Animated.Value(0)).current; // 0 → 1, over and over
+  const p = usePalette();
+  const colors = useMemo(() => ({ ink: p.ink, bg: p.bg, soft: p.soft, muted: p.muted, accent: p.accent, onAccent: p.onAccent, positive: p.positive }), [p]);
+  const [still, setStill] = useState(false);
+  const [time, setTime] = useState({ story: 0, clock: 0 });
+  const replayAt = useRef(0); // the moment (on the running clock) when the story began
   useEffect(() => {
-    const play = Animated.timing(scene, { toValue: 1, duration: SCENE_MS, easing: Easing.linear, useNativeDriver: false });
-    const drift = Animated.loop(Animated.timing(ambient, { toValue: 1, duration: AMBIENT_MS, easing: Easing.linear, useNativeDriver: false }));
-    play.start();
-    drift.start();
+    let live = true;
+    void AccessibilityInfo.isReduceMotionEnabled().then((on) => live && setStill(on));
     return () => {
-      play.stop();
-      drift.stop();
+      live = false;
     };
-  }, [scene, ambient]);
+  }, []);
+  useEffect(() => {
+    if (still) return;
+    const begin = Date.now();
+    let last = 0;
+    let handle = 0;
+    const tick = () => {
+      const now = Date.now();
+      const clock = (now - begin) / 1000;
+      const story = clock - replayAt.current;
+      if (now - last >= (story < MAIN ? BUSY_MS : CALM_MS)) {
+        last = now;
+        setTime({ story, clock });
+      }
+      handle = requestAnimationFrame(tick);
+    };
+    handle = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(handle);
+  }, [still]);
 
-  const at = (from: number, to: number, a: number, b: number) => scene.interpolate({ inputRange: [0, from, to, 1], outputRange: [a, a, b, b], extrapolate: "clamp" });
-  const ring = (from: number, to: number) => ({ r: at(from, to, 26, 92), opacity: scene.interpolate({ inputRange: [0, from, from + (to - from) * 0.15, to, 1], outputRange: [0, 0, 0.85, 0, 0], extrapolate: "clamp" }) });
-  const plus = ring(0.16, 0.3);
-  const check = ring(0.26, 0.42);
-  const end = ring(0.8, 0.96);
-  // The spark: a short bright dash that runs along the line, and the dot at its head.
-  const run = at(0.34, 0.8, 90, -length);
-  const sparkOpacity = scene.interpolate({ inputRange: [0, 0.34, 0.38, 0.78, 0.82, 1], outputRange: [0, 0, 1, 1, 0, 0], extrapolate: "clamp" });
-  const head = at(0.34, 0.8, 0, out.length - 1);
-  const index = Array.from({ length: out.length }, (_, i) => i);
-  const headX = head.interpolate({ inputRange: index, outputRange: out.map((p) => p[0]), extrapolate: "clamp" });
-  const headY = head.interpolate({ inputRange: index, outputRange: out.map((p) => p[1]), extrapolate: "clamp" });
-  const line = "M" + out.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" L");
-  const enter = scene.interpolate({ inputRange: [0, 0.1, 1], outputRange: [0, 1, 1], extrapolate: "clamp" });
-  const settle = scene.interpolate({ inputRange: [0, 0.14, 1], outputRange: [1.045, 1, 1], extrapolate: "clamp" });
-
+  const shapes = useMemo(() => (still ? frame(MAIN, colors) : frame(time.story, colors, time.clock)), [still, time, colors]);
   return (
-    <View style={{ width: "100%", maxWidth: 520, alignSelf: "center", aspectRatio: W / H, borderRadius: 20, overflow: "hidden", backgroundColor: "#d9d4f7" }}>
-      <Animated.View style={{ flex: 1, opacity: enter, transform: [{ scale: settle }] }}>
-        <Image source={require("../../assets/about-team.jpg")} style={{ width: "100%", height: "100%" }} resizeMode="cover" />
-        <Svg width="100%" height="100%" viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0 }} pointerEvents="none">
-          <AnimatedCircle cx={PLUS[0]} cy={PLUS[1]} r={plus.r} stroke="#ffffff" strokeWidth={7} fill="none" opacity={plus.opacity} />
-          <AnimatedCircle cx={CHECK[0]} cy={CHECK[1]} r={check.r} stroke="#ffffff" strokeWidth={7} fill="none" opacity={check.opacity} />
-          <AnimatedPath d={line} stroke="#b9a4ff" strokeWidth={26} strokeLinecap="round" fill="none" strokeDasharray={`90 ${length + 400}`} strokeDashoffset={run} opacity={Animated.multiply(sparkOpacity, 0.55)} />
-          <AnimatedPath d={line} stroke="#ffffff" strokeWidth={9} strokeLinecap="round" fill="none" strokeDasharray={`90 ${length + 400}`} strokeDashoffset={run} opacity={sparkOpacity} />
-          <AnimatedCircle cx={headX} cy={headY} r={12} fill="#ffffff" opacity={sparkOpacity} />
-          <AnimatedCircle cx={CHART[CHART.length - 1]![0]} cy={CHART[CHART.length - 1]![1]} r={end.r} stroke="#ffffff" strokeWidth={7} fill="none" opacity={end.opacity} />
-          {SPECKS.map(([x, y, r, phase], i) => (
-            <AnimatedCircle
-              key={i}
-              cx={x}
-              cy={ambient.interpolate({ inputRange: [0, 0.5, 1], outputRange: [y, y - 14 - (i % 3) * 4, y] })}
-              r={r}
-              fill="#ffffff"
-              opacity={ambient.interpolate({ inputRange: [0, phase, Math.min(1, phase + 0.25), 1].sort((a, b) => a - b), outputRange: [0.25, 0.25, 0.95, 0.25].slice(0, 4) })}
-            />
-          ))}
+    <Pressable onPress={() => (replayAt.current = time.clock)} accessibilityRole="none" style={{ width: "100%", maxWidth: 520, alignSelf: "center", aspectRatio: VIEW.w / VIEW.h }}>
+      <View style={{ flex: 1 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+        <Svg width="100%" height="100%" viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`}>
+          {shapes.map((s, i) => draw(s, i))}
         </Svg>
-      </Animated.View>
-    </View>
+      </View>
+    </Pressable>
+  );
+}
+
+function draw(s: Shape, key: number) {
+  const paint = { fill: s.fill, stroke: s.stroke, strokeWidth: s.sw, strokeLinecap: s.cap, strokeLinejoin: "round" as const, strokeDasharray: s.dash, strokeDashoffset: s.dashOffset, opacity: s.op };
+  const node =
+    s.k === "rect" ? <Rect x={s.x} y={s.y} width={s.w} height={s.h} rx={s.r} {...paint} /> : s.k === "circle" ? <Circle cx={s.x} cy={s.y} r={s.r} {...paint} /> : <Path d={s.d} {...paint} />;
+  return s.rot ? (
+    <G key={key} rotation={s.rot[0]} origin={`${s.rot[1]}, ${s.rot[2]}`}>
+      {node}
+    </G>
+  ) : (
+    <G key={key}>{node}</G>
   );
 }

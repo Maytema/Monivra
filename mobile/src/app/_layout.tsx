@@ -18,6 +18,7 @@ import { askAboutMissed } from "../features/due-payments.tsx";
 import { Recovery } from "../features/recovery.tsx";
 import { setSecureScreen } from "../platform/native.ts";
 import { Welcome } from "../features/welcome.tsx";
+import { AccountGate } from "../features/account-gate.tsx";
 import { LockGate } from "../features/lock.tsx";
 import { SheetHost } from "../ui/sheets.tsx";
 import { NotificationAsk } from "../features/notification-ask.tsx";
@@ -145,18 +146,21 @@ function Root() {
       </View>
     );
   if (state.status === "failed") return <Recovery error={state.error} tooNew={state.tooNew} />;
-  // LedgerLook gives the colours, the language and the money format to everything drawn inside.
-  if (state.status === "welcome")
-    return (
-      <LedgerLook>
-        <Welcome />
-        <SheetHost />
-      </LedgerLook>
-    );
+  // LedgerLook gives the colours, the language and the money format to everything drawn inside. The account gate
+  // shows the sign-in screen first when it is needed (features/account-gate.tsx); the application follows it.
   return (
-    <LedgerLook>
-      <Ready />
-    </LedgerLook>
+    <AccountGate>
+      {state.status === "welcome" ? (
+        <LedgerLook>
+          <Welcome />
+          <SheetHost />
+        </LedgerLook>
+      ) : (
+        <LedgerLook>
+          <Ready />
+        </LedgerLook>
+      )}
+    </AccountGate>
   );
 }
 

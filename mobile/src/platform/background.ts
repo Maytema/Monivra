@@ -7,6 +7,7 @@ import * as BackgroundTask from "expo-background-task";
 import * as TaskManager from "expo-task-manager";
 import { appStore } from "./app-store.ts";
 import { rebuildReminders } from "./notifications.ts";
+import { dailyCloudCopy } from "./cloud-daily.ts";
 
 const POST_DUE_TASK = "monivra-post-due";
 
@@ -16,6 +17,10 @@ TaskManager.defineTask(POST_DUE_TASK, async () => {
     store.postDueNow();
     const state = store.getState();
     if (state.status === "ready") await rebuildReminders(state.data, store.env.clock.today(), store.env.clock.time());
+    // The daily copies: the local one (when "Save locally" is on) and the cloud one (Pro, when the data changed).
+    // Each does nothing before 22:00 and once a day; a failed cloud copy is tried again at the next run.
+    store.dailyBackup();
+    await dailyCloudCopy().catch((failure: unknown) => console.warn("cloud copy not made", failure));
     return BackgroundTask.BackgroundTaskResult.Success;
   } catch (error) {
     console.warn("background posting failed", error);

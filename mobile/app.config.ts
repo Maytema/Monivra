@@ -26,7 +26,8 @@ const config: ExpoConfig = {
       monochromeImage: "./assets/adaptive-monochrome.png",
       backgroundColor: "#FFFFFF",
     },
-    // INTERNET is used only to ask exchange rate sources; nothing about the person is sent.
+    // INTERNET asks the exchange rate sources and, once the person signs in or saves a copy, talks to the account
+    // server over HTTPS only. Until then nothing about the person is sent.
     permissions: ["android.permission.INTERNET"],
     blockedPermissions: ["android.permission.RECORD_AUDIO", "android.permission.SYSTEM_ALERT_WINDOW"],
     allowBackup: false,

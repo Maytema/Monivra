@@ -186,7 +186,7 @@ function SavedBackups() {
 
 // ---- Restore (a backup or a data file) -----------------------------------------------------------
 
-const SCHEDULED_WAYS: { value: ScheduledWay; label: string; hint: string }[] = [
+export const SCHEDULED_WAYS: { value: ScheduledWay; label: string; hint: string }[] = [
   { value: "count", label: "Count and schedule", hint: "Count all scheduled payments whose time has come since the backup was made and, if they repeat, schedule the next ones." },
   { value: "skip", label: "Skip and schedule", hint: "Do not count the scheduled payments whose time has come since the backup was made and, if they repeat, schedule the next ones." },
   { value: "none", label: "Do not restore", hint: "Do not restore the scheduled payments of the backup, if it has any." },
