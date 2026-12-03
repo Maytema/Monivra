@@ -1,6 +1,6 @@
 // Sign-in: one screen for the e-mail, and the same screen turns into the code entry (no other pages).
 // The person types the code from the e-mail, or pastes it; the sixth digit checks it at once.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ComponentRef } from "react";
 import { ScrollView, Text, TextInput, View } from "react-native";
 import { Pressable } from "../ui/pressable.tsx";
 import { BrandMark } from "../ui/brand-mark.tsx";
@@ -24,7 +24,7 @@ export function SignIn({ onDone, onGuest, onBack }: { onDone: (session: Session)
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
-  const codeInput = useRef<TextInput>(null);
+  const codeInput = useRef<ComponentRef<typeof TextInput>>(null);
 
   // The resend countdown is shown only while the code is being typed.
   useEffect(() => {
