@@ -1,0 +1,74 @@
+--------- beginning of main
+12-03 18:49:33.322 13203 13231 I ReactNativeJS: Running "main"
+12-03 18:49:33.433 13203 13231 E ReactNativeJS: { [Error: drawn outside LedgerLook]
+12-03 18:49:33.433 13203 13231 E ReactNativeJS:   componentStack: '\n    at AccountGate (address at index.android.bundle:1:1671674)\n    at Root (address at index.android.bundle:1:1785990)\n    at RNCSafeAreaProvider (<anonymous>)\n    at SafeAreaProvider (address at index.android.bundle:1:1151865)\n    at RNGestureHandlerRootView (<anonymous>)\n    at GestureHandlerRootView (address at index.android.bundle:1:1386416)\n    at Layout (<anonymous>)\n    at WrappedScreenComponent (address at index.android.bundle:1:2062258)\n    at LayoutAncestorHiddenProvider (address at index.android.bundle:1:1293603)\n    at RouteActivity (address at index.android.bundle:1:1293818)\n    at Suspense (<anonymous>)\n    at ZoomTransitionTargetContextProvider (address at index.android.bundle:1:1276785)\n    at Route (address at index.android.bundle:1:1153564)\n    at BaseRoute (address at index.android.bundle:1:2061176)\n    at StaticContainer (address at index.android.bundle:1:1206586)\n    at EnsureSingleNavigator (address at index.android.bundle:1:1205549)\n    at PreventRemovalProvider (address at index.android.bundle:1:1162460)\n    at SceneView (address at index.android.bundle:1:1204331)\n    at NavigationProvider (address at index.android.bundle:1:1184700)\n    at NavigationActivityProvider (address at index.android.bundle:1:1203653)\n    at NavigationContent (address at index.android.bundle:1:1188965)\n    at anonymous (address at index.android.bundle:1:2036858)\n    at Content (address at index.android.bundle:1:1316013)\n    at RNCSafeAreaProvider (<anonymous>)\n    at SafeAreaProvider (address at index.android.bundle:1:1151865)\n    at LinkPreviewContextProvider (address at index.android.bundle:1:1265747)\n    at AppWrapper (address at index.android.bundle:1:1315550)\n    at ThemeProvider (address at index.android.bundle:1:1186035)\n    at EnsureSingleNavigator (address at index.android.bundle:1:1205549)\n    at BaseNavigationContainer (address at index.android.bundle:1:1318356)\n    at InitialStateNavigationContainer (address at index.android.bundle:1:1317509)\n    at Suspense (<anonymous>)\n    at NavigationContainerInner (address at index.android.bundle:1:1316848)\n    at RoutesWithRemovalPreventedProvider (address at index.android.bundle:1:1162115)\n    at RemovalEventEmitterRegistryProvider (address at index.android.bundle:1:1161974)\n    at RemovalPreventionProvider (address at index.android.bundle:1:1162379)\n    at ContextNavigator (address at index.android.bundle:1:1315651)\n    at RoutingQueueProvider (address at index.android.bundle:1:1189231)\n    at ExpoRoot (address at index.android.bundle:1:1315371)\n    at App (<anonymous>)\n    at RCTView (<anonymous>)\n    at View (address at index.android.bundle:1:879414)\n    at AppContainer (address at index.android.bundle:1:879232)',
+12-03 18:49:33.433 13203 13231 E ReactNativeJS:   isComponentError: true }
+--------- beginning of crash
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: FATAL EXCEPTION: mqt_v_native
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: Process: app.monivra.finance.next, PID: 13203
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: com.facebook.react.common.JavascriptException: Error: drawn outside LedgerLook
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: 
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: This error is located at:
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at AccountGate (address at index.android.bundle:1:1671674)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at Root (address at index.android.bundle:1:1785990)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at RNCSafeAreaProvider (<anonymous>)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at SafeAreaProvider (address at index.android.bundle:1:1151865)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at RNGestureHandlerRootView (<anonymous>)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at GestureHandlerRootView (address at index.android.bundle:1:1386416)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at Layout (<anonymous>)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at WrappedScreenComponent (address at index.android.bundle:1:2062258)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at LayoutAncestorHiddenProvider (address at index.android.bundle:1:1293603)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at RouteActivity (address at index.android.bundle:1:1293818)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at Suspense (<anonymous>)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at ZoomTransitionTargetContextProvider (address at index.android.bundle:1:1276785)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at Route (address at index.android.bundle:1:1153564)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at BaseRoute (address at index.android.bundle:1:2061176)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at StaticContainer (address at index.android.bundle:1:1206586)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at EnsureSingleNavigator (address at index.android.bundle:1:1205549)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at PreventRemovalProvider (address at index.android.bundle:1:1162460)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at SceneView (address at index.android.bundle:1:1204331)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at NavigationProvider (address at index.android.bundle:1:1184700)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at NavigationActivityProvider (address at index.android.bundle:1:1203653)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at NavigationContent (address at index.android.bundle:1:1188965)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at anonymous (address at index.android.bundle:1:2036858)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at Content (address at index.android.bundle:1:1316013)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at RNCSafeAreaProvider (<anonymous>)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at SafeAreaProvider (address at index.android.bundle:1:1151865)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at LinkPreviewContextProvider (address at index.android.bundle:1:1265747)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at AppWrapper (address at index.android.bundle:1:1315550)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at ThemeProvider (address at index.android.bundle:1:1186035)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at EnsureSingleNavigator (address at index.android.bundle:1:1205549)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at BaseNavigationContainer (address at index.android.bundle:1:1318356)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at InitialStateNavigationContainer (address at index.android.bundle:1:1317509)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at Suspense (<anonymous>)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at NavigationContainerInner (address at index.android.bundle:1:1316848)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at RoutesWithRemovalPreventedProvider (address at index.android.bundle:1:1162115)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at RemovalEventEmitterRegistryProvider (address at index.android.bundle:1:1161974)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at RemovalPreventionProvider (address at index.android.bundle:1:1162379)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at ContextNavigator (address at index.android.bundle:1:1315651)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at RoutingQueueProvider (address at index.android.bundle:1:1189231)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at ExpoRoot (address at index.android.bundle:1:1315371)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at App (<anonymous>)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at RCTView (<anonymous>)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at View (address at index.android.bundle:1:879414)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime:     at AppContainer (address at index.android.bundle:1:879232), stack:
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: useT@1:1372918
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: AccountGate@1:1671719
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: renderWithHooks@1:746454
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: beginWork@1:779029
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: workLoopSync@1:803284
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: renderRootSync@1:803118
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: performWorkOnRoot@1:799940
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: performWorkOnRootViaSchedulerTask@1:742266
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: 
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: 	at com.facebook.react.modules.core.ExceptionsManagerModule.reportException(r8-map-id-b46b21521e890bf3e5086bc4e91a2a259f74d22ab0afede3951797d074073065:104)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: 	at com.facebook.jni.NativeRunnable.run(Native Method)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: 	at com.facebook.react.bridge.queue.MessageQueueThreadHandler.dispatchMessage(r8-map-id-b46b21521e890bf3e5086bc4e91a2a259f74d22ab0afede3951797d074073065:4)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:294)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: 	at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.startNewBackgroundThread$lambda$0(r8-map-id-b46b21521e890bf3e5086bc4e91a2a259f74d22ab0afede3951797d074073065:29)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: 	at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.a(r8-map-id-b46b21521e890bf3e5086bc4e91a2a259f74d22ab0afede3951797d074073065:1)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: 	at fy1.run(r8-map-id-b46b21521e890bf3e5086bc4e91a2a259f74d22ab0afede3951797d074073065:543)
+12-03 18:49:33.435 13203 13232 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1012)
