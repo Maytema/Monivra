@@ -175,10 +175,27 @@ export function maskEmail(email: string): string {
   return `${name.slice(0, 1)}•••@${domain}`;
 }
 
-// Wraps the application: shows the sign-in screen when it is needed, and the application once it is not.
+// The sign-in screen of the gate. It is drawn inside LedgerLook, because the translator exists only there.
+function GateSignIn() {
+  const t = useT();
+  return (
+    <SignIn
+      onGuest={() => {
+        void writeGuestChoice();
+        setPhase("open");
+      }}
+      onDone={(session) => {
+        setPhase("open");
+        void settleAfterSignIn(session, t);
+      }}
+    />
+  );
+}
+
+// Wraps the application: shows the sign-in screen when it is needed, and the application once it is not. It stands
+// outside LedgerLook itself, so it must not use the palette or the translator.
 export function AccountGate({ children }: { children: ReactNode }) {
   const current = useSyncExternalStore(subscribe, () => phase);
-  const t = useT();
   useEffect(startGate, []);
   if (current === "loading")
     return (
@@ -189,16 +206,7 @@ export function AccountGate({ children }: { children: ReactNode }) {
   if (current === "sign-in")
     return (
       <LedgerLook>
-        <SignIn
-          onGuest={() => {
-            void writeGuestChoice();
-            setPhase("open");
-          }}
-          onDone={(session) => {
-            setPhase("open");
-            void settleAfterSignIn(session, t);
-          }}
-        />
+        <GateSignIn />
       </LedgerLook>
     );
   return <>{children}</>;

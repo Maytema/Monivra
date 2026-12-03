@@ -135,3 +135,10 @@ test("on sign-in the copy and the phone's records decide what happens", () => {
   assert.equal(startAction(true, false), "download");
   assert.equal(startAction(true, true), "ask");
 });
+
+test("the account gate stands outside LedgerLook, so it must not use the translator or the palette (build 246 crashed at launch)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const source = readFileSync(new URL("../src/features/account-gate.tsx", import.meta.url), "utf8");
+  const gate = source.slice(source.indexOf("export function AccountGate"));
+  assert.ok(!/useT\(|usePalette\(|useMoney\(/.test(gate), "AccountGate is drawn outside LedgerLook");
+});
