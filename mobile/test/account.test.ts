@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { AuthError, type HttpReply, type Transport } from "../src/services/auth/http.ts";
-import { isCompleteCode, isValidEmail, needsRenewal, parseSession, requestCode, resendWait, RESEND_COOLDOWN_MS, verifyCode, renew, type Session } from "../src/services/auth/gotrue.ts";
+import { isCompleteCode, isStrongEnough, isValidEmail, requestRecovery, signInWithPassword, signUp, updatePassword, needsRenewal, parseSession, requestCode, resendWait, RESEND_COOLDOWN_MS, verifyCode, renew, type Session } from "../src/services/auth/gotrue.ts";
 import { loadCopy, loadPlan, saveCopy, saveReasonOf } from "../src/services/auth/cloud.ts";
 import { startAction } from "../src/services/auth/start.ts";
 
@@ -157,4 +157,55 @@ test("the account line and the bar above the tabs follow the state of the accoun
   assert.deepEqual(syncWhen(new Date(2026, 11, 4, 3, 5).getTime(), noon), { day: "today", date: "04.12", time: "03:05" });
   assert.equal(syncWhen(new Date(2026, 11, 3, 23, 59).getTime(), noon).day, "yesterday");
   assert.deepEqual(syncWhen(new Date(2026, 11, 1, 15, 0).getTime(), noon), { day: "date", date: "01.12", time: "15:00" });
+});
+
+test("password sign-in sends the password once and returns a session; wrong or unconfirmed are told apart", async () => {
+  const good = server({ status: 200, body: { access_token: "a", refresh_token: "r", expires_in: 3600, user: { id: "u" } } });
+  const got = await signInWithPassword(cfg, good.transport, "a@example.com", "secret-pass", NOW);
+  assert.equal(got.userId, "u");
+  assert.match(good.calls[0]!.url, /grant_type=password$/);
+  assert.deepEqual(good.calls[0]!.body, { email: "a@example.com", password: "secret-pass" });
+  const wrong = server({ status: 400, body: { error_code: "invalid_credentials" } });
+  await assert.rejects(signInWithPassword(cfg, wrong.transport, "a@example.com", "x", NOW), (e: AuthError) => e.reason === "wrong-password");
+  const open = server({ status: 400, body: { error_code: "email_not_confirmed" } });
+  await assert.rejects(signInWithPassword(cfg, open.transport, "a@example.com", "x", NOW), (e: AuthError) => e.reason === "unconfirmed");
+  await assert.rejects(signInWithPassword(cfg, server({ status: 429, body: null }).transport, "a@example.com", "x", NOW), (e: AuthError) => e.reason === "rate-limited");
+  await assert.rejects(signInWithPassword(cfg, server(new Error("offline")).transport, "a@example.com", "x", NOW), (e: AuthError) => e.reason === "network");
+});
+
+test("sign-up waits for the code; a registered address and a weak password are refused", async () => {
+  const fresh = server({ status: 200, body: { id: "u", identities: [{ id: "1" }] } });
+  assert.equal(await signUp(cfg, fresh.transport, "a@example.com", "long-enough", NOW), null);
+  assert.match(fresh.calls[0]!.url, /\/auth\/v1\/signup$/);
+  const taken = server({ status: 200, body: { id: "u", identities: [] } });
+  await assert.rejects(signUp(cfg, taken.transport, "a@example.com", "long-enough", NOW), (e: AuthError) => e.reason === "email-taken");
+  const direct = server({ status: 200, body: { access_token: "a", refresh_token: "r", expires_in: 60, user: { id: "u" } } });
+  assert.equal((await signUp(cfg, direct.transport, "a@example.com", "long-enough", NOW))?.accessToken, "a");
+  const weak = server({ status: 422, body: { error_code: "weak_password" } });
+  await assert.rejects(signUp(cfg, weak.transport, "a@example.com", "x", NOW), (e: AuthError) => e.reason === "weak-password");
+});
+
+test("the code of a new account and of a recovery is checked with its own kind", async () => {
+  const ok = server({ status: 200, body: { access_token: "a", refresh_token: "r", expires_in: 3600, user: { id: "u" } } });
+  await verifyCode(cfg, ok.transport, "a@example.com", "123456", NOW, "signup");
+  await verifyCode(cfg, ok.transport, "a@example.com", "123456", NOW, "recovery");
+  await verifyCode(cfg, ok.transport, "a@example.com", "123456", NOW);
+  assert.deepEqual(ok.calls.map((c) => (c.body as { type: string }).type), ["signup", "recovery", "email"]);
+});
+
+test("recovery gives the same answer for any address; a new password is set with the session", async () => {
+  await requestRecovery(cfg, server({ status: 200, body: {} }).transport, "a@example.com");
+  await requestRecovery(cfg, server({ status: 400, body: { error_code: "validation_failed" } }).transport, "nobody@example.com");
+  await assert.rejects(requestRecovery(cfg, server({ status: 429, body: null }).transport, "a@example.com"), (e: AuthError) => e.reason === "rate-limited");
+  const put = server({ status: 200, body: {} });
+  await updatePassword(cfg, put.transport, session(), "another-pass");
+  assert.equal(put.calls[0]!.method, "PUT");
+  assert.equal(put.calls[0]!.headers.Authorization, "Bearer access");
+  await assert.rejects(updatePassword(cfg, server({ status: 422, body: { error_code: "same_password" } }).transport, session(), "same-pass-1"), (e: AuthError) => e.reason === "same-password");
+});
+
+test("a password has at least eight characters", () => {
+  assert.equal(isStrongEnough("1234567"), false);
+  assert.equal(isStrongEnough("12345678"), true);
+  assert.equal(isStrongEnough("x".repeat(73)), false);
 });

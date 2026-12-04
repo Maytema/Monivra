@@ -1,8 +1,9 @@
-// Sign-in: one screen for the e-mail, and the same screen turns into the code entry (no other pages).
-// The person types the code from the e-mail, or pastes it; the sixth digit checks it at once.
+// Sign-in and registration. One screen that changes in place, each step sliding in:
+// choose (have an account or not) -> sign in / create account / forgotten password -> the code from the e-mail -> a new password.
+// The password is sent to the server once and never kept on the phone; a forgotten one is replaced through a code sent to the e-mail.
 import { useEffect, useRef, useState, type ComponentRef } from "react";
 import { ScrollView, Text, TextInput, View } from "react-native";
-import Svg, { Circle, Defs, LinearGradient, Path, Rect, Stop } from "react-native-svg";
+import Svg, { Circle, Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Pressable } from "../ui/pressable.tsx";
 import { BrandMark } from "../ui/brand-mark.tsx";
@@ -12,79 +13,179 @@ import { authConfig } from "../platform/auth-config.ts";
 import { httpTransport } from "../platform/auth-http.ts";
 import { writeSession } from "../platform/auth-session.ts";
 import { AuthError } from "../services/auth/http.ts";
-import { CODE_LENGTH, isCompleteCode, isValidEmail, requestCode, resendWait, verifyCode, type Session } from "../services/auth/gotrue.ts";
+import { CODE_LENGTH, isCompleteCode, isStrongEnough, isValidEmail, requestCode, requestRecovery, resendSignupCode, resendWait, signInWithPassword, signUp, updatePassword, verifyCode, type CodeKind, type Session } from "../services/auth/gotrue.ts";
 import { accountMessage } from "./account-messages.ts";
+import { FloatField, GoogleG, Note, Shake, Stage } from "./sign-in-parts.tsx";
 
-type Step = { name: "email" } | { name: "code"; email: string; sentAt: number };
+type Step =
+  | { name: "choose" }
+  | { name: "login" }
+  | { name: "signup" }
+  | { name: "recover" }
+  | { name: "code"; email: string; sentAt: number; kind: CodeKind }
+  | { name: "newpass"; session: Session };
 
-export function SignIn({ onDone, onGuest, onBack }: { onDone: (session: Session) => void; onGuest: () => void; onBack?: () => void }) {
+// How deep a step is: moving to a deeper one slides forward, to a shallower one slides back.
+const DEPTH: Record<Step["name"], number> = { choose: 0, login: 1, signup: 1, recover: 1, code: 2, newpass: 3 };
+
+export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (session: Session) => void; onGuest: () => void; onBack?: () => void; recoverFor?: string }) {
   const p = usePalette();
   const t = useT();
-  const [step, setStep] = useState<Step>({ name: "email" });
-  const [email, setEmail] = useState("");
+  const [step, setStepRaw] = useState<Step>(recoverFor ? { name: "recover" } : { name: "choose" });
+  const [dir, setDir] = useState<1 | -1>(1);
+  const [email, setEmail] = useState(recoverFor ?? "");
+  const [password, setPassword] = useState("");
+  const [again, setAgain] = useState("");
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [shake, setShake] = useState(0);
   const [now, setNow] = useState(() => Date.now());
   const [soon, setSoon] = useState(false);
-  const [focus, setFocus] = useState(false);
   const insets = useSafeAreaInsets();
   const codeInput = useRef<ComponentRef<typeof TextInput>>(null);
 
-  // The resend countdown is shown only while the code is being typed.
+  const go = (next: Step) => {
+    setDir(DEPTH[next.name] >= DEPTH[step.name] ? 1 : -1);
+    setError(null);
+    setStepRaw(next);
+  };
+  const fail = (reason: Parameters<typeof accountMessage>[0]) => {
+    setError(accountMessage(reason));
+    setShake((n) => n + 1);
+  };
+  const reasonOfFailure = (failure: unknown) => (failure instanceof AuthError ? failure.reason : "unexpected");
+
+  // The resend countdown runs only while a code is being typed.
   useEffect(() => {
     if (step.name !== "code") return;
     const timer = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(timer);
   }, [step.name]);
 
-  const send = async (address: string) => {
-    if (!authConfig) return setError(accountMessage("not-configured"));
-    if (!isValidEmail(address)) return setError(accountMessage("invalid-email"));
+  const guard = (address: string): boolean => {
+    if (!authConfig) return fail("not-configured"), false;
+    if (!isValidEmail(address)) return fail("invalid-email"), false;
+    return true;
+  };
+
+  // Runs one request with the busy state and the error handling that every step shares.
+  const run = async (work: () => Promise<void>) => {
     setBusy(true);
     setError(null);
     try {
-      await requestCode(authConfig, httpTransport, address.trim());
-      setCode("");
-      setStep({ name: "code", email: address.trim(), sentAt: Date.now() });
+      await work();
     } catch (failure) {
-      setError(accountMessage(failure instanceof AuthError ? failure.reason : "unexpected"));
+      fail(reasonOfFailure(failure));
     } finally {
       setBusy(false);
     }
   };
 
-  const check = async (digits: string, address: string) => {
+  const finish = async (session: Session) => {
+    await writeSession(session);
+    onDone(session);
+  };
+
+  const openCode = (address: string, kind: CodeKind) => {
+    setCode("");
+    go({ name: "code", email: address, sentAt: Date.now(), kind });
+  };
+
+  const login = () => {
+    if (!guard(email)) return;
+    if (password.length === 0) return fail("wrong-password");
+    void run(async () => finish(await signInWithPassword(authConfig!, httpTransport, email.trim(), password, Date.now())));
+  };
+
+  const create = () => {
+    if (!guard(email)) return;
+    if (!isStrongEnough(password)) return fail("weak-password");
+    if (password !== again) return fail("password-mismatch");
+    void run(async () => {
+      const session = await signUp(authConfig!, httpTransport, email.trim(), password, Date.now());
+      if (session) await finish(session);
+      else openCode(email.trim(), "signup");
+    });
+  };
+
+  const sendLoginCode = () => {
+    if (!guard(email)) return;
+    void run(async () => {
+      await requestCode(authConfig!, httpTransport, email.trim());
+      openCode(email.trim(), "email");
+    });
+  };
+
+  const sendRecovery = () => {
+    if (!guard(email)) return;
+    void run(async () => {
+      await requestRecovery(authConfig!, httpTransport, email.trim());
+      openCode(email.trim(), "recovery");
+    });
+  };
+
+  const resend = (address: string, kind: CodeKind) =>
+    void run(async () => {
+      if (kind === "signup") await resendSignupCode(authConfig!, httpTransport, address);
+      else if (kind === "recovery") await requestRecovery(authConfig!, httpTransport, address);
+      else await requestCode(authConfig!, httpTransport, address);
+      setCode("");
+      setStepRaw({ name: "code", email: address, sentAt: Date.now(), kind });
+    });
+
+  const check = (digits: string, address: string, kind: CodeKind) => {
     if (!authConfig || busy) return;
     setBusy(true);
     setError(null);
-    try {
-      const session = await verifyCode(authConfig, httpTransport, address, digits, Date.now());
-      await writeSession(session);
-      onDone(session);
-    } catch (failure) {
-      setCode("");
-      setError(accountMessage(failure instanceof AuthError ? failure.reason : "unexpected"));
-      codeInput.current?.focus();
-    } finally {
-      setBusy(false);
-    }
+    void verifyCode(authConfig, httpTransport, address, digits, Date.now(), kind)
+      .then(async (session) => {
+        if (kind === "recovery") go({ name: "newpass", session });
+        else await finish(session);
+      })
+      .catch((failure: unknown) => {
+        setCode("");
+        fail(reasonOfFailure(failure));
+        codeInput.current?.focus();
+      })
+      .finally(() => setBusy(false));
   };
 
   const onCodeChange = (text: string) => {
     const digits = text.replace(/\D/g, "").slice(0, CODE_LENGTH);
     setCode(digits);
-    if (step.name === "code" && isCompleteCode(digits)) void check(digits, step.email);
+    if (step.name === "code" && isCompleteCode(digits)) check(digits, step.email, step.kind);
   };
 
-  const field = { borderColor: focus ? p.accent : p.line, borderWidth: focus ? 2 : 1.5, backgroundColor: p.dark ? p.dialog : "#ffffff", borderRadius: 16, height: 60, paddingHorizontal: focus ? 14 : 15 } as const;
+  const saveNew = () => {
+    if (step.name !== "newpass") return;
+    if (!isStrongEnough(password)) return fail("weak-password");
+    if (password !== again) return fail("password-mismatch");
+    void run(async () => {
+      await updatePassword(authConfig!, httpTransport, step.session, password);
+      await finish(step.session);
+    });
+  };
+
+  const backFrom = () => {
+    setPassword("");
+    setAgain("");
+    if (step.name === "code") return go(step.kind === "signup" ? { name: "signup" } : step.kind === "recovery" ? { name: "recover" } : { name: "login" });
+    if (recoverFor && step.name === "recover") return onBack?.();
+    go({ name: "choose" });
+  };
+
   const wait = step.name === "code" ? resendWait(step.sentAt, now) : 0;
-  const heroHeight = 236 + insets.top;
+  const compact = step.name !== "choose";
+  const heroHeight = compact ? 170 + insets.top : 236 + insets.top;
+  const heroIcon = step.name === "choose" ? "cloud" : step.name === "login" || step.name === "newpass" ? "lock" : step.name === "recover" ? "key" : step.name === "signup" ? "user" : "mail";
+  const showBack = step.name !== "choose" && step.name !== "newpass";
+  const mismatch = again.length > 0 && password !== again;
+  const strong = isStrongEnough(password);
 
   return (
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, backgroundColor: p.bg, paddingBottom: Math.max(20, insets.bottom + 12) }}>
-      {/* The top of the screen: a soft glow of the accent colour, the mark in a round badge, a cloud on it (e-mail step) or an envelope (code step). */}
-      <View style={{ height: step.name === "email" ? heroHeight : 170 + insets.top, alignItems: "center", justifyContent: "center", paddingTop: insets.top }}>
+      <View style={{ height: heroHeight, alignItems: "center", justifyContent: "center", paddingTop: insets.top }}>
         <Svg style={{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }} width="100%" height="100%">
           <Defs>
             <LinearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
@@ -98,149 +199,163 @@ export function SignIn({ onDone, onGuest, onBack }: { onDone: (session: Session)
           <Circle cx={125} cy={125} r={125} fill={p.accent} opacity={0.05} />
           <Circle cx={125} cy={125} r={95} fill={p.accent} opacity={0.07} />
         </Svg>
-        <View style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: step.name === "email" || !p.dark ? "#ffffff" : p.dialog, alignItems: "center", justifyContent: "center", elevation: 6, shadowColor: "#50206a", shadowOpacity: 0.16, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } }}>
-          {step.name === "email" ? <BrandMark height={50} /> : <Icon name="mail" size={36} color={p.accent} />}
-          <View style={{ position: "absolute", right: -4, bottom: 2, width: 32, height: 32, borderRadius: 16, backgroundColor: step.name === "email" ? p.accent : p.positive, borderWidth: 3, borderColor: step.name === "email" || !p.dark ? "#ffffff" : p.dialog, alignItems: "center", justifyContent: "center" }}>
-            <Icon name={step.name === "email" ? "cloud" : "check"} size={15} color="#ffffff" />
+        <Stage id={heroIcon} dir={1}>
+          <View style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: p.dark ? p.dialog : "#ffffff", alignItems: "center", justifyContent: "center", elevation: 6, shadowColor: "#50206a", shadowOpacity: 0.16, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } }}>
+            {step.name === "choose" ? <BrandMark height={50} /> : <Icon name={heroIcon} size={36} color={p.accent} />}
+            {step.name === "choose" ? (
+              <View style={{ position: "absolute", right: -4, bottom: 2, width: 32, height: 32, borderRadius: 16, backgroundColor: p.accent, borderWidth: 3, borderColor: p.dark ? p.dialog : "#ffffff", alignItems: "center", justifyContent: "center" }}>
+                <Icon name="cloud" size={15} color="#ffffff" />
+              </View>
+            ) : null}
           </View>
-        </View>
-        {step.name === "code" ? (
-          <Pressable accessibilityRole="button" accessibilityLabel={t.t("Change e-mail")} onPress={() => (onBack ? onBack() : setStep({ name: "email" }))} hitSlop={8} style={{ position: "absolute", left: 16, top: insets.top + 8, width: 44, height: 44, borderRadius: 22, backgroundColor: p.dark ? p.dialog : "#ffffff", alignItems: "center", justifyContent: "center" }}>
+        </Stage>
+        {showBack ? (
+          <Pressable accessibilityRole="button" accessibilityLabel={t.t("Back")} onPress={backFrom} hitSlop={8} style={{ position: "absolute", left: 16, top: insets.top + 8, width: 44, height: 44, borderRadius: 22, backgroundColor: p.dark ? p.dialog : "#ffffff", alignItems: "center", justifyContent: "center" }}>
             <Icon name="back" size={22} color={p.ink} />
           </Pressable>
         ) : null}
       </View>
 
-      <View style={{ paddingHorizontal: 24 }}>
-        {step.name === "email" ? (
-          <>
-            <Text accessibilityRole="header" style={{ color: p.ink, fontSize: 28, fontWeight: "600", textAlign: "center" }}>{t.t("Welcome")}</Text>
-            <Text style={{ color: p.muted, fontSize: 15, lineHeight: 22, textAlign: "center", marginTop: 8, marginBottom: 22, paddingHorizontal: 8 }}>
-              {t.t("Sign in to keep a copy of your data and restore it on another phone.")}
-            </Text>
-            <View style={[{ flexDirection: "row", alignItems: "center", gap: 12 }, field, error ? { borderColor: p.negative } : null]}>
-              <Icon name="mail" size={22} color={focus ? p.accent : p.muted} />
-              <TextInput
-                value={email}
-                onChangeText={(v) => setEmail(v)}
-                onFocus={() => setFocus(true)}
-                onBlur={() => setFocus(false)}
-                placeholder="example@gmail.com"
-                placeholderTextColor={p.muted}
-                keyboardType="email-address"
-                autoCapitalize="none"
-                autoCorrect={false}
-                autoComplete="email"
-                textContentType="emailAddress"
-                returnKeyType="send"
-                onSubmitEditing={() => void send(email)}
-                editable={!busy}
-                accessibilityLabel={t.t("E-mail")}
-                style={{ flex: 1, fontSize: 16, color: p.ink, paddingVertical: 0 }}
-              />
-            </View>
-            {error ? (
-              <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: 9, marginHorizontal: 4 }}>
-                <Icon name="info" size={16} color={p.negative} />
-                <Text style={{ color: p.negative, fontSize: 13.5, flex: 1 }}>{error}</Text>
+      <View style={{ paddingHorizontal: 24, flex: 1 }}>
+        <Stage id={step.name} dir={dir}>
+          <Text accessibilityRole="header" style={{ color: p.ink, fontSize: 28, fontWeight: "600", textAlign: "center" }}>
+            {t.t(step.name === "choose" ? "Do you have an account?" : step.name === "login" ? "Sign in" : step.name === "signup" ? "Create account" : step.name === "recover" ? "Forgot the password?" : step.name === "newpass" ? "New password" : step.kind === "signup" ? "Confirm your e-mail" : "Enter the code")}
+          </Text>
+          <Text style={{ color: p.muted, fontSize: 15, lineHeight: 22, textAlign: "center", marginTop: 8, marginBottom: 22, paddingHorizontal: 8 }}>
+            {step.name === "choose" ? t.t("Sign in to keep a copy of your data and restore it on another phone.") : null}
+            {step.name === "login" ? t.t("Enter your e-mail and password.") : null}
+            {step.name === "signup" ? t.t("We will send a code to confirm your e-mail.") : null}
+            {step.name === "recover" ? t.t("We will send a code to your e-mail. With it you can set a new password.") : null}
+            {step.name === "newpass" ? t.t("Choose a new password for your account.") : null}
+            {step.name === "code" ? t.t("We sent a {count}-digit code to {email}.", { count: CODE_LENGTH, email: step.email }) : null}
+          </Text>
+
+          {step.name === "choose" ? (
+            <>
+              <Button label="Sign in" onPress={() => go({ name: "login" })} />
+              <View style={{ height: 12 }} />
+              <Button kind="outline" label="Create account" onPress={() => go({ name: "signup" })} />
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginVertical: 16 }}>
+                <View style={{ flex: 1, height: 1, backgroundColor: p.line }} />
+                <Text style={{ color: p.muted, fontSize: 13 }}>{t.t("or")}</Text>
+                <View style={{ flex: 1, height: 1, backgroundColor: p.line }} />
               </View>
-            ) : null}
-            <View style={{ marginTop: 16 }}>
-              <Button label="Get code" onPress={() => void send(email)} busy={busy} disabled={busy} />
-            </View>
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginVertical: 16 }}>
-              <View style={{ flex: 1, height: 1, backgroundColor: p.line }} />
-              <Text style={{ color: p.muted, fontSize: 13 }}>{t.t("or")}</Text>
-              <View style={{ flex: 1, height: 1, backgroundColor: p.line }} />
-            </View>
-            <Pressable accessibilityRole="button" onPress={() => setSoon(true)} style={({ pressed }) => ({ height: 54, borderRadius: 27, borderWidth: 1.5, borderColor: p.line, backgroundColor: p.dark ? p.dialog : "#ffffff", flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12, opacity: pressed ? 0.75 : 1 })}>
-              <GoogleG />
-              <Text style={{ color: p.ink, fontSize: 16, fontWeight: "500" }}>{t.t("Continue with Google")}</Text>
-            </Pressable>
-            {soon ? <Text style={{ color: p.muted, fontSize: 13.5, textAlign: "center", marginTop: 10 }}>{t.t("Sign-in with Google is in development. For now, use your e-mail.")}</Text> : null}
-          </>
-        ) : (
-          <>
-            <Text accessibilityRole="header" style={{ color: p.ink, fontSize: 28, fontWeight: "600", textAlign: "center" }}>{t.t("Enter the code")}</Text>
-            <Text style={{ color: p.muted, fontSize: 15, lineHeight: 22, textAlign: "center", marginTop: 8, marginBottom: 24 }}>
-              {t.t("We sent a {count}-digit code to {email}.", { count: CODE_LENGTH, email: step.email })}
-            </Text>
-            {/* Three digits, a gap, three digits: a code is easier to read and to remember in groups. */}
-            <Pressable accessibilityRole="none" onPress={() => codeInput.current?.focus()} style={{ flexDirection: "row", gap: 18 }}>
-              {[0, 3].map((from) => (
-                <View key={from} style={{ flex: 1, flexDirection: "row", gap: 8 }}>
-                  {[0, 1, 2].map((k) => {
-                    const i = from + k;
-                    const digit = code[i] ?? "";
-                    const active = i === Math.min(code.length, CODE_LENGTH - 1) && !busy && !error;
-                    return (
-                      <View key={i} style={{ flex: 1, height: 60, borderRadius: 14, borderWidth: active ? 2 : 1.5, borderColor: error ? p.negative : active ? p.accent : p.line, backgroundColor: p.dark ? p.dialog : "#ffffff", alignItems: "center", justifyContent: "center" }}>
-                        <Text style={{ color: p.ink, fontSize: 25, fontWeight: "600" }}>{digit}</Text>
-                      </View>
-                    );
-                  })}
+              <Pressable accessibilityRole="button" onPress={() => setSoon(true)} style={({ pressed }) => ({ height: 54, borderRadius: 27, borderWidth: 1.5, borderColor: p.line, backgroundColor: p.dark ? p.dialog : "#ffffff", flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12, opacity: pressed ? 0.75 : 1 })}>
+                <GoogleG />
+                <Text style={{ color: p.ink, fontSize: 16, fontWeight: "500" }}>{t.t("Continue with Google")}</Text>
+              </Pressable>
+              {soon ? <Text style={{ color: p.muted, fontSize: 13.5, textAlign: "center", marginTop: 10 }}>{t.t("Sign-in with Google is in development. For now, use your e-mail.")}</Text> : null}
+            </>
+          ) : null}
+
+          {step.name === "login" || step.name === "signup" || step.name === "recover" ? (
+            <Shake tick={shake}>
+              <FloatField label="E-mail" value={email} onChange={setEmail} icon="mail" placeholder="example@gmail.com" keyboard="email-address" error={error !== null && step.name !== "login"} returnKey={step.name === "recover" ? "send" : "next"} onSubmit={step.name === "recover" ? sendRecovery : undefined} editable={!busy} />
+              {step.name !== "recover" ? (
+                <View style={{ marginTop: 16 }}>
+                  <FloatField label="Password" value={password} onChange={setPassword} icon="lock" secret error={error !== null && step.name === "login"} returnKey={step.name === "login" ? "done" : "next"} onSubmit={step.name === "login" ? login : undefined} editable={!busy} />
                 </View>
-              ))}
-              {/* One hidden field takes the digits, the paste and the code from the keyboard's suggestion. */}
-              <TextInput
-                ref={codeInput}
-                value={code}
-                onChangeText={onCodeChange}
-                keyboardType="number-pad"
-                maxLength={CODE_LENGTH + 2}
-                autoFocus
-                autoComplete="sms-otp"
-                textContentType="oneTimeCode"
-                editable={!busy}
-                accessibilityLabel={t.t("Code")}
-                style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0, opacity: 0 }}
-              />
-            </Pressable>
-            {error ? (
-              <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, marginTop: 12 }}>
-                <Icon name="info" size={16} color={p.negative} />
-                <Text style={{ color: p.negative, fontSize: 13.5, flexShrink: 1 }}>{error}</Text>
+              ) : null}
+              {step.name === "signup" ? (
+                <>
+                  {password.length > 0 ? <Note text={t.t("At least 8 characters")} good={strong} /> : null}
+                  <View style={{ marginTop: 16 }}>
+                    <FloatField label="Repeat password" value={again} onChange={setAgain} icon="lock" secret error={mismatch} returnKey="done" onSubmit={create} editable={!busy} />
+                  </View>
+                </>
+              ) : null}
+            </Shake>
+          ) : null}
+
+          {step.name === "newpass" ? (
+            <Shake tick={shake}>
+              <FloatField label="New password" value={password} onChange={setPassword} icon="lock" secret autoFocus returnKey="next" editable={!busy} />
+              {password.length > 0 ? <Note text={t.t("At least 8 characters")} good={strong} /> : null}
+              <View style={{ marginTop: 16 }}>
+                <FloatField label="Repeat password" value={again} onChange={setAgain} icon="lock" secret error={mismatch} returnKey="done" onSubmit={saveNew} editable={!busy} />
               </View>
-            ) : (
-              <Text style={{ color: p.muted, fontSize: 13, lineHeight: 18, textAlign: "center", marginTop: 14, paddingHorizontal: 10 }}>{t.t("The code is checked as soon as you enter it. You can paste it too.")}</Text>
-            )}
-            {/* Not a button until it can be pressed: a plain line with a countdown, then the same line as a link. */}
-            <View style={{ alignItems: "center", marginTop: 22 }}>
-              <Text style={{ color: p.muted, fontSize: 14 }}>{t.t("Didn't get the code?")}</Text>
-              {wait > 0 ? (
-                <Text style={{ color: p.muted, fontSize: 15, fontWeight: "500", marginTop: 4 }}>{t.t("Send again in {seconds} s", { seconds: Math.ceil(wait / 1000) })}</Text>
-              ) : (
-                <Pressable accessibilityRole="button" disabled={busy} onPress={() => void send(step.email)} hitSlop={12} style={{ marginTop: 4 }}>
-                  <Text style={{ color: p.accentInk, fontSize: 15, fontWeight: "600" }}>{t.t("Send again")}</Text>
+            </Shake>
+          ) : null}
+
+          {step.name === "code" ? (
+            <>
+              {/* Three digits, a gap, three digits: a code is easier to read and to remember in groups. */}
+              <Shake tick={shake}>
+                <Pressable accessibilityRole="none" onPress={() => codeInput.current?.focus()} style={{ flexDirection: "row", gap: 18 }}>
+                  {[0, 3].map((from) => (
+                    <View key={from} style={{ flex: 1, flexDirection: "row", gap: 8 }}>
+                      {[0, 1, 2].map((k) => {
+                        const i = from + k;
+                        const active = i === Math.min(code.length, CODE_LENGTH - 1) && !busy && !error;
+                        return (
+                          <View key={i} style={{ flex: 1, height: 60, borderRadius: 14, borderWidth: active ? 2 : 1.5, borderColor: error ? p.negative : active ? p.accent : p.line, backgroundColor: p.bg, alignItems: "center", justifyContent: "center" }}>
+                            <Text style={{ color: p.ink, fontSize: 25, fontWeight: "600" }}>{code[i] ?? ""}</Text>
+                          </View>
+                        );
+                      })}
+                    </View>
+                  ))}
+                  {/* One hidden field takes the digits, the paste and the code from the keyboard's suggestion. */}
+                  <TextInput ref={codeInput} value={code} onChangeText={onCodeChange} keyboardType="number-pad" maxLength={CODE_LENGTH + 2} autoFocus autoComplete="sms-otp" textContentType="oneTimeCode" editable={!busy} accessibilityLabel={t.t("Code")} style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0, opacity: 0 }} />
                 </Pressable>
-              )}
+              </Shake>
+              {error === null ? <Text style={{ color: p.muted, fontSize: 13, lineHeight: 18, textAlign: "center", marginTop: 14, paddingHorizontal: 10 }}>{t.t("The code is checked as soon as you enter it. You can paste it too.")}</Text> : null}
+              <View style={{ alignItems: "center", marginTop: 22 }}>
+                <Text style={{ color: p.muted, fontSize: 14 }}>{t.t("Didn't get the code?")}</Text>
+                {wait > 0 ? (
+                  <Text style={{ color: p.muted, fontSize: 15, fontWeight: "500", marginTop: 4 }}>{t.t("Send again in {seconds} s", { seconds: Math.ceil(wait / 1000) })}</Text>
+                ) : (
+                  <Pressable accessibilityRole="button" disabled={busy} onPress={() => resend(step.email, step.kind)} hitSlop={12} style={{ marginTop: 4 }}>
+                    <Text style={{ color: p.accentInk, fontSize: 15, fontWeight: "600" }}>{t.t("Send again")}</Text>
+                  </Pressable>
+                )}
+              </View>
+            </>
+          ) : null}
+
+          {error && step.name !== "choose" ? <Note text={t.t(error)} bad /> : null}
+
+          {step.name === "login" ? (
+            <>
+              <Pressable accessibilityRole="button" onPress={() => go({ name: "recover" })} hitSlop={10} style={{ alignSelf: "flex-start", marginTop: 14, marginLeft: 4 }}>
+                <Text style={{ color: p.accentInk, fontSize: 14.5 }}>{t.t("Forgot the password?")}</Text>
+              </Pressable>
+              <View style={{ marginTop: 18 }}>
+                <Button label="Sign in" onPress={login} busy={busy} disabled={busy} />
+              </View>
+              <Pressable accessibilityRole="button" onPress={sendLoginCode} disabled={busy} hitSlop={10} style={{ alignItems: "center", paddingVertical: 14 }}>
+                <Text style={{ color: p.accentInk, fontSize: 15 }}>{t.t("Sign in with a code instead")}</Text>
+              </Pressable>
+            </>
+          ) : null}
+          {step.name === "signup" ? (
+            <View style={{ marginTop: 18 }}>
+              <Button label="Create account" onPress={create} busy={busy} disabled={busy} />
             </View>
-          </>
-        )}
+          ) : null}
+          {step.name === "recover" ? (
+            <View style={{ marginTop: 18 }}>
+              <Button label="Send code" onPress={sendRecovery} busy={busy} disabled={busy} />
+            </View>
+          ) : null}
+          {step.name === "newpass" ? (
+            <View style={{ marginTop: 18 }}>
+              <Button label="Save password" onPress={saveNew} busy={busy} disabled={busy} />
+            </View>
+          ) : null}
+        </Stage>
 
         <View style={{ flex: 1, minHeight: 28 }} />
-        {step.name === "email" ? (
+        {step.name === "choose" ? (
           <Pressable accessibilityRole="button" onPress={onGuest} hitSlop={12} style={{ alignItems: "center", paddingVertical: 12 }}>
             <Text style={{ color: p.muted, fontSize: 15 }}>{t.t("Continue as guest")}</Text>
           </Pressable>
         ) : null}
         <View style={{ flexDirection: "row", gap: 7, justifyContent: "center", alignItems: "flex-start", paddingHorizontal: 6, marginTop: 8 }}>
           <Icon name="lock" size={14} color={p.muted} />
-          <Text style={{ color: p.muted, fontSize: 12, lineHeight: 16, flexShrink: 1 }}>{t.t("Protected connection. The code works once and expires soon.")}</Text>
+          <Text style={{ color: p.muted, fontSize: 12, lineHeight: 16, flexShrink: 1 }}>{t.t(step.name === "code" ? "Protected connection. The code works once and expires soon." : "Protected connection. Your password is not kept on this phone.")}</Text>
         </View>
       </View>
     </ScrollView>
-  );
-}
-
-// The coloured "G" of Google, drawn in code (four arcs); the brand colours do not follow the theme.
-function GoogleG() {
-  return (
-    <Svg width={20} height={20} viewBox="0 0 48 48">
-      <Path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z" />
-      <Path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.2 5.5-4.7 7.2l7.3 5.7c4.3-4 6.7-9.9 6.7-17.4z" />
-      <Path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z" />
-      <Path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.3-5.7c-2 1.4-4.6 2.3-8.6 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z" />
-    </Svg>
   );
 }

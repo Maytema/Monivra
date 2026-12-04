@@ -84,6 +84,9 @@ jobs:
         # in More, in data files and in backups) is made again by this step, and without it the version ended in .1.
         env:
           MONIVRA_VERSION_CODE: ${{ github.run_number }}
+          # The account server's address and public key (set as repository secrets). Without them the build has no account server.
+          EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
         run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=${{ matrix.abi }}
       - name: Keep the APK
         uses: actions/upload-artifact@v4

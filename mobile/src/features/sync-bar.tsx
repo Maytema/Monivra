@@ -64,9 +64,9 @@ export function SyncLine() {
     text = when.day === "date" ? `${t.t("Synced on")} ${when.date}, ${when.time}` : `${t.t(when.day === "today" ? "Synced today at" : "Synced yesterday at")} ${when.time}`;
   }
   return (
-    <Pressable accessibilityRole="button" onPress={openProfile} style={{ flexDirection: "row", alignItems: "center", gap: 15, height: 41, paddingHorizontal: 18, borderBottomWidth: 1, borderBottomColor: p.line }}>
-      <Icon name="cloud" size={23} color={color} />
-      <Text style={{ color: textColor, fontSize: 14 }}>{text}</Text>
+    <Pressable accessibilityRole="button" onPress={openProfile} style={{ flexDirection: "row", alignItems: "center", gap: 12, height: 34, paddingHorizontal: 18, borderBottomWidth: 1, borderBottomColor: p.line }}>
+      <Icon name="cloud" size={20} color={color} />
+      <Text style={{ color: textColor, fontSize: 13 }}>{text}</Text>
     </Pressable>
   );
 }

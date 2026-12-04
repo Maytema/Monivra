@@ -9,7 +9,7 @@ import Svg, { Circle, G, Path } from "react-native-svg";
 import { Stack, router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { readLastSync, readSession } from "../platform/auth-session.ts";
 import type { Session } from "../services/auth/gotrue.ts";
-import { maskEmail, signInLayer, signOutHere, syncStamp } from "./account-gate.tsx";
+import { changePasswordLayer, maskEmail, signInLayer, signOutHere, syncStamp } from "./account-gate.tsx";
 import { useCommand, usePalette, useT } from "../ui/app-context.tsx";
 import { showInfo } from "../ui/dialogs.tsx";
 import { mix } from "../ui/theme.ts";
@@ -259,6 +259,7 @@ function Profile() {
       ) : null}
       {session ? (
         <View style={{ marginTop: "auto", paddingTop: 30 }}>
+          {action("Change password", () => changePasswordLayer(session.email, () => load()))}
           {action("Sign out", () => void signOutHere().then(() => load()))}
           {action("Delete account", () => showInfo("Account deletion will be available in a later version. Until then, your data stays on this phone."), true)}
         </View>

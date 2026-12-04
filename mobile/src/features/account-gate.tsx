@@ -138,11 +138,17 @@ export function signInLayer(onDone: (session: Session) => void): void {
   sheets.open(<SignInLayer onDone={onDone} />, "full");
 }
 
-function SignInLayer({ onDone }: { onDone: (session: Session) => void }) {
+// Opens the same screens at "forgotten password" for a signed-in person who wants a new one (Profile).
+export function changePasswordLayer(email: string, onDone: (session: Session) => void): void {
+  sheets.open(<SignInLayer onDone={onDone} recoverFor={email} />, "full");
+}
+
+function SignInLayer({ onDone, recoverFor }: { onDone: (session: Session) => void; recoverFor?: string }) {
   const close = useCloseLayer();
   return (
     <LedgerLook>
       <SignIn
+        recoverFor={recoverFor}
         onBack={() => close()}
         onGuest={() => close()}
         onDone={(session) => {

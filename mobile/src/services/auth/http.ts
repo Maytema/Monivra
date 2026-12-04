@@ -5,9 +5,20 @@ export interface HttpReply {
   body: unknown;
 }
 
-export type Transport = (method: "GET" | "POST", url: string, headers: Record<string, string>, body?: unknown) => Promise<HttpReply>;
+export type Transport = (method: "GET" | "POST" | "PUT", url: string, headers: Record<string, string>, body?: unknown) => Promise<HttpReply>;
 
-export type AuthErrorReason = "rate-limited" | "invalid-code" | "pro-required" | "not-configured" | "network" | "unexpected";
+export type AuthErrorReason =
+  | "rate-limited"
+  | "invalid-code"
+  | "pro-required"
+  | "not-configured"
+  | "network"
+  | "unexpected"
+  | "wrong-password"
+  | "unconfirmed"
+  | "email-taken"
+  | "weak-password"
+  | "same-password";
 
 export class AuthError extends Error {
   readonly reason: AuthErrorReason;
@@ -24,7 +35,7 @@ export interface AuthConfig {
   anonKey: string;
 }
 
-export async function send(transport: Transport, method: "GET" | "POST", url: string, headers: Record<string, string>, body?: unknown): Promise<HttpReply> {
+export async function send(transport: Transport, method: "GET" | "POST" | "PUT", url: string, headers: Record<string, string>, body?: unknown): Promise<HttpReply> {
   try {
     return await transport(method, url, headers, body);
   } catch (error) {
