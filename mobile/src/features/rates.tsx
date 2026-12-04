@@ -9,7 +9,7 @@ import { RATE_PROVIDERS } from "../services/rates/providers.ts";
 import type { RateUpdateState } from "../services/rates/refresh.ts";
 import { appStore, useCommand, useLedger, usePalette, useT } from "../ui/app-context.tsx";
 import { currencyName, searchCurrencies } from "../ui/currency-names.ts";
-import { toast } from "../ui/dialogs.tsx";
+import { confirmDialog, toast } from "../ui/dialogs.tsx";
 import { Icon } from "../ui/kit.tsx";
 import { openNumberSheet } from "../ui/number-sheet.tsx";
 import { SwitchRow } from "../ui/rows.tsx";
@@ -37,6 +37,14 @@ export function RatesScreen() {
     const used = new Set([data.settings.currency, ...data.accounts.map((a) => a.currency), ...data.categories.map((c) => c.currency)]);
     return [...found.filter((c) => used.has(c)), ...found.filter((c) => !used.has(c))];
   }, [query, t.locale, data.rates, data.settings.currency, data.accounts, data.categories]);
+  // Edited (locked) currencies come first, under their own heading with the reset; a search shows one plain list.
+  const rows = useMemo(() => {
+    const locked = query.trim() ? [] : codes.filter((c) => fixed.includes(c) && c !== "KGS");
+    const rest = codes.filter((c) => !locked.includes(c));
+    const list: ({ head: string; reset?: boolean } | { code: string })[] = [];
+    if (locked.length) list.push({ head: "Edited currencies", reset: true }, ...locked.map((code) => ({ code })), { head: "All currencies" });
+    return [...list, ...rest.map((code) => ({ code }))];
+  }, [codes, fixed, query]);
   const usedProviders = new Set(Object.values(state?.sources ?? {}).map((s) => s.provider));
 
   const update = async () => {
@@ -45,6 +53,17 @@ export function RatesScreen() {
     setBusy(false);
     toast(result?.ok ? "Rates updated" : "The rates could not be updated: no source answered");
   };
+  const reset = () =>
+    confirmDialog(
+      "Reset edited rates?",
+      () => {
+        run((tx) => (tx.setSettings({ fixedRates: [] }), true));
+        void update();
+      },
+      false,
+      "Reset",
+      "Edited rates will be replaced with the automatic ones. This needs the internet.",
+    );
   const setFixed = (code: string, on: boolean) => run((tx) => (tx.setSettings({ fixedRates: on ? [...fixed.filter((c) => c !== code), code] : fixed.filter((c) => c !== code) }), true));
   const edit = (code: string) =>
     openNumberSheet(
@@ -72,8 +91,8 @@ export function RatesScreen() {
     <View style={{ flex: 1, backgroundColor: p.bg }}>
       <Stack.Screen options={{ title: t.t("Exchange rates") }} />
       <FlatList
-        data={codes}
-        keyExtractor={(code) => code}
+        data={rows}
+        keyExtractor={(row) => ("code" in row ? row.code : row.head)}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ paddingBottom: 32 }}
         initialNumToRender={12}
@@ -97,11 +116,23 @@ export function RatesScreen() {
         ))}
         <View style={{ paddingHorizontal: 18, paddingBottom: 8 }}>
           <TextInput value={query} onChangeText={setQuery} placeholder={t.t("Code, name or country")} placeholderTextColor={p.muted} autoCorrect={false} style={{ borderWidth: 1, borderColor: p.line, borderRadius: 14, paddingHorizontal: 16, paddingVertical: 11, color: p.ink, fontSize: 16 }} />
-          <Text style={{ color: p.muted, fontSize: 12, lineHeight: 16, marginTop: 8 }}>{t.t("Tick a currency to keep its rate out of the automatic update. An edited rate is ticked automatically.")}</Text>
+          <Text style={{ color: p.muted, fontSize: 12, lineHeight: 16, marginTop: 8 }}>{t.t("A locked currency keeps its rate in the automatic update. An edited rate gets locked automatically.")}</Text>
         </View>
           </>
         }
-        renderItem={({ item: code }) => {
+        renderItem={({ item: row }) => {
+          if ("head" in row)
+            return (
+              <View style={{ flexDirection: "row", alignItems: "center", paddingLeft: 18, paddingRight: 10, paddingTop: 14, paddingBottom: 4 }}>
+                <Text style={{ flex: 1, color: p.muted, fontSize: 13, fontWeight: "600" }}>{t.t(row.head)}</Text>
+                {row.reset ? (
+                  <Pressable accessibilityRole="button" onPress={reset} style={{ paddingHorizontal: 12, paddingVertical: 8 }}>
+                    <Text style={{ color: p.accentInk, fontSize: 14, fontWeight: "600" }}>{t.t("Reset")}</Text>
+                  </Pressable>
+                ) : null}
+              </View>
+            );
+          const { code } = row;
           const kept = fixed.includes(code);
           return (
             <View key={code} style={{ flexDirection: "row", alignItems: "center", minHeight: 64 }}>
@@ -111,7 +142,7 @@ export function RatesScreen() {
               </Pressable>
               {code === "KGS" ? null : (
                 <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: kept }} accessibilityLabel={`${t.t("Do not update automatically")}: ${code}`} onPress={() => setFixed(code, !kept)} style={{ width: 56, height: 56, alignItems: "center", justifyContent: "center" }}>
-                  <View style={{ width: 24, height: 24, borderRadius: 7, borderWidth: 2, borderColor: kept ? p.accent : p.muted, backgroundColor: kept ? p.accent : "transparent", alignItems: "center", justifyContent: "center" }}>{kept ? <Icon name="check" size={16} color={p.onAccent} /> : null}</View>
+                  <Icon name="lock" size={22} filled={kept} color={kept ? p.accent : p.muted} />
                 </Pressable>
               )}
             </View>
