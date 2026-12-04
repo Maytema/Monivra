@@ -12,6 +12,12 @@ import { Icon } from "./kit.tsx";
 import { sheets, useCloseLayer } from "./sheets.tsx";
 import { mix } from "./theme.ts";
 
+const KEY_H = 54;
+const GAP = 8;
+// The two keys of the right column (backspace, and save or "="): each is as high as two rows and a gap, so they are the same size
+// and do not change when the check becomes an equals sign.
+const TALL_H = KEY_H * 2 + GAP;
+
 function Key({ label, onPress, wide = 1, tall = false, confirm = false, disabled = false, children }: { label: string; onPress: () => void; wide?: number; tall?: boolean; confirm?: boolean; disabled?: boolean; children: ReactNode }) {
   const p = usePalette();
   return (
@@ -21,7 +27,7 @@ function Key({ label, onPress, wide = 1, tall = false, confirm = false, disabled
       feedback
       disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => ({ flex: wide, minHeight: tall ? 0 : 54, borderRadius: 15, alignItems: "center", justifyContent: "center", opacity: disabled ? 0.4 : 1, backgroundColor: confirm ? mix(p.accent, p.bg, 0.18) : pressed ? mix(p.accent, p.bg, 0.1) : p.key })}
+      style={({ pressed }) => ({ ...(tall ? { height: TALL_H } : { flex: wide, minHeight: KEY_H }), borderRadius: 15, alignItems: "center", justifyContent: "center", opacity: disabled ? 0.4 : 1, backgroundColor: confirm ? mix(p.accent, p.bg, 0.18) : pressed ? mix(p.accent, p.bg, 0.1) : p.key })}
     >
       {children}
     </Pressable>
@@ -95,7 +101,7 @@ function AmountSheet({ title, value, currency, signed, onDone }: { title: string
           </View>
         </View>
         <View style={{ flex: 1, gap: 8 }}>
-          <Key label={t.t("Backspace")} onPress={() => press("⌫")}>
+          <Key label={t.t("Backspace")} tall onPress={() => press("⌫")}>
             <Icon name="backspace" size={26} color={p.ink} />
           </Key>
           <Key label={t.t(pending ? "Calculate" : "Save")} confirm tall onPress={pending ? () => press("=") : done}>
