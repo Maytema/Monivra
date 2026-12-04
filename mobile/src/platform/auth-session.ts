@@ -9,6 +9,30 @@ const SESSION_KEY = "monivra.account.session";
 const CHOICE_KEY = "monivra.account.choice";
 const AUTO_KEY = "monivra.account.auto";
 const SYNCED_KEY = "monivra.account.synced";
+const BAR_KEY = "monivra.account.bar";
+
+// The screens that show the account (the line in More, the bar above the tabs) listen here, so they change at once
+// when the person signs in or out, or a copy is saved, without waiting for a tab to be opened again.
+const listeners = new Set<() => void>();
+export function subscribeAccount(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+function accountChanged(): void {
+  for (const listener of [...listeners]) listener();
+}
+
+// The bar "start synchronization" above the tabs: closed by the person, it stays closed until the next sign-in.
+export async function readSyncBarClosed(): Promise<boolean> {
+  return (await SecureStore.getItemAsync(BAR_KEY).catch(() => null)) === "closed";
+}
+
+export async function closeSyncBar(): Promise<void> {
+  await SecureStore.setItemAsync(BAR_KEY, "closed");
+  accountChanged();
+}
 
 // When the cloud copy was last saved or loaded on this phone (ms since 1970), for the sync line in More.
 export async function readLastSync(): Promise<number | null> {
@@ -19,6 +43,7 @@ export async function readLastSync(): Promise<number | null> {
 
 export async function writeLastSync(at: number): Promise<void> {
   await SecureStore.setItemAsync(SYNCED_KEY, String(at));
+  accountChanged();
 }
 
 export async function readSession(): Promise<Session | null> {
@@ -32,7 +57,12 @@ export async function readSession(): Promise<Session | null> {
 
 export async function writeSession(session: Session | null): Promise<void> {
   if (session) await SecureStore.setItemAsync(SESSION_KEY, JSON.stringify(session));
-  else await SecureStore.deleteItemAsync(SESSION_KEY);
+  else {
+    await SecureStore.deleteItemAsync(SESSION_KEY);
+    await SecureStore.deleteItemAsync(BAR_KEY).catch(() => undefined);
+    await SecureStore.deleteItemAsync(SYNCED_KEY).catch(() => undefined);
+  }
+  accountChanged();
 }
 
 // "guest": the person chose to use the application without an account, so the sign-in screen is not shown again.

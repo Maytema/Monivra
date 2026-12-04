@@ -2,6 +2,7 @@
 // guides, support topics, about, privacy and terms. Texts that spoke of a browser say "device" here.
 import { useCallback, useState, type ReactNode } from "react";
 import { Linking, ScrollView, Text, View } from "react-native";
+import { APP_VERSION } from "../application/store.ts";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AboutArt } from "./about-art.tsx";
 import { Pressable } from "../ui/pressable.tsx";
@@ -263,6 +264,7 @@ function Profile() {
           {action("Delete account", () => showInfo("Account deletion will be available in a later version. Until then, your data stays on this phone."), true)}
         </View>
       ) : null}
+      <VersionNote />
     </ScrollView>
   );
 }
@@ -371,6 +373,12 @@ function resolve(kind: string): { title: string; body: ReactNode; own?: boolean;
   }
 }
 
+// The name of this build at the end of an information page: the version of the application and the number of the build.
+function VersionNote() {
+  const p = usePalette();
+  return <Text style={{ color: p.muted, fontSize: 12, textAlign: "center", paddingTop: 16, paddingBottom: 24 }}>{`Monivra · ${APP_VERSION}`}</Text>;
+}
+
 export function InfoPage() {
   const { kind } = useLocalSearchParams<{ kind: string }>();
   const p = usePalette();
@@ -380,7 +388,7 @@ export function InfoPage() {
   return (
     <View style={{ flex: 1, backgroundColor: p.bg }}>
       <Stack.Screen options={{ title: t.t(found.title), headerShown: !found.bare }} />
-      {found.own ? found.body : <ScrollView contentContainerStyle={{ flexGrow: 1 }}>{found.body}</ScrollView>}
+      {found.own ? found.body : <ScrollView contentContainerStyle={{ flexGrow: 1 }}>{found.body}<VersionNote /></ScrollView>}
     </View>
   );
 }
