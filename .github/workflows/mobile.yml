@@ -80,6 +80,10 @@ jobs:
           MONIVRA_VERSION_CODE: ${{ github.run_number }}
       - name: Build release APK
         working-directory: mobile/android
+        # The number of the build must be here too: the configuration that the application carries (the version it shows
+        # in More, in data files and in backups) is made again by this step, and without it the version ended in .1.
+        env:
+          MONIVRA_VERSION_CODE: ${{ github.run_number }}
         run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=${{ matrix.abi }}
       - name: Keep the APK
         uses: actions/upload-artifact@v4

@@ -8,7 +8,6 @@ import { Pressable } from "../ui/pressable.tsx";
 import { BrandMark } from "../ui/brand-mark.tsx";
 import { usePalette, useT } from "../ui/app-context.tsx";
 import { Button, Icon } from "../ui/kit.tsx";
-import { APP_VERSION } from "../application/store.ts";
 import { authConfig } from "../platform/auth-config.ts";
 import { httpTransport } from "../platform/auth-http.ts";
 import { writeSession } from "../platform/auth-session.ts";
@@ -229,7 +228,6 @@ export function SignIn({ onDone, onGuest, onBack }: { onDone: (session: Session)
           <Icon name="lock" size={14} color={p.muted} />
           <Text style={{ color: p.muted, fontSize: 12, lineHeight: 16, flexShrink: 1 }}>{t.t("Protected connection. The code works once and expires soon.")}</Text>
         </View>
-        <Text style={{ color: p.muted, fontSize: 11, textAlign: "center", marginTop: 10, opacity: 0.8 }}>{`Monivra · ${APP_VERSION}`}</Text>
       </View>
     </ScrollView>
   );
