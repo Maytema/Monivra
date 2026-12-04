@@ -177,6 +177,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
 
   const wait = step.name === "code" ? resendWait(step.sentAt, now) : 0;
   const compact = step.name !== "choose";
+  const ring = compact ? 150 : 250;
   const heroHeight = compact ? 170 + insets.top : 236 + insets.top;
   const heroIcon = step.name === "choose" ? "cloud" : step.name === "login" || step.name === "newpass" ? "lock" : step.name === "recover" ? "key" : step.name === "signup" ? "user" : "mail";
   const showBack = step.name !== "choose" && step.name !== "newpass";
@@ -195,9 +196,10 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
           </Defs>
           <Rect x="0" y="0" width="100%" height="100%" fill="url(#glow)" />
         </Svg>
-        <Svg width={250} height={250} style={{ position: "absolute", top: insets.top - 6 }} pointerEvents="none">
-          <Circle cx={125} cy={125} r={125} fill={p.accent} opacity={0.05} />
-          <Circle cx={125} cy={125} r={95} fill={p.accent} opacity={0.07} />
+        {/* The soft rings; on the short steps they are smaller, so they stay behind the badge and never reach the title. */}
+        <Svg width={ring} height={ring} style={{ position: "absolute", top: compact ? insets.top + 24 : insets.top - 6 }} pointerEvents="none">
+          <Circle cx={ring / 2} cy={ring / 2} r={ring / 2} fill={p.accent} opacity={0.05} />
+          <Circle cx={ring / 2} cy={ring / 2} r={ring * 0.38} fill={p.accent} opacity={0.07} />
         </Svg>
         <Stage id={heroIcon} dir={1}>
           <View style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: p.dark ? p.dialog : "#ffffff", alignItems: "center", justifyContent: "center", elevation: 6, shadowColor: "#50206a", shadowOpacity: 0.16, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } }}>
