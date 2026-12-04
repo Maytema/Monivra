@@ -13,7 +13,7 @@ import { openCurrencySheet } from "../ui/currency-sheet.tsx";
 import { appStore, usePalette, useT } from "../ui/app-context.tsx";
 import { Pressable } from "../ui/pressable.tsx";
 import { BrandMark } from "../ui/brand-mark.tsx";
-import { Button, Icon, RadioMark } from "../ui/kit.tsx";
+import { Button, Icon } from "../ui/kit.tsx";
 
 // The format that matches the phone's separators (a space or a no-break space groups the same way).
 export function guessFormat(group: string | null | undefined, decimal: string | null | undefined): string {
@@ -40,6 +40,7 @@ export function Welcome() {
   const t = useT();
   const locale = getLocales()[0];
   const [step, setStep] = useState<"hello" | "money">("hello");
+  const [formats, setFormats] = useState(false);
   const [currency, setCurrency] = useState(() => guessCurrency(locale?.currencyCode, "USD"));
   const [format, setFormat] = useState(() => guessFormat(locale?.digitGroupingSeparator, locale?.decimalSeparator));
   const link = { color: p.accentInk, textDecorationLine: "underline" } as const;
@@ -64,7 +65,7 @@ export function Welcome() {
         ) : (
           <>
             <View style={{ flex: 1, justifyContent: "center" }}>
-              <Text style={{ color: p.ink, fontSize: 26, fontWeight: "600", textAlign: "center" }}>{t.t("Your money")}</Text>
+              <Text style={{ color: p.ink, fontSize: 26, fontWeight: "600", textAlign: "center" }}>{t.t("Setup")}</Text>
               <Text style={{ color: p.muted, fontSize: 14.5, textAlign: "center", marginTop: 6, marginBottom: 24 }}>{t.t("We picked this from your phone. You can change it now or later in Settings.")}</Text>
               <Text style={{ color: p.muted, fontSize: 13, marginBottom: 6, marginLeft: 4 }}>{t.t("Main currency")}</Text>
               <Pressable accessibilityRole="button" onPress={() => openCurrencySheet(currency, setCurrency)} style={{ height: 60, borderRadius: 14, borderWidth: 1.5, borderColor: p.line, flexDirection: "row", alignItems: "center", paddingHorizontal: 16, gap: 10 }}>
@@ -72,14 +73,19 @@ export function Welcome() {
                 <Text numberOfLines={1} style={{ flex: 1, color: p.muted, fontSize: 15 }}>{currencyName(currency, t.locale)}</Text>
                 <Icon name="right" size={18} color={p.muted} />
               </Pressable>
-              <Text style={{ color: p.muted, fontSize: 13, marginTop: 22, marginBottom: 6, marginLeft: 4 }}>{t.t("Number format")}</Text>
+              <Text style={{ color: p.muted, fontSize: 13, marginTop: 22, marginBottom: 6, marginLeft: 4 }}>{t.t("Currency format")}</Text>
               <View style={{ borderRadius: 14, borderWidth: 1.5, borderColor: p.line, overflow: "hidden" }}>
-                {NUMBER_FORMATS.map((id, i) => (
-                  <Pressable key={id} accessibilityRole="radio" accessibilityState={{ selected: format === id }} onPress={() => setFormat(id)} style={{ flexDirection: "row", alignItems: "center", height: 52, paddingHorizontal: 16, borderTopWidth: i ? 1 : 0, borderTopColor: p.line }}>
-                    <Text style={{ flex: 1, color: p.ink, fontSize: 16 }}>{`${formatNumber(123456789, id, true, 2)} ${currency}`}</Text>
-                    <RadioMark on={format === id} />
-                  </Pressable>
-                ))}
+                <Pressable accessibilityRole="button" accessibilityState={{ expanded: formats }} onPress={() => setFormats(!formats)} style={{ flexDirection: "row", alignItems: "center", height: 60, paddingHorizontal: 16 }}>
+                  <Text style={{ flex: 1, color: p.ink, fontSize: 16 }}>{`${formatNumber(123456789, format, true, 2)} ${currency}`}</Text>
+                  <Icon name={formats ? "up" : "down"} size={18} color={p.muted} />
+                </Pressable>
+                {formats
+                  ? NUMBER_FORMATS.filter((id) => id !== format).map((id) => (
+                      <Pressable key={id} accessibilityRole="radio" accessibilityState={{ selected: false }} onPress={() => (setFormat(id), setFormats(false))} style={{ flexDirection: "row", alignItems: "center", height: 52, paddingHorizontal: 16, borderTopWidth: 1, borderTopColor: p.line }}>
+                        <Text style={{ flex: 1, color: p.ink, fontSize: 16 }}>{`${formatNumber(123456789, id, true, 2)} ${currency}`}</Text>
+                      </Pressable>
+                    ))
+                  : null}
               </View>
             </View>
             <Button label="Start" onPress={() => appStore().begin("starter", t.t, { currency, numberFormat: format })} />

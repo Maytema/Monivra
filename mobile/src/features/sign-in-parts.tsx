@@ -123,3 +123,45 @@ export function Note({ text, bad = false, good = false }: { text: string; bad?: 
     </View>
   );
 }
+
+// Waves from the badge: three rings grow and fade one after another, twice, and then everything is still.
+export function Pulse({ size }: { size: number }) {
+  const p = usePalette();
+  const rings = useRef([0, 1, 2].map(() => new Animated.Value(0))).current;
+  useEffect(() => {
+    const runs = rings.map((v, i) => Animated.sequence([Animated.delay(i * 330), Animated.loop(Animated.timing(v, { toValue: 1, duration: 1500, easing: Easing.out(Easing.quad), useNativeDriver: true }), { iterations: 2 })]));
+    const all = Animated.parallel(runs);
+    all.start();
+    return () => all.stop();
+  }, [rings]);
+  return (
+    <View pointerEvents="none" style={{ position: "absolute", width: size, height: size, alignItems: "center", justifyContent: "center" }}>
+      {rings.map((v, i) => (
+        <Animated.View key={i} style={{ position: "absolute", width: size, height: size, borderRadius: size / 2, borderWidth: 2, borderColor: p.accent, opacity: v.interpolate({ inputRange: [0, 0.15, 1], outputRange: [0, 0.35, 0] }), transform: [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [0.55, 1.5] }) }] }} />
+      ))}
+    </View>
+  );
+}
+
+// What makes a password stronger: shown under the fields, each item turns green as it is met. Only the length is required.
+export function PasswordRules({ value }: { value: string }) {
+  const p = usePalette();
+  const t = useT();
+  const rules: [string, boolean][] = [
+    ["6 or more characters", value.length >= 6],
+    ["A capital letter", /[A-ZА-ЯЁ]/.test(value)],
+    ["A digit or a symbol", /[^A-Za-zА-Яа-яЁё]/.test(value)],
+  ];
+  return (
+    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 14, marginTop: 14, marginHorizontal: 4 }}>
+      {rules.map(([label, met]) => (
+        <View key={label} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+          <View style={{ width: 16, height: 16, borderRadius: 8, alignItems: "center", justifyContent: "center", backgroundColor: met ? p.positive : "transparent", borderWidth: met ? 0 : 1.5, borderColor: p.line }}>
+            {met ? <Icon name="check" size={10} color="#ffffff" /> : null}
+          </View>
+          <Text style={{ color: met ? p.positive : p.muted, fontSize: 13 }}>{t.t(label)}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}

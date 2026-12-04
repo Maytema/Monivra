@@ -15,7 +15,7 @@ import { writeSession } from "../platform/auth-session.ts";
 import { AuthError } from "../services/auth/http.ts";
 import { CODE_LENGTH, isCompleteCode, isStrongEnough, isValidEmail, requestCode, requestRecovery, resendSignupCode, resendWait, signInWithPassword, signUp, updatePassword, verifyCode, type CodeKind, type Session } from "../services/auth/gotrue.ts";
 import { accountMessage } from "./account-messages.ts";
-import { FloatField, GoogleG, Note, Shake, Stage } from "./sign-in-parts.tsx";
+import { FloatField, GoogleG, Note, PasswordRules, Pulse, Shake, Stage } from "./sign-in-parts.tsx";
 
 type Step =
   | { name: "choose" }
@@ -184,7 +184,6 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
   const heroIcon = step.name === "choose" ? "cloud" : step.name === "login" || step.name === "newpass" ? "lock" : step.name === "recover" ? "key" : step.name === "signup" ? "user" : "mail";
   const showBack = step.name !== "choose" && step.name !== "newpass";
   const mismatch = again.length > 0 && password !== again;
-  const strong = isStrongEnough(password);
 
   return (
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, backgroundColor: p.bg, paddingBottom: Math.max(20, insets.bottom + 12) }}>
@@ -203,6 +202,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
           <Circle cx={ring / 2} cy={ring / 2} r={ring / 2} fill={p.accent} opacity={0.05} />
           <Circle cx={ring / 2} cy={ring / 2} r={ring * 0.38} fill={p.accent} opacity={0.07} />
         </Svg>
+        <Pulse key={step.name} size={96} />
         <Stage id={heroIcon} dir={1}>
           <View style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: p.dark ? p.dialog : "#ffffff", alignItems: "center", justifyContent: "center", elevation: 6, shadowColor: "#50206a", shadowOpacity: 0.16, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } }}>
             {step.name === "choose" ? <BrandMark height={50} /> : <Icon name={heroIcon} size={36} color={p.accent} />}
@@ -262,10 +262,10 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
               ) : null}
               {step.name === "signup" ? (
                 <>
-                  {password.length > 0 ? <Note text={t.t("At least 6 characters")} good={strong} /> : null}
                   <View style={{ marginTop: 16 }}>
                     <FloatField label="Repeat password" value={again} onChange={setAgain} icon="lock" secret error={mismatch} returnKey="done" onSubmit={create} editable={!busy} />
                   </View>
+                  <PasswordRules value={password} />
                 </>
               ) : null}
             </Shake>
@@ -274,10 +274,10 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
           {step.name === "newpass" ? (
             <Shake tick={shake}>
               <FloatField label="New password" value={password} onChange={setPassword} icon="lock" secret autoFocus returnKey="next" editable={!busy} />
-              {password.length > 0 ? <Note text={t.t("At least 6 characters")} good={strong} /> : null}
               <View style={{ marginTop: 16 }}>
                 <FloatField label="Repeat password" value={again} onChange={setAgain} icon="lock" secret error={mismatch} returnKey="done" onSubmit={saveNew} editable={!busy} />
               </View>
+              <PasswordRules value={password} />
             </Shake>
           ) : null}
 
@@ -349,13 +349,13 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
 
         <View style={{ height: 20 }} />
         {step.name === "choose" ? (
-          <Pressable accessibilityRole="button" onPress={onGuest} hitSlop={12} style={{ alignItems: "center", paddingVertical: 12 }}>
-            <Text style={{ color: p.muted, fontSize: 15 }}>{t.t("Continue as guest")}</Text>
+          <Pressable accessibilityRole="button" onPress={onGuest} style={({ pressed }) => ({ height: 48, borderRadius: 24, backgroundColor: pressed ? p.line : p.soft, alignItems: "center", justifyContent: "center", marginTop: 10 })}>
+            <Text style={{ color: p.ink, fontSize: 15.5, fontWeight: "500" }}>{t.t("Continue as guest")}</Text>
           </Pressable>
         ) : null}
-        <View style={{ flexDirection: "row", gap: 7, justifyContent: "center", alignItems: "flex-start", paddingHorizontal: 6, marginTop: 8 }}>
+        <View style={{ flexDirection: "row", gap: 6, justifyContent: "center", alignItems: "center", marginTop: 16 }}>
           <Icon name="lock" size={14} color={p.muted} />
-          <Text style={{ color: p.muted, fontSize: 12, lineHeight: 16, flexShrink: 1 }}>{t.t(step.name === "code" ? "Protected connection. The code works once and expires soon." : "Protected connection. Your password is not kept on this phone.")}</Text>
+          <Text style={{ color: p.muted, fontSize: 12.5 }}>{t.t("Protected connection")}</Text>
         </View>
       </View>
     </ScrollView>
