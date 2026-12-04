@@ -17,7 +17,8 @@ test("a PIN matches only itself; the record holds no digits", () => {
   assert.equal(pinMatches(record, "4828"), false);
   assert.equal(JSON.stringify(record).includes("4827"), false);
   assert.equal(isValidPin("12345"), false);
-  assert.equal(isValidPin("123456"), true);
+  assert.equal(isValidPin("123456"), false);
+  assert.equal(isValidPin("1234"), true);
   assert.deepEqual([4, 5, 6, 9, 12].map(lockoutSeconds), [0, 30, 60, 480, 480]);
 });
 

@@ -45,7 +45,7 @@ export function StatisticsScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: p.bg }}>
       <RootHero icon="filter" label="Filters" onAction={openFilters} />
-      <PeriodPager header={<PeriodBar />} render={(period) => <StatisticsPage period={period} openFilters={openFilters} />} />
+      <PeriodPager shape="blocks" header={<PeriodBar />} render={(period) => <StatisticsPage period={period} openFilters={openFilters} />} />
     </View>
   );
 }

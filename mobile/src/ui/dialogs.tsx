@@ -172,6 +172,10 @@ function Options<T extends string>({ title, options, value, onPick }: { title: s
 export const optionDialog = <T extends string>(title: string, options: readonly Choice<T>[], value: T | undefined, onPick: (v: T) => void): number =>
   sheets.open(<Options title={title} options={options} value={value} onPick={onPick} />, "dialog");
 
+// The same list as a bottom sheet: for a long one (the lock delay), which needs the height.
+export const optionSheet = <T extends string>(title: string, options: readonly Choice<T>[], value: T | undefined, onPick: (v: T) => void): number =>
+  sheets.open(<Options title={title} options={options} value={value} onPick={onPick} />, "sheet");
+
 // ---- The notice line ----------------------------------------------------------------------------
 let message: { id: number; text: string; params?: Record<string, string | number> } | null = null;
 let counter = 0;

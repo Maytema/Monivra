@@ -24,7 +24,7 @@ export function CategoriesScreen() {
   return (
     <View style={{ flex: 1 }}>
       <RootHero icon="edit" label="Change categories" onAction={() => router.push({ pathname: "/categories-manage" })} />
-      <PeriodPager header={<PeriodBar />} render={(period) => <CategoriesPage period={period} catType={catType} />} />
+      <PeriodPager shape="grid" header={<PeriodBar />} render={(period) => <CategoriesPage period={period} catType={catType} />} />
     </View>
   );
 }

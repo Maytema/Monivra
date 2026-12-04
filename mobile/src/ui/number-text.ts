@@ -26,3 +26,10 @@ export function compactText(value: number, locale: string): string {
   for (const [size, en, rus] of steps) if (Math.abs(value) >= size) return numberText(value / size, locale, Math.abs(value) / size < 100 ? 1 : 0) + (ru ? rus : en);
   return numberText(value, locale, 1);
 }
+
+// What a decimal field keeps of what was typed: digits and one point (a comma counts as the point), so "24.5.96" cannot happen.
+export function cleanDecimal(text: string): string {
+  const typed = text.replace(/,/g, ".").replace(/[^\d.]/g, "");
+  const dot = typed.indexOf(".");
+  return dot < 0 ? typed : typed.slice(0, dot + 1) + typed.slice(dot + 1).replace(/\./g, "");
+}

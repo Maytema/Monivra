@@ -100,7 +100,8 @@ const utf8 = (s: string): Uint8Array => Uint8Array.from(s, (c) => c.charCodeAt(0
 // phone is slower than in the browser. The record says how many, so it can grow later.
 export const PIN_ITERATIONS = 4000;
 
-export const isValidPin = (pin: string): boolean => /^(\d{4}|\d{6})$/.test(pin);
+export const PIN_LENGTH = 4;
+export const isValidPin = (pin: string): boolean => /^\d{4}$/.test(pin);
 
 // How the hash of a PIN is derived: 32 bytes of PBKDF2-HMAC-SHA256. The phone passes the system's
 // implementation (platform/lock.ts), which takes milliseconds; the one above is the reference and the

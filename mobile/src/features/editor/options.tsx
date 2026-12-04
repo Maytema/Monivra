@@ -12,6 +12,7 @@ import { PrimaryPill, TextButton } from "../../ui/calendar-sheet.tsx";
 import { DialogActions, DialogTitle, optionDialog, promptDialog, confirmDialog, toast } from "../../ui/dialogs.tsx";
 import { Icon, RadioMark } from "../../ui/kit.tsx";
 import { useCommand } from "../../ui/app-context.tsx";
+import { cleanDecimal } from "../../ui/number-text.ts";
 import { openTime, timeLabel } from "../../ui/time-dialog.tsx";
 export { openTime };
 import { sheets, useCloseLayer } from "../../ui/sheets.tsx";
@@ -159,7 +160,7 @@ function FeeDialog({ kind, fees, onDone }: { kind: Fee["kind"]; fees: readonly F
   const field = (label: string, text: string, set: (v: string) => void) => (
     <View style={{ marginTop: 10 }}>
       <Text style={{ color: p.muted, fontSize: 12, marginBottom: 4 }}>{t.t(label)}</Text>
-      <TextInput value={text} onChangeText={set} keyboardType="decimal-pad" style={{ color: p.ink, fontSize: 16, borderWidth: 1, borderColor: p.muted, borderRadius: 14, paddingHorizontal: 16, paddingVertical: 11 }} />
+      <TextInput value={text} onChangeText={(v) => set(cleanDecimal(v))} keyboardType="decimal-pad" style={{ color: p.ink, fontSize: 16, borderWidth: 1, borderColor: p.muted, borderRadius: 14, paddingHorizontal: 16, paddingVertical: 11 }} />
     </View>
   );
   const choice = (label: string, on: boolean, set: () => void) => (

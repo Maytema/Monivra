@@ -14,6 +14,14 @@ import { Icon } from "../ui/kit.tsx";
 import { openNumberSheet } from "../ui/number-sheet.tsx";
 import { SwitchRow } from "../ui/rows.tsx";
 
+// A rate is shown to three decimals (the long tails of the converted numbers are noise): 87.4512 → 87.451, 9 → 9.
+// A small rate keeps three significant digits instead, so 0.0054 does not turn into 0.005 or 0.
+function rateText(rate: number | undefined): string {
+  if (rate === undefined || !Number.isFinite(rate)) return "";
+  const shown = rate >= 1 ? Math.round(rate * 1000) / 1000 : Number(rate.toPrecision(3));
+  return /e/i.test(String(shown)) ? shown.toFixed(10).replace(/0+$/, "") : String(shown);
+}
+
 export function RatesScreen() {
   const data = useLedger();
   const p = usePalette();
@@ -41,7 +49,7 @@ export function RatesScreen() {
   const edit = (code: string) =>
     openNumberSheet(
       "Exchange rate",
-      String(data.rates[code] ?? ""),
+      rateText(data.rates[code]),
       (text) => {
         const n = Number(text);
         if (!Number.isFinite(n) || n <= 0) {
@@ -99,7 +107,7 @@ export function RatesScreen() {
             <View key={code} style={{ flexDirection: "row", alignItems: "center", minHeight: 64 }}>
               <Pressable accessibilityRole="button" accessibilityLabel={`${currencyName(code, t.locale)} ${code}`} onPress={() => edit(code)} style={{ flex: 1, paddingVertical: 10, paddingHorizontal: 18 }}>
                 <Text style={{ color: p.ink, fontSize: 16 }}>{currencyName(code, t.locale)}</Text>
-                <Text style={{ color: p.muted, fontSize: 13, marginTop: 2 }}>{`1 ${code} = ${data.rates[code]} KGS`}</Text>
+                <Text style={{ color: p.muted, fontSize: 13, marginTop: 2 }}>{`1 ${code} = ${rateText(data.rates[code])} KGS`}</Text>
               </Pressable>
               {code === "KGS" ? null : (
                 <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: kept }} accessibilityLabel={`${t.t("Do not update automatically")}: ${code}`} onPress={() => setFixed(code, !kept)} style={{ width: 56, height: 56, alignItems: "center", justifyContent: "center" }}>

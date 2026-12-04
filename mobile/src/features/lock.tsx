@@ -1,16 +1,15 @@
-// The screen lock: a PIN of 4 or 6 digits (and a fingerprint or face when the person allows it). It
+// The screen lock: a PIN of 4 digits (and a fingerprint or face when the person allows it). It
 // hides the application; it does not encrypt the data. Five wrong PINs in a row make the keys wait.
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Animated, AppState as SystemAppState, Text, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Pressable } from "../ui/pressable.tsx";
-import { lockoutSeconds } from "../domain/pin.ts";
+import { lockoutSeconds, PIN_LENGTH } from "../domain/pin.ts";
 import { haptic } from "../platform/haptics.ts";
 import { biometricAvailable, biometricUnlock, checkPin, readPinRecord, removePin, storePin } from "../platform/lock.ts";
 import { appStore, useLedger, usePalette, useT } from "../ui/app-context.tsx";
 import { BrandMark } from "../ui/brand-mark.tsx";
 import { Icon } from "../ui/kit.tsx";
-import { SwitchRow } from "../ui/rows.tsx";
 import { mix } from "../ui/theme.ts";
 import { DialogTitle, toast } from "../ui/dialogs.tsx";
 import { DigitPad } from "../ui/number-sheet.tsx";
@@ -29,7 +28,7 @@ const useLock = () =>
     () => lock,
   );
 
-const pinSet = (pin: unknown): boolean => !!pin && typeof pin === "object";
+export const pinSet = (pin: unknown): boolean => !!pin && typeof pin === "object";
 
 // Shows the lock screen over the application while it is locked.
 export function LockGate({ children }: { children: ReactNode }) {
@@ -217,8 +216,7 @@ function PinDot({ filled, failed, big }: { filled: boolean; failed: boolean; big
   );
 }
 
-// `more`: dots that may follow the first `length` (a PIN can be longer): in the same row, pale until a digit fills them, so every slot is centred.
-function PinDots({ length, value, failed = false, big = false, more = 0 }: { length: number; value: string; failed?: boolean; big?: boolean; more?: number }) {
+function PinDots({ length, value, failed = false, big = false }: { length: number; value: string; failed?: boolean; big?: boolean }) {
   const t = useT();
   const shake = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -235,11 +233,6 @@ function PinDots({ length, value, failed = false, big = false, more = 0 }: { len
       <View style={{ flexDirection: "row", alignItems: "center", gap: big ? 22 : 16 }}>
         {Array.from({ length }, (_, i) => (
           <PinDot key={i} filled={i < value.length} failed={failed} big={big} />
-        ))}
-        {Array.from({ length: more }, (_, i) => (
-          <View key={length + i} style={{ opacity: length + i < value.length ? 1 : 0.35 }}>
-            <PinDot filled={length + i < value.length} failed={failed} big={big} />
-          </View>
         ))}
       </View>
     </Animated.View>
@@ -290,28 +283,19 @@ function PinPad({ length, value, onChange, disabled = false, failed = false, lef
 
 // Setting or removing the PIN (js/screens/more/settings-pages.js pinSetup): one bottom sheet like the amount keypad.
 // The dots of the lock screen show the PIN being typed (first the new one, then its confirmation; backspace on an
-// empty confirmation goes back). Only digits, at most six; a wrong count or a wrong confirmation is said at once.
-const PIN_LENGTHS = [4, 6];
-
-function PinSetup({ remove, length }: { remove: boolean; length: number }) {
+// empty confirmation goes back). Only digits, exactly four; a wrong confirmation is said at once.
+function PinSetup({ remove, length, onSet }: { remove: boolean; length: number; onSet?: () => void }) {
   const p = usePalette();
   const t = useT();
   const close = useCloseLayer();
   const [values, setValues] = useState({ first: "", second: "" });
   const [active, setActive] = useState<"first" | "second">("first");
-  const [tried, setTried] = useState(false); // the check was pressed with a first PIN of a wrong length
-  const size = remove ? length : Math.max(...PIN_LENGTHS);
+  const size = remove ? length : PIN_LENGTH;
   const { first, second } = values;
   // What the last press made (the drawing may be a frame behind when keys come quickly): see PinPad.
   const live = useRef({ values, active });
   live.current = { values, active };
-  const problem = remove
-    ? ""
-    : first && !PIN_LENGTHS.includes(first.length) && tried
-      ? "Enter 4 or 6 digits"
-      : second && second.length >= first.length && second !== first
-        ? "PINs do not match"
-        : "";
+  const problem = !remove && second.length >= PIN_LENGTH && second !== first ? "PINs do not match" : "";
   const save = (settings: Record<string, unknown>) => appStore().run((tx) => (tx.setSettings(settings), true));
   const finish = async () => {
     if (remove) {
@@ -322,18 +306,16 @@ function PinSetup({ remove, length }: { remove: boolean; length: number }) {
       await storePin(first);
       // A person who turns the lock on expects the application to lock when it is left, so a new PIN also
       // switches that on.
-      save({ pin: { v: 3, length: first.length }, relock: true });
+      save({ pin: { v: 3, length: PIN_LENGTH }, relock: true });
       setLock({ locked: false, failures: 0 });
     }
     close();
+    if (!remove) onSet?.();
   };
   const confirm = () => {
-    if (!remove && active === "first") {
-      if (!PIN_LENGTHS.includes(first.length)) return setTried(true);
-      return setActive("second");
-    }
+    if (!remove && active === "first") return first.length === PIN_LENGTH ? setActive("second") : undefined;
     if (!remove && second !== first) return;
-    if (remove && !first) return void toast(t.t("Enter 4 or 6 digits"));
+    if (remove && !first) return void toast(t.t("Enter your PIN"));
     void finish();
   };
   const press = (k: string) => {
@@ -345,7 +327,6 @@ function PinSetup({ remove, length }: { remove: boolean; length: number }) {
     const made = { ...now, [at]: next };
     live.current = { values: made, active: at };
     setValues(made);
-    setTried(false);
     // A full first PIN passes on to the confirmation by itself.
     if (!remove && at === "first" && next.length === size) {
       live.current = { values: made, active: "second" };
@@ -354,33 +335,22 @@ function PinSetup({ remove, length }: { remove: boolean; length: number }) {
   };
   // The dots of the lock screen instead of fields: one row for the PIN being typed, a line above saying which one.
   const typed = values[active];
-  // A new PIN is shown as six slots in one centred row: the first four are the usual length, the last two pale (it may go on to six).
-  const shortest = Math.min(...PIN_LENGTHS);
-  const dots = remove ? length : active === "second" && PIN_LENGTHS.includes(first.length) ? first.length : shortest;
-  const more = !remove && active === "first" ? size - shortest : 0;
-  const wrongLength = !remove && active === "first" && !PIN_LENGTHS.includes(first.length);
-  const hint = wrongLength ? "Enter 4 or 6 digits" : "";
   return (
     <View>
       <DialogTitle>{t.t(remove ? "Turn off PIN" : "Set PIN")}</DialogTitle>
-      <Text style={{ color: p.muted, fontSize: 15, textAlign: "center" }}>{t.t(remove ? "Current PIN" : active === "first" ? "New PIN" : "Confirm PIN")}</Text>
+      <Text style={{ color: p.muted, fontSize: 15, textAlign: "center" }}>{t.t(remove ? "Current PIN" : active === "first" ? "New PIN, 4 digits" : "Confirm PIN")}</Text>
       <View style={{ marginTop: 16 }}>
-        <PinDots length={dots} value={typed} failed={!!problem} more={more} />
+        <PinDots length={size} value={typed} failed={!!problem} />
       </View>
       <Text accessibilityRole={problem ? "alert" : undefined} style={{ minHeight: 20, color: problem ? p.negative : p.muted, fontSize: 14, textAlign: "center", marginTop: 6 }}>
-        {problem || hint ? t.t(problem || hint) : ""}
+        {problem ? t.t(problem) : ""}
       </Text>
       <View style={{ marginTop: 10 }}>
-        <DigitPad onKey={press} onConfirm={confirm} confirmLabel="Save" confirmDisabled={wrongLength} />
+        <DigitPad onKey={press} onConfirm={confirm} confirmLabel="Save" />
       </View>
     </View>
   );
 }
 
-// The switch of the PIN (Settings → Security).
-export function PinSettings() {
-  const data = useLedger();
-  const on = pinSet(data.settings.pin);
-  const length = on ? ((data.settings.pin as { length?: number }).length ?? 4) : 4;
-  return <SwitchRow label="PIN code" value={on} onChange={() => sheets.open(<PinSetup remove={on} length={length} />, "sheet")} />;
-}
+// Opens the sheet that sets the PIN (and, when asked, runs `onSet` once it is saved) or turns it off.
+export const openPinSetup = (remove: boolean, length: number, onSet?: () => void): number => sheets.open(<PinSetup remove={remove} length={length} onSet={onSet} />, "sheet");

@@ -11,7 +11,7 @@ import { Icon } from "../ui/kit.tsx";
 import { openCalendar } from "../ui/calendar-sheet.tsx";
 import { openPeriodDialog } from "../ui/period-dialog.tsx";
 import { usePagerMotion, type PagerMotion } from "../ui/pager-motion.ts";
-import { PeriodDeck } from "../ui/period-deck.tsx";
+import { PeriodDeck, type PlaceholderShape } from "../ui/period-deck.tsx";
 import { periodTitle } from "../ui/period-title.ts";
 import { getView, setView, useViewPeriodWhile } from "./ui-state.ts";
 import { useNavigation } from "expo-router";
@@ -158,7 +158,7 @@ export function PeriodBar({ dayPicker = false }: { dayPicker?: boolean } = {}) {
 
 // The pages of a screen with a period: the period before, this one and the one after, drawn side by side,
 // with the period bar (and whatever else stays in place) above them.
-export function PeriodPager({ header, render }: { header?: ReactNode; render: (period: Period) => ReactNode }) {
+export function PeriodPager({ header, render, shape }: { header?: ReactNode; render: (period: Period) => ReactNode; shape?: PlaceholderShape }) {
   const data = useLedgerView();
   const { period, caughtUp } = useScreenPeriod();
   // The pager names its pages by a key; the periods it was given are kept by their keys to be drawn.
@@ -200,5 +200,5 @@ export function PeriodPager({ header, render }: { header?: ReactNode; render: (p
       setView({ period: next }, false);
     },
   };
-  return <PeriodDeck {...pages} />;
+  return <PeriodDeck {...pages} shape={shape} />;
 }

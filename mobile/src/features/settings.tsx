@@ -14,7 +14,7 @@ import { notificationsAllowed, notificationState, sendTestNotification } from ".
 import { appStore, useCommand, useLedger, useMoney, usePalette, useT } from "../ui/app-context.tsx";
 import { TextButton, PrimaryPill } from "../ui/calendar-sheet.tsx";
 import { openCurrencySheet } from "../ui/currency-sheet.tsx";
-import { confirmDialog, DialogActions, DialogTitle, optionDialog, showInfo, toast } from "../ui/dialogs.tsx";
+import { confirmDialog, DialogActions, DialogTitle, optionDialog, optionSheet, showInfo, toast } from "../ui/dialogs.tsx";
 import { THEME_COLORS } from "../ui/icon-groups.ts";
 import { mix } from "../ui/theme.ts";
 import { Icon, RadioMark } from "../ui/kit.tsx";
@@ -25,7 +25,7 @@ import { sheets, useCloseLayer } from "../ui/sheets.tsx";
 import { Sortable } from "../ui/sortable.tsx";
 import { openTime } from "./editor/options.tsx";
 import { timeLabel } from "../ui/time-dialog.tsx";
-import { PinSettings, setLock } from "./lock.tsx";
+import { openPinSetup, pinSet, setLock } from "./lock.tsx";
 
 type Key = keyof Settings & string;
 
@@ -37,10 +37,13 @@ function useSetting() {
 }
 
 // A row with the current choice under its title that opens a list of options.
-function OptionsRow<V extends string | number>({ label, k, options }: { label: string; k: Key; options: readonly (readonly [V, string])[] }) {
+function OptionsRow<V extends string | number>({ label, k, options, sheetTitle }: { label: string; k: Key; options: readonly (readonly [V, string])[]; sheetTitle?: string }) {
   const { s, set } = useSetting();
   const current = options.find(([v]) => v === s[k]);
-  return <SettingRow title={label} caption={current?.[1] ?? String(s[k])} onPress={() => optionDialog<string>(label, options.map(([v, l]) => ({ value: String(v), label: l })), String(s[k]), (v) => set({ [k]: typeof options[0]?.[0] === "number" ? Number(v) : v }))} chevron={false} />;
+  const choices = options.map(([v, l]) => ({ value: String(v), label: l }));
+  const pick = (v: string) => set({ [k]: typeof options[0]?.[0] === "number" ? Number(v) : v });
+  const open = () => (sheetTitle ? optionSheet<string>(sheetTitle, choices, String(s[k]), pick) : optionDialog<string>(label, choices, String(s[k]), pick));
+  return <SettingRow title={label} caption={current?.[1] ?? String(s[k])} onPress={() => void open()} chevron={false} />;
 }
 
 function Switch({ label, k, hint }: { label: string; k: Key; hint?: string }) {
@@ -230,39 +233,54 @@ function Notifications() {
   );
 }
 
+// How long the application may stay out of sight before it asks for the PIN again (seconds).
+const LOCK_DELAYS: readonly (readonly [number, string])[] = [
+  [0, "Immediately"], [5, "After 5 seconds"], [10, "After 10 seconds"], [30, "After 30 seconds"],
+  [60, "After 1 minute"], [120, "After 2 minutes"], [300, "After 5 minutes"], [600, "After 10 minutes"],
+];
+
 function Security() {
   const { s, set } = useSetting();
   const t = useT();
-  const pinOn = !!s.pin;
-  // The fingerprint row as the first application (settings-pages.js biometricRow): not there on a phone without
-  // a sensor, "Not set up on this phone" while nothing is enrolled.
+  const pinOn = pinSet(s.pin);
+  const length = pinOn ? ((s.pin as { length?: number }).length ?? 4) : 4;
+  // The fingerprint row: not there on a phone without a sensor.
   const [bio, setBio] = useState<"unsupported" | "notEnrolled" | "available" | null>(null);
   useEffect(() => {
     void biometricState().then(setBio);
   }, []);
-  // As the first application (settings-pages.js securitySettings): every row is there; those that need a
-  // PIN say so when there is none.
+  // Switching the fingerprint on needs one successful check, so a person who cannot use it is not locked out.
+  const enableBiometric = async () => {
+    if (!(await biometricAvailable())) return void toast(t.t("Set up a fingerprint or face in your phone settings first"));
+    if ((await biometricUnlock(t.t("Unlock Monivra"), t.t("Use PIN"))) === "ok") set({ biometric: true });
+  };
+  // Without a PIN there are two switches only; either one opens the PIN keypad, and the fingerprint one goes on to switch itself on.
   return (
     <>
-      <PinSettings />
-      {bio === "unsupported" ? null : <SwitchRow
-        label="Unlock with fingerprint or face"
-        hint={bio === "notEnrolled" ? "Not set up on this phone" : undefined}
-        value={!!s.biometric}
-        onChange={async (on) => {
-          if (!on) return void set({ biometric: false });
-          if (!pinOn) return toast(t.t("Set a PIN first"));
-          if (!(await biometricAvailable())) return toast(t.t("Set up a fingerprint or face in your phone settings first"));
-          // Switching it on needs one successful check, so a person who cannot use it is not locked out.
-          if ((await biometricUnlock(t.t("Unlock Monivra"), t.t("Use PIN"))) === "ok") set({ biometric: true });
-        }}
-      />}
-      <Switch label="Lock after leaving" k="relock" />
-      <OptionsRow label="Lock delay" k="lockDelay" options={[[0, "Immediately"], [30, "30 seconds"], [60, "1 minute"], [300, "5 minutes"]]} />
-      <SettingRow title="Lock now" icon="lock" onPress={() => (pinOn ? setLock({ locked: true }) : toast(t.t("Set a PIN first")))} />
-      {pinOn && !s.relock ? <Footnote>The app asks for the PIN only when it starts. Turn on “Lock after leaving” to lock it when you switch to another app or to the home screen; the delay below then applies.</Footnote> : null}
-      <Footnote>The PIN only hides the screen; data on the device is not encrypted.</Footnote>
-      <Footnote>The fingerprint or face check is made by Android; Monivra never sees or keeps it. It opens the lock screen like the PIN does and does not encrypt your data.</Footnote>
+      <SwitchRow label="PIN code protection" value={pinOn} onChange={() => openPinSetup(pinOn, length)} />
+      {bio === "unsupported" ? null : (
+        <SwitchRow
+          label="Biometrics protection"
+          hint={bio === "notEnrolled" ? "Not set up on this phone" : undefined}
+          value={pinOn && !!s.biometric}
+          onChange={async (on) => {
+            if (!on) return void set({ biometric: false });
+            if (!(await biometricAvailable())) return void toast(t.t("Set up a fingerprint or face in your phone settings first"));
+            if (pinOn) return void (await enableBiometric());
+            openPinSetup(false, length, () => void enableBiometric());
+          }}
+        />
+      )}
+      {pinOn ? (
+        <>
+          <Switch label="Lock when reopening" k="relock" />
+          <OptionsRow label="Lock delay" k="lockDelay" options={LOCK_DELAYS} sheetTitle="Choose lock delay" />
+          <SettingRow title="Lock now" icon="lock" onPress={() => setLock({ locked: true })} />
+          {!s.relock ? <Footnote>The app asks for the PIN only when it starts. Turn on “Lock when reopening” to lock it when you switch to another app or to the home screen; the delay below then applies.</Footnote> : null}
+          <Footnote>The PIN only hides the screen; data on the device is not encrypted.</Footnote>
+          <Footnote>The fingerprint or face check is made by Android; Monivra never sees or keeps it. It opens the lock screen like the PIN does and does not encrypt your data.</Footnote>
+        </>
+      ) : null}
     </>
   );
 }
@@ -272,7 +290,6 @@ function Privacy() {
     <>
       <Switch label="Hide preview" k="hidePreview" hint="Cover the screen while the app is in the background" />
       <OptionsRow label="Hidden values" k="hiddenValues" options={[["Hide all", "Hide all"], ["Balances only", "Balances only"]]} />
-      <Switch label="Hide balances" k="hidden" />
     </>
   );
 }

@@ -51,23 +51,48 @@ interface Scroller {
 // One of the five places. `page` is the page (its number in the row) that stands here now; the place is the page's number times the width.
 // What the page in front shows while its content is still being built (the first commit of a screen holds only its frame): quiet blocks where
 // the content will be, in the screen's own colour family, so the screen is not blank.
-function Placeholder() {
+// `shape` is the form of the screen it stands for: "rows" (a list), "grid" (two columns of tiles, the categories),
+// "blocks" (cards of different heights, the statistics).
+export type PlaceholderShape = "rows" | "grid" | "blocks";
+function Placeholder({ shape }: { shape: PlaceholderShape }) {
   const p = usePalette();
   const block = mix(p.ink, p.bg, 0.05);
+  const bar = (key: number, height: number, radius = 16) => <View key={key} style={{ height, borderRadius: radius, backgroundColor: block }} />;
   return (
     <View pointerEvents="none" style={{ flex: 1, paddingHorizontal: 16, paddingTop: 14, gap: 12 }}>
-      <View style={{ height: 92, borderRadius: 20, backgroundColor: block }} />
-      <View style={{ height: 64, borderRadius: 16, backgroundColor: block }} />
-      <View style={{ height: 64, borderRadius: 16, backgroundColor: block }} />
-      <View style={{ height: 64, borderRadius: 16, backgroundColor: block }} />
+      {shape === "grid" ? (
+        <>
+          {bar(0, 80, 20)}
+          {[1, 2, 3, 4].map((i) => (
+            <View key={i} style={{ flexDirection: "row", gap: 12 }}>
+              <View style={{ flex: 1, height: 64, borderRadius: 16, backgroundColor: block }} />
+              <View style={{ flex: 1, height: 64, borderRadius: 16, backgroundColor: block }} />
+            </View>
+          ))}
+        </>
+      ) : shape === "blocks" ? (
+        <>
+          {bar(0, 84, 20)}
+          {bar(1, 150)}
+          {bar(2, 96)}
+          {bar(3, 200, 20)}
+        </>
+      ) : (
+        <>
+          {bar(0, 92, 20)}
+          {bar(1, 64)}
+          {bar(2, 64)}
+          {bar(3, 64)}
+        </>
+      )}
     </View>
   );
 }
 
-const Slot = memo(function Slot({ id, page, width, current, render }: { id: string | undefined; page: number; width: number; current: boolean; render: (key: string) => ReactNode }) {
+const Slot = memo(function Slot({ id, page, width, current, render, shape }: { id: string | undefined; page: number; width: number; current: boolean; render: (key: string) => ReactNode; shape: PlaceholderShape }) {
   return (
     <View collapsable={false} style={{ position: "absolute", top: 0, bottom: 0, left: page * width, width }}>
-      {id === undefined ? current ? <Placeholder /> : null : (
+      {id === undefined ? current ? <Placeholder shape={shape} /> : null : (
         <CurrentPageContext.Provider value={current}>
           <MaskScope active={current}>{render(id)}</MaskScope>
         </CurrentPageContext.Provider>
@@ -84,7 +109,10 @@ export function PeriodDeck<K extends string>({
   header,
   instant = false,
   locked = false,
+  shape = "rows",
 }: {
+  // The form of what is drawn while a page is built.
+  shape?: PlaceholderShape;
   current: K;
   // The pages stand still (nothing is swiped) while true: a row of a page is lifted and dragged, and a finger that strays sideways must not
   // take the touch away from it (the lifted row was dropped from the hand and went back with the finger still down).
@@ -321,7 +349,7 @@ export function PeriodDeck<K extends string>({
             style={{ flex: 1 }}
           >
             {places.map(({ s, page }) => (
-              <Slot key={`slot${s}`} id={Math.abs(page - center) <= reach && row.keys[page] !== undefined ? row.keys[page] : undefined} page={page} width={width} current={page === index} render={render as (key: string) => ReactNode} />
+              <Slot key={`slot${s}`} id={Math.abs(page - center) <= reach && row.keys[page] !== undefined ? row.keys[page] : undefined} page={page} width={width} current={page === index} render={render as (key: string) => ReactNode} shape={shape} />
             ))}
           </Reanimated.ScrollView>
         </View>

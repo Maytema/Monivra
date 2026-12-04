@@ -304,19 +304,13 @@ for page in "Formatting" "Styles and elements" "Backups" "Notifications" "Securi
   if [ "$page" = "Security" ]; then
     # The PIN: set in the bottom sheet (new PIN, then confirmation), lock now, a wrong PIN, the right one (the
     # screen under the lock must still be the Security page), then turn the PIN off again.
-    tap "PIN code" && {
+    tap "PIN code protection" && {
       shot 15q-pin-setup 2
       for k in 1 2; do tap "$k"; done
       shot 15q1a-pin-two 1
+      # Four digits go on to the confirmation by themselves.
       for k in 3 4; do tap "$k"; done
       shot 15q1b-pin-four 1
-      # Five digits: the check is dimmed and says nothing in red; pressing it names the reason. Six digits go on to the
-      # confirmation (all six slots stay in one centred row); three backspaces return to four.
-      tap "5" && shot 15q1c-pin-five 1
-      tap "Save" && shot 15q1d-pin-five-save 1
-      tap "6" && shot 15q1e-pin-six 1
-      for k in 1 2 3; do tap "Backspace"; done
-      tap "Save"
       shot 15q2-pin-confirm 1
       for k in 1 2 3 4; do tap "$k"; done
       shot 15q3-pin-typed 1
@@ -334,7 +328,7 @@ for page in "Formatting" "Styles and elements" "Backups" "Notifications" "Securi
         shot 15q6c-after-backspace 1
         for k in 1 2 3 4; do tap "$k"; done
         shot 15q7-unlocked 3
-        tap "PIN code" && {
+        tap "PIN code protection" && {
           shot 15q8-pin-turn-off 2
           for k in 1 2 3 4; do tap "$k"; done
           tap "Save"
