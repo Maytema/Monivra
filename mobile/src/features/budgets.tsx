@@ -198,7 +198,7 @@ export function BudgetsScreen() {
       <Stack.Screen options={header} />
       {/* With no budgets there is nothing to page through: no period bar over the empty screen. */}
       {data.budgets.length ? (
-        <PeriodPager header={<PeriodBar dayPicker />} render={(pg) => page(pg)} />
+        <PeriodPager shape="cards" header={<PeriodBar dayPicker />} render={(pg) => page(pg)} />
       ) : (
         <ScrollView contentContainerStyle={{ padding: space.l, gap: 18 }}>
           <EmptyState kind="budgets" title="Budgets will be here" hint="So far, it's empty. Create your first budget?" action="Create a budget" onAction={() => router.push("/budget")} />
@@ -251,6 +251,7 @@ export function BudgetDetails() {
         }}
       />
       <PeriodPager
+        shape="cards"
         header={
           <>
             <PeriodBar dayPicker />

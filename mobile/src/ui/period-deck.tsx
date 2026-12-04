@@ -53,7 +53,7 @@ interface Scroller {
 // the content will be, in the screen's own colour family, so the screen is not blank.
 // `shape` is the form of the screen it stands for: "rows" (a list), "grid" (two columns of tiles, the categories),
 // "blocks" (cards of different heights, the statistics).
-export type PlaceholderShape = "rows" | "grid" | "blocks";
+export type PlaceholderShape = "rows" | "grid" | "blocks" | "days" | "cards";
 function Placeholder({ shape }: { shape: PlaceholderShape }) {
   const p = usePalette();
   const block = mix(p.ink, p.bg, 0.05);
@@ -69,6 +69,23 @@ function Placeholder({ shape }: { shape: PlaceholderShape }) {
               <View style={{ flex: 1, height: 64, borderRadius: 16, backgroundColor: block }} />
             </View>
           ))}
+        </>
+      ) : shape === "days" ? (
+        <>
+          {[0, 1].map((day) => (
+            <View key={day} style={{ gap: 8 }}>
+              {bar(day * 10, 18, 9)}
+              {bar(day * 10 + 1, 56)}
+              {bar(day * 10 + 2, 56)}
+              {bar(day * 10 + 3, 56)}
+            </View>
+          ))}
+        </>
+      ) : shape === "cards" ? (
+        <>
+          {bar(0, 110, 20)}
+          {bar(1, 110, 20)}
+          {bar(2, 110, 20)}
         </>
       ) : shape === "blocks" ? (
         <>

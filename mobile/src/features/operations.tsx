@@ -149,6 +149,7 @@ export function OperationsScreen() {
     <View style={{ flex: 1, backgroundColor: p.bg }}>
       {header}
       <PeriodPager
+        shape="days"
         header={
           <>
             <PeriodBar />
