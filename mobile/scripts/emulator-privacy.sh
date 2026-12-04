@@ -68,7 +68,9 @@ adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1 ||
 adb shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
 launch 8
 # The first screen, waited for up to two minutes (the busy emulator starts slowly after the other scripts), then the way past it.
-for i in $(seq 40); do dump; grep -q 'text="Start"' /tmp/ui.xml && break; sleep 3; done
+for i in $(seq 40); do dump; grep -q 'text="Continue"' /tmp/ui.xml && break; sleep 3; done
+tap "Continue" || { log "FAIL: no first screen"; exit 1; }
+for i in $(seq 10); do sleep 1; dump; grep -q 'text="Start"' /tmp/ui.xml && break; done
 tap "Start" || { log "FAIL: no first screen"; exit 1; }
 for i in $(seq 20); do dump; grep -q 'Overall balance' /tmp/ui.xml && break; sleep 2; done
 grep -q 'Overall balance' /tmp/ui.xml || { log "FAIL: the application did not get past the first screen"; adb exec-out screencap -p > "$OUT/fail-first-screen.png"; exit 1; }

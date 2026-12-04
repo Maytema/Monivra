@@ -58,11 +58,16 @@ adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 for i in $(seq 20); do
   sleep 3
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
-  grep -q 'text="Start"' /tmp/ui.xml && break
+  grep -q 'text="Continue"' /tmp/ui.xml && break
   grep -q "isn't responding" /tmp/ui.xml && RETRY=1 tap "Wait" 1 >/dev/null 2>&1 && log "system window: isn't responding — Wait"
 done
 shot 01-first-start 1
-has "Start" 01-first-start
+has "Continue" 01-first-start
+# The first screen has two steps now: the welcome with "Continue", then the setup (currency, format) with "Start".
+tap "Continue"
+for i in $(seq 10); do sleep 1; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1; grep -q 'text="Start"' /tmp/ui.xml && break; done
+shot 01b-setup 0
+has "Start" 01b-setup
 tap "Start"
 shot 02-accounts 4
 has "Cash" 02-accounts

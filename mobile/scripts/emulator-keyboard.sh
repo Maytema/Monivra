@@ -78,11 +78,13 @@ adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 # Wait for the first screen (up to 60 s), answering system windows on the way.
 for i in $(seq 30); do
   clear_system_window
-  grep -q 'text="Start"' /tmp/ui.xml 2>/dev/null && break
+  grep -q 'text="Continue"' /tmp/ui.xml 2>/dev/null && break
   sleep 2
 done
-log "first screen after $((i * 2)) s or more: $(grep -q 'text="Start"' /tmp/ui.xml && echo shown || echo NOT SHOWN)"
+log "first screen after $((i * 2)) s or more: $(grep -q 'text="Continue"' /tmp/ui.xml && echo shown || echo NOT SHOWN)"
 shot k0-start 0
+tap "Continue"
+for i in $(seq 10); do sleep 1; dump; grep -q 'text="Start"' /tmp/ui.xml && break; done
 tap "Start"
 
 # K1 — the owner's case: New account, the name typed, Customize icon opened with the keyboard up.
