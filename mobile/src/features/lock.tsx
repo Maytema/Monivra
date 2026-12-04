@@ -6,14 +6,12 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Pressable } from "../ui/pressable.tsx";
 import { lockoutSeconds, PIN_LENGTH } from "../domain/pin.ts";
 import { haptic } from "../platform/haptics.ts";
-import { biometricAvailable, biometricUnlock, checkPin, readPinRecord, removePin, storePin } from "../platform/lock.ts";
+import { biometricAvailable, biometricUnlock, checkPin, readPinRecord } from "../platform/lock.ts";
 import { appStore, useLedger, usePalette, useT } from "../ui/app-context.tsx";
 import { BrandMark } from "../ui/brand-mark.tsx";
 import { Icon } from "../ui/kit.tsx";
 import { mix } from "../ui/theme.ts";
-import { DialogTitle, toast } from "../ui/dialogs.tsx";
-import { DigitPad } from "../ui/number-sheet.tsx";
-import { sheets, useCloseLayer } from "../ui/sheets.tsx";
+import { toast } from "../ui/dialogs.tsx";
 
 // ---- Lock state (lives while the application runs) ------------------------------------------------
 let lock = { locked: true, failures: 0, waitUntil: 0 };
@@ -77,7 +75,7 @@ function LockScreen() {
   const state = useLock();
   const insets = useSafeAreaInsets();
   const window = useWindowDimensions();
-  const length = (data.settings.pin as { length?: number }).length ?? 4;
+  const length = PIN_LENGTH;
   const [typed, setTyped] = useState("");
   const [failed, setFailed] = useState(false);
   const [canBiometric, setCanBiometric] = useState(false);
@@ -216,7 +214,7 @@ function PinDot({ filled, failed, big }: { filled: boolean; failed: boolean; big
   );
 }
 
-function PinDots({ length, value, failed = false, big = false }: { length: number; value: string; failed?: boolean; big?: boolean }) {
+export function PinDots({ length, value, failed = false, big = false }: { length: number; value: string; failed?: boolean; big?: boolean }) {
   const t = useT();
   const shake = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -239,7 +237,7 @@ function PinDots({ length, value, failed = false, big = false }: { length: numbe
   );
 }
 
-function PinPad({ length, value, onChange, disabled = false, failed = false, left, big = false, hideDots = false }: { big?: boolean; hideDots?: boolean; length: number; value: string; onChange: (v: string) => void; disabled?: boolean; failed?: boolean; left?: ReactNode }) {
+export function PinPad({ length, value, onChange, disabled = false, failed = false, left, big = false, hideDots = false }: { big?: boolean; hideDots?: boolean; length: number; value: string; onChange: (v: string) => void; disabled?: boolean; failed?: boolean; left?: ReactNode }) {
   const p = usePalette();
   const t = useT();
   // Keys pressed quicker than the screen is drawn again (two taps within one frame) must add up: each press starts from the value the previous
@@ -281,76 +279,8 @@ function PinPad({ length, value, onChange, disabled = false, failed = false, lef
   );
 }
 
-// Setting or removing the PIN (js/screens/more/settings-pages.js pinSetup): one bottom sheet like the amount keypad.
-// The dots of the lock screen show the PIN being typed (first the new one, then its confirmation; backspace on an
-// empty confirmation goes back). Only digits, exactly four; a wrong confirmation is said at once.
-function PinSetup({ remove, length, onSet }: { remove: boolean; length: number; onSet?: () => void }) {
-  const p = usePalette();
-  const t = useT();
-  const close = useCloseLayer();
-  const [values, setValues] = useState({ first: "", second: "" });
-  const [active, setActive] = useState<"first" | "second">("first");
-  const size = remove ? length : PIN_LENGTH;
-  const { first, second } = values;
-  // What the last press made (the drawing may be a frame behind when keys come quickly): see PinPad.
-  const live = useRef({ values, active });
-  live.current = { values, active };
-  const problem = !remove && second.length >= PIN_LENGTH && second !== first ? "PINs do not match" : "";
-  const save = (settings: Record<string, unknown>) => appStore().run((tx) => (tx.setSettings(settings), true));
-  const finish = async () => {
-    if (remove) {
-      if (!(await checkPin(first))) return void (haptic("error"), toast(t.t("Incorrect PIN")));
-      await removePin();
-      save({ pin: false, biometric: false });
-    } else {
-      await storePin(first);
-      // A person who turns the lock on expects the application to lock when it is left, so a new PIN also
-      // switches that on.
-      save({ pin: { v: 3, length: PIN_LENGTH }, relock: true });
-      setLock({ locked: false, failures: 0 });
-    }
-    close();
-    if (!remove) onSet?.();
-  };
-  const confirm = () => {
-    if (!remove && active === "first") return first.length === PIN_LENGTH ? setActive("second") : undefined;
-    if (!remove && second !== first) return;
-    if (remove && !first) return void toast(t.t("Enter your PIN"));
-    void finish();
-  };
-  const press = (k: string) => {
-    const { values: now, active: at } = live.current;
-    const text = now[at];
-    // Backspace on an empty confirmation goes back to the first PIN.
-    if (k === "⌫" && !remove && at === "second" && !text) return void ((live.current = { values: now, active: "first" }), setActive("first"));
-    const next = k === "⌫" ? text.slice(0, -1) : /^\d$/.test(k) && text.length < size ? text + k : text;
-    const made = { ...now, [at]: next };
-    live.current = { values: made, active: at };
-    setValues(made);
-    // A full first PIN passes on to the confirmation by itself.
-    if (!remove && at === "first" && next.length === size) {
-      live.current = { values: made, active: "second" };
-      setActive("second");
-    }
-  };
-  // The dots of the lock screen instead of fields: one row for the PIN being typed, a line above saying which one.
-  const typed = values[active];
-  return (
-    <View>
-      <DialogTitle>{t.t(remove ? "Turn off PIN" : "Set PIN")}</DialogTitle>
-      <Text style={{ color: p.muted, fontSize: 15, textAlign: "center" }}>{t.t(remove ? "Current PIN" : active === "first" ? "New PIN, 4 digits" : "Confirm PIN")}</Text>
-      <View style={{ marginTop: 16 }}>
-        <PinDots length={size} value={typed} failed={!!problem} />
-      </View>
-      <Text accessibilityRole={problem ? "alert" : undefined} style={{ minHeight: 20, color: problem ? p.negative : p.muted, fontSize: 14, textAlign: "center", marginTop: 6 }}>
-        {problem ? t.t(problem) : ""}
-      </Text>
-      <View style={{ marginTop: 10 }}>
-        <DigitPad onKey={press} onConfirm={confirm} confirmLabel="Save" />
-      </View>
-    </View>
-  );
+// Switches the fingerprint on after one successful check, so a person who cannot use it is not locked out.
+export async function enableBiometric(t: ReturnType<typeof useT>): Promise<void> {
+  if (!(await biometricAvailable())) return void toast(t.t("Set up a fingerprint or face in your phone settings first"));
+  if ((await biometricUnlock(t.t("Unlock Monivra"), t.t("Use PIN"))) === "ok") appStore().run((tx) => (tx.setSettings({ biometric: true }), true));
 }
-
-// Opens the sheet that sets the PIN (and, when asked, runs `onSet` once it is saved) or turns it off.
-export const openPinSetup = (remove: boolean, length: number, onSet?: () => void): number => sheets.open(<PinSetup remove={remove} length={length} onSet={onSet} />, "sheet");

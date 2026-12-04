@@ -86,7 +86,6 @@ export function pbkdf2(password: Uint8Array, salt: Uint8Array, iterations: numbe
 
 export interface PinRecord {
   v: 3;
-  length: number;
   salt: string;
   hash: string;
   iterations: number;
@@ -112,7 +111,7 @@ export const hexOf = hex;
 export const bytesOfHex = unhex;
 
 export function makePin(pin: string, salt: Uint8Array, iterations = PIN_ITERATIONS, derive: DerivePin = derivePinInJs): PinRecord {
-  return { v: 3, length: pin.length, salt: hex(salt), hash: hex(derive(pin, salt, iterations)), iterations };
+  return { v: 3, salt: hex(salt), hash: hex(derive(pin, salt, iterations)), iterations };
 }
 
 export function pinMatches(record: PinRecord | null, typed: string, derive: DerivePin = derivePinInJs): boolean {

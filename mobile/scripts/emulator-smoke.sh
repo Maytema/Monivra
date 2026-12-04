@@ -308,13 +308,13 @@ for page in "Formatting" "Styles and elements" "Backups" "Notifications" "Securi
       shot 15q-pin-setup 2
       for k in 1 2; do tap "$k"; done
       shot 15q1a-pin-two 1
-      # Four digits go on to the confirmation by themselves.
+      # Four digits go on to the repeat by themselves, a moment later (the last dot is drawn first).
       for k in 3 4; do tap "$k"; done
       shot 15q1b-pin-four 1
+      sleep 1
       shot 15q2-pin-confirm 1
       for k in 1 2 3 4; do tap "$k"; done
-      shot 15q3-pin-typed 1
-      tap "Save"
+      shot 15q3-pin-typed 0
       sleep 2
       shot 15q4-pin-on 2
       tap "Lock now" && {
@@ -331,7 +331,7 @@ for page in "Formatting" "Styles and elements" "Backups" "Notifications" "Securi
         tap "PIN code protection" && {
           shot 15q8-pin-turn-off 2
           for k in 1 2 3 4; do tap "$k"; done
-          tap "Save"
+          sleep 2
           shot 15q9-pin-off 2
         }
       }

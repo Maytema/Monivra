@@ -1,6 +1,6 @@
 // The dialog "Time interval" (js/ui/period-picker.js): tiles for a range, all time, a day, week, today,
 // year and month, each with the range it would choose now; and the dialog for the day a month starts on.
-import { Text, View } from "react-native";
+import { ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { Pressable } from "./pressable.tsx";
 import Svg, { Path, Rect, Text as SvgText } from "react-native-svg";
 import { systemClock } from "../domain/dates.ts";
@@ -8,7 +8,9 @@ import { periodBounds, type Period } from "../domain/periods.ts";
 import { periodTitle } from "./period-title.ts";
 import { useCommand, useLedger, usePalette, useT } from "./app-context.tsx";
 import { openCalendar, openRangeDialog, TextButton } from "./calendar-sheet.tsx";
+import { DialogTitle } from "./dialogs.tsx";
 import { HintBanner } from "./hint-banner.tsx";
+import { RadioMark } from "./kit.tsx";
 import { sheets, useCloseLayer } from "./sheets.tsx";
 
 type Mode = "range" | "all" | "day" | "week" | "today" | "year" | "month";
@@ -41,33 +43,38 @@ function Glyph({ mode, color }: { mode: Mode; color: string }) {
   );
 }
 
-function MonthStartDialog() {
+// The day a month starts on: a bottom sheet with a list to scroll, from the 1st to the 28th.
+function MonthStartSheet() {
   const data = useLedger();
   const p = usePalette();
   const t = useT();
   const run = useCommand();
   const close = useCloseLayer();
+  const { height } = useWindowDimensions();
   return (
     <View>
-      <Text style={{ color: p.ink, fontSize: 21, textAlign: "center", marginBottom: 14 }}>{t.t("Month starts on")}</Text>
-      <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+      <DialogTitle>{t.t("Month starts on")}</DialogTitle>
+      <ScrollView style={{ maxHeight: Math.round(height * 0.6) }} showsVerticalScrollIndicator={false}>
         {Array.from({ length: 28 }, (_, i) => i + 1).map((d) => (
           <Pressable
             key={d}
+            accessibilityRole="radio"
+            accessibilityState={{ selected: d === data.settings.monthStart }}
             onPress={() => {
               run((tx) => (tx.setSettings({ monthStart: d }), true));
               close();
             }}
-            style={{ width: "14.285%", aspectRatio: 1, alignItems: "center", justifyContent: "center", borderRadius: 999, backgroundColor: d === data.settings.monthStart ? p.accent : "transparent" }}
+            style={{ flexDirection: "row", alignItems: "center", gap: 14, paddingVertical: 12 }}
           >
-            <Text style={{ color: d === data.settings.monthStart ? p.onAccent : p.ink, fontSize: 15 }}>{d}</Text>
+            <RadioMark on={d === data.settings.monthStart} />
+            <Text style={{ color: p.ink, fontSize: 16 }}>{String(d)}</Text>
           </Pressable>
         ))}
-      </View>
+      </ScrollView>
     </View>
   );
 }
-export const openMonthStart = (): number => sheets.open(<MonthStartDialog />, "dialog");
+export const openMonthStart = (): number => sheets.open(<MonthStartSheet />, "sheet");
 
 function PeriodDialog({ period, onPick }: { period: Period; onPick: (p: Period) => void }) {
   const data = useLedger();

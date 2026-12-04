@@ -118,8 +118,8 @@ recents p8b-restarted-leave 1
 # 6: with a PIN: set, leave (locked), return, unlock, leave.
 adb shell am force-stop $PKG; sleep 1; launch 6
 tap "More"; tap "Settings"; tap "Security"; tap "PIN code protection"
-for k in 1 2 3 4; do tap "$k"; done
-for k in 1 2 3 4; do tap "$k"; done; tap "Save"; sleep 2
+for k in 1 2 3 4; do tap "$k"; done; sleep 1
+for k in 1 2 3 4; do tap "$k"; done; sleep 2
 adb exec-out screencap -p > "$OUT/p6a-pin-on.png"
 recents p6b-pin-leave 1
 launch 3

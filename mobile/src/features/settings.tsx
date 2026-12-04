@@ -25,7 +25,7 @@ import { sheets, useCloseLayer } from "../ui/sheets.tsx";
 import { Sortable } from "../ui/sortable.tsx";
 import { openTime } from "./editor/options.tsx";
 import { timeLabel } from "../ui/time-dialog.tsx";
-import { openPinSetup, pinSet, setLock } from "./lock.tsx";
+import { enableBiometric, pinSet, setLock } from "./lock.tsx";
 
 type Key = keyof Settings & string;
 
@@ -155,36 +155,50 @@ function Language() {
 }
 
 const STATS_BLOCKS = [
-  ["flow", "Cash flow"],
-  ["scheduled", "Scheduled payments"],
-  ["bar", "Charts"],
-  ["average", "Average values"],
-  ["donut", "Diagram"],
-  ["categories", "Categories"],
-  ["tags", "Tags"],
+  ["flow", "Cash flow", "Difference between income and expenses"],
+  ["scheduled", "Scheduled payments", "List of scheduled operations amounts for expenses, incomes and transfers"],
+  ["bar", "Charts", "Graph of expenses or income in the form of vertical lines"],
+  ["average", "Average values", "Average values for the selected period"],
+  ["donut", "Diagram", "Pie chart with percentages by category"],
+  ["categories", "Categories", "List of categories with percentages, values and horizontal bars"],
+  ["tags", "Tags", "List of tags with amounts and percentages of the period total"],
 ] as const;
 
-// The blocks of the statistics screen, switched on and off; the switched-on ones first, in their order,
-// and a held row is dragged to move its block (js/screens/statistics.js statsSettings).
+// The blocks of the statistics screen, each switched on and off with a line saying what it shows; the order is on a page of its own.
 function StatsSettings() {
   const { s, set } = useSetting();
+  return (
+    <>
+      <SettingRow title="Order of statistics blocks" caption="Changing the order of blocks on the statistics screen" onPress={go("statsOrder")} />
+      {STATS_BLOCKS.map(([id, name, hint]) => (
+        <SwitchRow key={id} label={name} hint={hint} value={s.stats.includes(id)} onChange={(on) => set({ stats: on ? [...s.stats, id] : s.stats.filter((x) => x !== id) })} />
+      ))}
+    </>
+  );
+}
+
+// The order of the blocks on the statistics screen (the switched-on ones); a held row is dragged to move its block.
+function StatsOrder() {
+  const { s, set } = useSetting();
+  const p = usePalette();
   const t = useT();
-  const close = useCloseLayer();
-  const names = new Map<string, string>(STATS_BLOCKS);
-  const ordered = [...s.stats.filter((id) => names.has(id)), ...STATS_BLOCKS.map(([id]) => id).filter((id) => !s.stats.includes(id))];
+  const names = new Map<string, string>(STATS_BLOCKS.map(([id, name]) => [id, name]));
+  const shown = s.stats.filter((id) => names.has(id));
   return (
     <View>
-      <DialogTitle>{t.t("Statistics")}</DialogTitle>
-      <Footnote>Hold a row and drag it to change the order.</Footnote>
-      <Sortable
-        items={ordered}
-        keyOf={(id) => id}
-        onReorder={(ids) => set({ stats: ids.filter((id) => s.stats.includes(id)) })}
-        render={(id, ignoreTap) => <SwitchRow label={names.get(id) ?? id} value={s.stats.includes(id)} onChange={(on) => !ignoreTap() && set({ stats: on ? [...s.stats, id] : s.stats.filter((x) => x !== id) })} />}
-      />
-      <DialogActions>
-        <PrimaryPill label="Complete" onPress={close} />
-      </DialogActions>
+      <Text style={{ color: p.muted, fontSize: 13, textAlign: "center", paddingTop: 8, paddingBottom: 6 }}>{t.t("Long press on an element to change its position")}</Text>
+      <View style={{ paddingHorizontal: 16 }}>
+        <Sortable
+          items={shown}
+          keyOf={(id) => id}
+          onReorder={(ids) => set({ stats: ids })}
+          render={(id) => (
+            <View style={{ minHeight: 52, marginVertical: 5, borderRadius: 14, borderWidth: 1, borderColor: p.line, alignItems: "center", justifyContent: "center", backgroundColor: p.bg }}>
+              <Text style={{ color: p.ink, fontSize: 16 }}>{t.t(names.get(id) ?? id)}</Text>
+            </View>
+          )}
+        />
+      </View>
     </View>
   );
 }
@@ -243,21 +257,16 @@ function Security() {
   const { s, set } = useSetting();
   const t = useT();
   const pinOn = pinSet(s.pin);
-  const length = pinOn ? ((s.pin as { length?: number }).length ?? 4) : 4;
   // The fingerprint row: not there on a phone without a sensor.
   const [bio, setBio] = useState<"unsupported" | "notEnrolled" | "available" | null>(null);
   useEffect(() => {
     void biometricState().then(setBio);
   }, []);
-  // Switching the fingerprint on needs one successful check, so a person who cannot use it is not locked out.
-  const enableBiometric = async () => {
-    if (!(await biometricAvailable())) return void toast(t.t("Set up a fingerprint or face in your phone settings first"));
-    if ((await biometricUnlock(t.t("Unlock Monivra"), t.t("Use PIN"))) === "ok") set({ biometric: true });
-  };
-  // Without a PIN there are two switches only; either one opens the PIN keypad, and the fingerprint one goes on to switch itself on.
+  const pinPage = (mode: "set" | "remove", then?: "biometric") => router.push({ pathname: "/pin-setup", params: then ? { mode, then } : { mode } });
+  // Without a PIN there are two switches only; either one opens the PIN page, and the fingerprint one goes on to switch itself on.
   return (
     <>
-      <SwitchRow label="PIN code protection" value={pinOn} onChange={() => openPinSetup(pinOn, length)} />
+      <SwitchRow label="PIN code protection" value={pinOn} onChange={() => pinPage(pinOn ? "remove" : "set")} />
       {bio === "unsupported" ? null : (
         <SwitchRow
           label="Biometrics protection"
@@ -266,8 +275,8 @@ function Security() {
           onChange={async (on) => {
             if (!on) return void set({ biometric: false });
             if (!(await biometricAvailable())) return void toast(t.t("Set up a fingerprint or face in your phone settings first"));
-            if (pinOn) return void (await enableBiometric());
-            openPinSetup(false, length, () => void enableBiometric());
+            if (pinOn) return void (await enableBiometric(t));
+            pinPage("set", "biometric");
           }}
         />
       )}
@@ -352,7 +361,7 @@ const PAGES: Record<string, Page> = {
     body: () => (
       <>
         <SettingRow title="Operations list" caption="Elements on the operations list screen" onPress={go("elementsOperations")} />
-        <SettingRow title="Statistics" caption="Elements on the statistics screen" onPress={() => sheets.open(<StatsSettings />, "sheet")} chevron={false} />
+        <SettingRow title="Statistics" caption="Elements on the statistics screen" onPress={go("elementsStatistics")} />
         <SettingRow title="Accounts" caption="Displaying accounts" onPress={go("elementsAccounts")} />
         <SettingRow title="Categories" caption="Displaying categories" onPress={go("elementsCategories")} />
         <SettingRow title="Keyboard" caption="Keyboard inside the application" onPress={go("elementsKeyboard")} />
@@ -360,6 +369,8 @@ const PAGES: Record<string, Page> = {
     ),
   },
   stylesLanguage: { title: "Language", body: () => <Language /> },
+  elementsStatistics: { title: "Statistics screen", body: () => <StatsSettings /> },
+  statsOrder: { title: "Order of statistics blocks", body: () => <StatsOrder /> },
   elementsOperations: { title: "Operations list screen", body: () => <Switch label="Opening and closing balance" k="opening" hint="Shows the opening and closing balance on the operations list screen." /> },
   elementsAccounts: { title: "Accounts", body: () => <Switch label="Large account rows" k="bigAccounts" /> },
   elementsCategories: {
