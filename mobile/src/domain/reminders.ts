@@ -14,12 +14,6 @@ function reminderDay(item: ScheduledPayment): LocalDate | null {
   return addMonths(item.date, -(unit === "Years" ? 12 * before : before));
 }
 
-const FREQUENCIES: Record<string, (weekday: number) => boolean> = {
-  "Every day": () => true,
-  Weekdays: (day) => day >= 1 && day <= 5,
-  Weekends: (day) => day === 0 || day === 6,
-};
-
 export interface PlannedReminder {
   key: string;
   kind: "periodic" | "payment";
@@ -36,11 +30,15 @@ export function upcomingReminders(data: LedgerData, today: LocalDate, now: Local
   const last = addDays(today, days);
   const after = (day: LocalDate, time: LocalTime) => day > today || (day === today && time > now);
   if (periodic) {
-    const wanted = FREQUENCIES[notificationFrequency] ?? FREQUENCIES["Every day"]!;
+    const { notificationDays, monthStart } = data.settings;
+    const wanted = (day: LocalDate): boolean => {
+      if (notificationFrequency === "Custom") return notificationDays.includes(new Date(day + "T12:00:00Z").getUTCDay());
+      if (notificationFrequency === "Every month") return Number(day.slice(8, 10)) === monthStart;
+      return true;
+    };
     for (let n = 0; n <= days; n++) {
       const day = addDays(today, n);
-      const weekday = new Date(day + "T12:00:00Z").getUTCDay();
-      if (after(day, notificationTime) && wanted(weekday)) out.push({ key: `periodic:${day}`, kind: "periodic", day, time: notificationTime });
+      if (after(day, notificationTime) && wanted(day)) out.push({ key: `periodic:${day}`, kind: "periodic", day, time: notificationTime });
     }
   }
   for (const item of data.scheduled) {

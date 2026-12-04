@@ -19,6 +19,7 @@ import { sheets, useCloseLayer } from "../../ui/sheets.tsx";
 import { deleteTag, rememberTags, renameTag } from "../../domain/operations.ts";
 import type { EditorSession, EditorDraft } from "./session.ts";
 import { openReminderHelp } from "./help-texts.tsx";
+import { WeekdayChips } from "../../ui/weekday-chips.tsx";
 
 const MAX_INTERVAL = 365;
 const UNITS: IntervalUnit[] = ["Days", "Weeks", "Months", "Years"];
@@ -198,11 +199,9 @@ export const openFee = (kind: Fee["kind"], fees: readonly Fee[], onDone: (fees: 
 
 // ---- How a payment repeats -----------------------------------------------------------------------
 function RecurrenceDialog({ value, onDone }: { value: Recurrence | null; onDone: (r: Recurrence | null) => void }) {
-  const p = usePalette();
   const t = useT();
   const close = useCloseLayer();
   const [r, setR] = useState<Recurrence>(value ?? { every: 1, unit: "Days", remaining: null, days: [] });
-  const weekday = (n: number) => t.weekday(n, "short");
   return (
     <View>
       <DialogTitle center>{t.t("Recur")}</DialogTitle>
@@ -229,16 +228,7 @@ function RecurrenceDialog({ value, onDone }: { value: Recurrence | null; onDone:
       {r.unit === "Weeks" ? (
         <View>
           <FieldTitle>Days of the week</FieldTitle>
-          <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-            {[0, 1, 2, 3, 4, 5, 6].map((day) => {
-              const on = r.days.includes(day);
-              return (
-                <Pressable key={day} accessibilityLabel={weekday(day)} onPress={() => setR({ ...r, days: on ? r.days.filter((n) => n !== day) : [...r.days, day] })} style={{ width: 38, height: 38, borderRadius: 19, alignItems: "center", justifyContent: "center", backgroundColor: on ? p.accent : "transparent", borderWidth: 1, borderColor: on ? p.accent : p.line }}>
-                  <Text style={{ color: on ? p.onAccent : p.ink, fontSize: 14 }}>{weekday(day).slice(0, 1).toUpperCase()}</Text>
-                </Pressable>
-              );
-            })}
-          </View>
+          <WeekdayChips value={r.days} onChange={(days) => setR({ ...r, days })} />
         </View>
       ) : null}
       <Stepper

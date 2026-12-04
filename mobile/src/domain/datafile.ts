@@ -41,6 +41,7 @@ function defaultSettings(language: string): Settings {
     periodic: false,
     notificationTime: "20:00",
     notificationFrequency: "Every day",
+    notificationDays: [1, 2, 3, 4, 5],
     pin: false,
     relock: false,
     lockDelay: 0,
@@ -255,6 +256,8 @@ export function completeData(raw: Loose, language: string): LedgerData {
   settings.monthStart = whole(settings.monthStart, 1, 28, fresh.settings.monthStart);
   settings.weekStart = whole(settings.weekStart, 0, 6, fresh.settings.weekStart);
   settings.lockDelay = whole(settings.lockDelay, 0, Infinity, fresh.settings.lockDelay);
+  const days = Array.isArray(settings.notificationDays) ? [...new Set(settings.notificationDays.filter((n) => Number.isInteger(n) && n >= 0 && n <= 6))] : [];
+  settings.notificationDays = days.length ? days : fresh.settings.notificationDays;
   settings.pin = false;
   settings.biometric = false;
   if (!Array.isArray(settings.fixedRates)) settings.fixedRates = [];

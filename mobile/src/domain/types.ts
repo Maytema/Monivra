@@ -143,7 +143,9 @@ export interface Settings {
   notifications: boolean;
   periodic: boolean;
   notificationTime: LocalTime;
+  // "Every day", "Custom" (the days in notificationDays, 0 = Sunday) or "Every month" (on the day a month starts).
   notificationFrequency: string;
+  notificationDays: number[];
   pin: unknown;
   relock: boolean;
   lockDelay: number;

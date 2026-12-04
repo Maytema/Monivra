@@ -23,6 +23,7 @@ import { Footnote, SettingRow, SwitchRow } from "../ui/rows.tsx";
 import { CloudSettings } from "./cloud-settings.tsx";
 import { sheets, useCloseLayer } from "../ui/sheets.tsx";
 import { Sortable } from "../ui/sortable.tsx";
+import { WeekdayChips, weekdayLetters } from "../ui/weekday-chips.tsx";
 import { openTime } from "./editor/options.tsx";
 import { timeLabel } from "../ui/time-dialog.tsx";
 import { enableBiometric, pinSet, setLock } from "./lock.tsx";
@@ -210,6 +211,62 @@ const NOTIFICATION_STATES = {
 } as const;
 
 // ---- Notifications, security, privacy -----------------------------------------------------------------
+// How often the periodic reminder comes, in the row's caption.
+function frequencyText(s: Settings, t: ReturnType<typeof useT>): string {
+  if (s.notificationFrequency === "Every month") return t.t("Every month");
+  if (s.notificationFrequency !== "Custom") return t.t("Every day");
+  const days = Array.from({ length: 7 }, (_, i) => (s.weekStart + i) % 7).filter((d) => s.notificationDays.includes(d));
+  return days.map((d) => weekdayLetters(t.weekday(d, "short"))).join(", ");
+}
+
+// Every day, chosen days of the week (the chips show only while that choice is on) or once a month, on the day a month starts.
+function FrequencySheet() {
+  const { s, set } = useSetting();
+  const p = usePalette();
+  const t = useT();
+  const close = useCloseLayer();
+  const [mode, setMode] = useState<"Every day" | "Custom" | "Every month">(s.notificationFrequency === "Custom" || s.notificationFrequency === "Every month" ? s.notificationFrequency : "Every day");
+  const [days, setDays] = useState<number[]>(s.notificationDays);
+  const rows: readonly (readonly [typeof mode, string, string | undefined])[] = [
+    ["Every day", "Every day", undefined],
+    ["Custom", "Custom", undefined],
+    ["Every month", "Every month", t.t("On day {n}, when your month starts", { n: s.monthStart })],
+  ];
+  return (
+    <View>
+      <DialogTitle>{t.t("Frequency")}</DialogTitle>
+      {rows.map(([value, label, caption]) => (
+        <View key={value}>
+          <Pressable accessibilityRole="radio" accessibilityState={{ selected: mode === value }} onPress={() => setMode(value)} style={{ flexDirection: "row", alignItems: "center", gap: 14, paddingVertical: 12 }}>
+            <RadioMark on={mode === value} />
+            <View style={{ flex: 1 }}>
+              <Text style={{ color: p.ink, fontSize: 16 }}>{t.t(label)}</Text>
+              {caption ? <Text style={{ color: p.muted, fontSize: 13, marginTop: 2 }}>{caption}</Text> : null}
+            </View>
+          </Pressable>
+          {value === "Custom" && mode === "Custom" ? (
+            <View style={{ marginBottom: 8, marginLeft: 34, paddingVertical: 14, paddingHorizontal: 10, borderRadius: 16, backgroundColor: p.soft }}>
+              <WeekdayChips value={days} onChange={setDays} />
+            </View>
+          ) : null}
+        </View>
+      ))}
+      <DialogActions>
+        <TextButton label="Cancel" onPress={close} />
+        <PrimaryPill
+          label="OK"
+          minWidth={96}
+          onPress={() => {
+            if (mode === "Custom" && days.length === 0) return toast(t.t("Choose at least one weekday"));
+            set({ notificationFrequency: mode, notificationDays: days });
+            close();
+          }}
+        />
+      </DialogActions>
+    </View>
+  );
+}
+
 function Notifications() {
   const { s, set } = useSetting();
   const t = useT();
@@ -232,7 +289,7 @@ function Notifications() {
       {state ? <Footnote>{NOTIFICATION_STATES[state]}</Footnote> : null}
       <Switch label="Periodic reminders" k="periodic" />
       <SettingRow title="Time" caption={timeLabel(s.notificationTime, t.locale)} onPress={() => openTime(s.notificationTime, (time) => set({ notificationTime: time }))} />
-      <OptionsRow label="Frequency" k="notificationFrequency" options={[["Every day", "Every day"], ["Weekdays", "Weekdays"], ["Weekends", "Weekends"]]} />
+      <SettingRow title="Frequency" caption={frequencyText(s, t)} onPress={() => sheets.open(<FrequencySheet />, "sheet")} chevron={false} />
       <SettingRow
         title="Run notification"
         icon="bell"
