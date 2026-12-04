@@ -399,7 +399,7 @@ back
 back
 tap "Operations"
 sleep 2
-tap "Food, Cash, 125 KGS"
+tap "Food, Cash, 125 USD"
 sleep 2
 shot 16-editor 3
 tap "Select date"
@@ -443,7 +443,7 @@ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.x
 xy=$(python3 - <<'PY'
 import re, xml.etree.ElementTree as ET
 for n in ET.parse("/tmp/ui.xml").iter("node"):
-    if n.get("content-desc") == "Food, Cash, 125 KGS":
+    if n.get("content-desc") == "Food, Cash, 125 USD":
         a, b, c, d = map(int, re.findall(r"\d+", n.get("bounds")))
         print((a + c) // 2, (b + d) // 2); break
 PY
