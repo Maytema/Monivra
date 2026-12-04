@@ -216,7 +216,7 @@ export function AccountsScreen() {
           return (
           <ScrollView scrollEnabled={!held} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 16 }}>
             <PostedBanner />
-            {page !== "Total" && list.length > 1 ? <HintBanner id="account-reorder" text="Hold an account to drag and reorder" /> : null}
+            {page !== "Total" && list.length > 1 ? <HintBanner id="account-reorder" text="Hold an account to drag and reorder. A new operation uses the starred account, or the first regular one if none is starred." /> : null}
             {page === "Total" ? (
               <Totals />
             ) : (

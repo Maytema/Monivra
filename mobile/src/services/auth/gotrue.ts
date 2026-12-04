@@ -22,7 +22,7 @@ export const isValidEmail = (value: string): boolean => {
   return v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 };
 
-export const MIN_PASSWORD = 8;
+export const MIN_PASSWORD = 6;
 export const isStrongEnough = (value: string): boolean => value.length >= MIN_PASSWORD && value.length <= 72;
 
 export const isCompleteCode = (value: string): boolean => new RegExp(`^\\d{${CODE_LENGTH}}$`).test(value);

@@ -95,7 +95,17 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
   const login = () => {
     if (!guard(email)) return;
     if (password.length === 0) return fail("wrong-password");
-    void run(async () => finish(await signInWithPassword(authConfig!, httpTransport, email.trim(), password, Date.now())));
+    void run(async () => {
+      try {
+        await finish(await signInWithPassword(authConfig!, httpTransport, email.trim(), password, Date.now()));
+      } catch (failure) {
+        // An account whose e-mail was never confirmed gets a new code at once, and the code screen opens.
+        if (!(failure instanceof AuthError) || failure.reason !== "unconfirmed") throw failure;
+        await resendSignupCode(authConfig!, httpTransport, email.trim());
+        openCode(email.trim(), "signup");
+        setError(accountMessage("unconfirmed"));
+      }
+    });
   };
 
   const create = () => {
@@ -106,14 +116,6 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
       const session = await signUp(authConfig!, httpTransport, email.trim(), password, Date.now());
       if (session) await finish(session);
       else openCode(email.trim(), "signup");
-    });
-  };
-
-  const sendLoginCode = () => {
-    if (!guard(email)) return;
-    void run(async () => {
-      await requestCode(authConfig!, httpTransport, email.trim());
-      openCode(email.trim(), "email");
     });
   };
 
@@ -186,7 +188,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
 
   return (
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, backgroundColor: p.bg, paddingBottom: Math.max(20, insets.bottom + 12) }}>
-      <View style={{ height: heroHeight, alignItems: "center", justifyContent: "center", paddingTop: insets.top }}>
+      <View style={{ flex: 1, minHeight: heroHeight, alignItems: "center", justifyContent: "center", paddingTop: insets.top }}>
         <Svg style={{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }} width="100%" height="100%">
           <Defs>
             <LinearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
@@ -197,7 +199,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
           <Rect x="0" y="0" width="100%" height="100%" fill="url(#glow)" />
         </Svg>
         {/* The soft rings; on the short steps they are smaller, so they stay behind the badge and never reach the title. */}
-        <Svg width={ring} height={ring} style={{ position: "absolute", top: compact ? insets.top + 24 : insets.top - 6 }} pointerEvents="none">
+        <Svg width={ring} height={ring} style={{ position: "absolute", top: "50%", marginTop: -ring / 2 + insets.top / 2 }} pointerEvents="none">
           <Circle cx={ring / 2} cy={ring / 2} r={ring / 2} fill={p.accent} opacity={0.05} />
           <Circle cx={ring / 2} cy={ring / 2} r={ring * 0.38} fill={p.accent} opacity={0.07} />
         </Svg>
@@ -218,10 +220,10 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
         ) : null}
       </View>
 
-      <View style={{ paddingHorizontal: 24, flex: 1 }}>
+      <View style={{ paddingHorizontal: 24 }}>
         <Stage id={step.name} dir={dir}>
           <Text accessibilityRole="header" style={{ color: p.ink, fontSize: 28, fontWeight: "600", textAlign: "center" }}>
-            {t.t(step.name === "choose" ? "Do you have an account?" : step.name === "login" ? "Sign in" : step.name === "signup" ? "Create account" : step.name === "recover" ? "Forgot the password?" : step.name === "newpass" ? "New password" : step.kind === "signup" ? "Confirm your e-mail" : "Enter the code")}
+            {t.t(step.name === "choose" ? "Do you have an account?" : step.name === "login" ? "Sign in" : step.name === "signup" ? "Sign up" : step.name === "recover" ? "Forgot the password?" : step.name === "newpass" ? "New password" : step.kind === "signup" ? "Confirm your e-mail" : "Enter the code")}
           </Text>
           <Text style={{ color: p.muted, fontSize: 15, lineHeight: 22, textAlign: "center", marginTop: 8, marginBottom: 22, paddingHorizontal: 8 }}>
             {step.name === "choose" ? t.t("Sign in to keep a copy of your data and restore it on another phone.") : null}
@@ -236,7 +238,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
             <>
               <Button label="Sign in" onPress={() => go({ name: "login" })} />
               <View style={{ height: 12 }} />
-              <Button kind="outline" label="Create account" onPress={() => go({ name: "signup" })} />
+              <Button kind="outline" label="Sign up" onPress={() => go({ name: "signup" })} />
               <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginVertical: 16 }}>
                 <View style={{ flex: 1, height: 1, backgroundColor: p.line }} />
                 <Text style={{ color: p.muted, fontSize: 13 }}>{t.t("or")}</Text>
@@ -246,7 +248,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
                 <GoogleG />
                 <Text style={{ color: p.ink, fontSize: 16, fontWeight: "500" }}>{t.t("Continue with Google")}</Text>
               </Pressable>
-              {soon ? <Text style={{ color: p.muted, fontSize: 13.5, textAlign: "center", marginTop: 10 }}>{t.t("Sign-in with Google is in development. For now, use your e-mail.")}</Text> : null}
+              {soon ? <Text style={{ color: p.muted, fontSize: 13.5, textAlign: "center", marginTop: 10 }}>{t.t("Sign-in with Google is not available yet. It is coming soon.")}</Text> : null}
             </>
           ) : null}
 
@@ -260,7 +262,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
               ) : null}
               {step.name === "signup" ? (
                 <>
-                  {password.length > 0 ? <Note text={t.t("At least 8 characters")} good={strong} /> : null}
+                  {password.length > 0 ? <Note text={t.t("At least 6 characters")} good={strong} /> : null}
                   <View style={{ marginTop: 16 }}>
                     <FloatField label="Repeat password" value={again} onChange={setAgain} icon="lock" secret error={mismatch} returnKey="done" onSubmit={create} editable={!busy} />
                   </View>
@@ -272,7 +274,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
           {step.name === "newpass" ? (
             <Shake tick={shake}>
               <FloatField label="New password" value={password} onChange={setPassword} icon="lock" secret autoFocus returnKey="next" editable={!busy} />
-              {password.length > 0 ? <Note text={t.t("At least 8 characters")} good={strong} /> : null}
+              {password.length > 0 ? <Note text={t.t("At least 6 characters")} good={strong} /> : null}
               <View style={{ marginTop: 16 }}>
                 <FloatField label="Repeat password" value={again} onChange={setAgain} icon="lock" secret error={mismatch} returnKey="done" onSubmit={saveNew} editable={!busy} />
               </View>
@@ -302,13 +304,14 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
                 </Pressable>
               </Shake>
               {error === null ? <Text style={{ color: p.muted, fontSize: 13, lineHeight: 18, textAlign: "center", marginTop: 14, paddingHorizontal: 10 }}>{t.t("The code is checked as soon as you enter it. You can paste it too.")}</Text> : null}
-              <View style={{ alignItems: "center", marginTop: 22 }}>
-                <Text style={{ color: p.muted, fontSize: 14 }}>{t.t("Didn't get the code?")}</Text>
+              {/* One line: the question and, after it, either the countdown or the link. */}
+              <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "center", alignItems: "center", marginTop: 22, gap: 6 }}>
+                <Text style={{ color: p.muted, fontSize: 14.5 }}>{t.t("Didn't get the code?")}</Text>
                 {wait > 0 ? (
-                  <Text style={{ color: p.muted, fontSize: 15, fontWeight: "500", marginTop: 4 }}>{t.t("Send again in {seconds} s", { seconds: Math.ceil(wait / 1000) })}</Text>
+                  <Text style={{ color: p.muted, fontSize: 14.5, fontWeight: "500" }}>{t.t("Send again in {seconds} s", { seconds: Math.ceil(wait / 1000) })}</Text>
                 ) : (
-                  <Pressable accessibilityRole="button" disabled={busy} onPress={() => resend(step.email, step.kind)} hitSlop={12} style={{ marginTop: 4 }}>
-                    <Text style={{ color: p.accentInk, fontSize: 15, fontWeight: "600" }}>{t.t("Send again")}</Text>
+                  <Pressable accessibilityRole="button" disabled={busy} onPress={() => resend(step.email, step.kind)} hitSlop={12}>
+                    <Text style={{ color: p.accentInk, fontSize: 14.5, fontWeight: "600" }}>{t.t("Send again")}</Text>
                   </Pressable>
                 )}
               </View>
@@ -325,14 +328,11 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
               <View style={{ marginTop: 18 }}>
                 <Button label="Sign in" onPress={login} busy={busy} disabled={busy} />
               </View>
-              <Pressable accessibilityRole="button" onPress={sendLoginCode} disabled={busy} hitSlop={10} style={{ alignItems: "center", paddingVertical: 14 }}>
-                <Text style={{ color: p.accentInk, fontSize: 15 }}>{t.t("Sign in with a code instead")}</Text>
-              </Pressable>
             </>
           ) : null}
           {step.name === "signup" ? (
             <View style={{ marginTop: 18 }}>
-              <Button label="Create account" onPress={create} busy={busy} disabled={busy} />
+              <Button label="Sign up" onPress={create} busy={busy} disabled={busy} />
             </View>
           ) : null}
           {step.name === "recover" ? (
@@ -347,7 +347,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
           ) : null}
         </Stage>
 
-        <View style={{ flex: 1, minHeight: 28 }} />
+        <View style={{ height: 20 }} />
         {step.name === "choose" ? (
           <Pressable accessibilityRole="button" onPress={onGuest} hitSlop={12} style={{ alignItems: "center", paddingVertical: 12 }}>
             <Text style={{ color: p.muted, fontSize: 15 }}>{t.t("Continue as guest")}</Text>

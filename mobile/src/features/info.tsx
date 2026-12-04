@@ -1,7 +1,7 @@
 // The information pages of the More menu (js/screens/more/info-pages.js, support.js): instructions with their
 // guides, support topics, about, privacy and terms. Texts that spoke of a browser say "device" here.
-import { useCallback, useState, type ReactNode } from "react";
-import { Linking, ScrollView, Text, View } from "react-native";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Animated, Easing, Linking, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AboutArt } from "./about-art.tsx";
 import { Pressable } from "../ui/pressable.tsx";
@@ -17,6 +17,8 @@ import { Button, Icon } from "../ui/kit.tsx";
 import { Footnote, SettingRow } from "../ui/rows.tsx";
 import { GUIDES } from "./guides.ts";
 import { startTour, type TourStep } from "../ui/coach.tsx";
+import { sheets, useCloseLayer } from "../ui/sheets.tsx";
+import { AccountFaq } from "./account-faq.tsx";
 
 const SUPPORT: Record<string, { title: string; icon: string; text: readonly string[]; instructions?: boolean }> = {
   refund: { title: "Request a refund", icon: "calendarX", text: ["Please write the date of the purchase and the store where it was made, so that we can find it.", "Write anything else you consider important. We will definitely read everything you send."] },
@@ -147,6 +149,26 @@ function Policy() {
   );
 }
 
+// The privacy policy or the terms over the whole screen, for the first screen (where there is no page stack yet).
+function LegalSheet({ kind }: { kind: "privacyPolicy" | "terms" }) {
+  const p = usePalette();
+  const t = useT();
+  const close = useCloseLayer();
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={{ flex: 1, paddingTop: insets.top }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 8, height: 56 }}>
+        <Pressable accessibilityRole="button" accessibilityLabel={t.t("Back")} onPress={close} hitSlop={8} style={{ width: 40, height: 40, alignItems: "center", justifyContent: "center" }}>
+          <Icon name="back" size={24} color={p.ink} />
+        </Pressable>
+        <Text style={{ flex: 1, color: p.ink, fontSize: 20 }}>{t.t(kind === "terms" ? "Terms of use" : "Privacy policy")}</Text>
+      </View>
+      <ScrollView>{kind === "terms" ? <Terms /> : <Policy />}</ScrollView>
+    </View>
+  );
+}
+export const openLegal = (kind: "privacyPolicy" | "terms"): number => sheets.open(<LegalSheet kind={kind} />, "full", { swipeDown: true });
+
 function Terms() {
   return (
     <Body>
@@ -183,6 +205,50 @@ function Shared() {
   );
 }
 
+// The picture of the profile: the rings stand still, the dashed ring and the dots go round slowly, the person breathes.
+function Orbit() {
+  const spin = useRef(new Animated.Value(0)).current;
+  const breathe = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    const turn = Animated.loop(Animated.timing(spin, { toValue: 1, duration: 40_000, easing: Easing.linear, useNativeDriver: true }));
+    const pulse = Animated.loop(Animated.sequence([Animated.timing(breathe, { toValue: 1, duration: 2200, easing: Easing.inOut(Easing.quad), useNativeDriver: true }), Animated.timing(breathe, { toValue: 0, duration: 2200, easing: Easing.inOut(Easing.quad), useNativeDriver: true })]));
+    turn.start();
+    pulse.start();
+    return () => (turn.stop(), pulse.stop());
+  }, [spin, breathe]);
+  return (
+    <View style={{ height: 190, alignItems: "center", justifyContent: "center", marginTop: 2, marginBottom: 8 }}>
+      <Animated.View style={{ position: "absolute", transform: [{ rotate: spin.interpolate({ inputRange: [0, 1], outputRange: ["0deg", "360deg"] }) }] }}>
+        <Svg width={160} height={160} viewBox="0 0 200 200">
+          <Circle cx={100} cy={100} r={87} fill="none" stroke="#72a6aa" strokeWidth={1} strokeDasharray="75 18 40 22 14 30" />
+          <G fill="#5c989f">
+            <Circle cx={23} cy={101} r={3} />
+            <Circle cx={176} cy={93} r={3} />
+            <Circle cx={100} cy={12} r={3} />
+            <Circle cx={150} cy={30} r={1.8} />
+            <Circle cx={44} cy={164} r={2} />
+          </G>
+          <G fill="#8bbcc1">
+            <Circle cx={100} cy={188} r={2.2} />
+            <Circle cx={31} cy={52} r={1.6} />
+            <Circle cx={182} cy={140} r={1.8} />
+          </G>
+        </Svg>
+      </Animated.View>
+      <Animated.View style={{ transform: [{ scale: breathe.interpolate({ inputRange: [0, 1], outputRange: [1, 1.05] }) }] }}>
+        <Svg width={160} height={160} viewBox="0 0 200 200">
+          <Circle cx={100} cy={100} r={80} fill="none" stroke="#72a6aa" strokeWidth={1.4} />
+          <Circle cx={100} cy={100} r={71} fill="none" stroke="#72a6aa" strokeWidth={1} />
+          <G fill="none" stroke="#488c94" strokeWidth={2.5} strokeLinecap="round">
+            <Circle cx={100} cy={92} r={10} />
+            <Path d="M86 118v-8c0-11 28-11 28 0v8" />
+          </G>
+        </Svg>
+      </Animated.View>
+    </View>
+  );
+}
+
 // The profile (info-pages.js `profilePage`): the orbit picture; without an account the way to sign in, with one the
 // state of the copy, the account and the two actions.
 function Profile() {
@@ -214,30 +280,8 @@ function Profile() {
   );
   return (
     <ScrollView contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 24, paddingBottom: 25 }}>
-      <View style={{ height: 190, alignItems: "center", justifyContent: "center", marginTop: 2, marginBottom: 8 }}>
-        <Svg width={160} height={160} viewBox="0 0 200 200">
-          <Circle cx={100} cy={100} r={80} fill="none" stroke="#72a6aa" strokeWidth={1.4} />
-          <Circle cx={100} cy={100} r={71} fill="none" stroke="#72a6aa" strokeWidth={1} />
-          <Circle cx={100} cy={100} r={87} fill="none" stroke="#72a6aa" strokeWidth={1} strokeDasharray="75 18 40 22 14 30" />
-          <G fill="none" stroke="#488c94" strokeWidth={2.5} strokeLinecap="round">
-            <Circle cx={100} cy={92} r={10} />
-            <Path d="M86 118v-8c0-11 28-11 28 0v8" />
-          </G>
-          <G fill="#5c989f">
-            <Circle cx={23} cy={101} r={3} />
-            <Circle cx={176} cy={93} r={3} />
-            <Circle cx={100} cy={12} r={3} />
-            <Circle cx={150} cy={30} r={1.8} />
-            <Circle cx={44} cy={164} r={2} />
-          </G>
-          <G fill="#8bbcc1">
-            <Circle cx={100} cy={188} r={2.2} />
-            <Circle cx={31} cy={52} r={1.6} />
-            <Circle cx={182} cy={140} r={1.8} />
-          </G>
-        </Svg>
-      </View>
-      <View style={{ paddingBottom: 12 }}>
+      <Orbit />
+      <View style={{ backgroundColor: p.sheet, borderRadius: 18, paddingHorizontal: 18, paddingBottom: 18, marginBottom: 12 }}>
         {rows.map(([label, value], i) => (
           <View key={label}>
             <Text style={{ color: p.muted, fontSize: 12, marginTop: 16, marginBottom: 6 }}>{t.t(label)}</Text>
@@ -252,7 +296,7 @@ function Profile() {
         <View style={{ gap: 12, paddingTop: 12 }}>
           <Text style={{ color: p.ink, fontSize: 16, lineHeight: 23 }}>{t.t("Sign in to keep a copy of your data in the cloud and restore it on a new phone.")}</Text>
           <Button label="Sign in to the app" onPress={() => signInLayer(() => load())} />
-          <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/info", params: { kind: "guide:questions" } })} style={{ alignSelf: "center", paddingVertical: 8 }}>
+          <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/info", params: { kind: "account-faq" } })} style={{ alignSelf: "center", paddingVertical: 8 }}>
             <Text style={{ color: p.accentInk, fontSize: 15 }}>{t.t("More details")}</Text>
           </Pressable>
         </View>
@@ -365,6 +409,7 @@ function resolve(kind: string): { title: string; body: ReactNode; own?: boolean;
     case "about": return { title: "About our team", body: <About /> };
     case "privacyPolicy": return { title: "Privacy policy", body: <Policy /> };
     case "terms": return { title: "Terms of use", body: <Terms /> };
+    case "account-faq": return { title: "Questions about the account", body: <AccountFaq />, own: true };
     case "profile": return { title: "Profile", body: <Profile />, own: true };
     case "shared": return { title: "Shared access", body: <Shared /> };
     case "subscription": return { title: "Subscription", body: <Subscription />, own: true, bare: true };

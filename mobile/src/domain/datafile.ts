@@ -100,8 +100,10 @@ const STARTER_SUBCATEGORIES: Record<string, [string, string][]> = {
 };
 
 // A few ordinary accounts and categories named in the interface language.
-export function createStarterData(language: string, translate: (s: string) => string, newId: () => string): LedgerData {
+// `preset`: the main currency and the number format the person chose on the first screen.
+export function createStarterData(language: string, translate: (s: string) => string, newId: () => string, preset: { currency?: string; numberFormat?: string } = {}): LedgerData {
   const base = createEmptyData(language);
+  base.settings = { ...base.settings, ...(preset.currency ? { currency: preset.currency } : {}), ...(preset.numberFormat ? { numberFormat: preset.numberFormat } : {}) };
   const currency = base.settings.currency;
   base.accounts = STARTER_ACCOUNTS.map(([name, type, icon, color]) => blankAccount({ id: newId(), name: translate(name), type, icon, color, currency }));
   const expenses = STARTER_EXPENSES.map(([name, icon, color]) => ({ key: name, color, category: blankCategory({ id: newId(), name: translate(name), type: "expense", icon, color, currency }) }));

@@ -60,7 +60,7 @@ export interface Store {
   // Without `channels` the listener hears every change.
   subscribe(listener: () => void, channels?: Channel[]): () => void;
   open(): void;
-  begin(start: "empty" | "starter", translate: (s: string) => string): void;
+  begin(start: "empty" | "starter", translate: (s: string) => string, preset?: { currency?: string; numberFormat?: string }): void;
   run<T>(command: (tx: LedgerTx, env: Env) => T): T;
   postDueNow(): string[];
   // Remembers operations that were posted by the application, until the person has seen them.
@@ -156,8 +156,8 @@ export function createStore(firstDb: SqlDriver, env: Env, language: () => string
       }
     },
 
-    begin(start, translate) {
-      const data = start === "starter" ? createStarterData(language(), translate, env.newId) : createEmptyData(language());
+    begin(start, translate, preset) {
+      const data = start === "starter" ? createStarterData(language(), translate, env.newId, preset) : createEmptyData(language());
       replaceLedger(db, data, env.clock.nowIso());
       ready(loadLedger(db) ?? data);
     },

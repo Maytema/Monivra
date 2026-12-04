@@ -204,8 +204,8 @@ test("recovery gives the same answer for any address; a new password is set with
   await assert.rejects(updatePassword(cfg, server({ status: 422, body: { error_code: "same_password" } }).transport, session(), "same-pass-1"), (e: AuthError) => e.reason === "same-password");
 });
 
-test("a password has at least eight characters", () => {
-  assert.equal(isStrongEnough("1234567"), false);
-  assert.equal(isStrongEnough("12345678"), true);
+test("a password has at least six characters", () => {
+  assert.equal(isStrongEnough("12345"), false);
+  assert.equal(isStrongEnough("123456"), true);
   assert.equal(isStrongEnough("x".repeat(73)), false);
 });

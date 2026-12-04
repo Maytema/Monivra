@@ -16,11 +16,11 @@ export const accountMessage = (reason: AuthErrorReason | "invalid-email" | "pass
     case "wrong-password":
       return "Wrong e-mail or password.";
     case "unconfirmed":
-      return "This e-mail is not confirmed yet. Sign in with a code to confirm it.";
+      return "This e-mail is not confirmed yet. We sent you a new code.";
     case "email-taken":
       return "This e-mail is already registered. Sign in instead.";
     case "weak-password":
-      return "The password must have at least 8 characters.";
+      return "The password must have at least 6 characters.";
     case "same-password":
       return "Choose a password you have not used here before.";
     case "password-mismatch":

@@ -1,20 +1,91 @@
-// First start: a short word about what the application does and one button. "Start" begins with a basic set of
-// accounts and categories (with subcategories) that the person changes as they like. The data of the first
-// application is brought later, under More → Data (not here: the owner, 2026-11-22).
-import { Text, View } from "react-native";
+// First start: two short screens. The first says hello and that going on means accepting the privacy policy and the
+// terms (no check box: it is the same act, and one tap less). The second offers the main currency and the number format,
+// already guessed from the phone's region (no permission is needed for that), and lets the person change them before
+// starting. "Start" begins with a basic set of accounts and categories that the person changes as they like.
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Animated, Easing, Text, View } from "react-native";
+import { getLocales } from "expo-localization";
+import { CURRENCIES } from "../domain/currencies.ts";
+import { formatNumber, NUMBER_FORMATS } from "../domain/money.ts";
+import { currencyName } from "../ui/currency-names.ts";
+import { openLegal } from "./info.tsx";
+import { openCurrencySheet } from "../ui/currency-sheet.tsx";
 import { appStore, usePalette, useT } from "../ui/app-context.tsx";
-import { Button } from "../ui/kit.tsx";
+import { Pressable } from "../ui/pressable.tsx";
+import { BrandMark } from "../ui/brand-mark.tsx";
+import { Button, Icon, RadioMark } from "../ui/kit.tsx";
+
+// The format that matches the phone's separators (a space or a no-break space groups the same way).
+export function guessFormat(group: string | null | undefined, decimal: string | null | undefined): string {
+  const g = group && /\s/.test(group) ? " " : group;
+  const key = `${g}|${decimal}`;
+  return ({ ",|.": "comma-dot", ".|,": "dot-comma", " |.": "space-dot", " |,": "space-comma" } as Record<string, string>)[key] ?? "comma-dot";
+}
+
+export function guessCurrency(code: string | null | undefined, fallback: string): string {
+  return code && CURRENCIES.some((c) => c.code === code) ? code : fallback;
+}
+
+function Fade({ id, children }: { id: string; children: ReactNode }) {
+  const a = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    a.setValue(0);
+    Animated.timing(a, { toValue: 1, duration: 280, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+  }, [id, a]);
+  return <Animated.View style={{ flex: 1, opacity: a, transform: [{ translateY: a.interpolate({ inputRange: [0, 1], outputRange: [14, 0] }) }] }}>{children}</Animated.View>;
+}
 
 export function Welcome() {
   const p = usePalette();
   const t = useT();
+  const locale = getLocales()[0];
+  const [step, setStep] = useState<"hello" | "money">("hello");
+  const [currency, setCurrency] = useState(() => guessCurrency(locale?.currencyCode, "USD"));
+  const [format, setFormat] = useState(() => guessFormat(locale?.digitGroupingSeparator, locale?.decimalSeparator));
+  const link = { color: p.accentInk, textDecorationLine: "underline" } as const;
   return (
-    <View style={{ flex: 1, backgroundColor: p.bg, padding: 32, justifyContent: "center" }}>
-      <Text style={{ color: p.ink, fontSize: 26, fontWeight: "500", textAlign: "center", marginBottom: 12 }}>{t.t("Welcome to {app}", { app: "Monivra" })}</Text>
-      <Text style={{ color: p.muted, fontSize: 16, lineHeight: 23, textAlign: "center", marginBottom: 32 }}>
-        {t.t("Keep track of your money: note incomes and expenses, plan payments ahead, set budgets and see where the money goes.")}
-      </Text>
-      <Button label="Start" onPress={() => appStore().begin("starter", t.t)} />
+    <View style={{ flex: 1, backgroundColor: p.bg, paddingHorizontal: 24, paddingBottom: 28 }}>
+      <Fade id={step}>
+        {step === "hello" ? (
+          <>
+            <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 18 }}>
+              <BrandMark height={92} />
+              <Text style={{ color: p.ink, fontSize: 30, fontWeight: "600", textAlign: "center" }}>{t.t("Welcome to {app}", { app: "Monivra" })}</Text>
+              <Text style={{ color: p.muted, fontSize: 16, textAlign: "center" }}>{t.t("Understand your money at a glance")}</Text>
+            </View>
+            <Text style={{ color: p.muted, fontSize: 13.5, lineHeight: 20, textAlign: "center", marginBottom: 16 }}>
+              {t.t("By continuing, you accept our")}{" "}
+              <Text style={link} onPress={() => openLegal("privacyPolicy")}>{t.t("Privacy policy")}</Text>
+              {" "}{t.t("and")}{" "}
+              <Text style={link} onPress={() => openLegal("terms")}>{t.t("Terms of use")}</Text>
+            </Text>
+            <Button label="Continue" onPress={() => setStep("money")} />
+          </>
+        ) : (
+          <>
+            <View style={{ flex: 1, justifyContent: "center" }}>
+              <Text style={{ color: p.ink, fontSize: 26, fontWeight: "600", textAlign: "center" }}>{t.t("Your money")}</Text>
+              <Text style={{ color: p.muted, fontSize: 14.5, textAlign: "center", marginTop: 6, marginBottom: 24 }}>{t.t("We picked this from your phone. You can change it now or later in Settings.")}</Text>
+              <Text style={{ color: p.muted, fontSize: 13, marginBottom: 6, marginLeft: 4 }}>{t.t("Main currency")}</Text>
+              <Pressable accessibilityRole="button" onPress={() => openCurrencySheet(currency, setCurrency)} style={{ height: 60, borderRadius: 14, borderWidth: 1.5, borderColor: p.line, flexDirection: "row", alignItems: "center", paddingHorizontal: 16, gap: 10 }}>
+                <Text style={{ color: p.ink, fontSize: 17, fontWeight: "600" }}>{currency}</Text>
+                <Text numberOfLines={1} style={{ flex: 1, color: p.muted, fontSize: 15 }}>{currencyName(currency, t.locale)}</Text>
+                <Icon name="right" size={18} color={p.muted} />
+              </Pressable>
+              <Text style={{ color: p.muted, fontSize: 13, marginTop: 22, marginBottom: 6, marginLeft: 4 }}>{t.t("Number format")}</Text>
+              <View style={{ borderRadius: 14, borderWidth: 1.5, borderColor: p.line, overflow: "hidden" }}>
+                {NUMBER_FORMATS.map((id, i) => (
+                  <Pressable key={id} accessibilityRole="radio" accessibilityState={{ selected: format === id }} onPress={() => setFormat(id)} style={{ flexDirection: "row", alignItems: "center", height: 52, paddingHorizontal: 16, borderTopWidth: i ? 1 : 0, borderTopColor: p.line }}>
+                    <Text style={{ flex: 1, color: p.ink, fontSize: 16 }}>{`${formatNumber(123456789, id, true, 2)} ${currency}`}</Text>
+                    <RadioMark on={format === id} />
+                  </Pressable>
+                ))}
+              </View>
+            </View>
+            <Button label="Start" onPress={() => appStore().begin("starter", t.t, { currency, numberFormat: format })} />
+          </>
+        )}
+      </Fade>
     </View>
   );
 }
