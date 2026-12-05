@@ -247,11 +247,11 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false }: 
 
           {step.name === "start" ? (
             <>
-              <Pressable accessibilityRole="button" onPress={() => setSoon(true)} style={({ pressed }) => ({ height: 54, borderRadius: 27, backgroundColor: p.accent, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12, opacity: pressed ? 0.85 : 1 })}>
+              <Pressable accessibilityRole="button" onPress={() => setSoon(true)} style={({ pressed }) => ({ height: 54, borderRadius: 27, borderWidth: 1.5, borderColor: p.accent, backgroundColor: p.soft, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12, opacity: pressed ? 0.85 : 1 })}>
                 <View style={{ width: 30, height: 30, borderRadius: 15, backgroundColor: "#ffffff", alignItems: "center", justifyContent: "center" }}>
                   <GoogleG />
                 </View>
-                <Text style={{ color: p.onAccent, fontSize: 16, fontWeight: "600" }}>{t.t("Continue with Google")}</Text>
+                <Text style={{ color: p.ink, fontSize: 16, fontWeight: "600" }}>{t.t("Continue with Google")}</Text>
               </Pressable>
               {soon ? <Text style={{ color: p.muted, fontSize: 13.5, textAlign: "center", marginTop: 10 }}>{t.t("Sign-in with Google is not available yet. It is coming soon.")}</Text> : null}
               <View style={{ height: 12 }} />

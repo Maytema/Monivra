@@ -146,6 +146,8 @@ export function loadLedger(db: SqlDriver): LedgerData | null {
   const settingsRows = db.all<{ key: string; value_json: string }>("SELECT key, value_json FROM setting");
   if (!settingsRows.length) return null;
   const settings = Object.fromEntries(settingsRows.map((r) => [r.key, JSON.parse(r.value_json) as unknown])) as Settings;
+  // A setting added after this phone's data was saved is not in its rows yet: it starts from the default.
+  if (!Array.isArray(settings.notificationDays)) settings.notificationDays = [1, 2, 3, 4, 5];
   return {
     schema: 1,
     // One favourite at most (a data file made elsewhere may name several): the first one stays.

@@ -2,7 +2,7 @@
 // appears) and the question (a pale disc, a dark dot that grows into a ring with the mark). Soft waves run behind both.
 import { useEffect, useRef } from "react";
 import { Animated, Easing, View } from "react-native";
-import Svg, { Circle } from "react-native-svg";
+import Svg, { Circle, Path } from "react-native-svg";
 import { usePalette } from "../ui/app-context.tsx";
 import { Icon } from "../ui/kit.tsx";
 import { Pulse } from "./sign-in-parts.tsx";
@@ -31,7 +31,10 @@ export function ProfileBadge({ size }: { size: number }) {
         <AnimatedCircle cx={size / 2} cy={size / 2} r={r} stroke={p.accent} strokeWidth={stroke} fill="none" strokeLinecap="round" strokeDasharray={`${length} ${length}`} strokeDashoffset={draw.interpolate({ inputRange: [0, 1], outputRange: [length, 0] })} />
       </Svg>
       <Animated.View style={{ width: size - 16, height: size - 16, borderRadius: (size - 16) / 2, backgroundColor: p.accent, alignItems: "center", justifyContent: "center", opacity: fill, transform: [{ scale: fill.interpolate({ inputRange: [0, 1], outputRange: [0.4, 1] }) }] }}>
-        <Icon name="user" size={size * 0.46} color={p.onAccent} />
+        <Svg width={size * 0.5} height={size * 0.5} viewBox="0 0 24 24">
+          <Circle cx={12} cy={7.8} r={4.3} fill={p.onAccent} />
+          <Path d="M3.2 21.2c0-4.6 3.6-7.6 8.8-7.6s8.8 3 8.8 7.6c0 .5-.4.8-.9.8H4.1c-.5 0-.9-.3-.9-.8z" fill={p.onAccent} />
+        </Svg>
       </Animated.View>
     </View>
   );

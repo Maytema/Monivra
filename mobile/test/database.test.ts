@@ -138,3 +138,13 @@ test("migration 2 (saved backups): a database of version 1 keeps every record an
   assert.deepEqual(compareLedgers(data, loadLedger(db)!), []);
   assert.deepEqual(db.all("SELECT * FROM backup"), []);
 });
+
+test("data saved before the weekday list existed still opens, with the default weekdays", () => {
+  const db = memoryDb();
+  migrate(db);
+  replaceLedger(db, fixture("sample"), NOW);
+  db.run("DELETE FROM setting WHERE key = 'notificationDays'");
+  const back = loadLedger(db);
+  assert.ok(back);
+  assert.deepEqual(back.settings.notificationDays, [1, 2, 3, 4, 5]);
+});
