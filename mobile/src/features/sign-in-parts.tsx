@@ -144,8 +144,23 @@ export function Pulse({ size }: { size: number }) {
   );
 }
 
-// What makes a password stronger: a small see-through card that floats under the password field while it is being typed in.
-// Each line gets its check as it is met; with all of them met the card turns green and says so. Only the length is required.
+// "#rrggbb" with an alpha: a see-through colour.
+const withAlpha = (color: string, alpha: number): string => (/^#[0-9a-f]{6}$/i.test(color) ? color + Math.round(alpha * 255).toString(16).padStart(2, "0") : color);
+
+// The main button of a form: an outline in the colour of the application on a soft tint, the same as the Google button of the first step.
+export function SoftButton({ label, onPress, busy = false }: { label: string; onPress: () => void; busy?: boolean }) {
+  const p = usePalette();
+  const t = useT();
+  return (
+    <Pressable accessibilityRole="button" disabled={busy} onPress={onPress} style={({ pressed }) => ({ height: 54, borderRadius: 27, borderWidth: 1.5, borderColor: p.accent, backgroundColor: p.soft, alignItems: "center", justifyContent: "center", opacity: pressed || busy ? 0.7 : 1 })}>
+      <Text style={{ color: p.ink, fontSize: 16, fontWeight: "600" }}>{t.t(label)}</Text>
+    </Pressable>
+  );
+}
+
+// What makes a password stronger: a small see-through card that floats under the password field while it is being typed in,
+// quiet and narrower than the field so what is behind it still shows. A strip of three fills (yellow, then green) as the
+// lines get their checks. Only the length is required.
 export function PasswordHint({ value, visible }: { value: string; visible: boolean }) {
   const p = usePalette();
   const t = useT();
@@ -158,19 +173,24 @@ export function PasswordHint({ value, visible }: { value: string; visible: boole
     ["At least one capital letter", /[A-ZА-ЯЁ]/.test(value)],
     ["At least one digit or symbol", /[^A-Za-zА-Яа-яЁё]/.test(value)],
   ];
-  const all = rules.every(([, met]) => met);
+  const met = rules.filter(([, ok]) => ok).length;
+  const tone = met === rules.length ? p.positive : "#e6a817";
   return (
     <Animated.View
       pointerEvents="none"
-      style={{ position: "absolute", left: 0, right: 0, top: 66, zIndex: 20, opacity: fade.interpolate({ inputRange: [0, 1], outputRange: [0, 0.96] }), transform: [{ translateY: fade.interpolate({ inputRange: [0, 1], outputRange: [-6, 0] }) }], borderRadius: 14, borderWidth: 1, borderColor: all ? p.positive : p.line, backgroundColor: p.sheet, paddingVertical: 12, paddingHorizontal: 14, gap: 8, elevation: 4 }}
+      style={{ position: "absolute", left: 0, width: "74%", top: 64, zIndex: 20, opacity: fade, transform: [{ translateY: fade.interpolate({ inputRange: [0, 1], outputRange: [-6, 0] }) }], borderRadius: 14, borderWidth: 1, borderColor: withAlpha(p.line, 0.8), backgroundColor: withAlpha(p.bg, 0.82), paddingVertical: 10, paddingHorizontal: 12, gap: 6 }}
     >
-      <Text style={{ color: all ? p.positive : p.ink, fontSize: 13.5, fontWeight: "600" }}>{t.t(all ? "The password is reliable" : "For a reliable password")}</Text>
-      {rules.map(([label, met]) => (
-        <View key={label} style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-          <View style={{ width: 18, height: 18, borderRadius: 9, alignItems: "center", justifyContent: "center", backgroundColor: met ? p.positive : "transparent", borderWidth: met ? 0 : 1.5, borderColor: p.line }}>
-            {met ? <Icon name="check" size={11} color="#ffffff" /> : null}
+      <View style={{ flexDirection: "row", gap: 4, marginBottom: 2 }}>
+        {rules.map(([label], i) => (
+          <View key={label} style={{ flex: 1, height: 3, borderRadius: 2, backgroundColor: i < met ? tone : withAlpha(p.line, 0.9) }} />
+        ))}
+      </View>
+      {rules.map(([label, ok]) => (
+        <View key={label} style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+          <View style={{ width: 15, height: 15, borderRadius: 8, alignItems: "center", justifyContent: "center", backgroundColor: ok ? p.positive : "transparent", borderWidth: ok ? 0 : 1.3, borderColor: p.line }}>
+            {ok ? <Icon name="check" size={10} color="#ffffff" /> : null}
           </View>
-          <Text style={{ color: met ? p.positive : p.muted, fontSize: 14 }}>{t.t(label)}</Text>
+          <Text style={{ color: ok ? p.positive : p.muted, fontSize: 12.5 }}>{t.t(label)}</Text>
         </View>
       ))}
     </Animated.View>

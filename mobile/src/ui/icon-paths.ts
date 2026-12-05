@@ -71,7 +71,7 @@ export const ICONS: Record<string, string> = {
   bell: "M5 17h14l-2-4V8A5 5 0 0 0 7 8v5zm5 4h4M12 1v2",
   lock: "M4 10h16v12H4zm4 0V6a4 4 0 0 1 8 0v4M12 15v3",
   award: "M12 2l2.4 2.2 3.2-.3.9 3.1 2.7 1.8-1.2 3 1.2 3-2.7 1.8-.9 3.1-3.2-.3L12 22l-2.4-2.2-3.2.3-.9-3.1L2.8 15.2 4 12.2 2.8 9.2l2.7-1.8.9-3.1 3.2.3zM12 8l1.1 2.3 2.5.3-1.8 1.8.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.8 2.5-.3z",
-  syncProblem: "",
+  syncProblem: "M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7M12 8.5v4M12 16h.01",
   userCircle: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM5.8 18.6c1.4-2.3 3.7-3.6 6.2-3.6s4.8 1.3 6.2 3.6",
   database: "M5 4h14a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM5 14h14a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zM8 7h.01M8 17h.01M12 7h5M12 17h5",
   team: "M12 4a2.6 2.6 0 1 0 0 5.2A2.6 2.6 0 0 0 12 4zM5.5 8a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2zM18.5 8a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2zM7.5 20v-1.5A3.5 3.5 0 0 1 11 15h2a3.5 3.5 0 0 1 3.5 3.5V20zM2.5 18v-1a3 3 0 0 1 3-3M21.5 18v-1a3 3 0 0 0-3-3",
@@ -207,7 +207,6 @@ export const ICONS: Record<string, string> = {
 // Parts of some icons that are filled (drawn over the outline in the same colour): the two debt directions fill the
 // square the arrow points to — the money goes to them ("Owe me": the lower one) or to you ("I owe": the upper one).
 export const ICON_FILLS: Record<string, string> = {
-  syncProblem: "M3 12c0 2.21.91 4.2 2.36 5.64L3 20h6v-6l-2.24 2.24C5.68 15.15 5 13.66 5 12c0-2.61 1.67-4.83 4-5.65V4.26C5.55 5.15 3 8.27 3 12zm8 5h2v-2h-2v2zM21 4h-6v6l2.24-2.24C18.32 8.85 19 10.34 19 12c0 2.61-1.67 4.83-4 5.65v2.09c3.45-.89 6-4.01 6-7.74 0-2.21-.91-4.2-2.36-5.64L21 4zm-10 9h2V7h-2v6z",
   debtOweMe: "M14 14h6v6h-6z",
   debtIOwe: "M14 4h6v6h-6z",
 };

@@ -15,7 +15,7 @@ import { writeSession } from "../platform/auth-session.ts";
 import { AuthError } from "../services/auth/http.ts";
 import { CODE_LENGTH, isCompleteCode, isStrongEnough, isValidEmail, requestCode, requestRecovery, resendSignupCode, resendWait, signInWithPassword, signUp, updatePassword, verifyCode, type CodeKind, type Session } from "../services/auth/gotrue.ts";
 import { accountMessage } from "./account-messages.ts";
-import { FloatField, GoogleG, Note, PasswordHint, Shake, Stage } from "./sign-in-parts.tsx";
+import { FloatField, GoogleG, Note, PasswordHint, Shake, SoftButton, Stage } from "./sign-in-parts.tsx";
 import { ProfileBadge, QuestionBadge } from "./sign-in-art.tsx";
 
 type Step =
@@ -189,6 +189,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false, to
     if (step.name === "code") return go(step.kind === "signup" ? { name: "signup" } : step.kind === "recovery" ? { name: "recover" } : { name: "login" });
     if (recoverFor && step.name === "recover") return onBack?.();
     if (step.name === "start") return onBack?.();
+    if (step.name === "recover") return go({ name: "login" });
     go(step.name === "choose" || step.name === "info" ? { name: "start" } : { name: "choose" });
   };
 
@@ -228,12 +229,12 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false, to
       </View>
       {big ? (
         <View style={{ height: 150, alignItems: "center", justifyContent: "center", marginTop: 6 }}>
-          <Stage id={step.name} dir={dir}>{step.name === "start" ? <ProfileBadge size={110} /> : <QuestionBadge size={110} />}</Stage>
+          <Stage id={step.name === "recover" ? "login" : step.name} dir={dir}>{step.name === "start" ? <ProfileBadge size={110} /> : <QuestionBadge size={110} />}</Stage>
         </View>
       ) : null}
 
       <View style={{ paddingHorizontal: 24, flex: 1 }}>
-        <Stage id={step.name} dir={dir}>
+        <Stage id={step.name === "recover" ? "login" : step.name} dir={dir}>
           {big ? (
             <Text accessibilityRole="header" style={{ color: p.ink, fontSize: 24, fontWeight: "500", textAlign: "center", marginTop: 14 }}>
               {t.t(step.name === "start" ? "Login to the application" : "Do you have an account?")}
@@ -241,7 +242,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false, to
           ) : null}
           {step.name === "info" ? null : <Text style={{ color: p.muted, fontSize: 15, lineHeight: 22, textAlign: "center", marginTop: big ? 8 : 4, marginBottom: big ? 22 : 16, paddingHorizontal: 8 }}>
             {step.name === "start" ? t.t("Sign in to keep a copy of your data and restore it on another phone.") : null}
-            {step.name === "choose" ? t.t("Sign in if you are already registered, or create a new account.") : null}
+            {step.name === "choose" ? t.t("Sign in if you already have an account, or sign up.") : null}
             {step.name === "login" ? t.t("Enter your e-mail and password.") : null}
             {step.name === "signup" ? t.t("We will send a code to confirm your e-mail.") : null}
             {step.name === "recover" ? t.t("We will send a code to your e-mail. With it you can set a new password.") : null}
@@ -358,36 +359,24 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false, to
           {error && step.name !== "choose" ? <Note text={t.t(error)} bad /> : null}
 
           {step.name === "login" ? (
-            <>
-              <Pressable accessibilityRole="button" onPress={() => go({ name: "recover" })} hitSlop={10} style={{ alignSelf: "flex-start", marginTop: 14, marginLeft: 4 }}>
-                <Text style={{ color: p.accentInk, fontSize: 14.5 }}>{t.t("Forgot the password?")}</Text>
-              </Pressable>
-              <View style={{ marginTop: 18 }}>
-                <Button label="Sign in" onPress={login} busy={busy} disabled={busy} />
-              </View>
-            </>
-          ) : null}
-          {step.name === "signup" ? (
-            <View style={{ marginTop: 18 }}>
-              <Button label="Sign up" onPress={create} busy={busy} disabled={busy} />
-            </View>
-          ) : null}
-          {step.name === "recover" ? (
-            <View style={{ marginTop: 18 }}>
-              <Button label="Send code" onPress={sendRecovery} busy={busy} disabled={busy} />
-            </View>
-          ) : null}
-          {step.name === "newpass" ? (
-            <View style={{ marginTop: 18 }}>
-              <Button label="Save password" onPress={saveNew} busy={busy} disabled={busy} />
-            </View>
+            <Pressable accessibilityRole="button" onPress={() => go({ name: "recover" })} hitSlop={10} style={{ alignSelf: "flex-start", marginTop: 14, marginLeft: 4 }}>
+              <Text style={{ color: p.accentInk, fontSize: 14.5 }}>{t.t("Forgot the password?")}</Text>
+            </Pressable>
           ) : null}
         </Stage>
 
         <View style={{ flex: 1, minHeight: 20 }} />
+        {/* The main button of a form sits at the bottom, where the thumb is, and rises with the keyboard. */}
+        {step.name === "login" || step.name === "signup" || step.name === "recover" || step.name === "newpass" ? (
+          <SoftButton
+            label={step.name === "login" ? "Sign in" : step.name === "signup" ? "Sign up" : step.name === "recover" ? "Confirm" : "Save password"}
+            onPress={step.name === "login" ? login : step.name === "signup" ? create : step.name === "recover" ? sendRecovery : saveNew}
+            busy={busy}
+          />
+        ) : null}
         {step.name === "choose" ? (
           <Stage id="choose-buttons" dir={dir}>
-            <Button label="Sign in" onPress={() => go({ name: "login" })} />
+            <SoftButton label="Sign in" onPress={() => go({ name: "login" })} />
             <View style={{ height: 12 }} />
             <Button kind="outline" label="Sign up" onPress={() => go({ name: "signup" })} />
           </Stage>

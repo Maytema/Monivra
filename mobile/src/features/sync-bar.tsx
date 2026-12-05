@@ -40,6 +40,7 @@ export function amber(dark: boolean) {
   return { ink: dark ? "#f2b441" : "#b87400", fill: "#ffb300", onFill: "#2b1c00" };
 }
 
+const SIGNED_OUT_RED = "#e5384f";
 const openProfile = () => router.push({ pathname: "/info", params: { kind: "profile" } });
 
 export function SyncLine() {
@@ -48,9 +49,10 @@ export function SyncLine() {
   const status = useSyncStatus();
   if (!status) return null;
   const a = amber(p.dark);
-  let color = p.negative;
-  let text = t.t("Sign in or sign up to sync!");
-  let textColor = p.negative;
+  // Signed out is always red, whatever the colour of the application.
+  let color = SIGNED_OUT_RED;
+  let text = t.t("Sign in to sync!");
+  let textColor = SIGNED_OUT_RED;
   if (status.kind === "pending") {
     color = a.ink;
     textColor = p.muted;

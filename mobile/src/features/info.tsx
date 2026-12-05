@@ -121,21 +121,22 @@ function SupportTopic({ topic }: { topic: (typeof SUPPORT)[string] }) {
 function About() {
   const p = usePalette();
   const t = useT();
-  const text = { color: p.inkSoft, fontSize: 16, lineHeight: 24 } as const;
-  // As in the reference: the picture takes the width and about two fifths of the height, the place under it,
-  // then the text, left aligned.
+  const text = { color: p.inkSoft, fontSize: 16, lineHeight: 25 } as const;
+  // The picture takes the width, with air above and under it; then the place, then the text in short paragraphs, left aligned.
   return (
-    <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 8, paddingBottom: 32 }}>
+    <ScrollView contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 22, paddingTop: 18, paddingBottom: 40 }}>
       <View style={{ marginHorizontal: -8 }}>
         <AboutArt />
       </View>
-      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, marginTop: 8, marginBottom: 22 }}>
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, marginTop: 28, marginBottom: 28 }}>
         <Icon name="pin" size={22} color={p.ink} />
         <Text style={{ color: p.ink, fontSize: 18 }}>{t.t("Bishkek, Kyrgyzstan")}</Text>
       </View>
-      <Text style={{ ...text, marginBottom: 18 }}>{t.t("The {app} team works every day to make the app convenient and useful for you.", { app: "Monivra" })}</Text>
+      <Text style={{ ...text, marginBottom: 20 }}>{t.t("The {app} team works every day to make the app convenient and useful for you.", { app: "Monivra" })}</Text>
+      <Text style={{ ...text, marginBottom: 20 }}>{t.t("Most likely, while you are reading this, we are working on something new for the app.")}</Text>
+      <Text style={{ ...text, marginBottom: 20 }}>{t.t("Your ideas and remarks help us a lot. Write to us through Support: we read every message.")}</Text>
       <Text style={text}>{t.t("We hope our work will help you manage your money better and reach your goals!")}</Text>
-    </View>
+    </ScrollView>
   );
 }
 
