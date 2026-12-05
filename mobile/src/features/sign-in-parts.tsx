@@ -41,10 +41,11 @@ interface FieldProps {
   autoFocus?: boolean;
   editable?: boolean;
   inputRef?: Ref<ComponentRef<typeof TextInput>>;
+  onFocusChange?: (focused: boolean) => void;
 }
 
 // The label sits in the field; when the field is touched or filled it rises onto the border line.
-export function FloatField({ label, value, onChange, icon, placeholder, secret = false, error = false, keyboard, onSubmit, returnKey, autoFocus, editable = true, inputRef }: FieldProps) {
+export function FloatField({ label, value, onChange, icon, placeholder, secret = false, error = false, keyboard, onSubmit, returnKey, autoFocus, editable = true, inputRef, onFocusChange }: FieldProps) {
   const p = usePalette();
   const t = useT();
   const [focus, setFocus] = useState(false);
@@ -76,8 +77,8 @@ export function FloatField({ label, value, onChange, icon, placeholder, secret =
         ref={inputRef}
         value={value}
         onChangeText={onChange}
-        onFocus={() => setFocus(true)}
-        onBlur={() => setFocus(false)}
+        onFocus={() => (setFocus(true), onFocusChange?.(true))}
+        onBlur={() => (setFocus(false), onFocusChange?.(false))}
         placeholder={focus && placeholder ? placeholder : undefined}
         placeholderTextColor={p.muted}
         secureTextEntry={secret && !shown}
@@ -143,25 +144,35 @@ export function Pulse({ size }: { size: number }) {
   );
 }
 
-// What makes a password stronger: shown under the fields, each item turns green as it is met. Only the length is required.
-export function PasswordRules({ value }: { value: string }) {
+// What makes a password stronger: a small see-through card that floats under the password field while it is being typed in.
+// Each line gets its check as it is met; with all of them met the card turns green and says so. Only the length is required.
+export function PasswordHint({ value, visible }: { value: string; visible: boolean }) {
   const p = usePalette();
   const t = useT();
+  const fade = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    Animated.timing(fade, { toValue: visible ? 1 : 0, duration: 160, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();
+  }, [visible, fade]);
   const rules: [string, boolean][] = [
-    ["6 or more characters", value.length >= 6],
-    ["A capital letter", /[A-ZА-ЯЁ]/.test(value)],
-    ["A digit or a symbol", /[^A-Za-zА-Яа-яЁё]/.test(value)],
+    ["At least 6 characters", value.length >= 6],
+    ["At least one capital letter", /[A-ZА-ЯЁ]/.test(value)],
+    ["At least one digit or symbol", /[^A-Za-zА-Яа-яЁё]/.test(value)],
   ];
+  const all = rules.every(([, met]) => met);
   return (
-    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 14, marginTop: 14, marginHorizontal: 4 }}>
+    <Animated.View
+      pointerEvents="none"
+      style={{ position: "absolute", left: 0, right: 0, top: 66, zIndex: 20, opacity: fade.interpolate({ inputRange: [0, 1], outputRange: [0, 0.96] }), transform: [{ translateY: fade.interpolate({ inputRange: [0, 1], outputRange: [-6, 0] }) }], borderRadius: 14, borderWidth: 1, borderColor: all ? p.positive : p.line, backgroundColor: p.sheet, paddingVertical: 12, paddingHorizontal: 14, gap: 8, elevation: 4 }}
+    >
+      <Text style={{ color: all ? p.positive : p.ink, fontSize: 13.5, fontWeight: "600" }}>{t.t(all ? "The password is reliable" : "For a reliable password")}</Text>
       {rules.map(([label, met]) => (
-        <View key={label} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-          <View style={{ width: 16, height: 16, borderRadius: 8, alignItems: "center", justifyContent: "center", backgroundColor: met ? p.positive : "transparent", borderWidth: met ? 0 : 1.5, borderColor: p.line }}>
-            {met ? <Icon name="check" size={10} color="#ffffff" /> : null}
+        <View key={label} style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+          <View style={{ width: 18, height: 18, borderRadius: 9, alignItems: "center", justifyContent: "center", backgroundColor: met ? p.positive : "transparent", borderWidth: met ? 0 : 1.5, borderColor: p.line }}>
+            {met ? <Icon name="check" size={11} color="#ffffff" /> : null}
           </View>
-          <Text style={{ color: met ? p.positive : p.muted, fontSize: 13 }}>{t.t(label)}</Text>
+          <Text style={{ color: met ? p.positive : p.muted, fontSize: 14 }}>{t.t(label)}</Text>
         </View>
       ))}
-    </View>
+    </Animated.View>
   );
 }

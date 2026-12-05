@@ -14,12 +14,13 @@ import { writeSession } from "../platform/auth-session.ts";
 import { AuthError } from "../services/auth/http.ts";
 import { CODE_LENGTH, isCompleteCode, isStrongEnough, isValidEmail, requestCode, requestRecovery, resendSignupCode, resendWait, signInWithPassword, signUp, updatePassword, verifyCode, type CodeKind, type Session } from "../services/auth/gotrue.ts";
 import { accountMessage } from "./account-messages.ts";
-import { FloatField, GoogleG, Note, PasswordRules, Shake, Stage } from "./sign-in-parts.tsx";
+import { FloatField, GoogleG, Note, PasswordHint, Shake, Stage } from "./sign-in-parts.tsx";
 import { ProfileBadge, QuestionBadge } from "./sign-in-art.tsx";
 
 type Step =
   | { name: "start" }
   | { name: "choose" }
+  | { name: "info" }
   | { name: "login" }
   | { name: "signup" }
   | { name: "recover" }
@@ -27,7 +28,7 @@ type Step =
   | { name: "newpass"; session: Session };
 
 // How deep a step is: moving to a deeper one slides forward, to a shallower one slides back.
-const DEPTH: Record<Step["name"], number> = { start: 0, choose: 1, login: 2, signup: 2, recover: 2, code: 3, newpass: 4 };
+const DEPTH: Record<Step["name"], number> = { start: 0, choose: 1, info: 1, login: 2, signup: 2, recover: 2, code: 3, newpass: 4 };
 
 // The questions of the "More details" step: what signing in gives, how to restore on another phone, whether it is safe.
 const FAQ: readonly (readonly [string, string])[] = [
@@ -53,6 +54,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false, to
   const [now, setNow] = useState(() => Date.now());
   const [soon, setSoon] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
+  const [passwordFocus, setPasswordFocus] = useState(false);
   const system = useSafeAreaInsets();
   const insets = padded ? { top: 0, bottom: 0 } : topOnly ? { top: system.top, bottom: 0 } : system;
   const codeInput = useRef<ComponentRef<typeof TextInput>>(null);
@@ -187,7 +189,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false, to
     if (step.name === "code") return go(step.kind === "signup" ? { name: "signup" } : step.kind === "recovery" ? { name: "recover" } : { name: "login" });
     if (recoverFor && step.name === "recover") return onBack?.();
     if (step.name === "start") return onBack?.();
-    go(step.name === "choose" ? { name: "start" } : { name: "choose" });
+    go(step.name === "choose" || step.name === "info" ? { name: "start" } : { name: "choose" });
   };
 
   // The system's back goes one step back, like the arrow; from the first step it leaves as it did.
@@ -206,7 +208,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false, to
 
   const wait = step.name === "code" ? resendWait(step.sentAt, now) : 0;
   const big = step.name === "start" || step.name === "choose";
-  const barTitle = step.name === "login" ? "Sign in" : step.name === "signup" ? "Sign up" : step.name === "recover" ? "Forgot the password?" : step.name === "newpass" ? "New password" : step.name === "code" ? (step.kind === "signup" ? "Confirm your e-mail" : "Enter the code") : (title ?? "");
+  const barTitle = step.name === "login" ? "Sign in" : step.name === "signup" ? "Sign up" : step.name === "recover" ? "Forgot the password?" : step.name === "newpass" ? "New password" : step.name === "info" ? "Information" : step.name === "code" ? (step.kind === "signup" ? "Confirm your e-mail" : "Enter the code") : (title ?? "");
   const showBack = step.name !== "newpass" && (step.name !== "start" || !!onBack);
   const mismatch = again.length > 0 && password !== again;
 
@@ -237,7 +239,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false, to
               {t.t(step.name === "start" ? "Login to the application" : "Do you have an account?")}
             </Text>
           ) : null}
-          <Text style={{ color: p.muted, fontSize: 15, lineHeight: 22, textAlign: "center", marginTop: big ? 8 : 4, marginBottom: big ? 22 : 16, paddingHorizontal: 8 }}>
+          {step.name === "info" ? null : <Text style={{ color: p.muted, fontSize: 15, lineHeight: 22, textAlign: "center", marginTop: big ? 8 : 4, marginBottom: big ? 22 : 16, paddingHorizontal: 8 }}>
             {step.name === "start" ? t.t("Sign in to keep a copy of your data and restore it on another phone.") : null}
             {step.name === "choose" ? t.t("Sign in if you are already registered, or create a new account.") : null}
             {step.name === "login" ? t.t("Enter your e-mail and password.") : null}
@@ -245,10 +247,16 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false, to
             {step.name === "recover" ? t.t("We will send a code to your e-mail. With it you can set a new password.") : null}
             {step.name === "newpass" ? t.t("Choose a new password for your account.") : null}
             {step.name === "code" ? t.t("We sent a {count}-digit code to {email}.", { count: CODE_LENGTH, email: step.email }) : null}
-          </Text>
+          </Text>}
 
           {step.name === "start" ? (
             <>
+              {/* One row leads to the questions; they are not on this page, so it stays short. */}
+              <Pressable accessibilityRole="button" onPress={() => go({ name: "info" })} style={{ flexDirection: "row", alignItems: "center", gap: 14, paddingVertical: 14, paddingHorizontal: 4, borderBottomWidth: 1, borderBottomColor: p.line, marginBottom: 26 }}>
+                <Icon name="info" size={22} color={p.accentInk} />
+                <Text style={{ flex: 1, color: p.ink, fontSize: 16 }}>{t.t("More details")}</Text>
+                <Icon name="right" size={20} color={p.accentInk} />
+              </Pressable>
               <Pressable accessibilityRole="button" onPress={() => setSoon(true)} style={({ pressed }) => ({ height: 54, borderRadius: 27, borderWidth: 1.5, borderColor: p.accent, backgroundColor: p.soft, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12, opacity: pressed ? 0.85 : 1 })}>
                 <View style={{ width: 30, height: 30, borderRadius: 15, backgroundColor: "#ffffff", alignItems: "center", justifyContent: "center" }}>
                   <GoogleG />
@@ -261,28 +269,32 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false, to
                 <Icon name="mail" size={20} color={p.ink} />
                 <Text style={{ color: p.ink, fontSize: 16, fontWeight: "500" }}>{t.t("Continue with e-mail")}</Text>
               </Pressable>
-              {/* More information: short questions, each with a plus that turns into a cross when it is open. */}
-              <Text style={{ color: p.muted, fontSize: 13, fontWeight: "600", marginTop: 26, marginBottom: 4, marginLeft: 4 }}>{t.t("More information")}</Text>
+            </>
+          ) : null}
+
+          {step.name === "info" ? (
+            <View>
               {FAQ.map(([question, answer], i) => (
-                <View key={question} style={{ borderBottomWidth: 1, borderBottomColor: p.line }}>
-                  <Pressable accessibilityRole="button" accessibilityState={{ expanded: open === i }} onPress={() => setOpen(open === i ? null : i)} style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 15, paddingHorizontal: 4 }}>
-                    <Text style={{ flex: 1, color: p.ink, fontSize: 15.5 }}>{t.t(question)}</Text>
+                <View key={question} style={{ borderBottomWidth: i === FAQ.length - 1 ? 0 : 1, borderBottomColor: p.line }}>
+                  <Pressable accessibilityRole="button" accessibilityState={{ expanded: open === i }} onPress={() => setOpen(open === i ? null : i)} style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 17, paddingHorizontal: 4 }}>
+                    <Text style={{ flex: 1, color: p.ink, fontSize: 16.5, lineHeight: 23 }}>{t.t(question)}</Text>
                     <View style={{ transform: [{ rotate: open === i ? "45deg" : "0deg" }] }}>
-                      <Icon name="plus" size={20} color={p.inkSoft} />
+                      <Icon name="plus" size={22} color={p.accentInk} />
                     </View>
                   </Pressable>
-                  {open === i ? <Text style={{ color: p.muted, fontSize: 14.5, lineHeight: 21, paddingBottom: 15, paddingHorizontal: 4 }}>{t.t(answer)}</Text> : null}
+                  {open === i ? <Text style={{ color: p.muted, fontSize: 15, lineHeight: 22, paddingBottom: 17, paddingHorizontal: 4 }}>{t.t(answer)}</Text> : null}
                 </View>
               ))}
-            </>
+            </View>
           ) : null}
 
           {step.name === "login" || step.name === "signup" || step.name === "recover" ? (
             <Shake tick={shake}>
               <FloatField label="E-mail" value={email} onChange={setEmail} icon="mail" placeholder="example@gmail.com" keyboard="email-address" error={error !== null && step.name !== "login"} returnKey={step.name === "recover" ? "send" : "next"} onSubmit={step.name === "recover" ? sendRecovery : undefined} editable={!busy} />
               {step.name !== "recover" ? (
-                <View style={{ marginTop: 16 }}>
-                  <FloatField label="Password" value={password} onChange={setPassword} icon="lock" secret error={error !== null && step.name === "login"} returnKey={step.name === "login" ? "done" : "next"} onSubmit={step.name === "login" ? login : undefined} editable={!busy} />
+                <View style={{ marginTop: 16, zIndex: 10 }}>
+                  <FloatField label="Password" value={password} onChange={setPassword} icon="lock" secret error={error !== null && step.name === "login"} returnKey={step.name === "login" ? "done" : "next"} onSubmit={step.name === "login" ? login : undefined} editable={!busy} onFocusChange={setPasswordFocus} />
+                  {step.name === "signup" ? <PasswordHint value={password} visible={passwordFocus} /> : null}
                 </View>
               ) : null}
               {step.name === "signup" ? (
@@ -290,7 +302,6 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false, to
                   <View style={{ marginTop: 16 }}>
                     <FloatField label="Repeat password" value={again} onChange={setAgain} icon="lock" secret error={mismatch} returnKey="done" onSubmit={create} editable={!busy} />
                   </View>
-                  <PasswordRules value={password} />
                 </>
               ) : null}
             </Shake>
@@ -302,7 +313,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false, to
               <View style={{ marginTop: 16 }}>
                 <FloatField label="Repeat password" value={again} onChange={setAgain} icon="lock" secret error={mismatch} returnKey="done" onSubmit={saveNew} editable={!busy} />
               </View>
-              <PasswordRules value={password} />
+              <PasswordHint value={password} />
             </Shake>
           ) : null}
 

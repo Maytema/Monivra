@@ -229,7 +229,7 @@ function FrequencySheet() {
   const [days, setDays] = useState<number[]>(s.notificationDays);
   const rows: readonly (readonly [typeof mode, string, string | undefined])[] = [
     ["Every day", "Every day", undefined],
-    ["Custom", "Custom", undefined],
+    ["Custom", "Specific days", undefined],
     ["Every month", "Every month", t.t("On day {n}, when your month starts", { n: s.monthStart })],
   ];
   return (

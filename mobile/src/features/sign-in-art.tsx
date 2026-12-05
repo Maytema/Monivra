@@ -54,15 +54,14 @@ export function QuestionBadge({ size }: { size: number }) {
     run.start();
     return () => run.stop();
   }, [halo, dot, mark]);
-  const ink = p.dark ? "#f3f0fa" : "#14102a";
   const inner = size * 0.74;
   return (
     <View style={{ width: size, height: size, alignItems: "center", justifyContent: "center" }}>
       <Pulse size={size} />
       <Animated.View style={{ position: "absolute", width: size, height: size, borderRadius: size / 2, backgroundColor: p.tint, opacity: halo, transform: [{ scale: halo }] }} />
-      <Animated.View style={{ width: inner, height: inner, borderRadius: inner / 2, backgroundColor: ink, alignItems: "center", justifyContent: "center", transform: [{ scale: dot.interpolate({ inputRange: [0, 1], outputRange: [0.12, 1] }) }] }}>
+      <Animated.View style={{ width: inner, height: inner, borderRadius: inner / 2, backgroundColor: p.accent, alignItems: "center", justifyContent: "center", transform: [{ scale: dot.interpolate({ inputRange: [0, 1], outputRange: [0.12, 1] }) }] }}>
         <Animated.View style={{ opacity: mark }}>
-          <Icon name="help" size={inner * 0.62} color={p.dark ? "#14102a" : "#ffffff"} />
+          <Icon name="help" size={inner * 0.62} color={p.onAccent} />
         </Animated.View>
       </Animated.View>
     </View>
