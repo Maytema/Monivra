@@ -31,7 +31,7 @@ export async function notificationState(): Promise<"granted" | "default" | "deni
 
 function text(data: LedgerData, r: PlannedReminder): { title: string; body: string } {
   const t = translator(data.settings.language);
-  if (r.kind === "periodic" || !r.item) return { title: "Monivra", body: t.t("Enter today’s operations") };
+  if (r.kind === "periodic" || !r.item) return { title: "Monivra", body: t.t(data.settings.notificationFrequency === "Every month" ? "Time to go over this month’s operations" : "Enter today’s operations") };
   const item = r.item;
   const name =
     item.type === "transfer"
@@ -39,8 +39,8 @@ function text(data: LedgerData, r: PlannedReminder): { title: string; body: stri
       : (categoryById(data, item.category)?.name ?? "");
   const currency = accountById(data, item.from || item.to)?.currency ?? data.settings.currency;
   return {
-    title: t.t("Scheduled payment"),
-    body: `${t.t("{title} is due on {date}", { title: name, date: t.day(item.date, false) })} · ${formatAmount(item.amount, currency, data.settings)}`,
+    title: t.t(item.type === "income" ? "Upcoming income" : item.type === "transfer" ? "Upcoming transfer" : "Upcoming payment"),
+    body: `${name} · ${formatAmount(item.amount, currency, data.settings)} · ${t.day(item.date, false)}`,
   };
 }
 
