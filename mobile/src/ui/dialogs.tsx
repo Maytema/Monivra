@@ -84,7 +84,7 @@ export const confirmInfo = (heading: string, text: string, onYes: () => void, ye
   sheets.open(<Confirm heading={heading} title={text} yes={yes} danger={false} onYes={onYes} />, "dialog");
 
 // A message with OK (ui/dialogs.tsx showInfo).
-function Info({ text, title }: { text: string; title?: string }) {
+function Info({ text, title, button = "OK" }: { text: string; title?: string; button?: string }) {
   const p = usePalette();
   const t = useT();
   const close = useCloseLayer();
@@ -93,12 +93,12 @@ function Info({ text, title }: { text: string; title?: string }) {
       {title ? <DialogTitle>{t.t(title)}</DialogTitle> : null}
       <Text style={{ color: p.ink, fontSize: 16, lineHeight: 23 }}>{t.t(text)}</Text>
       <DialogActions>
-        <TextButton label="OK" onPress={close} />
+        <TextButton label={button} onPress={close} />
       </DialogActions>
     </View>
   );
 }
-export const showInfo = (text: string, title?: string): number => sheets.open(<Info text={text} title={title} />, "dialog");
+export const showInfo = (text: string, title?: string, button?: string): number => sheets.open(<Info text={text} title={title} button={button} />, "dialog");
 setMessagePresenter((text, title) => void showInfo(text, title));
 
 function Prompt({ title, initial, label, onDone }: { title: string; initial: string; label: string; onDone: (value: string) => void }) {

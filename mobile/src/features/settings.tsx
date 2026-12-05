@@ -20,7 +20,6 @@ import { mix } from "../ui/theme.ts";
 import { Icon, RadioMark } from "../ui/kit.tsx";
 import { openMonthStart } from "../ui/period-dialog.tsx";
 import { Footnote, SettingRow, SwitchRow } from "../ui/rows.tsx";
-import { CloudSettings } from "./cloud-settings.tsx";
 import { sheets, useCloseLayer } from "../ui/sheets.tsx";
 import { Sortable } from "../ui/sortable.tsx";
 import { WeekdayChips, weekdayLetters } from "../ui/weekday-chips.tsx";
@@ -465,7 +464,6 @@ const PAGES: Record<string, Page> = {
   security: { title: "Security", body: () => <Security /> },
   privacy: { title: "Privacy", body: () => <Privacy /> },
   backups: { title: "Backups", body: () => <Backups /> },
-  cloud: { title: "Account and cloud", body: () => <CloudSettings /> },
 };
 
 export function SettingsPage() {
@@ -486,7 +484,6 @@ const SECTIONS = [
   ["Formatting", "Main currency, currency format", "receipt", "formatting"],
   ["Styles and elements", "Colour, decorations and themes", "sun", "styles"],
   ["Backups", "Saving data to local backups", "archive", "backups"],
-  ["Account and cloud", "Sign in, copy the data to the cloud, restore it", "cloud", "cloud"],
   ["Notifications", "Status, schedule", "bell", "notifications"],
   ["Security", "Protection of the application from outsiders", "lock", "security"],
   ["Privacy", "Hide values from outsiders", "shield", "privacy"],

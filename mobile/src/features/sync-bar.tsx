@@ -48,19 +48,17 @@ export function SyncLine() {
   const status = useSyncStatus();
   if (!status) return null;
   const a = amber(p.dark);
-  let color = p.positive;
-  let text = t.t("Local data · Closed Beta");
-  let textColor = p.muted;
-  if (status.kind === "out") {
-    color = p.negative;
-    textColor = p.negative;
-    text = t.t("Sign in to sync!");
-  } else if (status.kind === "pending") {
+  let color = p.negative;
+  let text = t.t("Sign in or sign up to sync!");
+  let textColor = p.negative;
+  if (status.kind === "pending") {
     color = a.ink;
+    textColor = p.muted;
     text = t.t("Click to start synchronization.");
   } else if (status.kind === "synced" && status.at !== null) {
     const when = syncWhen(status.at, Date.now());
     color = p.positive;
+    textColor = p.muted;
     text = when.day === "date" ? `${t.t("Synced on")} ${when.date}, ${when.time}` : `${t.t(when.day === "today" ? "Synced today at" : "Synced yesterday at")} ${when.time}`;
   }
   return (

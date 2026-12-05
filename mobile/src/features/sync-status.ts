@@ -1,13 +1,11 @@
 // The state of the account as the person sees it in More and in the bar above the tabs. Pure, so it can be tested.
-//   closed  — this build has no account server: nothing to sign in to (the line says "Local data · Closed Beta")
 //   out     — not signed in (red)
 //   pending — signed in, nothing saved to the cloud yet (yellow; the bar above the tabs offers to start)
 //   synced  — signed in and a copy was saved or loaded (green, with the time)
-export type SyncKind = "closed" | "out" | "pending" | "synced";
+export type SyncKind = "out" | "pending" | "synced";
 
 export function syncKind(input: { configured: boolean; signedIn: boolean; at: number | null }): SyncKind {
-  if (!input.configured) return "closed";
-  if (!input.signedIn) return "out";
+  if (!input.configured || !input.signedIn) return "out";
   return input.at === null ? "pending" : "synced";
 }
 

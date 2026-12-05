@@ -145,14 +145,14 @@ test("the account gate stands outside LedgerLook, so it must not use the transla
 
 test("the account line and the bar above the tabs follow the state of the account", async () => {
   const { syncKind, showSyncBar, syncWhen } = await import("../src/features/sync-status.ts");
-  assert.equal(syncKind({ configured: false, signedIn: false, at: null }), "closed");
+  assert.equal(syncKind({ configured: false, signedIn: false, at: null }), "out");
   assert.equal(syncKind({ configured: true, signedIn: false, at: null }), "out");
   assert.equal(syncKind({ configured: true, signedIn: true, at: null }), "pending");
   assert.equal(syncKind({ configured: true, signedIn: true, at: 1 }), "synced");
   // the bar offers synchronization only to a signed-in account with nothing in the cloud, and only until it is closed
   assert.equal(showSyncBar("pending", false), true);
   assert.equal(showSyncBar("pending", true), false);
-  for (const kind of ["closed", "out", "synced"] as const) assert.equal(showSyncBar(kind, false), false);
+  for (const kind of ["out", "synced"] as const) assert.equal(showSyncBar(kind, false), false);
   const noon = new Date(2026, 11, 4, 12, 0).getTime();
   assert.deepEqual(syncWhen(new Date(2026, 11, 4, 3, 5).getTime(), noon), { day: "today", date: "04.12", time: "03:05" });
   assert.equal(syncWhen(new Date(2026, 11, 3, 23, 59).getTime(), noon).day, "yesterday");

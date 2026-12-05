@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type ComponentRef } from "react";
 import { BackHandler, ScrollView, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Pressable } from "../ui/pressable.tsx";
+import { showInfo } from "../ui/dialogs.tsx";
 import { usePalette, useT } from "../ui/app-context.tsx";
 import { Button, Icon } from "../ui/kit.tsx";
 import { authConfig } from "../platform/auth-config.ts";
@@ -52,7 +53,6 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false, to
   const [error, setError] = useState<string | null>(null);
   const [shake, setShake] = useState(0);
   const [now, setNow] = useState(() => Date.now());
-  const [soon, setSoon] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
   const [passwordFocus, setPasswordFocus] = useState(false);
   const system = useSafeAreaInsets();
@@ -257,13 +257,12 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false, to
                 <Text style={{ flex: 1, color: p.ink, fontSize: 16 }}>{t.t("More details")}</Text>
                 <Icon name="right" size={20} color={p.accentInk} />
               </Pressable>
-              <Pressable accessibilityRole="button" onPress={() => setSoon(true)} style={({ pressed }) => ({ height: 54, borderRadius: 27, borderWidth: 1.5, borderColor: p.accent, backgroundColor: p.soft, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12, opacity: pressed ? 0.85 : 1 })}>
+              <Pressable accessibilityRole="button" onPress={() => void showInfo("Sign-in with Google is not available yet. It is coming soon.", "Google sign-in", "Got it")} style={({ pressed }) => ({ height: 54, borderRadius: 27, borderWidth: 1.5, borderColor: p.accent, backgroundColor: p.soft, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12, opacity: pressed ? 0.85 : 1 })}>
                 <View style={{ width: 30, height: 30, borderRadius: 15, backgroundColor: "#ffffff", alignItems: "center", justifyContent: "center" }}>
                   <GoogleG />
                 </View>
                 <Text style={{ color: p.ink, fontSize: 16, fontWeight: "600" }}>{t.t("Continue with Google")}</Text>
               </Pressable>
-              {soon ? <Text style={{ color: p.muted, fontSize: 13.5, textAlign: "center", marginTop: 10 }}>{t.t("Sign-in with Google is not available yet. It is coming soon.")}</Text> : null}
               <View style={{ height: 12 }} />
               <Pressable accessibilityRole="button" onPress={() => go({ name: "choose" })} style={({ pressed }) => ({ height: 54, borderRadius: 27, borderWidth: 1.5, borderColor: p.line, backgroundColor: p.bg, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12, opacity: pressed ? 0.75 : 1 })}>
                 <Icon name="mail" size={20} color={p.ink} />
