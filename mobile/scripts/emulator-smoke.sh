@@ -79,7 +79,14 @@ tap "Try free for 5 days"
 shot 01d-premium-unavailable 1
 has "Not available yet" 01d-premium-unavailable
 tap "OK"
-tap "Close"
+# The offer is the last step of the first start: the cross goes on into the application. Tapped again if it is still there.
+for i in 1 2 3; do
+  sleep 1
+  tap "Close" || break
+  sleep 2
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
+  grep -q 'Money under control' /tmp/ui.xml || break
+done
 shot 02-accounts 3
 has "Cash" 02-accounts
 has "Overall balance" 02-accounts
