@@ -1,0 +1,587 @@
+--------- beginning of main
+12-05 10:26:49.490  1673  2326 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-05 10:26:49.501  1673  2343 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+12-05 10:26:49.502  1673  2343 I NgaEntryPointEventSendr: onServiceConnected
+12-05 10:26:49.504  1673  2326 I A       : Successfully initialized all components
+12-05 10:26:49.504  1865  3093 I A       : Calling beginBinderSession().
+12-05 10:26:49.505  1865  3093 I A       : beginBinderSession(): calling binder
+12-05 10:26:49.517  1673  2343 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+--------- beginning of system
+12-05 10:26:49.521   523  1906 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-05 10:26:49.526  1865  2589 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-05 10:26:49.528  1865  2589 W SearchServiceCore: Abort, client detached.
+12-05 10:26:49.528  1865  5668 I PBSessionCacheImpl: Deleted sessionId[8204153209299765] from persistence.
+12-05 10:26:49.530  1673  2343 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+12-05 10:26:49.818   342  1724 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 2776576
+12-05 10:26:49.988   839   839 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-05 10:26:50.350  1086  1086 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1403.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=361253, downTime=361253, deviceId=-1, source=0x1002, displayId=0, eventId=-647073678 }
+12-05 10:26:50.351  1086  1086 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1403.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=361253, downTime=361253, deviceId=-1, source=0x1002, displayId=0, eventId=-527840535 }
+12-05 10:26:50.360   398  2291 D audioserver: FGS Logger Transaction failed
+12-05 10:26:50.360   398  2291 D audioserver: -129
+12-05 10:26:50.363   398   508 D AudioFlinger: mixer(0x79f2879ba930) throttle end: throttle time(34)
+12-05 10:26:50.382  7945  7963 D EGL_emulation: app_time_stats: avg=312.27ms min=22.19ms max=2304.37ms count=8
+12-05 10:26:50.410   398   508 D AudioFlinger: mixer(0x79f2879ba930) throttle end: throttle time(33)
+12-05 10:26:50.522   398   508 D audioserver: FGS Logger Transaction failed
+12-05 10:26:50.522   398   508 D audioserver: -129
+12-05 10:26:51.395  7945  7963 D EGL_emulation: app_time_stats: avg=29.41ms min=14.23ms max=48.89ms count=31
+12-05 10:26:51.922  8470  8470 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 10:26:51.925  8470  8470 I AndroidRuntime: Using default boot image
+12-05 10:26:51.925  8470  8470 I AndroidRuntime: Leaving lock profiling enabled
+12-05 10:26:51.927  8470  8470 I app_process: Core platform API reporting enabled, enforcing=false
+12-05 10:26:51.927  8470  8470 I app_process: Using CollectorTypeCC GC.
+12-05 10:26:51.975  8470  8470 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-05 10:26:51.983  8470  8470 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-05 10:26:51.983  8470  8470 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-05 10:26:51.988  8470  8470 W app_process: Unexpected CPU variant for x86: x86_64.
+12-05 10:26:51.988  8470  8470 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-05 10:26:51.989  8470  8470 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-05 10:26:51.990  8470  8470 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-05 10:26:52.001  8470  8470 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-05 10:26:52.001  8470  8470 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-05 10:26:52.001  8470  8470 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-05 10:26:52.002  8470  8470 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-05 10:26:51.998  8470  8470 W main    : type=1400 audit(0.0:236): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-05 10:26:51.998  8470  8470 W main    : type=1400 audit(0.0:237): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-05 10:26:52.012  8470  8470 D UiAutomationConnection: Created on user UserHandle{0}
+12-05 10:26:52.012  8470  8470 I UiAutomation: Initialized for user 0 on display 0
+12-05 10:26:52.012  8470  8470 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-05 10:26:51.998  8470  8470 W main    : type=1400 audit(0.0:238): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-05 10:26:52.013   523  2259 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-05 10:26:52.013   523  2259 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-05 10:26:52.014   523  2259 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-05 10:26:52.015   523   523 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-05 10:26:52.016  1641  1661 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-05 10:26:52.016  1641  1759 I AiAiEcho: Predicting[0]: 
+12-05 10:26:52.016  1641  1759 I AiAiEcho: EchoTargets: 
+12-05 10:26:52.016  1641  1759 I AiAiEcho: Filtered by AiAi flag check: 
+12-05 10:26:52.016  1641  1759 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-05 10:26:52.016  1641  1759 I AiAiEcho: Predicting[0]: 
+12-05 10:26:52.016  1641  1759 I AiAiEcho: EchoTargets: 
+12-05 10:26:52.016  1641  1759 I AiAiEcho: Filtered by AiAi flag check: 
+12-05 10:26:52.016  1641  1759 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-05 10:26:52.016  1641  1759 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-05 10:26:52.017  1641  1759 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-05 10:26:52.017  1865  2353 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-05 10:26:52.017  1865  2353 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-05 10:26:52.019  1673  2326 I A       : Unsubscribed to apa or classic variant change.
+12-05 10:26:52.019  1673  8353 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-05 10:26:52.019  1673  8353 I A       : [Memory] eligibility: StashEligibility{4}
+12-05 10:26:52.021  8470  8484 V UiAutomation: Init UiAutomation@da957a[id=47, displayId=0, flags=0]
+12-05 10:26:52.022   523  2263 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-05 10:26:52.023   839   839 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-05 10:26:52.023  1641  1661 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-05 10:26:52.023  1641  1759 I AiAiEcho: Predicting[0]: 
+12-05 10:26:52.024  1641  1759 I AiAiEcho: EchoTargets: 
+12-05 10:26:52.024  1641  1759 I AiAiEcho: Filtered by AiAi flag check: 
+12-05 10:26:52.024  1641  1759 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-05 10:26:52.024  1641  1759 I AiAiEcho: Predicting[0]: 
+12-05 10:26:52.024  1641  1759 I AiAiEcho: EchoTargets: 
+12-05 10:26:52.024  1641  1759 I AiAiEcho: Filtered by AiAi flag check: 
+12-05 10:26:52.024  1641  1759 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-05 10:26:52.024  1641  1759 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-05 10:26:52.025  1641  1759 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-05 10:26:52.025   839   839 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-05 10:26:53.028  8470  8470 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@6ae14; boundsInParent: Rect(0, 0 - 0, 147); boundsInScreen: Rect(1080, 128 - 1080, 275); boundsInWindow: Rect(1080, 128 - 1080, 275); packageName: app.monivra.finance.next; className: androidx.appcompat.widget.LinearLayoutCompat; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-05 10:26:53.031  8470  8470 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@6a2d1; boundsInParent: Rect(0, 0 - 1080, 78); boundsInScreen: Rect(0, 275 - 1080, 78); boundsInWindow: Rect(0, 275 - 1080, 78); packageName: app.monivra.finance.next; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-05 10:26:53.043  8470  8470 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@7ffee; boundsInParent: Rect(0, 0 - 79, 79); boundsInScreen: Rect(296, 778 - 375, 857); boundsInWindow: Rect(296, 778 - 375, 857); packageName: app.monivra.finance.next; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-05 10:26:53.044  8470  8470 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@80ef2; boundsInParent: Rect(0, 0 - 79, 79); boundsInScreen: Rect(433, 778 - 512, 857); boundsInWindow: Rect(433, 778 - 512, 857); packageName: app.monivra.finance.next; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-05 10:26:53.045  8470  8470 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@81df6; boundsInParent: Rect(0, 0 - 79, 79); boundsInScreen: Rect(569, 778 - 648, 857); boundsInWindow: Rect(569, 778 - 648, 857); packageName: app.monivra.finance.next; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-05 10:26:53.046  8470  8470 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@82939; boundsInParent: Rect(0, 0 - 53, 53); boundsInScreen: Rect(582, 791 - 635, 844); boundsInWindow: Rect(582, 791 - 635, 844); packageName: app.monivra.finance.next; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-05 10:26:53.047  8470  8470 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@82cfa; boundsInParent: Rect(0, 0 - 79, 79); boundsInScreen: Rect(706, 778 - 784, 857); boundsInWindow: Rect(706, 778 - 784, 857); packageName: app.monivra.finance.next; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-05 10:26:53.047  8470  8470 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8383d; boundsInParent: Rect(0, 0 - 52, 53); boundsInScreen: Rect(719, 791 - 771, 844); boundsInWindow: Rect(719, 791 - 771, 844); packageName: app.monivra.finance.next; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-05 10:26:53.091  8470  8470 W AccessibilityNodeInfoDumper: Fetch time: 67ms
+12-05 10:26:53.092   523  1808 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-05 10:26:53.092   523  1808 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-05 10:26:53.092  1641  1661 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-05 10:26:53.093  1641  1759 I AiAiEcho: Predicting[0]: 
+12-05 10:26:53.093  1641  1759 I AiAiEcho: EchoTargets: 
+12-05 10:26:53.093  1641  1759 I AiAiEcho: Filtered by AiAi flag check: 
+12-05 10:26:53.093  1641  1759 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-05 10:26:53.093  1641  1759 I AiAiEcho: Predicting[0]: 
+12-05 10:26:53.093  1641  1759 I AiAiEcho: EchoTargets: 
+12-05 10:26:53.093  1641  1759 I AiAiEcho: Filtered by AiAi flag check: 
+12-05 10:26:53.093  1641  1759 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-05 10:26:53.093  1865  2356 I A       : NGA enabled in interactor.
+12-05 10:26:53.093  1865  2356 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+12-05 10:26:53.093  1641  1759 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-05 10:26:53.093  1641  1759 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-05 10:26:53.094  1673  8353 I A       : Initializing all components
+12-05 10:26:53.095  1673  8353 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-05 10:26:53.095  1673  8353 I A       : [Memory] eligibility: StashEligibility{6}
+12-05 10:26:53.099  1673  2343 I A       : Initialize
+12-05 10:26:53.099  1673  2343 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-05 10:26:53.099  1673  2343 I A       : on opa visibility changed false
+12-05 10:26:53.099  1673  2343 I A       : on opa visibility changed false
+12-05 10:26:53.099  1673  2326 I A       : onIsEnabledChanged, isEnabled: false
+12-05 10:26:53.100  8470  8470 D AndroidRuntime: Shutting down VM
+12-05 10:26:53.100  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.100  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.101  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.101   839   839 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-05 10:26:53.101  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.101   523   523 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-05 10:26:53.101  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.101  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.101  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.102  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.102  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.102  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.102  1673  2326 I A       : onOpaVisibilityChanged: false
+12-05 10:26:53.102  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.102  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.102  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.102  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.102  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.102  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.102  1673  2326 I A       : Setting session to type: NO_SESSION
+12-05 10:26:53.102  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.102  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.102  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.102  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.102  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.102  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.102  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.102  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.102  1673  2326 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+12-05 10:26:53.102  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.102  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.103  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.103  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.103  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.103  1673  2326 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:53.103  1673  2326 I A       : onDisabled. Registered: false
+12-05 10:26:53.107  1673  2343 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+12-05 10:26:53.107  1673  2343 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+12-05 10:26:53.107  1673  2343 I A       : onActiveStateChangeEvent: IDLE => IDLE
+12-05 10:26:53.108  1673  2343 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+12-05 10:26:53.115  1673  2326 I NgaEntryPointEventSendr: setupConnection
+12-05 10:26:53.116  1673  2343 I A       : Successfully initialized all components
+12-05 10:26:53.125  1865  1865 I A       : Creating pss binder().
+12-05 10:26:53.131  1673  2326 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+12-05 10:26:53.132  1673  2343 I NgaEntryPointEventSendr: onServiceConnected
+12-05 10:26:53.132  1865  3093 I A       : Calling beginBinderSession().
+12-05 10:26:53.132  1865  3093 I A       : beginBinderSession(): calling binder
+12-05 10:26:53.133  1673  2343 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+12-05 10:26:53.136   523   828 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-05 10:26:53.149  1865  2589 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-05 10:26:53.150  1865  5668 I PBSessionCacheImpl: Deleted sessionId[8204153209299768] from persistence.
+12-05 10:26:53.151  1673  2343 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+12-05 10:26:53.152  1865  2589 W SearchServiceCore: Abort, client detached.
+12-05 10:26:53.405   342  1724 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 2925632
+12-05 10:26:53.973  1086  1086 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=808.0, y[0]=1403.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=364876, downTime=364876, deviceId=-1, source=0x1002, displayId=0, eventId=-722478885 }
+12-05 10:26:53.974  1086  1086 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=808.0, y[0]=1403.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=364876, downTime=364876, deviceId=-1, source=0x1002, displayId=0, eventId=-536062946 }
+12-05 10:26:53.979   398  2291 D audioserver: FGS Logger Transaction failed
+12-05 10:26:53.979   398  2291 D audioserver: -129
+12-05 10:26:53.999  7945  7963 D EGL_emulation: app_time_stats: avg=232.49ms min=14.00ms max=2243.05ms count=11
+12-05 10:26:54.139   398   508 D audioserver: FGS Logger Transaction failed
+12-05 10:26:54.139   398   508 D audioserver: -129
+12-05 10:26:55.017  7945  7963 D EGL_emulation: app_time_stats: avg=27.18ms min=9.03ms max=46.14ms count=32
+12-05 10:26:55.546  8494  8494 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 10:26:55.550  8494  8494 I AndroidRuntime: Using default boot image
+12-05 10:26:55.550  8494  8494 I AndroidRuntime: Leaving lock profiling enabled
+12-05 10:26:55.551  8494  8494 I app_process: Core platform API reporting enabled, enforcing=false
+12-05 10:26:55.552  8494  8494 I app_process: Using CollectorTypeCC GC.
+12-05 10:26:55.605  8494  8494 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-05 10:26:55.614  8494  8494 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-05 10:26:55.614  8494  8494 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-05 10:26:55.619  8494  8494 W app_process: Unexpected CPU variant for x86: x86_64.
+12-05 10:26:55.619  8494  8494 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-05 10:26:55.620  8494  8494 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-05 10:26:55.621  8494  8494 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-05 10:26:55.633  8494  8494 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-05 10:26:55.633  8494  8494 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-05 10:26:55.633  8494  8494 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-05 10:26:55.634  8494  8494 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-05 10:26:55.630  8494  8494 W main    : type=1400 audit(0.0:239): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-05 10:26:55.637  8494  8494 D UiAutomationConnection: Created on user UserHandle{0}
+12-05 10:26:55.637  8494  8494 I UiAutomation: Initialized for user 0 on display 0
+12-05 10:26:55.637  8494  8494 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-05 10:26:55.630  8494  8494 W main    : type=1400 audit(0.0:240): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-05 10:26:55.643   523  1906 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-05 10:26:55.643   523  1906 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-05 10:26:55.630  8494  8494 W main    : type=1400 audit(0.0:241): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-05 10:26:55.645   523  1906 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-05 10:26:55.646  8494  8507 V UiAutomation: Init UiAutomation@b64ff1e[id=48, displayId=0, flags=0]
+12-05 10:26:55.647   523   523 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-05 10:26:55.647  1865  2356 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-05 10:26:55.647  1865  2356 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-05 10:26:55.648  1641  2547 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-05 10:26:55.648  1641  1759 I AiAiEcho: Predicting[0]: 
+12-05 10:26:55.648  1641  1759 I AiAiEcho: EchoTargets: 
+12-05 10:26:55.648  1641  1759 I AiAiEcho: Filtered by AiAi flag check: 
+12-05 10:26:55.648  1641  1759 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-05 10:26:55.648  1641  1759 I AiAiEcho: Predicting[0]: 
+12-05 10:26:55.648  1641  1759 I AiAiEcho: EchoTargets: 
+12-05 10:26:55.648  1641  1759 I AiAiEcho: Filtered by AiAi flag check: 
+12-05 10:26:55.648  1641  1759 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-05 10:26:55.649  1641  1759 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-05 10:26:55.649  1641  1759 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-05 10:26:55.649   523   537 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-05 10:26:55.651   839   839 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-05 10:26:55.651  1641  2547 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-05 10:26:55.654  1673  5124 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-05 10:26:55.654  1673  5124 I A       : [Memory] eligibility: StashEligibility{4}
+12-05 10:26:55.655  1673  2343 I A       : Unsubscribed to apa or classic variant change.
+12-05 10:26:55.657  1641  1759 I AiAiEcho: Predicting[0]: 
+12-05 10:26:55.658  1641  1759 I AiAiEcho: EchoTargets: 
+12-05 10:26:55.658  1641  1759 I AiAiEcho: Filtered by AiAi flag check: 
+12-05 10:26:55.658  1641  1759 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-05 10:26:55.658  1641  1759 I AiAiEcho: Predicting[0]: 
+12-05 10:26:55.660  1641  1759 I AiAiEcho: EchoTargets: 
+12-05 10:26:55.660  1641  1759 I AiAiEcho: Filtered by AiAi flag check: 
+12-05 10:26:55.660  1641  1759 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-05 10:26:55.663  1641  1759 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-05 10:26:55.663  1641  1759 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-05 10:26:55.663   839   839 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-05 10:26:55.997   839   839 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-05 10:26:56.654  8494  8494 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@6ae20; boundsInParent: Rect(0, 0 - 0, 147); boundsInScreen: Rect(1080, 128 - 1080, 275); boundsInWindow: Rect(1080, 128 - 1080, 275); packageName: app.monivra.finance.next; className: androidx.appcompat.widget.LinearLayoutCompat; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-05 10:26:56.654  8494  8494 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@6a2dd; boundsInParent: Rect(0, 0 - 1080, 78); boundsInScreen: Rect(0, 275 - 1080, 78); boundsInWindow: Rect(0, 275 - 1080, 78); packageName: app.monivra.finance.next; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-05 10:26:56.661  8494  8494 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@7fffa; boundsInParent: Rect(0, 0 - 79, 79); boundsInScreen: Rect(296, 778 - 375, 857); boundsInWindow: Rect(296, 778 - 375, 857); packageName: app.monivra.finance.next; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-05 10:26:56.662  8494  8494 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@80efe; boundsInParent: Rect(0, 0 - 79, 79); boundsInScreen: Rect(433, 778 - 512, 857); boundsInWindow: Rect(433, 778 - 512, 857); packageName: app.monivra.finance.next; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-05 10:26:56.663  8494  8494 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@81e02; boundsInParent: Rect(0, 0 - 79, 79); boundsInScreen: Rect(569, 778 - 648, 857); boundsInWindow: Rect(569, 778 - 648, 857); packageName: app.monivra.finance.next; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-05 10:26:56.664  8494  8494 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@82d06; boundsInParent: Rect(0, 0 - 79, 79); boundsInScreen: Rect(706, 778 - 784, 857); boundsInWindow: Rect(706, 778 - 784, 857); packageName: app.monivra.finance.next; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-05 10:26:56.665  8494  8494 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@83849; boundsInParent: Rect(0, 0 - 52, 53); boundsInScreen: Rect(719, 791 - 771, 844); boundsInWindow: Rect(719, 791 - 771, 844); packageName: app.monivra.finance.next; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-05 10:26:56.711  8494  8494 W AccessibilityNodeInfoDumper: Fetch time: 59ms
+12-05 10:26:56.712   523  1808 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-05 10:26:56.712   523  1808 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-05 10:26:56.713  8494  8494 D AndroidRuntime: Shutting down VM
+12-05 10:26:56.713  1641  2547 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-05 10:26:56.714  1641  1759 I AiAiEcho: Predicting[0]: 
+12-05 10:26:56.714  1641  1759 I AiAiEcho: EchoTargets: 
+12-05 10:26:56.714  1641  1759 I AiAiEcho: Filtered by AiAi flag check: 
+12-05 10:26:56.714  1641  1759 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-05 10:26:56.715  1865  2340 I A       : NGA enabled in interactor.
+12-05 10:26:56.716  1865  2340 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+12-05 10:26:56.717  1673  5124 I A       : Initializing all components
+12-05 10:26:56.717  1673  5124 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-05 10:26:56.717  1673  5124 I A       : [Memory] eligibility: StashEligibility{6}
+12-05 10:26:56.717  1673  2343 I A       : onIsEnabledChanged, isEnabled: false
+12-05 10:26:56.717  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.717  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.717  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.718  1641  1759 I AiAiEcho: Predicting[0]: 
+12-05 10:26:56.718  1641  1759 I AiAiEcho: EchoTargets: 
+12-05 10:26:56.718  1641  1759 I AiAiEcho: Filtered by AiAi flag check: 
+12-05 10:26:56.718  1641  1759 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 I A       : onOpaVisibilityChanged: false
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 I A       : Setting session to type: NO_SESSION
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-05 10:26:56.720  1673  2343 I A       : onDisabled. Registered: false
+12-05 10:26:56.721  1673  2326 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+12-05 10:26:56.721  1673  2326 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+12-05 10:26:56.721  1673  2326 I A       : onActiveStateChangeEvent: IDLE => IDLE
+12-05 10:26:56.722  1673  2326 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+12-05 10:26:56.729  1641  1759 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-05 10:26:56.729  1673  2326 I A       : on opa visibility changed false
+12-05 10:26:56.729  1673  2326 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-05 10:26:56.729  1641  1759 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-05 10:26:56.730   839   839 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-05 10:26:56.733   523   523 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-05 10:26:56.734  1673  2343 I A       : Initialize
+12-05 10:26:56.734  1673  2343 I NgaEntryPointEventSendr: setupConnection
+12-05 10:26:56.741  1673  2326 I A       : on opa visibility changed false
+12-05 10:26:56.747   523  1906 D OomAdjuster: Not killing cached processes
+12-05 10:26:56.750  1673  2326 I A       : Successfully initialized all components
+12-05 10:26:56.752   523  1906 W ProcessStats: Tracking association SourceState{4e75e9c com.google.android.googlequicksearchbox:interactor/10131 BFgs #15388} whose proc state 4 is better than process ProcessState{9cc4ebe com.google.android.googlequicksearchbox:search/10131 pkg=com.google.android.googlequicksearchbox} proc state 14 (8 skipped)
+12-05 10:26:56.753  1865  1865 I A       : Creating pss binder().
+12-05 10:26:56.754  1673  2343 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+12-05 10:26:56.754  1673  2343 I NgaEntryPointEventSendr: onServiceConnected
+12-05 10:26:56.754  1865  5497 I A       : Calling beginBinderSession().
+12-05 10:26:56.754  1865  5497 I A       : beginBinderSession(): calling binder
+12-05 10:26:56.754  1673  2343 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+12-05 10:26:56.760   523  2266 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-05 10:26:56.774  1673  2326 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+12-05 10:26:56.774  1865  2589 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 241] task was not run. Callback from Service received after client was disposed.
+12-05 10:26:56.775  1865  2589 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 241] task was not run. Callback from Service received after client was disposed.
+12-05 10:26:56.776  1865  2589 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-05 10:26:56.776  1865  5668 I PBSessionCacheImpl: Deleted sessionId[8204153209299771] from persistence.
+12-05 10:26:56.778  1865  2589 W SearchServiceCore: Abort, client detached.
+12-05 10:26:56.986   839   839 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-05 10:26:57.033   342  1724 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 3074688
+12-05 10:26:57.607  1086  1086 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=272.0, y[0]=1655.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=368510, downTime=368510, deviceId=-1, source=0x1002, displayId=0, eventId=-698756420 }
+12-05 10:26:57.608  1086  1086 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=272.0, y[0]=1655.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=368510, downTime=368510, deviceId=-1, source=0x1002, displayId=0, eventId=-650381936 }
+12-05 10:26:57.611   398  2291 D audioserver: FGS Logger Transaction failed
+12-05 10:26:57.611   398  2291 D audioserver: -129
+12-05 10:26:57.613   398   508 D AudioFlinger: mixer(0x79f2879ba930) throttle end: throttle time(39)
+12-05 10:26:57.632  7945  7963 D EGL_emulation: app_time_stats: avg=520.06ms min=27.63ms max=2477.14ms count=5
+12-05 10:26:57.666   398   508 D AudioFlinger: mixer(0x79f2879ba930) throttle end: throttle time(33)
+12-05 10:26:57.772   398   508 D audioserver: FGS Logger Transaction failed
+12-05 10:26:57.772   398   508 D audioserver: -129
+--------- beginning of kernel
+12-05 10:26:59.433     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-05 10:26:59.463  7945  7963 D EGL_emulation: app_time_stats: avg=162.55ms min=14.45ms max=1535.20ms count=11
+12-05 10:27:00.031  1641  1759 I AiAiEcho: Predicting[0]: 
+12-05 10:27:00.031  1641  1759 I AiAiEcho: EchoTargets: 
+12-05 10:27:00.031  1641  1759 I AiAiEcho: Filtered by AiAi flag check: 
+12-05 10:27:00.031  1641  1759 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-05 10:27:00.031  1641  1759 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-05 10:27:00.034   839   915 D EGL_emulation: app_time_stats: avg=10189.32ms min=17.56ms max=20361.09ms count=2
+12-05 10:27:00.043   839   839 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-05 10:27:00.673   342  1724 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 3224832
+12-05 10:27:01.183  8519  8519 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-05 10:27:01.183  8519  8519 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-05 10:27:01.198   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-05 10:27:01.198  8519  8520 I Gralloc4: mapper 4.x is not supported
+12-05 10:27:01.370     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-05 10:27:01.403   523   542 D AutofillManagerService: Close system dialogs
+12-05 10:27:01.404   839   839 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-05 10:27:01.408  1086  1086 D TaplTarget: Launcher.onNewIntent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10400100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras) }
+12-05 10:27:01.410   839   875 V WindowManagerShell: Transition requested: android.os.BinderProxy@d1d18be TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity } baseActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} origActivity=null realActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} numActivities=1 lastActiveTime=372310 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@3e19d1f} topActivityType=2 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{9e9886c com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=LocusId[17_chars] displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-05 10:27:01.411   523   543 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+12-05 10:27:01.415  1032  1327 D BtGatt.ScanManager: uid 10132 isForeground true scanMode -1
+12-05 10:27:01.416  1032  1327 D BtGatt.ScanManager: uid 10132 isForeground true scanMode -1
+12-05 10:27:01.418   839   875 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+12-05 10:27:01.426   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-05 10:27:01.427  7945  7945 W unknown:BridgelessReact: ReactHost{0}.onUserLeaveHint(activity)
+12-05 10:27:01.428  7945  7945 W unknown:BridgelessReact: ReactHost{0}.onHostPause(activity)
+12-05 10:27:01.428  7945  7945 W unknown:BridgelessReact: ReactHost{0}.ReactContext.onHostPause()
+12-05 10:27:01.451   839   875 W Looper  : Slow delivery took 30ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.ExecutorUtils$$ExternalSyntheticLambda0@f882e35 m=0
+12-05 10:27:01.451   523   542 D AutofillManagerService: Close system dialogs
+12-05 10:27:01.470  1865  1865 I A       : Constructor was called
+12-05 10:27:01.471  1865  1865 I A       : No savedInstanceState.
+12-05 10:27:01.471  1865  1865 I A       : makeRequest: subscribing to new source
+12-05 10:27:01.471   839   839 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-05 10:27:01.473  1865  1865 I A       : OnCreate Was Called
+12-05 10:27:01.473  1865  1865 I A       : getMinusOnePromotion
+12-05 10:27:01.481  1865  2543 I A       : #enqueuePeriodicJob: running = false
+12-05 10:27:01.481  1865  2543 I A       : #scheduledRefresh: enable_prod_refresh is true but we have no valid refresh schedule
+12-05 10:27:01.489  1865  2541 I A       : loading data on surface MinusOne.
+12-05 10:27:01.495  1865  1865 I A       : onApplyWindowInsets: systemWindowInsets=Insets{left=0, top=128, right=0, bottom=63}
+12-05 10:27:01.495  1865  1865 I A       : onApplyWindowInsets: Adjusting for display cutouts. Safe insets: left=0, top=128, right=0, bottom=0
+12-05 10:27:01.495  1865  1865 I A       : onApplyWindowInsets: systemWindowInsets=Insets{left=0, top=128, right=0, bottom=63}
+12-05 10:27:01.507   839   875 W Looper  : Drained
+12-05 10:27:01.517  7945  7963 D EGL_emulation: app_time_stats: avg=153.63ms min=10.09ms max=1698.62ms count=13
+12-05 10:27:01.569   523  1757 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-05 10:27:01.577  1086  2366 D OneSearchSuggestProvider: Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=z1{delegate=s1{logId=65, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=X1.T@fd7d6c5
+12-05 10:27:01.679  1641  1759 I AiAiEcho: Predicting[0]: 
+12-05 10:27:01.679  1641  1759 I AiAiEcho: EchoTargets: 
+12-05 10:27:01.679  1641  1759 I AiAiEcho: Filtered by AiAi flag check: 
+12-05 10:27:01.679  1641  1759 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-05 10:27:01.679  1641  1759 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-05 10:27:01.686  1865  2353 W A       : Didn't find the session (MAIN_FEED, true)
+12-05 10:27:01.687  1865  1865 I A       : Created gRPC endpoint to "search" for service class com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService
+12-05 10:27:01.687  1865  2353 W A       : Didn't find the session (MAIN_FEED, false)
+12-05 10:27:01.715   523   545 W system_server: Long monitor contention with owner android.anim (546) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigurationForPid(int)(ActivityTaskManagerService.java:1133) waiters=0 in void com.android.server.wm.WindowManagerService$H.handleMessage(android.os.Message) for 134ms
+12-05 10:27:01.721   839   875 V WindowManagerShell: onTransitionReady android.os.BinderProxy@d1d18be: {id=50 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@9d41117} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x60cec3b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@b4a7904} m=TO_BACK f=NONE leash=Surface(name=Task=12)/@0x41cbf58 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{18b2c28 token=android.os.Binder@2d0ca4b})/@0x89a78b1 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-05 10:27:01.721   839   875 V WindowManagerShell: Playing animation for (#50)android.os.BinderProxy@d1d18be@0
+12-05 10:27:01.721   839   875 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@fe8e3f3
+12-05 10:27:01.721   839   875 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@c8f48b0
+12-05 10:27:01.721   839   875 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@947c329
+12-05 10:27:01.721   839   875 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@bbac6ae
+12-05 10:27:01.721   839   875 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-05 10:27:01.721   839   875 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@fa3cc4f
+12-05 10:27:01.721   839   875 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@5183fdc
+12-05 10:27:01.721   839   875 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@ef068e5
+12-05 10:27:01.721   839   875 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=50 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@9d41117} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x60cec3b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@b4a7904} m=TO_BACK f=NONE leash=Surface(name=Task=12)/@0x41cbf58 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{18b2c28 token=android.os.Binder@2d0ca4b})/@0x89a78b1 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-05 10:27:01.721   839   875 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@caceeed, appThread = android.app.IApplicationThread$Stub$Proxy@ebc2122, debugName = LauncherToDream }}
+12-05 10:27:01.721   839   875 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a7ea7b3, appThread = android.app.IApplicationThread$Stub$Proxy@6782170, debugName = QuickstepLaunchHome }}
+12-05 10:27:01.721   839   875 D RemoteTransitionHandler: Found filterPair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a7ea7b3, appThread = android.app.IApplicationThread$Stub$Proxy@6782170, debugName = QuickstepLaunchHome }}
+12-05 10:27:01.721   839   875 V WindowManagerShell:  Delegate animation for #50 to RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a7ea7b3, appThread = android.app.IApplicationThread$Stub$Proxy@6782170, debugName = QuickstepLaunchHome }
+12-05 10:27:01.722   839   875 V WindowManagerShell:  animated by com.android.wm.shell.transition.RemoteTransitionHandler@ef068e5
+12-05 10:27:01.730   523   542 V WindowManager: Sent Transition #50 createdAt=12-05 10:27:01.402 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity } baseActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} origActivity=null realActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} numActivities=1 lastActiveTime=372310 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{fba36c8 Task{6079186 #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}}} topActivityType=2 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{ec48e5c com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=LocusId[17_chars] displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-05 10:27:01.730   523   542 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-05 10:27:01.730   523   542 V WindowManager:     info={id=50 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{38b147c Task{adc4079 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x79bd4d0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{cf6cbd9 Task{349d18f #12 type=standard A=10192:app.monivra.finance.next}}} m=TO_BACK f=NONE leash=Surface(name=Task=12)/@0xa6caa52 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{18b2c28 token=android.os.Binder@2d0ca4b})/@0x9a70877 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-05 10:27:01.732  1865  2589 I A       : Using proto config with mendel
+12-05 10:27:01.733  1865  2543 W A       : RenderableStreamDataSource#loadData - failed precheck
+12-05 10:27:01.733  1865  2543 W A       : DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@f9a253a)
+12-05 10:27:01.733  1865  2543 W A       : 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+12-05 10:27:01.733  1865  2543 W A       : 	at com.google.android.apps.search.googleapp.discover.w.ap.invokeSuspend(PG:5)
+12-05 10:27:01.733  1865  2543 W A       : 	at com.google.android.apps.search.googleapp.discover.w.ap.invoke(PG:1)
+12-05 10:27:01.733  1865  2543 W A       : 	at kotlinx.coroutines.f.b.a(PG:1)
+12-05 10:27:01.733  1865  2543 W A       : 	at kotlinx.coroutines.m.a(PG:11)
+12-05 10:27:01.733  1865  2543 W A       : 	at com.google.android.apps.search.googleapp.discover.v.bb.f(PG:2)
+12-05 10:27:01.733  1865  2543 W A       : 	at com.google.android.apps.search.googleapp.discover.v.bb.d(PG:15)
+12-05 10:27:01.733  1865  2543 W A       : 	at com.google.android.apps.search.googleapp.discover.v.an.invokeSuspend(PG:1)
+12-05 10:27:01.733  1865  2543 W A       : 	at i.c.b.a.a.resumeWith(PG:4)
+12-05 10:27:01.733  1865  2543 W A       : 	at kotlinx.coroutines.ea.mn(PG:6)
+12-05 10:27:01.733  1865  2543 W A       : 	at kotlinx.coroutines.a.resumeWith(PG:3)
+12-05 10:27:01.733  1865  2543 W A       : 	at i.c.b.a.a.resumeWith(PG:9)
+12-05 10:27:01.733  1865  2543 W A       : 	at kotlinx.coroutines.bk.run(PG:14)
+12-05 10:27:01.733  1865  2543 W A       : 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+12-05 10:27:01.733  1865  2543 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-05 10:27:01.733  1865  2543 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-05 10:27:01.733  1865  2543 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-05 10:27:01.733  1865  2543 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+12-05 10:27:01.733  1865  2543 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-05 10:27:01.733  1865  2543 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-05 10:27:01.738  1865  2589 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-05 10:27:01.746  1865  2589 I A       : Using proto config with mendel
+12-05 10:27:01.747  1865  1865 I A       : StreamFragmentPeer#onPending
+12-05 10:27:01.748  1865  1865 I A       : #fetchAndStoreData() on surface MinusOne.
+12-05 10:27:01.754  1865  2541 W A       : Fetch failed. Renderable stream failure reason: USER_SIGNED_OUT
+12-05 10:27:01.754  1865  2541 W A       : DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@f9a253a)
+12-05 10:27:01.754  1865  2541 W A       : 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+12-05 10:27:01.754  1865  2541 W A       : 	at com.google.android.apps.search.googleapp.discover.w.ax.invokeSuspend(PG:5)
+12-05 10:27:01.754  1865  2541 W A       : 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+12-05 10:27:01.754  1865  2541 W A       : 	at kotlinx.coroutines.f.b.a(PG:1)
+12-05 10:27:01.754  1865  2541 W A       : 	at kotlinx.coroutines.m.a(PG:11)
+12-05 10:27:01.754  1865  2541 W A       : 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+12-05 10:27:01.754  1865  2541 W A       : 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+12-05 10:27:01.754  1865  2541 W A       : 	at com.google.android.apps.search.googleapp.discover.v.am.invoke(PG:1)
+12-05 10:27:01.754  1865  2541 W A       : 	at kotlinx.coroutines.f.b.a(PG:1)
+12-05 10:27:01.754  1865  2541 W A       : 	at kotlinx.coroutines.m.a(PG:11)
+12-05 10:27:01.754  1865  2541 W A       : 	at com.google.android.apps.search.googleapp.discover.v.al.invokeSuspend(PG:4)
+12-05 10:27:01.754  1865  2541 W A       : 	at i.c.b.a.a.resumeWith(PG:4)
+12-05 10:27:01.754  1865  2541 W A       : 	at kotlinx.coroutines.bk.run(PG:14)
+12-05 10:27:01.754  1865  2541 W A       : 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+12-05 10:27:01.754  1865  2541 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-05 10:27:01.754  1865  2541 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-05 10:27:01.754  1865  2541 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-05 10:27:01.754  1865  2541 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+12-05 10:27:01.754  1865  2541 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-05 10:27:01.754  1865  2541 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-05 10:27:01.768  1865  1865 W A       : Failed RenderableStream callback; SubscriptionCallbacks#onError(Throwable) called.
+12-05 10:27:01.768  1865  1865 W A       : com.google.android.apps.search.googleapp.discover.v.i: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@f9a253a)
+12-05 10:27:01.768  1865  1865 W A       : 	at com.google.android.apps.search.googleapp.discover.v.ak.a(PG:1)
+12-05 10:27:01.768  1865  1865 W A       : 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:17)
+12-05 10:27:01.768  1865  1865 W A       : 	at com.google.android.apps.search.googleapp.discover.v.am.invoke(PG:1)
+12-05 10:27:01.768  1865  1865 W A       : 	at kotlinx.coroutines.f.b.a(PG:1)
+12-05 10:27:01.768  1865  1865 W A       : 	at kotlinx.coroutines.m.a(PG:11)
+12-05 10:27:01.768  1865  1865 W A       : 	at com.google.android.apps.search.googleapp.discover.v.al.invokeSuspend(PG:4)
+12-05 10:27:01.768  1865  1865 W A       : 	at i.c.b.a.a.resumeWith(PG:4)
+12-05 10:27:01.768  1865  1865 W A       : 	at kotlinx.coroutines.bk.run(PG:14)
+12-05 10:27:01.768  1865  1865 W A       : 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+12-05 10:27:01.768  1865  1865 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-05 10:27:01.768  1865  1865 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-05 10:27:01.768  1865  1865 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-05 10:27:01.768  1865  1865 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+12-05 10:27:01.768  1865  1865 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-05 10:27:01.768  1865  1865 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-05 10:27:01.768  1865  1865 W A       : Caused by: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@f9a253a)
+12-05 10:27:01.768  1865  1865 W A       : 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+12-05 10:27:01.768  1865  1865 W A       : 	at com.google.android.apps.search.googleapp.discover.w.ax.invokeSuspend(PG:5)
+12-05 10:27:01.768  1865  1865 W A       : 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+12-05 10:27:01.768  1865  1865 W A       : 	at kotlinx.coroutines.f.b.a(PG:1)
+12-05 10:27:01.768  1865  1865 W A       : 	at kotlinx.coroutines.m.a(PG:11)
+12-05 10:27:01.768  1865  1865 W A       : 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+12-05 10:27:01.768  1865  1865 W A       : 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+12-05 10:27:01.768  1865  1865 W A       : 	... 13 more
+12-05 10:27:01.787  1865  1865 W View    : requestLayout() improperly called by android.widget.FrameLayout{3553d9b V.E...... ......ID 0,0-1080,525 #7f0b0fee app:id/googleapp_discover_header_container} during layout: running second layout pass
+12-05 10:27:01.831   839   915 D EGL_emulation: app_time_stats: avg=1796.79ms min=1796.79ms max=1796.79ms count=1
+12-05 10:27:02.285   523   537 I ImeTracker: com.google.android.apps.nexuslauncher:d7754f1: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-05 10:27:02.285   523   537 I ImeTracker: com.google.android.apps.nexuslauncher:d7754f1: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-05 10:27:02.295  1564  1564 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-05 10:27:02.295  1564  1564 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-05 10:27:02.295  1564  1564 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.google.android.apps.nexuslauncher fieldId=0 fieldName=null extras=null}, false)
+12-05 10:27:02.296  1564  1564 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-05 10:27:02.297  1564  1564 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-05 10:27:02.365   401  1140 W VsyncModulator: setTransactionSchedule: Unexpected EarlyEnd
+12-05 10:27:02.452   839   875 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#50)android.os.BinderProxy@d1d18be@0
+12-05 10:27:02.455   523   542 V WindowManager: Finish Transition #50: created at 12-05 10:27:01.402 collect-started=0.017ms request-sent=7.052ms started=11.537ms ready=11.526ms sent=311.444ms finished=1052.783ms
+12-05 10:27:02.459   839   875 V WindowManagerShell: Track 0 became idle
+12-05 10:27:02.459   839   875 V WindowManagerShell: All active transition animations finished
+12-05 10:27:02.513  1086  1086 D SearchTargetUtil:  query= size=15
+12-05 10:27:02.513  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=little debbie christmas cosmic brownies,group_id=web350805,response_id=ce881321-fe15-4aca-9e89-ce9a7382dcc2,support_query_builder=false,} searchAction=little debbie christmas cosmic brownies searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 986ae6fe-672d-41d1-8937-b09c3858d35b
+12-05 10:27:02.513  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=thomas mcgarrity christine quinn,group_id=web350805,response_id=ce881321-fe15-4aca-9e89-ce9a7382dcc2,support_query_builder=false,} searchAction=thomas mcgarrity christine quinn searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 63cbaf25-d554-41bb-853b-73bb1fbdb951
+12-05 10:27:02.513  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=hypermobile ehlers danlos name change,group_id=web350805,response_id=ce881321-fe15-4aca-9e89-ce9a7382dcc2,support_query_builder=false,} searchAction=hypermobile ehlers danlos name change searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 019ec1b6-c616-4829-8f26-7ba11b5bffeb
+12-05 10:27:02.513  1086  1086 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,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
+12-05 10:27:02.514  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=mike waltz press secretary,group_id=web350805,response_id=ce881321-fe15-4aca-9e89-ce9a7382dcc2,support_query_builder=false,} searchAction=mike waltz press secretary searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 00910ee0-2196-427b-8085-07c8ef715cf1
+12-05 10:27:02.514  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=nyt connections hints,group_id=web350805,response_id=ce881321-fe15-4aca-9e89-ce9a7382dcc2,support_query_builder=false,} searchAction=nyt connections hints searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 28220e44-d2c5-4ff1-99fb-7da0546a7b49
+12-05 10:27:02.514  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=resident evil requiem dlc,group_id=web350805,response_id=ce881321-fe15-4aca-9e89-ce9a7382dcc2,support_query_builder=false,} searchAction=resident evil requiem dlc searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 0706b85a-7b93-4375-b7e7-4cbc615323fa
+12-05 10:27:02.514  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=troy aikman joe buck,group_id=web350805,response_id=ce881321-fe15-4aca-9e89-ce9a7382dcc2,support_query_builder=false,} searchAction=troy aikman joe buck searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: bab2cf71-ef40-468a-a88a-acfa78dd1bf8
+12-05 10:27:02.514  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=ll bean closing stores,group_id=web350805,response_id=ce881321-fe15-4aca-9e89-ce9a7382dcc2,support_query_builder=false,} searchAction=ll bean closing stores searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: ed81a43f-e7d2-4606-845d-42fbd716ab38
+12-05 10:27:02.515  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=katina balacos plomari greece trip,group_id=web350805,response_id=ce881321-fe15-4aca-9e89-ce9a7382dcc2,support_query_builder=false,} searchAction=katina balacos plomari greece trip searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: c264c0c4-7477-412f-b1db-6384ac4448b1
+12-05 10:27:02.515  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=wwe smackdown results,group_id=web350805,response_id=ce881321-fe15-4aca-9e89-ce9a7382dcc2,support_query_builder=false,} searchAction=wwe smackdown results searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: d1fe4145-a2b7-47cf-bcc1-d983b8ff38f9
+12-05 10:27:02.515  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=today wordle hints,group_id=web350805,response_id=ce881321-fe15-4aca-9e89-ce9a7382dcc2,support_query_builder=false,} searchAction=today wordle hints searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: a2db0658-04d2-492b-9d3f-aae90cb3445e
+12-05 10:27:02.515  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=tate pettus baseball,group_id=web350805,response_id=ce881321-fe15-4aca-9e89-ce9a7382dcc2,support_query_builder=false,} searchAction=tate pettus baseball searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: f35aeb28-6a1d-4e74-884c-143e2f9ecba8
+12-05 10:27:02.515  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=cheerios protein shakes launch,group_id=web350805,response_id=ce881321-fe15-4aca-9e89-ce9a7382dcc2,support_query_builder=false,} searchAction=cheerios protein shakes launch searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 1270b6f8-63d4-490e-9f66-4a98fa58a6f0
+12-05 10:27:02.515  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=perijove covid variant,group_id=web350805,response_id=ce881321-fe15-4aca-9e89-ce9a7382dcc2,support_query_builder=false,} searchAction=perijove covid variant searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 37d5abf0-dcd5-4720-93f8-e69b65250533
+12-05 10:27:02.572  1086  8459 D TaplEvents: Main / onOverviewToggle
+12-05 10:27:02.597   839   915 D EGL_emulation: app_time_stats: avg=22918.23ms min=22918.23ms max=22918.23ms count=1
+12-05 10:27:02.607   523   542 D AutofillManagerService: Close system dialogs
+12-05 10:27:02.661  1086  1086 D b/246283207: RecentsView#setStateWithAnimationInternal getCurrentPage(): 0, getScrollForPage(getCurrentPage())): 0
+12-05 10:27:02.678   839   839 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-05 10:27:02.679   523   828 D OomAdjuster: Not killing cached processes
+12-05 10:27:02.680   523   828 I ActivityManager: PendingStartActivityUids startActivity to updateOomAdj delay:1257ms, uid:10169
+12-05 10:27:02.692  7945  7968 I ReactNativeJNI: Memory warning (pressure level: TRIM_MEMORY_UI_HIDDEN) received by JS VM, ignoring because it's non-severe
+12-05 10:27:02.784  1086  1897 D EGL_emulation: app_time_stats: avg=93.65ms min=39.24ms max=299.54ms count=12
+12-05 10:27:02.798  1086  1086 D b/246283207: LauncherRecentsView#onLayout() -> if(mScroller.isFinished() && pageScrollChanged) -> getNextPage(): 0, getScrollForPage(getNextPage()): 294
+12-05 10:27:02.928   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-05 10:27:03.151  1086  1104 I s.nexuslauncher: NativeAlloc concurrent copying GC freed 67198(4441KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 6770KB/13MB, paused 29us,13us total 317.134ms
+12-05 10:27:03.195  1086  1106 W System  : A resource failed to call release. 
+12-05 10:27:03.195  1086  1106 W System  : A resource failed to call release. 
+12-05 10:27:03.195  1086  1106 W System  : A resource failed to call release. 
+12-05 10:27:03.196  1086  1106 W System  : A resource failed to call release. 
+12-05 10:27:03.196  1086  1106 W System  : A resource failed to call release. 
+12-05 10:27:03.196  1086  1106 W System  : A resource failed to call release. 
+12-05 10:27:03.344   839   915 D EGL_emulation: app_time_stats: avg=746.62ms min=26.69ms max=1466.55ms count=2
+12-05 10:27:03.387  1086  1086 I AiAiSuggestUi: Clearing suggestions.
+12-05 10:27:03.388  1086  1086 I AiAiSuggestUi: Requesting to show indicators
+12-05 10:27:03.388  1086  1086 I AiAiSuggestUi: Fetching contents, isPrimaryTask = false
+12-05 10:27:03.389  1086  1143 I AiAiSuggestUi: Connecting to system intelligence module.
+12-05 10:27:03.407  1086  7319 I AiAiSuggestUi: Successfully connected to system intelligence: 
+12-05 10:27:03.542  1086  8459 I AiAiSuggestUi: Fetched content back in callback
+12-05 10:27:03.542  1086  1086 I AiAiSuggestUi: Display indicators
+12-05 10:27:05.030   839   839 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-05 10:27:05.175  8538  8538 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-05 10:27:05.176  8538  8538 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-05 10:27:05.190   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-05 10:27:05.190  8538  8539 I Gralloc4: mapper 4.x is not supported
+12-05 10:27:05.362     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-05 10:27:05.450   523   542 D AutofillManagerService: Close system dialogs
+12-05 10:27:05.453   839   839 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-05 10:27:05.454  1086  1086 D TaplTarget: Launcher.onNewIntent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras) }
+12-05 10:27:05.457   523  1757 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-05 10:27:05.459   523   543 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+12-05 10:27:05.459   839   869 D KeyguardService: setOccluded(false)
+12-05 10:27:05.459   839   869 D KeyguardViewMediator: setOccluded(false)
+12-05 10:27:05.460  1086  2366 D OneSearchSuggestProvider: Established or reuse existing binder channel authority=com.google.android.googlequicksearchbox
+12-05 10:27:05.460   839   875 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+12-05 10:27:05.460   839   839 D KeyguardViewMediator: handleSetOccluded(false)
+12-05 10:27:05.461   523   542 D AutofillManagerService: Close system dialogs
+12-05 10:27:05.464   839   839 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-05 10:27:05.464   839   839 D vol.VolumeDialogImpl: dismissH: skipping dismiss because isAnimatingDismiss is true and showingStateInconsistent is false
+12-05 10:27:05.476  1641  1759 I AiAiEcho: Predicting[0]: 
+12-05 10:27:05.476  1641  1759 I AiAiEcho: EchoTargets: 
+12-05 10:27:05.476  1641  1759 I AiAiEcho: Filtered by AiAi flag check: 
+12-05 10:27:05.476  1641  1759 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-05 10:27:05.476  1641  1759 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-05 10:27:05.485  1086  1897 D EGL_emulation: app_time_stats: avg=372.45ms min=38.22ms max=1902.38ms count=7
+12-05 10:27:05.541  1086  1086 D SearchTargetUtil:  query= size=15
+12-05 10:27:05.541  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=little debbie christmas cosmic brownies,group_id=web350805,response_id=50a5c4fa-4d60-4833-b22d-41386cc76280,support_query_builder=false,} searchAction=little debbie christmas cosmic brownies searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: bf4922fc-7b1f-4ac2-8e44-c267a5165534
+12-05 10:27:05.542  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=thomas mcgarrity christine quinn,group_id=web350805,response_id=50a5c4fa-4d60-4833-b22d-41386cc76280,support_query_builder=false,} searchAction=thomas mcgarrity christine quinn searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 904a0f21-8e4a-4779-8e28-3ceea7cb4c56
+12-05 10:27:05.542  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=hypermobile ehlers danlos name change,group_id=web350805,response_id=50a5c4fa-4d60-4833-b22d-41386cc76280,support_query_builder=false,} searchAction=hypermobile ehlers danlos name change searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: a80614ce-3207-4f0d-8397-8d1ae2a9aafe
+12-05 10:27:05.542  1086  1086 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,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
+12-05 10:27:05.543  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=mike waltz press secretary,group_id=web350805,response_id=50a5c4fa-4d60-4833-b22d-41386cc76280,support_query_builder=false,} searchAction=mike waltz press secretary searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: ea99dea9-4c75-446a-bf46-60fb3161c31d
+12-05 10:27:05.543  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=nyt connections hints,group_id=web350805,response_id=50a5c4fa-4d60-4833-b22d-41386cc76280,support_query_builder=false,} searchAction=nyt connections hints searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 873bd6de-daae-4fe0-a747-50323be6191d
+12-05 10:27:05.543  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=resident evil requiem dlc,group_id=web350805,response_id=50a5c4fa-4d60-4833-b22d-41386cc76280,support_query_builder=false,} searchAction=resident evil requiem dlc searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: c56b67ce-bf2b-4258-95b3-54f769a98f02
+12-05 10:27:05.543  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=troy aikman joe buck,group_id=web350805,response_id=50a5c4fa-4d60-4833-b22d-41386cc76280,support_query_builder=false,} searchAction=troy aikman joe buck searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: a5e2a8bc-2fc1-47c6-aadc-e491dceeebdb
+12-05 10:27:05.543  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=ll bean closing stores,group_id=web350805,response_id=50a5c4fa-4d60-4833-b22d-41386cc76280,support_query_builder=false,} searchAction=ll bean closing stores searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 338e428a-123e-45f3-9588-8d962d8fe038
+12-05 10:27:05.543  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=katina balacos plomari greece trip,group_id=web350805,response_id=50a5c4fa-4d60-4833-b22d-41386cc76280,support_query_builder=false,} searchAction=katina balacos plomari greece trip searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 8dd4589a-a609-4acd-b261-c79bf3876a38
+12-05 10:27:05.543  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=wwe smackdown results,group_id=web350805,response_id=50a5c4fa-4d60-4833-b22d-41386cc76280,support_query_builder=false,} searchAction=wwe smackdown results searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 78f46499-2b3e-47a5-9e9c-9040d0087bd3
+12-05 10:27:05.543  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=today wordle hints,group_id=web350805,response_id=50a5c4fa-4d60-4833-b22d-41386cc76280,support_query_builder=false,} searchAction=today wordle hints searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: eeedf29b-6a0e-486e-9c8b-9ed1b5263006
+12-05 10:27:05.543  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=tate pettus baseball,group_id=web350805,response_id=50a5c4fa-4d60-4833-b22d-41386cc76280,support_query_builder=false,} searchAction=tate pettus baseball searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 7bf80cd2-a9a8-4864-bfb4-3beec481f321
+12-05 10:27:05.543  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=cheerios protein shakes launch,group_id=web350805,response_id=50a5c4fa-4d60-4833-b22d-41386cc76280,support_query_builder=false,} searchAction=cheerios protein shakes launch searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 25803cc6-52cc-48e0-a7b6-4f4d5c24ef1e
+12-05 10:27:05.543  1086  1086 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=perijove covid variant,group_id=web350805,response_id=50a5c4fa-4d60-4833-b22d-41386cc76280,support_query_builder=false,} searchAction=perijove covid variant searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: ec4aeccc-f1d6-460b-8e8a-fb3456b260da
+12-05 10:27:05.625   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-05 10:27:05.634   839   915 D EGL_emulation: app_time_stats: avg=1144.94ms min=123.75ms max=2166.14ms count=2
+12-05 10:27:05.811  1086  1086 I AiAiSuggestUi: Clearing suggestions.
+12-05 10:27:05.811  1086  1086 I AiAiSuggestUi: Clearing suggestions.
+12-05 10:27:06.118   839   915 D EGL_emulation: app_time_stats: avg=1760.24ms min=991.42ms max=2529.06ms count=2
