@@ -12,7 +12,7 @@ import { readLastSync, readSession, usableSession } from "../platform/auth-sessi
 import { loadPlan, type Plan } from "../services/auth/cloud.ts";
 import { ProfileBadge } from "./sign-in-art.tsx";
 import type { Session } from "../services/auth/gotrue.ts";
-import { changePasswordLayer, signOutHere } from "./account-gate.tsx";
+import { changePasswordLayer, settleAfterSignIn, signOutHere } from "./account-gate.tsx";
 import { syncWhen } from "./sync-status.ts";
 import { useCommand, usePalette, useT } from "../ui/app-context.tsx";
 import { showInfo } from "../ui/dialogs.tsx";
@@ -217,6 +217,12 @@ function syncedText(at: number, t: ReturnType<typeof useT>): string {
   return `${when.date}, ${when.time}`;
 }
 
+// "d•••••@gmail.com": the first letter, dots for the rest of the name, the whole domain.
+function hiddenEmail(email: string): string {
+  const [name = "", domain = ""] = email.split("@");
+  return `${name.slice(0, 1)}${"•".repeat(Math.max(3, Math.min(6, name.length - 1)))}@${domain}`;
+}
+
 // The profile (info-pages.js `profilePage`): the orbit picture; without an account the way to sign in, with one the
 // state of the copy, the account and the two actions.
 function Profile() {
@@ -237,10 +243,12 @@ function Profile() {
     });
   }, []);
   useFocusEffect(load);
-  // The account itself (the address, the user number) is not shown here: the page only says how the copy and the subscription stand.
+  // The account is shown half hidden: enough to recognise it, not enough to read it out.
   const rows: [string, string][] = session
     ? [
         ["Sync status", synced ? syncedText(synced, t) : t.t("Signed in · not synced yet")],
+        ["User ID", `${session.userId.slice(0, 4)}••••••••`],
+        ["Signed in via", `${t.t("E-mail")}: ${hiddenEmail(session.email)}`],
         ["Subscription status", plan === "pro" ? t.t("Active") : t.t("Closed beta")],
       ]
     : [];
@@ -254,7 +262,7 @@ function Profile() {
     return (
       <>
         <Stack.Screen options={{ headerShown: false }} />
-        <SignIn topOnly title="Profile" onGuest={() => router.back()} onBack={() => router.back()} onDone={() => load()} />
+        <SignIn topOnly title="Profile" onGuest={() => router.back()} onBack={() => router.back()} onDone={(found) => (load(), void settleAfterSignIn(found, t))} />
       </>
     );
   return (
