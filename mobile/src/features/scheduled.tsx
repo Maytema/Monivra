@@ -14,7 +14,7 @@ import type { Recurrence, Reminder, ScheduledPayment } from "../domain/types.ts"
 import { appStore, useCommand, useLedger, useMoney, usePalette, useT } from "../ui/app-context.tsx";
 import { openCalendar, PrimaryPill, TextButton } from "../ui/calendar-sheet.tsx";
 import { confirmDialog, DialogActions, DialogTitle, optionDialog } from "../ui/dialogs.tsx";
-import { useSelection, useSelectionHeader } from "../ui/selection.tsx";
+import { SelectionBar, useSelection, useSelectionHeader } from "../ui/selection.tsx";
 import { deleteOperations } from "../domain/operations.ts";
 import { Button, Card, Icon, Label, Screen } from "../ui/kit.tsx";
 import { Fab, useFabCollapse } from "../ui/parts.tsx";
@@ -159,7 +159,7 @@ export function ScheduledScreen() {
     );
   const remove = (ids: string[]) =>
     confirmDialog("Delete the selected scheduled payments?", () => run((tx) => (deleteOperations(tx, ids, true), true)) && selection.clear(), true, "Delete");
-  const header = useSelectionHeader(selection, sorted.map((o) => o.id), remove, {
+  const header = useSelectionHeader(selection, sorted.map((o) => o.id), {
           title: t.t("Scheduled payments"),
           headerRight: () => (
             <Pressable accessibilityRole="button" accessibilityLabel={t.t("Sort by date")} onPress={sort} style={{ width: 48, height: 48, alignItems: "center", justifyContent: "center" }}>
@@ -225,6 +225,7 @@ export function ScheduledScreen() {
         )}
       </Screen>
       {dates.length && !selection.on ? <Fab label="Add" collapsed={fab.collapsed} onPress={openCreate} /> : null}
+      {selection.on ? <SelectionBar actions={[["trash", "Delete", () => remove([...selection.chosen])]]} /> : null}
     </View>
   );
 }

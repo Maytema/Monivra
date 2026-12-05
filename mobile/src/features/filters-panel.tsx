@@ -8,6 +8,7 @@ import { Pressable } from "../ui/pressable.tsx";
 import type { Account } from "../domain/types.ts";
 import { emptyFilters, type Filters } from "../domain/periods.ts";
 import { useLedger, usePalette, useT } from "../ui/app-context.tsx";
+import { alpha } from "../ui/theme.ts";
 import { promptDialog } from "../ui/dialogs.tsx";
 import { Icon } from "../ui/kit.tsx";
 import { ToneBadge } from "../ui/parts.tsx";
@@ -39,8 +40,8 @@ function Footer({ left, right }: { left: [string, () => void]; right: [string, (
   const p = usePalette();
   const t = useT();
   const button = ([label, onPress]: [string, () => void], primary: boolean) => (
-    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => ({ flex: 1, minHeight: 50, borderRadius: 26, alignItems: "center", justifyContent: "center", borderWidth: primary ? 0 : 1, borderColor: p.line, backgroundColor: primary ? p.accent : "transparent", opacity: pressed ? 0.85 : 1 })}>
-      <Text style={{ color: primary ? p.onAccent : p.ink, fontSize: 16, fontWeight: primary ? "600" : "400" }}>{t.t(label)}</Text>
+    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => ({ flex: 1, minHeight: 50, borderRadius: 26, alignItems: "center", justifyContent: "center", backgroundColor: primary ? p.accent : "transparent", opacity: pressed ? 0.85 : 1 })}>
+      <Text style={{ color: primary ? p.onAccent : p.accentInk, fontSize: 16, fontWeight: primary ? "600" : "500" }}>{t.t(label)}</Text>
     </Pressable>
   );
   return (
@@ -204,10 +205,26 @@ function FiltersSheet({ current, apply }: { current: Filters; apply: (f: Filters
   const [f, setF] = useState<Filters>(() => ({ ...current }));
   const set = (part: Partial<Filters>) => setF((x) => ({ ...x, ...part }));
   const count = (v: string[] | null, one: string, other: string) => (v ? t.tc(one, other, v.length) : null);
-  const field = (label: string, value: string, onPress: () => void) => (
-    <Pressable key={label} accessibilityRole="button" accessibilityLabel={t.t(label)} onPress={onPress} style={({ pressed }) => ({ borderWidth: 1, borderColor: p.line, borderRadius: 14, paddingVertical: 12, paddingHorizontal: 14, marginBottom: 10, backgroundColor: pressed ? p.soft : p.bg })}>
-      <Text style={{ color: p.ink, fontSize: 14 }}>{t.t(label)}</Text>
-      <Text numberOfLines={1} style={{ color: p.accentInk, fontSize: 15, marginTop: 3 }}>{value}</Text>
+  // A field with a filter in it is marked: the frame and the tint in the theme colour, how many are taken, and a cross that
+  // takes the filter away. Without one it shows what the filter lets through (everything).
+  const field = (label: string, value: string, onPress: () => void, on?: { n?: number; clear: () => void }) => (
+    <Pressable key={label} accessibilityRole="button" accessibilityLabel={t.t(label)} onPress={onPress} style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", borderWidth: on ? 1.5 : 1, borderColor: on ? p.accent : p.line, borderRadius: 14, paddingVertical: 12, paddingLeft: 14, paddingRight: on ? 6 : 14, marginBottom: 10, backgroundColor: on ? alpha(p.accent, 0.1) : pressed ? p.soft : p.bg })}>
+      <View style={{ flex: 1 }}>
+        <Text style={{ color: p.ink, fontSize: 14 }}>{t.t(label)}</Text>
+        <Text numberOfLines={1} style={{ color: p.accentInk, fontSize: 15, marginTop: 3 }}>{value}</Text>
+      </View>
+      {on ? (
+        <>
+          {on.n ? (
+            <View style={{ minWidth: 24, height: 24, borderRadius: 12, paddingHorizontal: 7, backgroundColor: p.accent, alignItems: "center", justifyContent: "center" }}>
+              <Text style={{ color: p.onAccent, fontSize: 13, fontWeight: "700" }}>{on.n}</Text>
+            </View>
+          ) : null}
+          <Pressable accessibilityRole="button" accessibilityLabel={t.t("Clear")} onPress={on.clear} hitSlop={4} style={{ width: 40, height: 40, alignItems: "center", justifyContent: "center" }}>
+            <Icon name="close" size={18} color={p.accentInk} />
+          </Pressable>
+        </>
+      ) : null}
     </Pressable>
   );
   const many = (title: string, items: { id: string; name: string }[], selected: string[] | null, done: (v: string[] | null) => void) => sheets.open(<MultiSelect title={title} items={items} selected={selected} done={done} />, "sheet", { scrolls: true });
@@ -216,24 +233,21 @@ function FiltersSheet({ current, apply }: { current: Filters; apply: (f: Filters
       <Text style={{ color: p.ink, fontSize: 22, textAlign: "center", marginTop: 2 }}>{t.t("Filters")}</Text>
       <Text style={{ color: p.inkSoft, fontSize: 12, textAlign: "center", marginTop: 8, marginBottom: 14 }}>{t.t("Archived accounts and categories are included in the selection.")}</Text>
       <ScrollView style={{ flexShrink: 1 }}>
-        {field("Accounts", count(f.accounts, "{n} account", "{n} accounts") ?? t.t("All accounts"), () => sheets.open(<AccountSelect selected={f.accounts} done={(v) => set({ accounts: v })} />, "sheet", { scrolls: true }))}
-        {field("Categories", count(f.categories, "{n} category", "{n} categories") ?? t.t("All categories (All subcategories)"), () => sheets.open(<CategorySelect selected={f.categories} done={(v) => set({ categories: v })} />, "sheet", { scrolls: true }))}
+        {field("Accounts", count(f.accounts, "{n} account", "{n} accounts") ?? t.t("All accounts"), () => sheets.open(<AccountSelect selected={f.accounts} done={(v) => set({ accounts: v })} />, "sheet", { scrolls: true }), f.accounts ? { n: f.accounts.length, clear: () => set({ accounts: null }) } : undefined)}
+        {field(f.categories ? "Categories" : "All categories", count(f.categories, "{n} category", "{n} categories") ?? t.t("All subcategories"), () => sheets.open(<CategorySelect selected={f.categories} done={(v) => set({ categories: v })} />, "sheet", { scrolls: true }), f.categories ? { n: f.categories.length, clear: () => set({ categories: null }) } : undefined)}
         {field("Type", f.types ? f.types.map((x) => t.t(TYPE_NAMES[x] ?? x)).join(", ") : t.t("All types of operations"), () =>
-          many("Type", Object.entries(TYPE_NAMES).map(([id, name]) => ({ id, name })), f.types, (v) => set({ types: v })),
+          many("Type", Object.entries(TYPE_NAMES).map(([id, name]) => ({ id, name })), f.types, (v) => set({ types: v })), f.types ? { n: f.types.length, clear: () => set({ types: null }) } : undefined,
         )}
-        {field("Tags", f.tags ? f.tags.join(", ") : t.t("All tags"), () => many("Tags", data.tags.map((x) => ({ id: x, name: x })), f.tags, (v) => set({ tags: v })))}
-        {field("Comment", f.comment ? f.comment : t.t("No comment"), () => promptDialog("Comment", f.comment, (v) => set({ comment: v }), "Comment"))}
+        {field("Tags", f.tags ? f.tags.join(", ") : t.t("All tags"), () => many("Tags", data.tags.map((x) => ({ id: x, name: x })), f.tags, (v) => set({ tags: v })), f.tags ? { n: f.tags.length, clear: () => set({ tags: null }) } : undefined)}
+        {field("Comment", f.comment ? f.comment : t.t("No comment"), () => promptDialog("Comment", f.comment, (v) => set({ comment: v }), "Comment"), f.comment ? { clear: () => set({ comment: "" }) } : undefined)}
         {field("How added", f.origin ? f.origin.map((x) => t.t(ORIGINS[x] ?? x)).join(", ") : t.t("All operations"), () =>
-          many("How added", Object.entries(ORIGINS).map(([id, name]) => ({ id, name })), f.origin, (v) => set({ origin: v as Filters["origin"] })),
+          many("How added", Object.entries(ORIGINS).map(([id, name]) => ({ id, name })), f.origin, (v) => set({ origin: v as Filters["origin"] })), f.origin ? { n: f.origin.length, clear: () => set({ origin: null }) } : undefined,
         )}
       </ScrollView>
       <Footer
         left={[
           "Reset all",
-          () => {
-            close();
-            apply(emptyFilters());
-          },
+          () => setF(emptyFilters()),
         ]}
         right={[
           "Apply",

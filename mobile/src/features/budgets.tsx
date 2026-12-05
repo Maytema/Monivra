@@ -20,8 +20,8 @@ import { FieldButton, FieldText } from "../ui/form.tsx";
 import { Button, Icon } from "../ui/kit.tsx";
 import { Meter, ToneBadge } from "../ui/parts.tsx";
 import { sheets } from "../ui/sheets.tsx";
-import { ChosenMark, useSelection, useSelectionHeader } from "../ui/selection.tsx";
-import { space } from "../ui/theme.ts";
+import { ChosenMark, SelectionBar, useSelection, useSelectionHeader } from "../ui/selection.tsx";
+import { alpha, space } from "../ui/theme.ts";
 import { periodTitle } from "../ui/period-title.ts";
 import { compactText, numberText } from "../ui/number-text.ts";
 import { EmptyState } from "../ui/empty-state.tsx";
@@ -143,7 +143,7 @@ export function BudgetsScreen() {
   const main = data.settings.currency;
   const remove = (ids: string[]) =>
     confirmDialog("Delete the selected budgets?", () => run((tx) => (ids.forEach((id) => deleteBudget(tx, id)), true)) && (toast("Budget deleted"), selection.clear()), true, "Delete");
-  const header = useSelectionHeader(selection, data.budgets.map((b) => b.id), remove, {
+  const header = useSelectionHeader(selection, data.budgets.map((b) => b.id), {
     title: t.t("Budgets"),
     headerRight: () => (
       <Pressable accessibilityRole="button" accessibilityLabel={t.t("Create a budget")} onPress={() => router.push("/budget")} style={{ width: 48, height: 48, alignItems: "center", justifyContent: "center" }}>
@@ -181,7 +181,7 @@ export function BudgetsScreen() {
                       onPress={() => (selection.on ? selection.toggle(s.b.id) : router.push({ pathname: "/budget-details", params: { id: s.b.id } }))}
                       // A long press chooses budgets to delete several at once (the one-budget actions are on its page).
                       onLongPress={() => selection.hold(s.b.id)}
-                      style={{ padding: 16, borderWidth: selection.chosen.has(s.b.id) ? 2 : 1, borderColor: selection.chosen.has(s.b.id) ? p.accent : s.left < 0 ? p.negative : p.line, borderRadius: 16, backgroundColor: p.key }}
+                      style={{ padding: 16, borderWidth: selection.chosen.has(s.b.id) ? 2 : 1, borderColor: selection.chosen.has(s.b.id) ? p.accent : s.left < 0 ? p.negative : p.line, borderRadius: 16, backgroundColor: selection.chosen.has(s.b.id) ? alpha(p.accent, 0.13) : p.key }}
                     >
                       <BudgetBody state={s} />
                       {selection.on ? <ChosenMark chosen={selection.chosen.has(s.b.id)} /> : null}
@@ -204,6 +204,7 @@ export function BudgetsScreen() {
           <EmptyState kind="budgets" title="Budgets will be here" hint="So far, it's empty. Create your first budget?" action="Create a budget" onAction={() => router.push("/budget")} />
         </ScrollView>
       )}
+      {selection.on ? <SelectionBar actions={[["trash", "Delete", () => remove([...selection.chosen])]]} /> : null}
     </View>
   );
 }

@@ -1,7 +1,7 @@
 // Choosing several items of a list to act on them together (scheduled payments, budgets): a long press starts the
 // choice with that item, a tap then adds or takes away an item, the header shows how many are chosen with "select
-// all" and "delete", and the cross or the system Back leaves the choice. The operations keep their own (with the
-// period and the bulk changes).
+// all", the actions in a bar under the page, and the cross or the system Back leaves the choice. The operations keep
+// their own (with the period and the bulk changes), made alike.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BackHandler, Text, View } from "react-native";
 import { usePalette, useT } from "./app-context.tsx";
@@ -46,26 +46,39 @@ export function useSelection(): Selection {
 
 // The header of the page: while choosing, how many are chosen, "select all" and "delete" (and a cross to leave);
 // otherwise the page's own title and buttons (`normal`), the cross taken away again.
-export function useSelectionHeader(selection: Selection, all: readonly string[], onDelete: (ids: string[]) => void, normal: { title: string; headerRight?: () => ReactNode }): object {
+export function useSelectionHeader(selection: Selection, all: readonly string[], normal: { title: string; headerRight?: () => ReactNode }): object {
   const p = usePalette();
   const t = useT();
   if (!selection.on) return { ...normal, headerLeft: undefined };
   const everything = all.length > 0 && all.every((id) => selection.chosen.has(id));
-  const button = (icon: string, label: string, onPress: () => void, color = p.ink) => (
+  const button = (icon: string, label: string, onPress: () => void) => (
     <Pressable accessibilityRole="button" accessibilityLabel={t.t(label)} onPress={onPress} style={{ width: 48, height: 48, alignItems: "center", justifyContent: "center" }}>
-      <Icon name={icon} size={24} color={color} />
+      <Icon name={icon} size={24} color={p.ink} />
     </Pressable>
   );
+  // As in the operations: the cross at the left, "Selected: n" in the middle, "select all" at the right; the actions are in the bar below.
   return {
     title: t.t("Selected: {n}", { n: selection.chosen.size }),
+    headerTitleAlign: "center",
     headerLeft: () => button("close", "Exit selection", selection.clear),
-    headerRight: () => (
-      <View style={{ flexDirection: "row" }}>
-        {button("clipboardList", everything ? "Deselect all" : "Select all", () => (everything ? selection.clear() : all.forEach((id) => !selection.chosen.has(id) && selection.toggle(id))))}
-        {button("trash", "Delete", () => onDelete([...selection.chosen]), p.negativeInk)}
-      </View>
-    ),
+    headerRight: () => button("clipboardList", everything ? "Deselect all" : "Select all", () => (everything ? selection.clear() : all.forEach((id) => !selection.chosen.has(id) && selection.toggle(id)))),
   };
+}
+
+// The bar of actions under a page while choosing (the same tiles as the operations' bar).
+export function SelectionBar({ actions }: { actions: readonly (readonly [icon: string, label: string, onPress: () => void])[] }): ReactNode {
+  const p = usePalette();
+  const t = useT();
+  return (
+    <View style={{ flexDirection: "row", gap: 12, paddingTop: 12, paddingHorizontal: 16, paddingBottom: 12, backgroundColor: p.nav }}>
+      {actions.map(([icon, label, action]) => (
+        <Pressable key={label} accessibilityRole="button" onPress={action} style={({ pressed }) => ({ flex: 1, minHeight: 56, borderRadius: 14, alignItems: "center", justifyContent: "center", gap: 2, backgroundColor: pressed ? p.soft : p.key })}>
+          <Icon name={icon} size={24} color={p.ink} />
+          <Text style={{ color: p.ink, fontSize: 13, fontWeight: "500" }}>{t.t(label)}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
 }
 
 // The mark of a chosen item, over its card's corner.
