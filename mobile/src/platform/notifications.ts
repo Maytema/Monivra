@@ -31,7 +31,7 @@ export async function notificationState(): Promise<"granted" | "default" | "deni
 
 function text(data: LedgerData, r: PlannedReminder): { title: string; body: string } {
   const t = translator(data.settings.language);
-  if (r.kind === "periodic" || !r.item) return { title: "Monivra", body: t.t(data.settings.notificationFrequency === "Every month" ? "Time to go over this month’s operations" : "Enter today’s operations") };
+  if (r.kind === "periodic" || !r.item) return { title: "Monivra", body: t.t(data.settings.notificationFrequency === "Every month" ? "Time to go over this month’s operations" : "Log today’s expenses before you forget") };
   const item = r.item;
   const name =
     item.type === "transfer"
@@ -75,6 +75,6 @@ export async function sendTestNotification(language: string): Promise<boolean> {
   if (!(await notificationsAllowed(true))) return false;
   const t = translator(language);
   if (Platform.OS === "android") await Notifications.setNotificationChannelAsync(CHANNEL, { name: t.t("Scheduled payments"), importance: Notifications.AndroidImportance.HIGH });
-  await Notifications.scheduleNotificationAsync({ content: { title: "Monivra", body: t.t("Enter today’s operations"), data: { key: "test" } }, trigger: { channelId: CHANNEL } });
+  await Notifications.scheduleNotificationAsync({ content: { title: "Monivra", body: t.t("Log today’s expenses before you forget"), data: { key: "test" } }, trigger: { channelId: CHANNEL } });
   return true;
 }
