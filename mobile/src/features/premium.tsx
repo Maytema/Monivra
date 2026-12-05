@@ -1,5 +1,5 @@
-// The Premium offer (the owner, 2026-12-06): a full page shown once as the last step of the first start (before the application
-// opens) and from the Premium plate of the More tab; it fits one screen, no scrolling. A close cross at the right (reached by the thumb), a centred headline, three benefit cards, three plans with the
+// The Premium offer (the owner, 2026-12-06): a page shown once as the last step of the first start (before the application
+// opens); it fits one screen, no scrolling. The Premium plate of the More tab opens the subscription page instead. A close cross at the right (reached by the thumb), a centred headline, three benefit cards, three plans with the
 // yearly one chosen and in green (money, a good deal), the button in the theme colour. Buying is not connected yet: the button
 // says so in a short dialog. The prices below are SAMPLES until Google Play gives the real ones.
 import { useState } from "react";
@@ -10,7 +10,6 @@ import { usePalette, useT } from "../ui/app-context.tsx";
 import { showInfo } from "../ui/dialogs.tsx";
 import { Button } from "../ui/kit.tsx";
 import { Pressable } from "../ui/pressable.tsx";
-import { sheets, useCloseLayer } from "../ui/sheets.tsx";
 import { openLegal } from "./info.tsx";
 
 // Sample prices (the owner decides the real ones). Everything shown (per week, per month, the saving) is worked out from them.
@@ -133,9 +132,3 @@ export function PremiumPage({ onClose }: { onClose: () => void }) {
     </ScrollView>
   );
 }
-
-function Premium() {
-  return <PremiumPage onClose={useCloseLayer()} />;
-}
-
-export const openPremium = (): number => sheets.open(<Premium />, "full", { swipeDown: true });
