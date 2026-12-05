@@ -191,7 +191,7 @@ export function ScheduledScreen() {
           </View>
         ))}
         {dates.length ? (
-          <View style={{ paddingHorizontal: 11, paddingBottom: 96 }}>
+          <View style={{ paddingHorizontal: 16, paddingBottom: 96 }}>
             {dates.map((date) => (
               <View key={date}>
                 <Text style={{ color: p.ink, fontSize: 17, textAlign: "center", paddingTop: 22, paddingBottom: 8, paddingHorizontal: 5 }}>{dayTitle(date)}</Text>
@@ -200,7 +200,7 @@ export function ScheduledScreen() {
                   .map((o) => (
                     <Spot key={o.id} id={o.id} reach={8}>
                       {/* The tint of a chosen payment covers all of it: the row, its fees and its schedule lines. */}
-                      <View style={{ marginHorizontal: -12, paddingHorizontal: 12, borderRadius: 18, backgroundColor: selection.chosen.has(o.id) ? alpha(p.accent, 0.13) : "transparent" }}>
+                      <View style={{ marginTop: 8, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 18, borderWidth: selection.chosen.has(o.id) ? 1.5 : 1, borderColor: selection.chosen.has(o.id) ? p.accent : p.line, backgroundColor: selection.chosen.has(o.id) ? alpha(p.accent, 0.13) : "transparent" }}>
                         <OperationRow
                           op={o}
                           data={data}

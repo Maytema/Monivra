@@ -384,9 +384,9 @@ function TagsSheet({ chosen: start, onDone }: { chosen: string[]; onDone: (tags:
             </Pressable>
           );
         })}
-        <Pressable onPress={add} style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: p.line }}>
-          <Icon name="plus" size={14} color={p.ink} />
-          <Text style={{ color: p.ink, fontSize: 15 }}>{t.t("Add")}</Text>
+        <Pressable accessibilityRole="button" onPress={add} style={{ flexDirection: "row", alignItems: "center", gap: 5, paddingLeft: 12, paddingRight: 15, paddingVertical: 8, borderRadius: 999, borderWidth: 1.5, borderColor: p.accent, backgroundColor: p.soft }}>
+          <Icon name="plus" size={15} color={p.accentInk} />
+          <Text style={{ color: p.accentInk, fontSize: 15, fontWeight: "600" }}>{t.t("Add")}</Text>
         </Pressable>
       </View>
       <View style={{ marginTop: 24 }}>

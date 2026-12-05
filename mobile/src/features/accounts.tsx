@@ -109,13 +109,13 @@ function Group({ accounts, onHold }: { accounts: Account[]; onHold?: (held: bool
 }
 
 // A folder that unfolds a list of accounts: the finished goals and debts, or the archive.
-function Folder({ title, icon, items }: { title: string; icon: string; items: Account[] }) {
+function Folder({ title, icon, items, top = 28 }: { title: string; icon: string; items: Account[]; top?: number }) {
   const p = usePalette();
   const t = useT();
   const [open, setOpen] = useState(false);
   if (!items.length) return null;
   return (
-    <View style={{ marginTop: 28, borderTopWidth: 1, borderTopColor: p.line }}>
+    <View style={{ marginTop: top, borderTopWidth: 1, borderTopColor: p.line }}>
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} onPress={() => setOpen(!open)} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingHorizontal: 4 }}>
         <Icon name={icon} size={20} color={p.muted} />
         <Text style={{ flex: 1, color: p.muted, fontSize: 15 }}>{`${t.t(title)} (${items.length})`}</Text>
@@ -235,7 +235,7 @@ export function AccountsScreen() {
                 <Folder title="Completed" icon="check" items={completed} />
               </>
             )}
-            <Folder title="Archive" icon="archive" items={archived} />
+            <Folder title="Archive" icon="archive" items={archived} top={page !== "Total" && completed.length ? 0 : 28} />
           </ScrollView>
           );
         }}
