@@ -9,7 +9,7 @@ import Svg, { Circle, G, Path } from "react-native-svg";
 import { Stack, router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { readLastSync, readSession } from "../platform/auth-session.ts";
 import type { Session } from "../services/auth/gotrue.ts";
-import { changePasswordLayer, maskEmail, signInLayer, signOutHere, syncStamp } from "./account-gate.tsx";
+import { changePasswordLayer, maskEmail, signOutHere, syncStamp } from "./account-gate.tsx";
 import { useCommand, usePalette, useT } from "../ui/app-context.tsx";
 import { showInfo } from "../ui/dialogs.tsx";
 import { mix } from "../ui/theme.ts";
@@ -18,7 +18,7 @@ import { Footnote, SettingRow } from "../ui/rows.tsx";
 import { GUIDES } from "./guides.ts";
 import { startTour, type TourStep } from "../ui/coach.tsx";
 import { sheets, useCloseLayer } from "../ui/sheets.tsx";
-import { AccountFaq } from "./account-faq.tsx";
+import { SignIn } from "./sign-in.tsx";
 
 const SUPPORT: Record<string, { title: string; icon: string; text: readonly string[]; instructions?: boolean }> = {
   refund: { title: "Request a refund", icon: "calendarX", text: ["Please write the date of the purchase and the store where it was made, so that we can find it.", "Write anything else you consider important. We will definitely read everything you send."] },
@@ -278,6 +278,14 @@ function Profile() {
       <Text style={{ color: danger ? p.negativeInk : p.ink, fontSize: 14 }}>{t.t(label)}</Text>
     </Pressable>
   );
+  // Without an account the Profile is the sign-in page itself: the badge, the two ways in and the questions.
+  if (ready && !session)
+    return (
+      <>
+        <Stack.Screen options={{ headerShown: false }} />
+        <SignIn topOnly title="Profile" onGuest={() => router.back()} onBack={() => router.back()} onDone={() => load()} />
+      </>
+    );
   return (
     <ScrollView contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 24, paddingBottom: 25 }}>
       <Orbit />
@@ -292,15 +300,6 @@ function Profile() {
           </View>
         ))}
       </View>
-      {ready && !session ? (
-        <View style={{ gap: 12, paddingTop: 12 }}>
-          <Text style={{ color: p.ink, fontSize: 16, lineHeight: 23 }}>{t.t("Sign in to keep a copy of your data in the cloud and restore it on a new phone.")}</Text>
-          <Button label="Sign in to the app" onPress={() => signInLayer(() => load())} />
-          <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/info", params: { kind: "account-faq" } })} style={{ alignSelf: "center", paddingVertical: 8 }}>
-            <Text style={{ color: p.accentInk, fontSize: 15 }}>{t.t("More details")}</Text>
-          </Pressable>
-        </View>
-      ) : null}
       {session ? (
         <View style={{ marginTop: "auto", paddingTop: 30 }}>
           {action("Change password", () => changePasswordLayer(session.email, () => load()))}
@@ -409,7 +408,6 @@ function resolve(kind: string): { title: string; body: ReactNode; own?: boolean;
     case "about": return { title: "About our team", body: <About /> };
     case "privacyPolicy": return { title: "Privacy policy", body: <Policy /> };
     case "terms": return { title: "Terms of use", body: <Terms /> };
-    case "account-faq": return { title: "Questions about the account", body: <AccountFaq />, own: true };
     case "profile": return { title: "Profile", body: <Profile />, own: true };
     case "shared": return { title: "Shared access", body: <Shared /> };
     case "subscription": return { title: "Subscription", body: <Subscription />, own: true, bare: true };

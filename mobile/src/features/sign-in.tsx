@@ -37,7 +37,8 @@ const FAQ: readonly (readonly [string, string])[] = [
 ];
 
 // `padded`: the page already sits inside the system bars (a layer over the screen), so no inset is added here.
-export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false }: { onDone: (session: Session) => void; onGuest: () => void; onBack?: () => void; recoverFor?: string; padded?: boolean }) {
+// `onBack` on the first step: the page sits in the Profile (no guest button there, the arrow leaves); `title`: the top bar's title on the first steps.
+export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false, topOnly = false, title }: { onDone: (session: Session) => void; onGuest: () => void; onBack?: () => void; recoverFor?: string; padded?: boolean; topOnly?: boolean; title?: string }) {
   const p = usePalette();
   const t = useT();
   const [step, setStepRaw] = useState<Step>(recoverFor ? { name: "recover" } : { name: "start" });
@@ -53,7 +54,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false }: 
   const [soon, setSoon] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
   const system = useSafeAreaInsets();
-  const insets = padded ? { top: 0, bottom: 0 } : system;
+  const insets = padded ? { top: 0, bottom: 0 } : topOnly ? { top: system.top, bottom: 0 } : system;
   const codeInput = useRef<ComponentRef<typeof TextInput>>(null);
 
   const go = (next: Step) => {
@@ -185,6 +186,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false }: 
     setAgain("");
     if (step.name === "code") return go(step.kind === "signup" ? { name: "signup" } : step.kind === "recovery" ? { name: "recover" } : { name: "login" });
     if (recoverFor && step.name === "recover") return onBack?.();
+    if (step.name === "start") return onBack?.();
     go(step.name === "choose" ? { name: "start" } : { name: "choose" });
   };
 
@@ -204,7 +206,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false }: 
 
   const wait = step.name === "code" ? resendWait(step.sentAt, now) : 0;
   const big = step.name === "start" || step.name === "choose";
-  const barTitle = step.name === "login" ? "Sign in" : step.name === "signup" ? "Sign up" : step.name === "recover" ? "Forgot the password?" : step.name === "newpass" ? "New password" : step.name === "code" ? (step.kind === "signup" ? "Confirm your e-mail" : "Enter the code") : "";
+  const barTitle = step.name === "login" ? "Sign in" : step.name === "signup" ? "Sign up" : step.name === "recover" ? "Forgot the password?" : step.name === "newpass" ? "New password" : step.name === "code" ? (step.kind === "signup" ? "Confirm your e-mail" : "Enter the code") : (title ?? "");
   const showBack = step.name !== "newpass" && (step.name !== "start" || !!onBack);
   const mismatch = again.length > 0 && password !== again;
 
@@ -379,7 +381,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false }: 
           </Stage>
         ) : null}
         {/* Only at the very first start, where signing in is offered: a thin line, not a button to press first. */}
-        {step.name === "start" && !padded ? (
+        {step.name === "start" && !padded && !onBack ? (
           <Pressable accessibilityRole="button" onPress={onGuest} style={({ pressed }) => ({ height: 42, borderRadius: 21, borderWidth: 1, borderColor: p.line, alignItems: "center", justifyContent: "center", marginTop: 20, opacity: pressed ? 0.6 : 1 })}>
             <Text style={{ color: p.muted, fontSize: 14.5 }}>{t.t("Continue as guest")}</Text>
           </Pressable>
