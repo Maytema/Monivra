@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createEmptyData } from "../src/domain/datafile.ts";
 import { upcomingReminders } from "../src/domain/reminders.ts";
+import { fixture } from "./support/helpers.ts";
 
 const plan = (settings: Record<string, unknown>) => {
   const data = createEmptyData("en");
@@ -22,4 +23,12 @@ test("custom days: only the chosen days of the week", () => {
 test("every month: the day a month starts on", () => {
   assert.deepEqual(plan({ notificationFrequency: "Every month", monthStart: 5 }), ["2026-12-05", "2027-01-05", "2027-02-05"]);
   assert.deepEqual(plan({ notificationFrequency: "Every month", monthStart: 1 }), ["2026-12-01", "2027-01-01", "2027-02-01"]);
+});
+
+test("reminders before scheduled payments stop when they are turned off", () => {
+  const base = fixture("withSchedules");
+  const scheduled = base.scheduled.map((item) => ({ ...item, reminder: { before: 0, unit: "Days" as const, time: "09:00" } }));
+  const run = (extra: Record<string, unknown>) => upcomingReminders({ ...base, scheduled, settings: { ...base.settings, notifications: true, periodic: false, ...extra } }, "2000-01-01", "00:00", { days: 40000 });
+  assert.ok(run({}).length > 0);
+  assert.equal(run({ paymentReminders: false }).length, 0);
 });

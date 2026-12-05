@@ -267,6 +267,25 @@ function FrequencySheet() {
   );
 }
 
+// Notifications, second page: the reminder that comes by itself, at a time on chosen days.
+function NotificationsPeriodic() {
+  const { s, set } = useSetting();
+  const t = useT();
+  return (
+    <>
+      <Switch label="Periodic reminders" k="periodic" />
+      <SettingRow title="Time" caption={timeLabel(s.notificationTime, t.locale)} onPress={() => openTime(s.notificationTime, (time) => set({ notificationTime: time }))} />
+      <SettingRow title="Frequency" caption={frequencyText(s, t)} onPress={() => sheets.open(<FrequencySheet />, "sheet")} chevron={false} />
+    </>
+  );
+}
+
+// Notifications, third page: reminders before scheduled payments (on unless turned off); the time of each is set in the payment.
+function NotificationsReminders() {
+  const { s, set } = useSetting();
+  return <SwitchRow label="Reminders about scheduled payments" hint="A reminder comes before a payment, as set in the payment itself." value={s.paymentReminders !== false} onChange={(on) => set({ paymentReminders: on })} />;
+}
+
 function Notifications() {
   const { s, set } = useSetting();
   const t = useT();
@@ -287,9 +306,8 @@ function Notifications() {
         }}
       />
       {state ? <Footnote>{NOTIFICATION_STATES[state]}</Footnote> : null}
-      <Switch label="Periodic reminders" k="periodic" />
-      <SettingRow title="Time" caption={timeLabel(s.notificationTime, t.locale)} onPress={() => openTime(s.notificationTime, (time) => set({ notificationTime: time }))} />
-      <SettingRow title="Frequency" caption={frequencyText(s, t)} onPress={() => sheets.open(<FrequencySheet />, "sheet")} chevron={false} />
+      <SettingRow title="Periodic" caption={s.periodic ? `${frequencyText(s, t)}, ${timeLabel(s.notificationTime, t.locale)}` : t.t("Off")} onPress={go("notificationsPeriodic")} />
+      <SettingRow title="Reminders" caption={s.paymentReminders === false ? t.t("Off") : t.t("Scheduled payments")} onPress={go("notificationsReminders")} />
       <SettingRow
         title="Run notification"
         icon="bell"
@@ -442,6 +460,8 @@ const PAGES: Record<string, Page> = {
   },
   elementsKeyboard: { title: "Keyboard", body: () => <Switch label="Reverse number order" k="reverseKeys" hint="If enabled, the numbers are arranged in reverse order as in a calculator. If it is turned off, in the usual way as on a regular keyboard." /> },
   notifications: { title: "Notifications", body: () => <Notifications /> },
+  notificationsPeriodic: { title: "Periodic", body: () => <NotificationsPeriodic /> },
+  notificationsReminders: { title: "Reminders", body: () => <NotificationsReminders /> },
   security: { title: "Security", body: () => <Security /> },
   privacy: { title: "Privacy", body: () => <Privacy /> },
   backups: { title: "Backups", body: () => <Backups /> },

@@ -41,7 +41,7 @@ export function upcomingReminders(data: LedgerData, today: LocalDate, now: Local
       if (after(day, notificationTime) && wanted(day)) out.push({ key: `periodic:${day}`, kind: "periodic", day, time: notificationTime });
     }
   }
-  for (const item of data.scheduled) {
+  for (const item of data.settings.paymentReminders === false ? [] : data.scheduled) {
     if (!item.reminder || !(item.reminder.before >= 0)) continue;
     let probe: ScheduledPayment | null = item;
     for (let n = 0; probe && n < 400; n++) {

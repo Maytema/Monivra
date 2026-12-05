@@ -142,6 +142,8 @@ export interface Settings {
   opening: boolean;
   notifications: boolean;
   periodic: boolean;
+  // Reminders before scheduled payments; on unless it says false.
+  paymentReminders?: boolean;
   notificationTime: LocalTime;
   // "Every day", "Custom" (the days in notificationDays, 0 = Sunday) or "Every month" (on the day a month starts).
   notificationFrequency: string;
