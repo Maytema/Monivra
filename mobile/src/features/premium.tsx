@@ -88,7 +88,7 @@ export function PremiumPage({ onClose }: { onClose: () => void }) {
   const t = useT();
   const [plan, setPlan] = useState<Plan>("year");
   const unavailable = () => showInfo("Purchases will open soon. Your data stays on this phone.", "Not available yet");
-  const label = plan === "year" ? "Try free for 5 days" : plan === "month" ? "Subscribe" : "Buy forever";
+  const label = plan === "year" ? "Try free for 5 days" : plan === "month" ? "Subscribe" : "Buy lifetime access";
   const note =
     plan === "year" ? t.t("5 days free, then {price} a year. Cancel any time.", { price: money(PRICES.year) }) : plan === "month" ? t.t("{price} a month. Cancel any time.", { price: money(PRICES.month) }) : t.t("One payment, yours for good.");
   const link = { color: p.muted, fontSize: 12.5 } as const;
@@ -117,7 +117,7 @@ export function PremiumPage({ onClose }: { onClose: () => void }) {
       <View accessibilityRole="radiogroup" style={{ gap: 12 }}>
         <PlanRow chosen={plan === "month"} onPress={() => setPlan("month")} name="Month" line={t.t("{amount} a week", { amount: money((PRICES.month * 12) / 52) })} price={money(PRICES.month)} tail={t.t("per month")} />
         <PlanRow chosen={plan === "year"} onPress={() => setPlan("year")} name="Year" line={t.t("{amount} a month", { amount: money(PRICES.year / 12) })} price={money(PRICES.year)} tail={t.t("per year")} badge={`${t.t("Best offer")} · ${t.t("Save {n}%", { n: yearSaving() })}`} />
-        <PlanRow chosen={plan === "forever"} onPress={() => setPlan("forever")} name="Forever" line={t.t("Pay once, keep for good")} price={money(PRICES.forever)} tail={t.t("one payment")} />
+        <PlanRow chosen={plan === "forever"} onPress={() => setPlan("forever")} name="Lifetime" line={t.t("Pay once, keep for good")} price={money(PRICES.forever)} tail={t.t("one payment")} />
       </View>
       <View style={{ marginTop: 16 }}>
         <Button label={label} onPress={unavailable} />
