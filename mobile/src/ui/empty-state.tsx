@@ -8,9 +8,7 @@ import { useFocusEffect } from "expo-router";
 import { Animated, Easing, View, Text } from "react-native";
 import Reanimated, { cancelAnimation, Easing as ReEasing, Extrapolation, interpolate, makeMutable, useAnimatedProps, withTiming, type SharedValue } from "react-native-reanimated";
 import Svg, { Circle, G, Path, Rect } from "react-native-svg";
-import { NOTE_MARKS, NOTE_OUTLINE, NOTE_STROKE, NOTE_TIMES, RING_FRAMES } from "./budget-motion.ts";
-import { ribbon } from "./budget-note.ts";
-import { ringArcs } from "./budget-ring.ts";
+import { MARKS_RIBBON, NOTE_RIBBON, NOTE_STROKE, NOTE_TIMES, RING_ARC_ROWS, RING_ARC_TIMES, RING_FRAMES } from "./budget-ribbon.ts";
 import { expand, type Ease, type Key } from "./keys.ts";
 import { pathTrack, trackAt, trackData } from "./path-track.ts";
 import { PAPER_FILLS, PAPER_LINES, PAPER_STROKES } from "./operations-paper.ts";
@@ -387,9 +385,8 @@ function Statistics({ time }: { time: Clock2; c: Colors }) {
 // wherever it runs behind the note; the front layer is the circle over it, only the runs that lie in front of the note. A run
 // is a start and an end angle (ui/budget-ring.ts), so the ring is always drawn on its circle, and the angles blend by number.
 const ringTimes = RING_FRAMES.map((row) => row[0]!);
-const RING = ringArcs();
 const ringKeys = (k: number): ReadonlyArray<Key> => RING_FRAMES.map((row) => [row[0]!, row[k]!] as Key);
-const arcKeys = (k: number): ReadonlyArray<Key> => RING.times.map((time, i) => [time, RING.rows[i]![k]!] as Key);
+const arcKeys = (k: number): ReadonlyArray<Key> => RING_ARC_TIMES.map((time, i) => [time, RING_ARC_ROWS[i]![k]!] as Key);
 const RING_CX = specOf(ringKeys(1));
 const RING_CY = specOf(ringKeys(2));
 const RING_OUTER = specOf(ringKeys(3));
@@ -400,14 +397,12 @@ const RUN_B0 = specOf(arcKeys(2));
 const RUN_B1 = specOf(arcKeys(3));
 const RING_SHOWN = specOf([[ringTimes[0]! - 1, 0], [ringTimes[0]!, 1], [ringTimes[ringTimes.length - 1]!, 1], [ringTimes[ringTimes.length - 1]! + 1, 0]]);
 const NOTE_SHOWN = specOf([[0, 0], [170, 1]]);
-// The note rebuilt as a ribbon of one width and length that only bends (ui/budget-note.ts): the traced points of its edges had slips
-// that showed as stretched corners in some frames.
-const NOTE_RIBBON = ribbon(NOTE_OUTLINE, NOTE_MARKS);
-const NOTE_FRAMES = NOTE_RIBBON.outline;
-const NOTE_DATA = trackData(NOTE_TIMES, NOTE_FRAMES);
-const MARKS_DATA = trackData(NOTE_TIMES, NOTE_RIBBON.marks);
-const NOTE_TRACK = pathTrack(NOTE_TIMES, NOTE_FRAMES);
-const MARKS_TRACK = pathTrack(NOTE_TIMES, NOTE_RIBBON.marks);
+// The note is a ribbon of one width and length that only bends, and the ring's front runs are found from it (ui/budget-ribbon.ts, made
+// by scripts/gen-budget-ribbon.ts): the traced points of the recording's edges had slips that showed as stretched corners.
+const NOTE_DATA = trackData(NOTE_TIMES, NOTE_RIBBON);
+const MARKS_DATA = trackData(NOTE_TIMES, MARKS_RIBBON);
+const NOTE_TRACK = pathTrack(NOTE_TIMES, NOTE_RIBBON);
+const MARKS_TRACK = pathTrack(NOTE_TIMES, MARKS_RIBBON);
 function ringPoint(cx: number, cy: number, r: number, degrees: number): string {
   "worklet";
   const a = (degrees * Math.PI) / 180;

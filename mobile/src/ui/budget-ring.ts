@@ -5,34 +5,81 @@
 // two runs comes first changes from frame to frame. Here every frame gives two runs with a start and an end angle, in a fixed
 // order, and a run that is absent sits as an empty run at the end where it appears or vanishes, so both angles can be blended
 // by number and the points always stay on the circle.
-import { RING_FRAMES, RING_FRONT } from "./budget-motion.ts";
+import { NOTE_STROKE, NOTE_TIMES, RING_FRAMES } from "./budget-motion.ts";
 
 const NUMBER = /-?\d+(?:\.\d+)?/g;
-const BRIDGE = 12; // degrees: two runs closer than this are one run (the outline of the note has a notch between them)
-const BLIP = 40; // degrees: a run this short that stands alone and is not next to a run of the frames around it is a tracing slip
+const BRIDGE = 12; // degrees: two runs closer than this are one run
+const BLIP = 50; // degrees: a run this short that stands alone and is not next to a run of the frames around it is a slip
+const HW = NOTE_STROKE / 2;
+const BEHIND_SPAN = 90; // a run on the note whose middle lies this many degrees from 270 on (clockwise) is behind the note
+const STEP = 0.5; // degrees between the samples of the ring's circle
 
 type Run = readonly [number, number]; // start, end angle in degrees, 0 <= start < 360, end >= start
+type V = [number, number];
 
-// The runs of one frame as the generator wrote them (two groups of two arcs: 16 numbers each), joined where they touch.
-function runsOf(path: string, cx: number, cy: number): Run[] {
-  const n = (path.match(NUMBER) ?? []).map(Number);
-  const angle = (x: number, y: number) => (((Math.atan2(y - cy, x - cx) * 180) / Math.PI) + 360) % 360;
-  const found: Run[] = [];
-  for (let k = 0; k < 2; k++) {
-    const q = n.slice(k * 16, k * 16 + 16);
-    const empty = Math.hypot(q[14]! - q[0]!, q[15]! - q[1]!) < 0.05 && Math.hypot(q[7]! - q[0]!, q[8]! - q[1]!) < 0.05;
-    if (empty) continue;
-    const a = angle(q[0]!, q[1]!);
-    found.push([a, a + ((angle(q[14]!, q[15]!) - a + 360) % 360)]);
+// Signed distance (positive inside) from a point to a closed polygon.
+function insideBy(poly: V[], x: number, y: number): number {
+  let near = Infinity;
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = poly[j]!, b = poly[i]!;
+    if (a[1] > y !== b[1] > y && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) inside = !inside;
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    const f = Math.min(1, Math.max(0, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+    near = Math.min(near, Math.hypot(x - a[0] - dx * f, y - a[1] - dy * f));
   }
-  found.sort((p, q) => p[0] - q[0]);
-  const joined: Run[] = [];
-  for (const run of found) {
-    const last = joined[joined.length - 1];
-    if (last && run[0] - last[1] <= BRIDGE) joined[joined.length - 1] = [last[0], Math.max(last[1], run[1])];
-    else joined.push(run);
+  return inside ? near : -near;
+}
+
+// The runs of the ring's circle that lie in front of the note, found from the note's own outline in that frame (the rule of
+// scripts/gen-budget-motion.py, ring_split_own): the circle on the note (inside its outline or within half the stroke of it) is cut
+// into runs; a run whose middle is in the upper right is behind the note, every other run is in front; each front run is widened by
+// the ring's half width plus the note's half stroke (never more than half the gap to the next run), so the flat end of the run does
+// not leave a wedge where the note's edge crosses the ring at a slant.
+function frontRuns(poly: V[], cx: number, cy: number, r: number, thick: number): Run[] {
+  const n = Math.round(360 / STEP);
+  const inside = Array.from({ length: n }, (_, k) => {
+    const a = (k * STEP * Math.PI) / 180;
+    return insideBy(poly, cx + r * Math.cos(a), cy + r * Math.sin(a)) > -HW;
+  });
+  if (inside.every((v) => !v) || inside.every((v) => v)) return inside.every((v) => v) ? [[0, 360]] : [];
+  const start = inside.findIndex((v) => !v);
+  const runs: [number, number][] = [];
+  let from = -1;
+  for (let k = 0; k <= n; k++) {
+    const j = (start + k) % n;
+    if (k < n && inside[j]) {
+      if (from < 0) from = k;
+    } else if (from >= 0) {
+      runs.push([((start + from) % n) * STEP, ((start + from) % n) * STEP + (k - from - 1) * STEP]);
+      from = -1;
+    }
   }
-  return joined;
+  const all = runs.map(([a, b]) => ({ a, b, front: (((a + b) / 2) % 360 - 270 + 360) % 360 >= BEHIND_SPAN }));
+  const reach = ((thick / 2 + HW) / Math.max(r, 1)) * (180 / Math.PI);
+  const sorted = [...all].sort((p, q) => p.a - q.a);
+  const out: Run[] = [];
+  sorted.forEach((run, k) => {
+    if (!run.front) return;
+    const next = sorted[(k + 1) % sorted.length]!, prev = sorted[(k + sorted.length - 1) % sorted.length]!;
+    const gapAfter = sorted.length > 1 ? (((next.a - run.b) % 360) + 360) % 360 : 360;
+    const gapBefore = sorted.length > 1 ? (((run.a - prev.b) % 360) + 360) % 360 : 360;
+    const a = run.a - Math.min(reach, gapBefore / 2), b = run.b + Math.min(reach, gapAfter / 2);
+    out.push([((a % 360) + 360) % 360, ((a % 360) + 360) % 360 + (b - a)]);
+  });
+  return out;
+}
+
+// The front runs of a frame as the slots below use them: sorted, runs that touch joined.
+function joined(found: Run[]): Run[] {
+  const sorted = [...found].sort((p, q) => p[0] - q[0]);
+  const out: Run[] = [];
+  for (const run of sorted) {
+    const last = out[out.length - 1];
+    if (last && run[0] - last[1] <= BRIDGE) out[out.length - 1] = [last[0], Math.max(last[1], run[1])];
+    else out.push(run);
+  }
+  return out;
 }
 
 export interface RingArcs {
@@ -41,8 +88,17 @@ export interface RingArcs {
   rows: number[][];
 }
 
-export function ringArcs(): RingArcs {
-  const per = RING_FRONT.map((path, i) => runsOf(path, RING_FRAMES[i]![1]!, RING_FRAMES[i]![2]!));
+export function ringArcs(outlines: ReadonlyArray<string>): RingArcs {
+  const polygon = (path: string): V[] => {
+    const n = (path.match(NUMBER) ?? []).map(Number);
+    return Array.from({ length: n.length / 2 }, (_, i) => [n[2 * i]!, n[2 * i + 1]!] as V);
+  };
+  const step = (NOTE_TIMES[NOTE_TIMES.length - 1]! - NOTE_TIMES[0]!) / (NOTE_TIMES.length - 1);
+  const per = RING_FRAMES.map((row) => {
+    // The note's outline of the frame that is nearest in time (the ring's frames and the note's lie on the same 30 fps grid).
+    const at = Math.min(outlines.length - 1, Math.max(0, Math.round((row[0]! - NOTE_TIMES[0]!) / step)));
+    return joined(frontRuns(polygon(outlines[at]!), row[1]!, row[2]!, Math.max(1, row[3]! - row[4]! / 2), row[4]!));
+  });
   // A short run standing alone (no run of the frames before and after it overlaps it) is dropped.
   const near = (i: number, run: Run) => [i - 1, i + 1].some((j) => per[j]?.some((o) => o[0] <= run[1] + BRIDGE && run[0] <= o[1] + BRIDGE));
   const clean = per.map((runs, i) => runs.filter((r) => r[1] - r[0] >= BLIP || near(i, r)));

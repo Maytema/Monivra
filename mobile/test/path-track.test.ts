@@ -29,7 +29,9 @@ test("the Budgets tracks equal a plain linear blend of the recorded frames (to t
 });
 
 import { trackAt, trackData } from "../src/ui/path-track.ts";
-import { ringArcs } from "../src/ui/budget-ring.ts";
+import { RING_ARC_ROWS, RING_ARC_TIMES } from "../src/ui/budget-ribbon.ts";
+import { build } from "../scripts/gen-budget-ribbon.ts";
+import { readFileSync } from "node:fs";
 
 test("the UI-thread track gives the same path as the plain one, and holds the ends", () => {
   const data = trackData(NOTE_TIMES, NOTE_OUTLINE);
@@ -42,7 +44,7 @@ test("the UI-thread track gives the same path as the plain one, and holds the en
 });
 
 test("the ring's runs are angles that never jump from one frame to the next, so no piece of ring slides across the picture (a run may grow out of nothing in one step: the ring reaching the note)", () => {
-  const { times, rows } = ringArcs();
+  const times = RING_ARC_TIMES, rows = RING_ARC_ROWS;
   assert.equal(rows.length, times.length);
   rows.forEach((row, i) => {
     assert.ok(row[1]! >= row[0]! && row[3]! >= row[2]!, `frame ${i}: a run ends before it starts`);
@@ -86,4 +88,8 @@ test("the note ribbon stays near the recorded outline where the recording was go
   distances.sort((x, y) => x - y);
   assert.ok(distances[Math.floor(distances.length / 2)]! < 3, `median ${distances[Math.floor(distances.length / 2)]}`);
   assert.ok(distances[Math.floor(distances.length * 0.99)]! < 25, "a point is far from the recording");
+});
+
+test("src/ui/budget-ribbon.ts is up to date with ui/budget-motion.ts (run: node scripts/gen-budget-ribbon.ts)", () => {
+  assert.equal(readFileSync(new URL("../src/ui/budget-ribbon.ts", import.meta.url), "utf8"), build());
 });

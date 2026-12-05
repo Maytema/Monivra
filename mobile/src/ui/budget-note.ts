@@ -10,7 +10,7 @@
 // middle line and how far to the side, read from the recorded frame and put at the same place on the ribbon.
 const NUMBER = /-?\d+(?:\.\d+)?/g;
 const EDGE = 41;
-const DEGREE = 5; // the bend of the middle line: a polynomial of this degree in the position along it
+const DEGREE = 7; // the bend of the middle line: a polynomial of this degree in the position along it (7: a lower degree cannot follow the bends and the shape jumps between frames)
 const SAMPLES = 240;
 const OUTLIER = 3.5; // px: a point of the middle line further than this from the first fit is left out of the second
 
@@ -156,31 +156,36 @@ export function ribbon(outlines: ReadonlyArray<string>, marks: ReadonlyArray<str
     const b = points.map((p) => [p[0] - dir[0] * (width / 2), p[1] - dir[1] * (width / 2)] as V).reverse();
     return "M" + [...a, ...b].map((p) => `${fixed(p[0])} ${fixed(p[1])}`).join("L") + "Z";
   });
-  // The marks: each coordinate pair is read against the recorded middle line and put at the same place on the ribbon. The text of a
-  // mark keeps its commands, radii and flags; only coordinates move, and the frames are blended afterwards like the lines.
-  const carried = marks.map((path, f) => {
-    const from = fits[f]!.points;
-    const rows: number[] = [];
+  // The marks belong to the note, so their place on it is the same in every frame: each coordinate pair is read against the recorded
+  // middle line in every frame (how far along, how far to the side), the middle value over all frames is taken (the recording moves a
+  // mark by a few pixels from frame to frame, which made the half discs and the ellipse look like separate pieces), and it is put on
+  // the ribbon of every frame. The text of a mark keeps its commands, radii and flags; only coordinates move.
+  const seen: { u: number; v: number }[][] = marks.map((path, f) => {
+    const list: { u: number; v: number }[] = [];
+    for (const [, command, body] of path.matchAll(/([MLACZ])([^MLACZ]*)/g)) {
+      const q = (body!.match(NUMBER) ?? []).map(Number);
+      if (command === "A") list.push(place(fits[f]!.points, dir, [q[5]!, q[6]!]));
+      else for (let i = 0; i < q.length; i += 2) list.push(place(fits[f]!.points, dir, [q[i]!, q[i + 1]!]));
+    }
+    return list;
+  });
+  const middle = (values: number[]) => [...values].sort((x, y) => x - y)[Math.floor(values.length / 2)]!;
+  const fixedAt = seen[0]!.map((_, k) => ({ u: middle(seen.map((row) => row[k]!.u)), v: middle(seen.map((row) => row[k]!.v)) }));
+  const marksOut = marks.map((path, f) => {
+    let k = 0;
     let text = "";
     for (const [, command, body] of path.matchAll(/([MLACZ])([^MLACZ]*)/g)) {
       const q = (body!.match(NUMBER) ?? []).map(Number);
       text += command;
-      const move = (x: number, y: number) => {
-        const { u, v } = place(from, dir, [x, y]);
-        const p = put(smooth[f]!, dir, u, v);
-        rows.push(p[0], p[1]);
-        return "#";
+      const next = () => {
+        const at = fixedAt[k++]!;
+        const p = put(smooth[f]!, dir, at.u, at.v);
+        return `${fixed(p[0])} ${fixed(p[1])}`;
       };
-      if (command === "A") text += `${q[0]} ${q[1]} ${q[2]} ${q[3]} ${q[4]} ` + move(q[5]!, q[6]!);
-      else text += q.length ? Array.from({ length: q.length / 2 }, (_, i) => move(q[2 * i]!, q[2 * i + 1]!)).join(" ") : "";
+      if (command === "A") text += `${q[0]} ${q[1]} ${q[2]} ${q[3]} ${q[4]} ` + next();
+      else text += q.length ? Array.from({ length: q.length / 2 }, next).join(" ") : "";
     }
-    return { text, rows };
-  });
-  const blended = blend(carried.map((c) => c.rows), 2);
-  const marksOut = carried.map((c, f) => {
-    let k = 0;
-    // Each "#" stands for one coordinate pair: x then y.
-    return c.text.replace(/#/g, () => `${fixed(blended[f]![k++]!)} ${fixed(blended[f]![k++]!)}`);
+    return text;
   });
   return { outline, marks: marksOut };
 }
