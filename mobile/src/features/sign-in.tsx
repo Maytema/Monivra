@@ -308,11 +308,13 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false, to
 
           {step.name === "newpass" ? (
             <Shake tick={shake}>
-              <FloatField label="New password" value={password} onChange={setPassword} icon="lock" secret autoFocus returnKey="next" editable={!busy} />
+              <View style={{ zIndex: 10 }}>
+                <FloatField label="New password" value={password} onChange={setPassword} icon="lock" secret autoFocus returnKey="next" editable={!busy} onFocusChange={setPasswordFocus} />
+                <PasswordHint value={password} visible={passwordFocus} />
+              </View>
               <View style={{ marginTop: 16 }}>
                 <FloatField label="Repeat password" value={again} onChange={setAgain} icon="lock" secret error={mismatch} returnKey="done" onSubmit={saveNew} editable={!busy} />
               </View>
-              <PasswordHint value={password} />
             </Shake>
           ) : null}
 
