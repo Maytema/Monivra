@@ -14,6 +14,7 @@ import { appStore, usePalette, useT } from "../ui/app-context.tsx";
 import { Pressable } from "../ui/pressable.tsx";
 import { BrandMark } from "../ui/brand-mark.tsx";
 import { Button, Icon } from "../ui/kit.tsx";
+import { openPremium } from "./premium.tsx";
 
 // The format that matches the phone's separators (a space or a no-break space groups the same way).
 export function guessFormat(group: string | null | undefined, decimal: string | null | undefined): string {
@@ -65,7 +66,7 @@ export function Welcome() {
         ) : (
           <>
             <View style={{ flex: 1, justifyContent: "center" }}>
-              <Text style={{ color: p.ink, fontSize: 26, fontWeight: "600", textAlign: "center" }}>{t.t("Setup")}</Text>
+              <Text style={{ color: p.ink, fontSize: 26, fontWeight: "600", textAlign: "center" }}>{t.t("Settings")}</Text>
               <Text style={{ color: p.muted, fontSize: 14.5, textAlign: "center", marginTop: 6, marginBottom: 24 }}>{t.t("We picked this from your phone. You can change it now or later in Settings.")}</Text>
               <Text style={{ color: p.muted, fontSize: 13, marginBottom: 6, marginLeft: 4 }}>{t.t("Main currency")}</Text>
               <Pressable accessibilityRole="button" onPress={() => openCurrencySheet(currency, setCurrency)} style={{ height: 60, borderRadius: 14, borderWidth: 1.5, borderColor: p.line, flexDirection: "row", alignItems: "center", paddingHorizontal: 16, gap: 10 }}>
@@ -88,7 +89,11 @@ export function Welcome() {
                   : null}
               </View>
             </View>
-            <Button label="Start" onPress={() => appStore().begin("starter", t.t, { currency, numberFormat: format })} />
+            <Button label="Start" onPress={() => {
+              appStore().begin("starter", t.t, { currency, numberFormat: format });
+              // The Premium offer, once, over the application that has just opened.
+              setTimeout(openPremium, 500);
+            }} />
           </>
         )}
       </Fade>

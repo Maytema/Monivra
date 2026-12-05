@@ -9,6 +9,7 @@ import { SyncLine } from "./sync-bar.tsx";
 import { usePalette, useT } from "../ui/app-context.tsx";
 import { openSharedAccess } from "./shared-access.tsx";
 import { HintBanner } from "../ui/hint-banner.tsx";
+import { openPremium } from "./premium.tsx";
 import { Icon, Screen } from "../ui/kit.tsx";
 import { BrandMark } from "../ui/brand-mark.tsx";
 
@@ -51,9 +52,9 @@ export function MoreScreen() {
           <Text numberOfLines={1} style={{ flexShrink: 1, color: p.ink, fontSize: 29, fontWeight: "600" }}>
             Monivra
           </Text>
-          <View style={{ backgroundColor: "#000000", borderRadius: 9, paddingTop: 3, paddingBottom: 4, paddingHorizontal: 10 }}>
+          <Pressable accessibilityRole="button" onPress={openPremium} hitSlop={8} style={{ backgroundColor: "#000000", borderRadius: 9, paddingTop: 3, paddingBottom: 4, paddingHorizontal: 10 }}>
             <Text style={{ color: "#ffffff", fontSize: 18, fontWeight: "500" }}>{t.t("Premium")}</Text>
-          </View>
+          </Pressable>
         </View>
         <SyncLine />
         {GROUPS.map((group, i) => (
