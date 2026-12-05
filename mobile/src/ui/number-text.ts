@@ -33,3 +33,11 @@ export function cleanDecimal(text: string): string {
   const dot = typed.indexOf(".");
   return dot < 0 ? typed : typed.slice(0, dot + 1) + typed.slice(dot + 1).replace(/\./g, "");
 }
+
+// A rate is shown to three decimals (the long tails of the converted numbers are noise): 87.4512 → 87.451, 9 → 9.
+// A small rate keeps three significant digits instead, so 0.0054 does not turn into 0.005 or 0.
+export function rateText(rate: number | undefined): string {
+  if (rate === undefined || !Number.isFinite(rate)) return "";
+  const shown = rate >= 1 ? Math.round(rate * 1000) / 1000 : Number(rate.toPrecision(3));
+  return /e/i.test(String(shown)) ? shown.toFixed(10).replace(/0+$/, "") : String(shown);
+}

@@ -119,6 +119,7 @@ function Ready() {
         <Stack.Screen name="budget" options={{ title: t.t("Budget") }} />
         <Stack.Screen name="budget-details" options={{ title: t.t("Budget") }} />
         <Stack.Screen name="rates" options={{ title: t.t("Exchange rates") }} />
+        <Stack.Screen name="rates-edit" options={{ title: "" }} />
         <Stack.Screen name="data" options={{ title: t.t("Data") }} />
         <Stack.Screen name="info" options={{ title: "" }} />
         <Stack.Screen name="pin-setup" options={{ title: "" }} />
