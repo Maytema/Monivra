@@ -1,9 +1,10 @@
 // Sign-in and registration. One screen that changes in place, each step sliding in:
-// choose (have an account or not) -> sign in / create account / forgotten password -> the code from the e-mail -> a new password.
+// start (Google or e-mail, with "more details") -> choose (have an account or not) -> sign in / create account / forgotten
+// password -> the code from the e-mail -> a new password.
 // The password is sent to the server once and never kept on the phone; a forgotten one is replaced through a code sent to the e-mail.
 import { useEffect, useRef, useState, type ComponentRef } from "react";
 import { ScrollView, Text, TextInput, View } from "react-native";
-import Svg, { Circle, Defs, LinearGradient, Rect, Stop } from "react-native-svg";
+import Svg, { Circle } from "react-native-svg";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Pressable } from "../ui/pressable.tsx";
 import { BrandMark } from "../ui/brand-mark.tsx";
@@ -18,6 +19,8 @@ import { accountMessage } from "./account-messages.ts";
 import { FloatField, GoogleG, Note, PasswordRules, Pulse, Shake, Stage } from "./sign-in-parts.tsx";
 
 type Step =
+  | { name: "start" }
+  | { name: "info" }
   | { name: "choose" }
   | { name: "login" }
   | { name: "signup" }
@@ -26,12 +29,19 @@ type Step =
   | { name: "newpass"; session: Session };
 
 // How deep a step is: moving to a deeper one slides forward, to a shallower one slides back.
-const DEPTH: Record<Step["name"], number> = { choose: 0, login: 1, signup: 1, recover: 1, code: 2, newpass: 3 };
+const DEPTH: Record<Step["name"], number> = { start: 0, info: 1, choose: 1, login: 2, signup: 2, recover: 2, code: 3, newpass: 4 };
+
+// The questions of the "More details" step: what signing in gives, how to restore on another phone, whether it is safe.
+const FAQ: readonly (readonly [string, string])[] = [
+  ["What do I get by signing in?", "A copy of your data is kept in the cloud, and you can restore it on another phone."],
+  ["How do I restore my data on another phone?", "Sign in to the same account on the new phone and restore the copy."],
+  ["Is my password safe?", "The password is sent to the server once over a protected connection and is never kept on your phone."],
+];
 
 export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (session: Session) => void; onGuest: () => void; onBack?: () => void; recoverFor?: string }) {
   const p = usePalette();
   const t = useT();
-  const [step, setStepRaw] = useState<Step>(recoverFor ? { name: "recover" } : { name: "choose" });
+  const [step, setStepRaw] = useState<Step>(recoverFor ? { name: "recover" } : { name: "start" });
   const [dir, setDir] = useState<1 | -1>(1);
   const [email, setEmail] = useState(recoverFor ?? "");
   const [password, setPassword] = useState("");
@@ -42,6 +52,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
   const [shake, setShake] = useState(0);
   const [now, setNow] = useState(() => Date.now());
   const [soon, setSoon] = useState(false);
+  const [open, setOpen] = useState<number | null>(null);
   const insets = useSafeAreaInsets();
   const codeInput = useRef<ComponentRef<typeof TextInput>>(null);
 
@@ -174,59 +185,64 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
     setAgain("");
     if (step.name === "code") return go(step.kind === "signup" ? { name: "signup" } : step.kind === "recovery" ? { name: "recover" } : { name: "login" });
     if (recoverFor && step.name === "recover") return onBack?.();
-    go({ name: "choose" });
+    go(step.name === "choose" || step.name === "info" ? { name: "start" } : { name: "choose" });
   };
 
   const wait = step.name === "code" ? resendWait(step.sentAt, now) : 0;
-  const compact = step.name !== "choose";
-  const ring = compact ? 150 : 250;
-  const heroHeight = compact ? 170 + insets.top : 236 + insets.top;
-  const heroIcon = step.name === "choose" ? "cloud" : step.name === "login" || step.name === "newpass" ? "lock" : step.name === "recover" ? "key" : step.name === "signup" ? "user" : "mail";
-  const showBack = step.name !== "choose" && step.name !== "newpass";
+  const big = step.name === "start" || step.name === "choose";
+  const bare = step.name === "info";
+  const badge = big ? 96 : 72;
+  const ring = big ? 250 : 150;
+  const heroHeight = bare ? 64 + insets.top : big ? 236 + insets.top : 140 + insets.top;
+  const heroIcon = step.name === "start" ? "cloud" : step.name === "choose" ? "help" : step.name === "login" || step.name === "newpass" ? "lock" : step.name === "recover" ? "key" : step.name === "signup" ? "user" : "mail";
+  const showBack = step.name !== "start" && step.name !== "newpass";
+  const disc = p.dark ? p.dialog : p.soft;
   const mismatch = again.length > 0 && password !== again;
 
   return (
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, backgroundColor: p.bg, paddingBottom: Math.max(20, insets.bottom + 12) }}>
-      <View style={{ flex: 1, minHeight: heroHeight, alignItems: "center", justifyContent: "center", paddingTop: insets.top }}>
-        <Svg style={{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }} width="100%" height="100%">
-          <Defs>
-            <LinearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
-              <Stop offset="0" stopColor={p.tint} stopOpacity={1} />
-              <Stop offset="1" stopColor={p.bg} stopOpacity={1} />
-            </LinearGradient>
-          </Defs>
-          <Rect x="0" y="0" width="100%" height="100%" fill="url(#glow)" />
-        </Svg>
-        {/* The soft rings; on the short steps they are smaller, so they stay behind the badge and never reach the title. */}
-        <Svg width={ring} height={ring} style={{ position: "absolute", top: "50%", marginTop: -ring / 2 + insets.top / 2 }} pointerEvents="none">
-          <Circle cx={ring / 2} cy={ring / 2} r={ring / 2} fill={p.accent} opacity={0.05} />
-          <Circle cx={ring / 2} cy={ring / 2} r={ring * 0.38} fill={p.accent} opacity={0.07} />
-        </Svg>
-        <Pulse key={step.name} size={96} />
-        <Stage id={heroIcon} dir={1}>
-          <View style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: p.dark ? p.dialog : "#ffffff", alignItems: "center", justifyContent: "center", elevation: 6, shadowColor: "#50206a", shadowOpacity: 0.16, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } }}>
-            {step.name === "choose" ? <BrandMark height={50} /> : <Icon name={heroIcon} size={36} color={p.accent} />}
-            {step.name === "choose" ? (
-              <View style={{ position: "absolute", right: -4, bottom: 2, width: 32, height: 32, borderRadius: 16, backgroundColor: p.accent, borderWidth: 3, borderColor: p.dark ? p.dialog : "#ffffff", alignItems: "center", justifyContent: "center" }}>
-                <Icon name="cloud" size={15} color="#ffffff" />
-              </View>
-            ) : null}
-          </View>
-        </Stage>
+      {/* A flat background: a soft halo and the badge, no gradient edge. */}
+      <View style={{ height: heroHeight, alignItems: "center", justifyContent: "center", paddingTop: insets.top }}>
+        {bare ? null : (
+          <>
+            <Svg width={ring} height={ring} style={{ position: "absolute", top: "50%", marginTop: -ring / 2 + insets.top / 2 }} pointerEvents="none">
+              <Circle cx={ring / 2} cy={ring / 2} r={ring / 2} fill={p.accent} opacity={0.05} />
+              <Circle cx={ring / 2} cy={ring / 2} r={ring * 0.38} fill={p.accent} opacity={0.07} />
+            </Svg>
+            <Pulse key={step.name} size={badge} />
+            <Stage id={heroIcon} dir={1}>
+              {step.name === "choose" ? (
+                <View style={{ width: badge, height: badge, borderRadius: badge / 2, backgroundColor: p.dark ? "#f3f0fa" : "#14102a", alignItems: "center", justifyContent: "center", borderWidth: 3, borderColor: p.tint }}>
+                  <Icon name="help" size={44} color={p.dark ? "#14102a" : "#ffffff"} />
+                </View>
+              ) : (
+                <View style={{ width: badge, height: badge, borderRadius: badge / 2, backgroundColor: disc, alignItems: "center", justifyContent: "center" }}>
+                  {step.name === "start" ? <BrandMark height={50} /> : <Icon name={heroIcon} size={badge * 0.38} color={p.accent} />}
+                  {step.name === "start" ? (
+                    <View style={{ position: "absolute", right: -4, bottom: 2, width: 32, height: 32, borderRadius: 16, backgroundColor: p.accent, borderWidth: 3, borderColor: p.bg, alignItems: "center", justifyContent: "center" }}>
+                      <Icon name="cloud" size={15} color="#ffffff" />
+                    </View>
+                  ) : null}
+                </View>
+              )}
+            </Stage>
+          </>
+        )}
         {showBack ? (
-          <Pressable accessibilityRole="button" accessibilityLabel={t.t("Back")} onPress={backFrom} hitSlop={8} style={{ position: "absolute", left: 16, top: insets.top + 8, width: 44, height: 44, borderRadius: 22, backgroundColor: p.dark ? p.dialog : "#ffffff", alignItems: "center", justifyContent: "center" }}>
+          <Pressable accessibilityRole="button" accessibilityLabel={t.t("Back")} onPress={backFrom} hitSlop={8} style={{ position: "absolute", left: 16, top: insets.top + 8, width: 44, height: 44, borderRadius: 22, backgroundColor: p.soft, alignItems: "center", justifyContent: "center" }}>
             <Icon name="back" size={22} color={p.ink} />
           </Pressable>
         ) : null}
       </View>
 
-      <View style={{ paddingHorizontal: 24 }}>
+      <View style={{ paddingHorizontal: 24, flex: 1 }}>
         <Stage id={step.name} dir={dir}>
           <Text accessibilityRole="header" style={{ color: p.ink, fontSize: 28, fontWeight: "600", textAlign: "center" }}>
-            {t.t(step.name === "choose" ? "Do you have an account?" : step.name === "login" ? "Sign in" : step.name === "signup" ? "Sign up" : step.name === "recover" ? "Forgot the password?" : step.name === "newpass" ? "New password" : step.kind === "signup" ? "Confirm your e-mail" : "Enter the code")}
+            {t.t(step.name === "start" ? "Login to the application" : step.name === "info" ? "More details" : step.name === "choose" ? "Do you have an account?" : step.name === "login" ? "Sign in" : step.name === "signup" ? "Sign up" : step.name === "recover" ? "Forgot the password?" : step.name === "newpass" ? "New password" : step.kind === "signup" ? "Confirm your e-mail" : "Enter the code")}
           </Text>
-          <Text style={{ color: p.muted, fontSize: 15, lineHeight: 22, textAlign: "center", marginTop: 8, marginBottom: 22, paddingHorizontal: 8 }}>
-            {step.name === "choose" ? t.t("Sign in to keep a copy of your data and restore it on another phone.") : null}
+          <Text style={{ color: p.muted, fontSize: 15, lineHeight: 22, textAlign: "center", marginTop: 8, marginBottom: step.name === "info" ? 0 : 22, paddingHorizontal: 8 }}>
+            {step.name === "start" ? t.t("Sign in to keep a copy of your data and restore it on another phone.") : null}
+            {step.name === "choose" ? t.t("Sign in if you are already registered, or create a new account.") : null}
             {step.name === "login" ? t.t("Enter your e-mail and password.") : null}
             {step.name === "signup" ? t.t("We will send a code to confirm your e-mail.") : null}
             {step.name === "recover" ? t.t("We will send a code to your e-mail. With it you can set a new password.") : null}
@@ -234,22 +250,26 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
             {step.name === "code" ? t.t("We sent a {count}-digit code to {email}.", { count: CODE_LENGTH, email: step.email }) : null}
           </Text>
 
-          {step.name === "choose" ? (
-            <>
-              <Button label="Sign in" onPress={() => go({ name: "login" })} />
-              <View style={{ height: 12 }} />
-              <Button kind="outline" label="Sign up" onPress={() => go({ name: "signup" })} />
-              <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginVertical: 16 }}>
-                <View style={{ flex: 1, height: 1, backgroundColor: p.line }} />
-                <Text style={{ color: p.muted, fontSize: 13 }}>{t.t("or")}</Text>
-                <View style={{ flex: 1, height: 1, backgroundColor: p.line }} />
-              </View>
-              <Pressable accessibilityRole="button" onPress={() => setSoon(true)} style={({ pressed }) => ({ height: 54, borderRadius: 27, borderWidth: 1.5, borderColor: p.line, backgroundColor: p.dark ? p.dialog : "#ffffff", flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12, opacity: pressed ? 0.75 : 1 })}>
-                <GoogleG />
-                <Text style={{ color: p.ink, fontSize: 16, fontWeight: "500" }}>{t.t("Continue with Google")}</Text>
-              </Pressable>
-              {soon ? <Text style={{ color: p.muted, fontSize: 13.5, textAlign: "center", marginTop: 10 }}>{t.t("Sign-in with Google is not available yet. It is coming soon.")}</Text> : null}
-            </>
+          {step.name === "start" ? (
+            <Pressable accessibilityRole="button" onPress={() => go({ name: "info" })} style={{ flexDirection: "row", alignItems: "center", gap: 14, paddingVertical: 14, paddingHorizontal: 4, borderTopWidth: 1, borderBottomWidth: 1, borderColor: p.line }}>
+              <Icon name="info" size={20} color={p.inkSoft} />
+              <Text style={{ flex: 1, color: p.ink, fontSize: 15 }}>{t.t("More details")}</Text>
+              <Icon name="right" size={20} color={p.inkSoft} />
+            </Pressable>
+          ) : null}
+
+          {step.name === "info" ? (
+            <View style={{ marginTop: 6 }}>
+              {FAQ.map(([question, answer], i) => (
+                <View key={question} style={{ borderBottomWidth: 1, borderBottomColor: p.line }}>
+                  <Pressable accessibilityRole="button" accessibilityState={{ expanded: open === i }} onPress={() => setOpen(open === i ? null : i)} style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 16 }}>
+                    <Text style={{ flex: 1, color: p.ink, fontSize: 16 }}>{t.t(question)}</Text>
+                    <Icon name={open === i ? "up" : "down"} size={20} color={p.inkSoft} />
+                  </Pressable>
+                  {open === i ? <Text style={{ color: p.muted, fontSize: 15, lineHeight: 22, paddingBottom: 16 }}>{t.t(answer)}</Text> : null}
+                </View>
+              ))}
+            </View>
           ) : null}
 
           {step.name === "login" || step.name === "signup" || step.name === "recover" ? (
@@ -347,8 +367,30 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
           ) : null}
         </Stage>
 
-        <View style={{ height: 20 }} />
+        <View style={{ flex: 1, minHeight: 20 }} />
+        {step.name === "start" ? (
+          <Stage id="start-buttons" dir={dir}>
+            <Pressable accessibilityRole="button" onPress={() => setSoon(true)} style={({ pressed }) => ({ height: 54, borderRadius: 27, borderWidth: 1.5, borderColor: p.line, backgroundColor: p.bg, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12, opacity: pressed ? 0.75 : 1 })}>
+              <GoogleG />
+              <Text style={{ color: p.ink, fontSize: 16, fontWeight: "500" }}>{t.t("Continue with Google")}</Text>
+            </Pressable>
+            {soon ? <Text style={{ color: p.muted, fontSize: 13.5, textAlign: "center", marginTop: 10 }}>{t.t("Sign-in with Google is not available yet. It is coming soon.")}</Text> : null}
+            <View style={{ height: 12 }} />
+            <Pressable accessibilityRole="button" onPress={() => go({ name: "choose" })} style={({ pressed }) => ({ height: 54, borderRadius: 27, borderWidth: 1.5, borderColor: p.line, backgroundColor: p.bg, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12, opacity: pressed ? 0.75 : 1 })}>
+              <Icon name="mail" size={20} color={p.ink} />
+              <Text style={{ color: p.ink, fontSize: 16, fontWeight: "500" }}>{t.t("Continue with e-mail")}</Text>
+            </Pressable>
+          </Stage>
+        ) : null}
         {step.name === "choose" ? (
+          <Stage id="choose-buttons" dir={dir}>
+            <Button label="Sign in" onPress={() => go({ name: "login" })} />
+            <View style={{ height: 12 }} />
+            <Button kind="outline" label="Sign up" onPress={() => go({ name: "signup" })} />
+          </Stage>
+        ) : null}
+        <View style={{ height: 12 }} />
+        {step.name === "start" ? (
           <Pressable accessibilityRole="button" onPress={onGuest} style={({ pressed }) => ({ height: 48, borderRadius: 24, backgroundColor: pressed ? p.line : p.soft, alignItems: "center", justifyContent: "center", marginTop: 10 })}>
             <Text style={{ color: p.ink, fontSize: 15.5, fontWeight: "500" }}>{t.t("Continue as guest")}</Text>
           </Pressable>
