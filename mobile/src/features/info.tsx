@@ -121,22 +121,46 @@ function SupportTopic({ topic }: { topic: (typeof SUPPORT)[string] }) {
 function About() {
   const p = usePalette();
   const t = useT();
-  const text = { color: p.inkSoft, fontSize: 16, lineHeight: 25 } as const;
-  // The picture takes the width, with air above and under it; then the place, then the text in short paragraphs, left aligned.
+  const text = { color: p.inkSoft, fontSize: 16, lineHeight: 24 } as const;
+  // Everything is meant to fit without scrolling. Only when a longer translation does not fit, the page scrolls and a
+  // down arrow shows at the bottom until the end is reached. The state lives in the page, so leaving it closes it again.
+  const [view, setView] = useState(0);
+  const [content, setContent] = useState(0);
+  const [atEnd, setAtEnd] = useState(false);
+  const overflow = content > view + 2;
   return (
-    <ScrollView contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 22, paddingTop: 18, paddingBottom: 40 }}>
-      <View style={{ marginHorizontal: -8 }}>
-        <AboutArt />
-      </View>
-      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, marginTop: 28, marginBottom: 28 }}>
-        <Icon name="pin" size={22} color={p.ink} />
-        <Text style={{ color: p.ink, fontSize: 18 }}>{t.t("Bishkek, Kyrgyzstan")}</Text>
-      </View>
-      <Text style={{ ...text, marginBottom: 20 }}>{t.t("The {app} team works every day to make the app convenient and useful for you.", { app: "Monivra" })}</Text>
-      <Text style={{ ...text, marginBottom: 20 }}>{t.t("Most likely, while you are reading this, we are working on something new for the app.")}</Text>
-      <Text style={{ ...text, marginBottom: 20 }}>{t.t("Your ideas and remarks help us a lot. Write to us through Support: we read every message.")}</Text>
-      <Text style={text}>{t.t("We hope our work will help you manage your money better and reach your goals!")}</Text>
-    </ScrollView>
+    <View style={{ flex: 1 }} onLayout={(e) => setView(e.nativeEvent.layout.height)}>
+      <ScrollView
+        scrollEnabled={overflow}
+        showsVerticalScrollIndicator={false}
+        onContentSizeChange={(_w, h) => setContent(h)}
+        onScroll={(e) => {
+          const m = e.nativeEvent;
+          setAtEnd(m.contentOffset.y + m.layoutMeasurement.height >= m.contentSize.height - 8);
+        }}
+        scrollEventThrottle={64}
+        contentContainerStyle={{ flexGrow: 1, justifyContent: "space-evenly", paddingHorizontal: 22, paddingTop: 8, paddingBottom: overflow ? 48 : 16 }}
+      >
+        <View style={{ marginHorizontal: -8 }}>
+          <AboutArt />
+        </View>
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, marginVertical: 16 }}>
+          <Icon name="pin" size={22} color={p.ink} />
+          <Text style={{ color: p.ink, fontSize: 18 }}>{t.t("Bishkek, Kyrgyzstan")}</Text>
+        </View>
+        <Text style={{ ...text, marginBottom: 14 }}>{t.t("The {app} team works every day to make the app convenient and useful for you.", { app: "Monivra" })}</Text>
+        <Text style={{ ...text, marginBottom: 14 }}>{t.t("Most likely, while you are reading this, we are working on something new for the app.")}</Text>
+        <Text style={{ ...text, marginBottom: 14 }}>{t.t("Your ideas and remarks help us a lot. Write to us through Support: we read every message.")}</Text>
+        <Text style={text}>{t.t("We hope our work will help you manage your money better and reach your goals!")}</Text>
+      </ScrollView>
+      {overflow && !atEnd ? (
+        <View pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, bottom: 6, alignItems: "center" }}>
+          <View style={{ transform: [{ rotate: "-90deg" }] }}>
+            <Icon name="right" size={28} color={p.inkSoft} />
+          </View>
+        </View>
+      ) : null}
+    </View>
   );
 }
 
