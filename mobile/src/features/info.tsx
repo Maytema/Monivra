@@ -217,11 +217,15 @@ function syncedText(at: number, t: ReturnType<typeof useT>): string {
   return `${when.date}, ${when.time}`;
 }
 
-// "d•••••@gmail.com": the first letter, dots for the rest of the name, the whole domain.
-function hiddenEmail(email: string): string {
-  const [name = "", domain = ""] = email.split("@");
-  return `${name.slice(0, 1)}${"•".repeat(Math.max(3, Math.min(6, name.length - 1)))}@${domain}`;
+// Half hidden, so a person with several accounts still tells them apart: the start and the end stay, a fixed few dots stand
+// between (the dots do not tell how long it was).
+function hideMiddle(text: string, head: number, tail: number): string {
+  return text.length <= head + tail + 2 ? `${text.slice(0, 1)}•••${text.slice(-1)}` : `${text.slice(0, head)}•••${text.slice(text.length - tail)}`;
 }
+const hiddenEmail = (email: string): string => {
+  const [name = "", domain = ""] = email.split("@");
+  return `${hideMiddle(name, 2, 2)}@${domain}`;
+};
 
 // The profile (info-pages.js `profilePage`): the orbit picture; without an account the way to sign in, with one the
 // state of the copy, the account and the two actions.
@@ -247,7 +251,7 @@ function Profile() {
   const rows: [string, string][] = session
     ? [
         ["Sync status", synced ? syncedText(synced, t) : t.t("Signed in · not synced yet")],
-        ["User ID", `${session.userId.slice(0, 4)}••••••••`],
+        ["User ID", hideMiddle(session.userId, 4, 3)],
         ["Signed in via", `${t.t("E-mail")}: ${hiddenEmail(session.email)}`],
         ["Subscription status", plan === "pro" ? t.t("Active") : t.t("Closed beta")],
       ]
