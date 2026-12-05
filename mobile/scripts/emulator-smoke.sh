@@ -69,7 +69,18 @@ for i in $(seq 10); do sleep 1; adb shell uiautomator dump /sdcard/ui.xml >/dev/
 shot 01b-setup 0
 has "Start" 01b-setup
 tap "Start"
-shot 02-accounts 4
+# The Premium offer opens by itself over the new application: check it, try the (not yet connected) buy button, close it.
+for i in $(seq 10); do sleep 1; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1; grep -q 'Money under control' /tmp/ui.xml && break; done
+shot 01c-premium 0
+has "Money under control" 01c-premium
+has "Try free for 5 days" 01c-premium
+has "Best offer" 01c-premium
+tap "Try free for 5 days"
+shot 01d-premium-unavailable 1
+has "Not available yet" 01d-premium-unavailable
+tap "OK"
+tap "Close"
+shot 02-accounts 3
 has "Cash" 02-accounts
 has "Overall balance" 02-accounts
 # The sheet of an account opens over the list and closes with "back".

@@ -72,6 +72,9 @@ for i in $(seq 40); do dump; grep -q 'text="Continue"' /tmp/ui.xml && break; sle
 tap "Continue" || { log "FAIL: no first screen"; exit 1; }
 for i in $(seq 10); do sleep 1; dump; grep -q 'text="Start"' /tmp/ui.xml && break; done
 tap "Start" || { log "FAIL: no first screen"; exit 1; }
+# The Premium offer opens over the new application by itself: close it.
+for i in $(seq 10); do sleep 1; dump; grep -q 'Money under control' /tmp/ui.xml && break; done
+tap "Close" || true
 for i in $(seq 20); do dump; grep -q 'Overall balance' /tmp/ui.xml && break; sleep 2; done
 grep -q 'Overall balance' /tmp/ui.xml || { log "FAIL: the application did not get past the first screen"; adb exec-out screencap -p > "$OUT/fail-first-screen.png"; exit 1; }
 log "started: the main screen is shown"

@@ -86,6 +86,9 @@ shot k0-start 0
 tap "Continue"
 for i in $(seq 10); do sleep 1; dump; grep -q 'text="Start"' /tmp/ui.xml && break; done
 tap "Start"
+# The Premium offer opens over the new application by itself: close it.
+for i in $(seq 10); do sleep 1; dump; grep -q 'Money under control' /tmp/ui.xml && break; done
+tap "Close" || true
 
 # K1 — the owner's case: New account, the name typed, Customize icon opened with the keyboard up.
 tab "Accounts"
