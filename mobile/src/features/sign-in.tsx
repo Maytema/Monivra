@@ -229,7 +229,7 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false, to
       </View>
       {big ? (
         <View style={{ height: 150, alignItems: "center", justifyContent: "center", marginTop: 6 }}>
-          <Stage id={step.name === "recover" ? "login" : step.name} dir={dir}>{step.name === "start" ? <ProfileBadge size={110} /> : <QuestionBadge size={110} />}</Stage>
+          <Stage id={step.name} dir={dir}>{step.name === "start" ? <ProfileBadge size={110} /> : <QuestionBadge size={110} />}</Stage>
         </View>
       ) : null}
 
