@@ -8,6 +8,7 @@ import { useCommand, useLedger, usePalette, useT } from "./app-context.tsx";
 import { byText, currencyName, currencySign, searchCurrencies, sortKey } from "./currency-names.ts";
 import { sheets, useCloseLayer } from "./sheets.tsx";
 import { Icon } from "./kit.tsx";
+import { rateText } from "./number-text.ts";
 
 const POPULAR = ["USD", "EUR", "GBP", "CNY", "JPY", "CHF", "CAD", "AUD"];
 const SORTS = [
@@ -20,14 +21,55 @@ const SORTS = [
 export const openCurrencySheet = (value: string, onPick: (code: string) => void): number => sheets.open(<CurrencySheet value={value} onPick={onPick} />, "full");
 
 function CurrencySheet({ value, onPick }: { value: string; onPick: (code: string) => void }) {
+  const p = usePalette();
+  const t = useT();
+  const close = useCloseLayer();
+  const pick = (code: string) => {
+    close();
+    onPick(code);
+  };
+  return (
+    <View style={{ flex: 1 }}>
+      <View style={{ flexDirection: "row", alignItems: "center", paddingVertical: 10, paddingHorizontal: 14 }}>
+        <Pressable accessibilityRole="button" accessibilityLabel={t.t("Close")} onPress={close} hitSlop={8} style={{ width: 52, height: 44, alignItems: "flex-start", justifyContent: "center", paddingLeft: 4 }}>
+          <Icon name="close" size={24} color={p.ink} />
+        </Pressable>
+        <Text style={{ flex: 1, textAlign: "center", color: p.ink, fontSize: 22 }}>{t.t("Select currency")}</Text>
+        <View style={{ width: 52 }} />
+      </View>
+      <CurrencyList value={value} onPick={pick} />
+    </View>
+  );
+}
+
+// The list itself: the search, the order, the sections, the rows. `rates`: the list of the exchange rates to edit: the rows show
+// the rate (and a lock when it was edited), the order is by name or by code, and the sections are edited, used, the others.
+export function CurrencyList({ value, onPick, rates = false }: { value?: string; onPick: (code: string) => void; rates?: boolean }) {
   const data = useLedger();
   const p = usePalette();
   const t = useT();
   const run = useCommand();
-  const close = useCloseLayer();
   const [text, setText] = useState("");
-  const by = (data.settings.currencySort as string) || "groups";
+  const saved = (data.settings.currencySort as string) || "groups";
+  const [own, setOwn] = useState<"name" | "code">(saved === "code" ? "code" : "name");
+  const by = rates ? own : saved;
+  const sorts = rates ? SORTS.filter(([id]) => id !== "groups") : SORTS;
+  const fixed = data.settings.fixedRates ?? [];
   const sections = useMemo((): [string, string[]][] => {
+    if (rates) {
+      const key = (code: string) => (by === "code" ? code.toLowerCase() : sortKey(code, t.locale));
+      const ordered = (codes: string[]) => [...codes].sort((a, b) => byText(key(a), key(b)));
+      const known = searchCurrencies(text, t.locale).filter((c) => c in data.rates);
+      if (text.trim()) return [["", known]];
+      const used = new Set([data.settings.currency, ...data.accounts.map((a) => a.currency), ...data.categories.map((c) => c.currency)]);
+      const edited = known.filter((c) => fixed.includes(c) && c !== "KGS");
+      const rest = known.filter((c) => !edited.includes(c));
+      return [
+        ["Edited currencies", ordered(edited)],
+        ["Currencies used", ordered(rest.filter((c) => used.has(c)))],
+        ["Other currencies", ordered(rest.filter((c) => !used.has(c)))],
+      ];
+    }
     if (text.trim()) return [["", searchCurrencies(text, t.locale)]];
     const key = (code: string) => (by === "code" ? code.toLowerCase() : sortKey(code, t.locale));
     const all = CURRENCIES.map((c) => c.code).sort((a, b) => byText(key(a), key(b)));
@@ -45,7 +87,7 @@ function CurrencySheet({ value, onPick }: { value: string; onPick: (code: string
       ["Major currencies", POPULAR.filter((c) => !used.has(c))],
       ["Other currencies", all.filter((c) => !used.has(c) && !POPULAR.includes(c))],
     ];
-  }, [text, by, t.locale, data.settings.currency, data.accounts, data.categories]);
+  }, [rates, text, by, t.locale, data.rates, fixed, data.settings.currency, data.accounts, data.categories]);
   const shown = sections.filter(([, codes]) => codes.length);
   // One flat, virtualized list: the headings and the rows; only what is on the screen is drawn. The rows of
   // a section sit on one tinted card (the first and the last round its corners).
@@ -63,26 +105,15 @@ function CurrencySheet({ value, onPick }: { value: string; onPick: (code: string
     for (const r of rows) out.push(y), (y += rowHeight(r));
     return out;
   }, [rows]);
-  const pick = (code: string) => {
-    close();
-    onPick(code);
-  };
   return (
     <View style={{ flex: 1 }}>
-      <View style={{ flexDirection: "row", alignItems: "center", paddingVertical: 10, paddingHorizontal: 14 }}>
-        <Pressable accessibilityRole="button" accessibilityLabel={t.t("Close")} onPress={close} hitSlop={8} style={{ width: 52, height: 44, alignItems: "flex-start", justifyContent: "center", paddingLeft: 4 }}>
-          <Icon name="close" size={24} color={p.ink} />
-        </Pressable>
-        <Text style={{ flex: 1, textAlign: "center", color: p.ink, fontSize: 22 }}>{t.t("Select currency")}</Text>
-        <View style={{ width: 52 }} />
-      </View>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginHorizontal: 17, marginBottom: 8, paddingHorizontal: 14, borderWidth: 1, borderColor: p.line, borderRadius: 14, backgroundColor: p.bg }}>
         <Icon name="search" size={20} color={p.muted} />
         <TextInput value={text} onChangeText={setText} placeholder={t.t("Code, name or country")} placeholderTextColor={p.muted} autoCorrect={false} style={{ flex: 1, minHeight: 48, color: p.ink, fontSize: 16, paddingVertical: 0 }} />
       </View>
       <View style={{ flexDirection: "row", gap: 8, paddingTop: 10, paddingBottom: 6, paddingHorizontal: 17 }}>
-        {SORTS.map(([id, label]) => (
-          <Pressable key={id} accessibilityRole="button" accessibilityState={{ selected: by === id }} onPress={() => run((tx) => (tx.setSettings({ currencySort: id }), true))} style={{ flex: 1, minWidth: 0, minHeight: 40, paddingHorizontal: 4, alignItems: "center", justifyContent: "center", borderRadius: 20, borderWidth: 1, borderColor: by === id ? p.accent : p.line, backgroundColor: by === id ? p.accent : "transparent" }}>
+        {sorts.map(([id, label]) => (
+          <Pressable key={id} accessibilityRole="button" accessibilityState={{ selected: by === id }} onPress={() => (rates ? setOwn(id as "name" | "code") : run((tx) => (tx.setSettings({ currencySort: id }), true)))} style={{ flex: 1, minWidth: 0, minHeight: 40, paddingHorizontal: 4, alignItems: "center", justifyContent: "center", borderRadius: 20, borderWidth: 1, borderColor: by === id ? p.accent : p.line, backgroundColor: by === id ? p.accent : "transparent" }}>
             <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={{ width: "100%", textAlign: "center", color: by === id ? p.onAccent : p.ink, fontSize: 14 }}>{t.t(label)}</Text>
           </Pressable>
         ))}
@@ -105,7 +136,7 @@ function CurrencySheet({ value, onPick }: { value: string; onPick: (code: string
             </View>
           ) : (
             <View style={{ height: rowHeight(item), paddingTop: item.first ? 4 : 0, paddingBottom: item.last ? 4 : 0 }}>
-              <CurrencyRow code={item.code} chosen={item.code === value} locale={t.locale} onPick={pick} />
+              <CurrencyRow code={item.code} chosen={item.code === value} locale={t.locale} onPick={onPick} rate={rates ? rateText(data.rates[item.code]) : undefined} locked={rates && fixed.includes(item.code)} />
             </View>
           )
         }
@@ -121,7 +152,7 @@ const HEAD_HEIGHT = 44;
 const ROW_HEIGHT = 56;
 const rowHeight = (r: Row | undefined): number => (!r ? ROW_HEIGHT : r.kind === "head" ? HEAD_HEIGHT : ROW_HEIGHT + (r.first ? 4 : 0) + (r.last ? 4 : 0));
 
-const CurrencyRow = memo(function CurrencyRow({ code, chosen, locale, onPick }: { code: string; chosen: boolean; locale: string; onPick: (code: string) => void }) {
+const CurrencyRow = memo(function CurrencyRow({ code, chosen, locale, onPick, rate, locked }: { code: string; chosen: boolean; locale: string; onPick: (code: string) => void; rate?: string; locked?: boolean }) {
   const p = usePalette();
   const sign = currencySign(code);
   const name = currencyName(code, locale);
@@ -133,12 +164,19 @@ const CurrencyRow = memo(function CurrencyRow({ code, chosen, locale, onPick }: 
       onPress={() => onPick(code)}
       style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 14, height: ROW_HEIGHT, paddingVertical: 6, paddingHorizontal: 18, borderRadius: 14, backgroundColor: pressed || chosen ? p.tint : "transparent" })}
     >
-      <View style={{ width: 23, height: 23, borderRadius: 12, borderWidth: 2, borderColor: chosen ? p.accent : p.muted, alignItems: "center", justifyContent: "center" }}>{chosen ? <View style={{ width: 11, height: 11, borderRadius: 6, backgroundColor: p.accent }} /> : null}</View>
+      {rate === undefined ? <View style={{ width: 23, height: 23, borderRadius: 12, borderWidth: 2, borderColor: chosen ? p.accent : p.muted, alignItems: "center", justifyContent: "center" }}>{chosen ? <View style={{ width: 11, height: 11, borderRadius: 6, backgroundColor: p.accent }} /> : null}</View> : null}
       <View style={{ flex: 1 }}>
         <Text numberOfLines={1} style={{ color: p.ink, fontSize: 16 }}>{name}</Text>
         <Text style={{ color: p.muted, fontSize: 12 }}>{code}</Text>
       </View>
-      <Text style={{ minWidth: 45, textAlign: "right", color: p.ink, fontSize: 16 }}>{sign === code ? "" : sign}</Text>
+      {rate === undefined ? (
+        <Text style={{ minWidth: 45, textAlign: "right", color: p.ink, fontSize: 16 }}>{sign === code ? "" : sign}</Text>
+      ) : (
+        <>
+          {locked ? <Icon name="lock" size={15} filled color={p.accent} /> : null}
+          <Text style={{ color: p.ink, fontSize: 16 }}>{rate}</Text>
+        </>
+      )}
     </Pressable>
   );
 });

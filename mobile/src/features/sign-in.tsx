@@ -1,13 +1,11 @@
 // Sign-in and registration. One screen that changes in place, each step sliding in:
-// start (Google or e-mail, with "more details") -> choose (have an account or not) -> sign in / create account / forgotten
+// start (Google or e-mail, the questions below) -> choose (have an account or not) -> sign in / create account / forgotten
 // password -> the code from the e-mail -> a new password.
 // The password is sent to the server once and never kept on the phone; a forgotten one is replaced through a code sent to the e-mail.
 import { useEffect, useRef, useState, type ComponentRef } from "react";
-import { ScrollView, Text, TextInput, View } from "react-native";
-import Svg, { Circle } from "react-native-svg";
+import { BackHandler, ScrollView, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Pressable } from "../ui/pressable.tsx";
-import { BrandMark } from "../ui/brand-mark.tsx";
 import { usePalette, useT } from "../ui/app-context.tsx";
 import { Button, Icon } from "../ui/kit.tsx";
 import { authConfig } from "../platform/auth-config.ts";
@@ -16,11 +14,11 @@ import { writeSession } from "../platform/auth-session.ts";
 import { AuthError } from "../services/auth/http.ts";
 import { CODE_LENGTH, isCompleteCode, isStrongEnough, isValidEmail, requestCode, requestRecovery, resendSignupCode, resendWait, signInWithPassword, signUp, updatePassword, verifyCode, type CodeKind, type Session } from "../services/auth/gotrue.ts";
 import { accountMessage } from "./account-messages.ts";
-import { FloatField, GoogleG, Note, PasswordRules, Pulse, Shake, Stage } from "./sign-in-parts.tsx";
+import { FloatField, GoogleG, Note, PasswordRules, Shake, Stage } from "./sign-in-parts.tsx";
+import { ProfileBadge, QuestionBadge } from "./sign-in-art.tsx";
 
 type Step =
   | { name: "start" }
-  | { name: "info" }
   | { name: "choose" }
   | { name: "login" }
   | { name: "signup" }
@@ -29,7 +27,7 @@ type Step =
   | { name: "newpass"; session: Session };
 
 // How deep a step is: moving to a deeper one slides forward, to a shallower one slides back.
-const DEPTH: Record<Step["name"], number> = { start: 0, info: 1, choose: 1, login: 2, signup: 2, recover: 2, code: 3, newpass: 4 };
+const DEPTH: Record<Step["name"], number> = { start: 0, choose: 1, login: 2, signup: 2, recover: 2, code: 3, newpass: 4 };
 
 // The questions of the "More details" step: what signing in gives, how to restore on another phone, whether it is safe.
 const FAQ: readonly (readonly [string, string])[] = [
@@ -38,7 +36,8 @@ const FAQ: readonly (readonly [string, string])[] = [
   ["Is my password safe?", "The password is sent to the server once over a protected connection and is never kept on your phone."],
 ];
 
-export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (session: Session) => void; onGuest: () => void; onBack?: () => void; recoverFor?: string }) {
+// `padded`: the page already sits inside the system bars (a layer over the screen), so no inset is added here.
+export function SignIn({ onDone, onGuest, onBack, recoverFor, padded = false }: { onDone: (session: Session) => void; onGuest: () => void; onBack?: () => void; recoverFor?: string; padded?: boolean }) {
   const p = usePalette();
   const t = useT();
   const [step, setStepRaw] = useState<Step>(recoverFor ? { name: "recover" } : { name: "start" });
@@ -53,7 +52,8 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
   const [now, setNow] = useState(() => Date.now());
   const [soon, setSoon] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
-  const insets = useSafeAreaInsets();
+  const system = useSafeAreaInsets();
+  const insets = padded ? { top: 0, bottom: 0 } : system;
   const codeInput = useRef<ComponentRef<typeof TextInput>>(null);
 
   const go = (next: Step) => {
@@ -185,62 +185,57 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
     setAgain("");
     if (step.name === "code") return go(step.kind === "signup" ? { name: "signup" } : step.kind === "recovery" ? { name: "recover" } : { name: "login" });
     if (recoverFor && step.name === "recover") return onBack?.();
-    go(step.name === "choose" || step.name === "info" ? { name: "start" } : { name: "choose" });
+    go(step.name === "choose" ? { name: "start" } : { name: "choose" });
   };
+
+  // The system's back goes one step back, like the arrow; from the first step it leaves as it did.
+  const backRef = useRef(backFrom);
+  backRef.current = backFrom;
+  const firstRef = useRef(true);
+  firstRef.current = step.name === "start" || (!!recoverFor && step.name === "recover");
+  useEffect(() => {
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (firstRef.current) return false;
+      backRef.current();
+      return true;
+    });
+    return () => sub.remove();
+  }, []);
 
   const wait = step.name === "code" ? resendWait(step.sentAt, now) : 0;
   const big = step.name === "start" || step.name === "choose";
-  const bare = step.name === "info";
-  const badge = big ? 96 : 72;
-  const ring = big ? 250 : 150;
-  const heroHeight = bare ? 64 + insets.top : big ? 236 + insets.top : 140 + insets.top;
-  const heroIcon = step.name === "start" ? "cloud" : step.name === "choose" ? "help" : step.name === "login" || step.name === "newpass" ? "lock" : step.name === "recover" ? "key" : step.name === "signup" ? "user" : "mail";
-  const showBack = step.name !== "start" && step.name !== "newpass";
-  const disc = p.dark ? p.dialog : p.soft;
+  const barTitle = step.name === "login" ? "Sign in" : step.name === "signup" ? "Sign up" : step.name === "recover" ? "Forgot the password?" : step.name === "newpass" ? "New password" : step.name === "code" ? (step.kind === "signup" ? "Confirm your e-mail" : "Enter the code") : "";
+  const showBack = step.name !== "newpass" && (step.name !== "start" || !!onBack);
   const mismatch = again.length > 0 && password !== again;
 
   return (
-    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, backgroundColor: p.bg, paddingBottom: Math.max(20, insets.bottom + 12) }}>
-      {/* A flat background: a soft halo and the badge, no gradient edge. */}
-      <View style={{ height: heroHeight, alignItems: "center", justifyContent: "center", paddingTop: insets.top }}>
-        {bare ? null : (
-          <>
-            <Svg width={ring} height={ring} style={{ position: "absolute", top: "50%", marginTop: -ring / 2 + insets.top / 2 }} pointerEvents="none">
-              <Circle cx={ring / 2} cy={ring / 2} r={ring / 2} fill={p.accent} opacity={0.05} />
-              <Circle cx={ring / 2} cy={ring / 2} r={ring * 0.38} fill={p.accent} opacity={0.07} />
-            </Svg>
-            <Pulse key={step.name} size={badge} />
-            <Stage id={heroIcon} dir={1}>
-              {step.name === "choose" ? (
-                <View style={{ width: badge, height: badge, borderRadius: badge / 2, backgroundColor: p.dark ? "#f3f0fa" : "#14102a", alignItems: "center", justifyContent: "center", borderWidth: 3, borderColor: p.tint }}>
-                  <Icon name="help" size={44} color={p.dark ? "#14102a" : "#ffffff"} />
-                </View>
-              ) : (
-                <View style={{ width: badge, height: badge, borderRadius: badge / 2, backgroundColor: disc, alignItems: "center", justifyContent: "center" }}>
-                  {step.name === "start" ? <BrandMark height={50} /> : <Icon name={heroIcon} size={badge * 0.38} color={p.accent} />}
-                  {step.name === "start" ? (
-                    <View style={{ position: "absolute", right: -4, bottom: 2, width: 32, height: 32, borderRadius: 16, backgroundColor: p.accent, borderWidth: 3, borderColor: p.bg, alignItems: "center", justifyContent: "center" }}>
-                      <Icon name="cloud" size={15} color="#ffffff" />
-                    </View>
-                  ) : null}
-                </View>
-              )}
-            </Stage>
-          </>
-        )}
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, backgroundColor: p.bg, paddingBottom: Math.max(16, insets.bottom + 8) }}>
+      {/* The top bar: the arrow and, on the short steps, the title. The two first steps have the big badge instead. */}
+      <View style={{ height: 56 + insets.top, paddingTop: insets.top, flexDirection: "row", alignItems: "center", paddingHorizontal: 8 }}>
         {showBack ? (
-          <Pressable accessibilityRole="button" accessibilityLabel={t.t("Back")} onPress={backFrom} hitSlop={8} style={{ position: "absolute", left: 16, top: insets.top + 8, width: 44, height: 44, borderRadius: 22, backgroundColor: p.soft, alignItems: "center", justifyContent: "center" }}>
-            <Icon name="back" size={22} color={p.ink} />
+          <Pressable accessibilityRole="button" accessibilityLabel={t.t("Back")} onPress={backFrom} hitSlop={8} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
+            <Icon name="back" size={24} color={p.ink} />
           </Pressable>
-        ) : null}
+        ) : (
+          <View style={{ width: 44 }} />
+        )}
+        <Text numberOfLines={1} accessibilityRole="header" style={{ flex: 1, textAlign: "center", color: p.ink, fontSize: 19, fontWeight: "500" }}>{barTitle ? t.t(barTitle) : ""}</Text>
+        <View style={{ width: 44 }} />
       </View>
+      {big ? (
+        <View style={{ height: 150, alignItems: "center", justifyContent: "center", marginTop: 6 }}>
+          <Stage id={step.name} dir={dir}>{step.name === "start" ? <ProfileBadge size={110} /> : <QuestionBadge size={110} />}</Stage>
+        </View>
+      ) : null}
 
       <View style={{ paddingHorizontal: 24, flex: 1 }}>
         <Stage id={step.name} dir={dir}>
-          <Text accessibilityRole="header" style={{ color: p.ink, fontSize: 28, fontWeight: "600", textAlign: "center" }}>
-            {t.t(step.name === "start" ? "Login to the application" : step.name === "info" ? "More details" : step.name === "choose" ? "Do you have an account?" : step.name === "login" ? "Sign in" : step.name === "signup" ? "Sign up" : step.name === "recover" ? "Forgot the password?" : step.name === "newpass" ? "New password" : step.kind === "signup" ? "Confirm your e-mail" : "Enter the code")}
-          </Text>
-          <Text style={{ color: p.muted, fontSize: 15, lineHeight: 22, textAlign: "center", marginTop: 8, marginBottom: step.name === "info" ? 0 : 22, paddingHorizontal: 8 }}>
+          {big ? (
+            <Text accessibilityRole="header" style={{ color: p.ink, fontSize: 24, fontWeight: "500", textAlign: "center", marginTop: 14 }}>
+              {t.t(step.name === "start" ? "Login to the application" : "Do you have an account?")}
+            </Text>
+          ) : null}
+          <Text style={{ color: p.muted, fontSize: 15, lineHeight: 22, textAlign: "center", marginTop: big ? 8 : 4, marginBottom: big ? 22 : 16, paddingHorizontal: 8 }}>
             {step.name === "start" ? t.t("Sign in to keep a copy of your data and restore it on another phone.") : null}
             {step.name === "choose" ? t.t("Sign in if you are already registered, or create a new account.") : null}
             {step.name === "login" ? t.t("Enter your e-mail and password.") : null}
@@ -251,25 +246,33 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
           </Text>
 
           {step.name === "start" ? (
-            <Pressable accessibilityRole="button" onPress={() => go({ name: "info" })} style={{ flexDirection: "row", alignItems: "center", gap: 14, paddingVertical: 14, paddingHorizontal: 4, borderTopWidth: 1, borderBottomWidth: 1, borderColor: p.line }}>
-              <Icon name="info" size={20} color={p.inkSoft} />
-              <Text style={{ flex: 1, color: p.ink, fontSize: 15 }}>{t.t("More details")}</Text>
-              <Icon name="right" size={20} color={p.inkSoft} />
-            </Pressable>
-          ) : null}
-
-          {step.name === "info" ? (
-            <View style={{ marginTop: 6 }}>
+            <>
+              <Pressable accessibilityRole="button" onPress={() => setSoon(true)} style={({ pressed }) => ({ height: 54, borderRadius: 27, backgroundColor: p.accent, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12, opacity: pressed ? 0.85 : 1 })}>
+                <View style={{ width: 30, height: 30, borderRadius: 15, backgroundColor: "#ffffff", alignItems: "center", justifyContent: "center" }}>
+                  <GoogleG />
+                </View>
+                <Text style={{ color: p.onAccent, fontSize: 16, fontWeight: "600" }}>{t.t("Continue with Google")}</Text>
+              </Pressable>
+              {soon ? <Text style={{ color: p.muted, fontSize: 13.5, textAlign: "center", marginTop: 10 }}>{t.t("Sign-in with Google is not available yet. It is coming soon.")}</Text> : null}
+              <View style={{ height: 12 }} />
+              <Pressable accessibilityRole="button" onPress={() => go({ name: "choose" })} style={({ pressed }) => ({ height: 54, borderRadius: 27, borderWidth: 1.5, borderColor: p.line, backgroundColor: p.bg, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12, opacity: pressed ? 0.75 : 1 })}>
+                <Icon name="mail" size={20} color={p.ink} />
+                <Text style={{ color: p.ink, fontSize: 16, fontWeight: "500" }}>{t.t("Continue with e-mail")}</Text>
+              </Pressable>
+              {/* More information: short questions, each with a plus that turns into a cross when it is open. */}
+              <Text style={{ color: p.muted, fontSize: 13, fontWeight: "600", marginTop: 26, marginBottom: 4, marginLeft: 4 }}>{t.t("More information")}</Text>
               {FAQ.map(([question, answer], i) => (
                 <View key={question} style={{ borderBottomWidth: 1, borderBottomColor: p.line }}>
-                  <Pressable accessibilityRole="button" accessibilityState={{ expanded: open === i }} onPress={() => setOpen(open === i ? null : i)} style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 16 }}>
-                    <Text style={{ flex: 1, color: p.ink, fontSize: 16 }}>{t.t(question)}</Text>
-                    <Icon name={open === i ? "up" : "down"} size={20} color={p.inkSoft} />
+                  <Pressable accessibilityRole="button" accessibilityState={{ expanded: open === i }} onPress={() => setOpen(open === i ? null : i)} style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 15, paddingHorizontal: 4 }}>
+                    <Text style={{ flex: 1, color: p.ink, fontSize: 15.5 }}>{t.t(question)}</Text>
+                    <View style={{ transform: [{ rotate: open === i ? "45deg" : "0deg" }] }}>
+                      <Icon name="plus" size={20} color={p.inkSoft} />
+                    </View>
                   </Pressable>
-                  {open === i ? <Text style={{ color: p.muted, fontSize: 15, lineHeight: 22, paddingBottom: 16 }}>{t.t(answer)}</Text> : null}
+                  {open === i ? <Text style={{ color: p.muted, fontSize: 14.5, lineHeight: 21, paddingBottom: 15, paddingHorizontal: 4 }}>{t.t(answer)}</Text> : null}
                 </View>
               ))}
-            </View>
+            </>
           ) : null}
 
           {step.name === "login" || step.name === "signup" || step.name === "recover" ? (
@@ -368,20 +371,6 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
         </Stage>
 
         <View style={{ flex: 1, minHeight: 20 }} />
-        {step.name === "start" ? (
-          <Stage id="start-buttons" dir={dir}>
-            <Pressable accessibilityRole="button" onPress={() => setSoon(true)} style={({ pressed }) => ({ height: 54, borderRadius: 27, borderWidth: 1.5, borderColor: p.line, backgroundColor: p.bg, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12, opacity: pressed ? 0.75 : 1 })}>
-              <GoogleG />
-              <Text style={{ color: p.ink, fontSize: 16, fontWeight: "500" }}>{t.t("Continue with Google")}</Text>
-            </Pressable>
-            {soon ? <Text style={{ color: p.muted, fontSize: 13.5, textAlign: "center", marginTop: 10 }}>{t.t("Sign-in with Google is not available yet. It is coming soon.")}</Text> : null}
-            <View style={{ height: 12 }} />
-            <Pressable accessibilityRole="button" onPress={() => go({ name: "choose" })} style={({ pressed }) => ({ height: 54, borderRadius: 27, borderWidth: 1.5, borderColor: p.line, backgroundColor: p.bg, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12, opacity: pressed ? 0.75 : 1 })}>
-              <Icon name="mail" size={20} color={p.ink} />
-              <Text style={{ color: p.ink, fontSize: 16, fontWeight: "500" }}>{t.t("Continue with e-mail")}</Text>
-            </Pressable>
-          </Stage>
-        ) : null}
         {step.name === "choose" ? (
           <Stage id="choose-buttons" dir={dir}>
             <Button label="Sign in" onPress={() => go({ name: "login" })} />
@@ -389,16 +378,12 @@ export function SignIn({ onDone, onGuest, onBack, recoverFor }: { onDone: (sessi
             <Button kind="outline" label="Sign up" onPress={() => go({ name: "signup" })} />
           </Stage>
         ) : null}
-        <View style={{ height: 12 }} />
-        {step.name === "start" ? (
-          <Pressable accessibilityRole="button" onPress={onGuest} style={({ pressed }) => ({ height: 48, borderRadius: 24, backgroundColor: pressed ? p.line : p.soft, alignItems: "center", justifyContent: "center", marginTop: 10 })}>
-            <Text style={{ color: p.ink, fontSize: 15.5, fontWeight: "500" }}>{t.t("Continue as guest")}</Text>
+        {/* Only at the very first start, where signing in is offered: a thin line, not a button to press first. */}
+        {step.name === "start" && !padded ? (
+          <Pressable accessibilityRole="button" onPress={onGuest} style={({ pressed }) => ({ height: 42, borderRadius: 21, borderWidth: 1, borderColor: p.line, alignItems: "center", justifyContent: "center", marginTop: 20, opacity: pressed ? 0.6 : 1 })}>
+            <Text style={{ color: p.muted, fontSize: 14.5 }}>{t.t("Continue as guest")}</Text>
           </Pressable>
         ) : null}
-        <View style={{ flexDirection: "row", gap: 6, justifyContent: "center", alignItems: "center", marginTop: 16 }}>
-          <Icon name="lock" size={14} color={p.muted} />
-          <Text style={{ color: p.muted, fontSize: 12.5 }}>{t.t("Protected connection")}</Text>
-        </View>
       </View>
     </ScrollView>
   );

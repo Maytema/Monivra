@@ -16,6 +16,18 @@ export async function updateRatesNow(): Promise<void> {
   toast(result?.ok ? "Rates updated" : "The rates could not be updated: no source answered");
 }
 
+// "Today at 15:11", "Yesterday at 15:11" or "03.12 15:11": when the rates were last updated, on this phone's clock.
+function stampText(iso: string, t: ReturnType<typeof useT>): string {
+  const at = new Date(iso);
+  const two = (n: number) => String(n).padStart(2, "0");
+  const time = `${two(at.getHours())}:${two(at.getMinutes())}`;
+  const day = (d: Date) => Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+  const ago = day(new Date()) - day(at);
+  if (ago === 0) return t.t("Today at {time}", { time });
+  if (ago === 1) return t.t("Yesterday at {time}", { time });
+  return `${two(at.getDate())}.${two(at.getMonth() + 1)} ${time}`;
+}
+
 export function RatesScreen() {
   const data = useLedger();
   const p = usePalette();
@@ -45,12 +57,12 @@ export function RatesScreen() {
       <Stack.Screen options={{ title: t.t("Exchange rates") }} />
       <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
         <Text style={{ color: p.muted, fontSize: 13, textAlign: "center", paddingVertical: 12, paddingHorizontal: 18 }}>
-          {state ? `${t.t("Last attempt")}: ${state.at.slice(0, 16).replace("T", " ")} UTC · ${state.ok ? t.t("updated") : t.t("no source answered")}` : ""}
+          {state ? (state.ok ? t.t("Last refresh: {when}", { when: stampText(state.at, t) }) : t.t("The last update failed")) : ""}
         </Text>
-        <SwitchRow label="Automatic rates" hint="The rates are updated by themselves once a day" value={!!data.settings.autoRates} onChange={(autoRates) => run((tx) => (tx.setSettings({ autoRates }), true))} />
-        <SettingRow title={busy ? "Updating…" : "Update now"} caption="Ask the sources for the rates now" chevron={false} onPress={busy ? undefined : () => void update()} />
-        <SettingRow title="Edit rates" caption="An edited rate is not changed by the automatic update" onPress={() => router.push("/rates-edit")} />
-        <SettingRow title="Reset all manual edits" caption="Every edited rate becomes automatic again" chevron={false} onPress={reset} />
+        <SwitchRow label="Automatic rates" hint="Once a day" value={!!data.settings.autoRates} onChange={(autoRates) => run((tx) => (tx.setSettings({ autoRates }), true))} />
+        <SettingRow title={busy ? "Updating…" : "Update now"} chevron={false} onPress={busy ? undefined : () => void update()} />
+        <SettingRow title="Edit rates" caption="Edited rates are not updated" onPress={() => router.push("/rates-edit")} />
+        <SettingRow title="Reset all manual edits" caption="Back to automatic rates" chevron={false} onPress={reset} />
         {RATE_PROVIDERS.filter((x) => x.attribution && usedProviders.has(x.id)).map((x) => (
           <Text key={x.id} style={{ color: p.accentInk, fontSize: 12, paddingHorizontal: 18, paddingTop: 12 }} onPress={() => void Linking.openURL(x.attribution!.url)}>
             {x.attribution!.text}

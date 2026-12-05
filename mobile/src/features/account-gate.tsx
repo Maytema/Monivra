@@ -148,6 +148,7 @@ function SignInLayer({ onDone, recoverFor }: { onDone: (session: Session) => voi
   return (
     <LedgerLook>
       <SignIn
+        padded
         recoverFor={recoverFor}
         onBack={() => close()}
         onGuest={() => close()}
