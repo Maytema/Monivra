@@ -63,7 +63,7 @@ export function SyncLine() {
   }
   return (
     <Pressable accessibilityRole="button" onPress={openProfile} style={{ flexDirection: "row", alignItems: "center", gap: 12, height: 34, paddingHorizontal: 18, borderBottomWidth: 1, borderBottomColor: p.line }}>
-      <Icon name="cloud" size={20} color={color} />
+      <Icon name={status.kind === "out" ? "syncProblem" : "cloud"} size={22} color={color} />
       <Text style={{ color: textColor, fontSize: 13 }}>{text}</Text>
     </Pressable>
   );
