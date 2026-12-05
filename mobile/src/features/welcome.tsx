@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Animated, Easing, Text, View } from "react-native";
 import { getLocales } from "expo-localization";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { CURRENCIES } from "../domain/currencies.ts";
 import { formatNumber, NUMBER_FORMATS } from "../domain/money.ts";
 import { currencyName } from "../ui/currency-names.ts";
@@ -14,7 +15,7 @@ import { appStore, usePalette, useT } from "../ui/app-context.tsx";
 import { Pressable } from "../ui/pressable.tsx";
 import { BrandMark } from "../ui/brand-mark.tsx";
 import { Button, Icon } from "../ui/kit.tsx";
-import { openPremium } from "./premium.tsx";
+import { PremiumPage } from "./premium.tsx";
 
 // The format that matches the phone's separators (a space or a no-break space groups the same way).
 export function guessFormat(group: string | null | undefined, decimal: string | null | undefined): string {
@@ -40,13 +41,22 @@ export function Welcome() {
   const p = usePalette();
   const t = useT();
   const locale = getLocales()[0];
-  const [step, setStep] = useState<"hello" | "money">("hello");
+  const insets = useSafeAreaInsets();
+  const [step, setStep] = useState<"hello" | "money" | "premium">("hello");
   const [formats, setFormats] = useState(false);
   const [currency, setCurrency] = useState(() => guessCurrency(locale?.currencyCode, "USD"));
   const [format, setFormat] = useState(() => guessFormat(locale?.digitGroupingSeparator, locale?.decimalSeparator));
   const link = { color: p.accentInk, textDecorationLine: "underline" } as const;
+  const begin = () => appStore().begin("starter", t.t, { currency, numberFormat: format });
+  // The Premium offer is the last step, before the application: nothing of it is seen behind.
+  if (step === "premium")
+    return (
+      <View style={{ flex: 1, backgroundColor: p.bg, paddingTop: insets.top, paddingBottom: insets.bottom }}>
+        <PremiumPage onClose={begin} />
+      </View>
+    );
   return (
-    <View style={{ flex: 1, backgroundColor: p.bg, paddingHorizontal: 24, paddingBottom: 28 }}>
+    <View style={{ flex: 1, backgroundColor: p.bg, paddingHorizontal: 24, paddingTop: insets.top, paddingBottom: 28 + insets.bottom }}>
       <Fade id={step}>
         {step === "hello" ? (
           <>
@@ -89,11 +99,7 @@ export function Welcome() {
                   : null}
               </View>
             </View>
-            <Button label="Start" onPress={() => {
-              appStore().begin("starter", t.t, { currency, numberFormat: format });
-              // The Premium offer, once, over the application that has just opened.
-              setTimeout(openPremium, 500);
-            }} />
+            <Button label="Start" onPress={() => setStep("premium")} />
           </>
         )}
       </Fade>

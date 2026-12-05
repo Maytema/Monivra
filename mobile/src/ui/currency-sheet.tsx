@@ -7,6 +7,7 @@ import { CURRENCIES } from "../domain/currencies.ts";
 import { useCommand, useLedger, usePalette, useT } from "./app-context.tsx";
 import { byText, currencyName, currencySign, searchCurrencies, sortKey } from "./currency-names.ts";
 import { sheets, useCloseLayer } from "./sheets.tsx";
+import Svg, { Path } from "react-native-svg";
 import { Icon } from "./kit.tsx";
 import { rateText } from "./number-text.ts";
 
@@ -173,10 +174,19 @@ const CurrencyRow = memo(function CurrencyRow({ code, chosen, locale, onPick, ra
         <Text style={{ minWidth: 45, textAlign: "right", color: p.ink, fontSize: 16 }}>{sign === code ? "" : sign}</Text>
       ) : (
         <>
-          {locked ? <Icon name="lock" size={15} filled color={p.accent} /> : null}
+          {locked ? <LockMark color={p.accent} /> : null}
           <Text style={{ color: p.ink, fontSize: 16 }}>{rate}</Text>
         </>
       )}
     </Pressable>
   );
 });
+
+// The padlock of an edited rate: a solid rounded body with a keyhole under a round shackle.
+function LockMark({ color }: { color: string }) {
+  return (
+    <Svg width={18} height={18} viewBox="0 0 24 24">
+      <Path fill={color} d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+    </Svg>
+  );
+}

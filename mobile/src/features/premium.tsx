@@ -1,5 +1,5 @@
-// The Premium offer (the owner, 2026-12-06): a full page opened once after the first start and from the Premium plate of the
-// More tab. A close cross at the right (reached by the thumb), a centred headline, three benefit cards, three plans with the
+// The Premium offer (the owner, 2026-12-06): a full page shown once as the last step of the first start (before the application
+// opens) and from the Premium plate of the More tab; it fits one screen, no scrolling. A close cross at the right (reached by the thumb), a centred headline, three benefit cards, three plans with the
 // yearly one chosen and in green (money, a good deal), the button in the theme colour. Buying is not connected yet: the button
 // says so in a short dialog. The prices below are SAMPLES until Google Play gives the real ones.
 import { useState } from "react";
@@ -41,19 +41,19 @@ function Benefit({ icon, title, text }: { icon: keyof typeof ICON_PATHS; title: 
   const p = usePalette();
   const t = useT();
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 14, backgroundColor: p.sheet, borderWidth: 1, borderColor: p.line, borderRadius: 18, paddingVertical: 11, paddingHorizontal: 14 }}>
-      <View style={{ width: 46, height: 46, borderRadius: 14, backgroundColor: p.soft, alignItems: "center", justifyContent: "center" }}>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
+      <View style={{ width: 42, height: 42, borderRadius: 13, backgroundColor: p.soft, alignItems: "center", justifyContent: "center" }}>
         <Glyph name={icon} color={p.accentInk} />
       </View>
       <View style={{ flex: 1 }}>
-        <Text style={{ color: p.ink, fontSize: 16.5, fontWeight: "600" }}>{t.t(title)}</Text>
-        <Text style={{ color: p.muted, fontSize: 13.5, lineHeight: 19 }}>{t.t(text)}</Text>
+        <Text style={{ color: p.ink, fontSize: 16, fontWeight: "600" }}>{t.t(title)}</Text>
+        <Text style={{ color: p.muted, fontSize: 13.5, lineHeight: 18 }}>{t.t(text)}</Text>
       </View>
     </View>
   );
 }
 
-function PlanRow({ chosen, onPress, name, line, price, tail, badge, saving, mid }: { chosen: boolean; onPress: () => void; name: string; line: string; price: string; tail?: string; badge?: string; saving?: string; mid?: boolean }) {
+function PlanRow({ chosen, onPress, name, line, price, tail, badge }: { chosen: boolean; onPress: () => void; name: string; line?: string; price: string; tail?: string; badge?: string }) {
   const p = usePalette();
   const t = useT();
   const onGreen = p.dark ? "#06261c" : "#ffffff";
@@ -62,36 +62,30 @@ function PlanRow({ chosen, onPress, name, line, price, tail, badge, saving, mid 
       accessibilityRole="radio"
       accessibilityState={{ selected: chosen }}
       onPress={onPress}
-      style={{ flexDirection: "row", alignItems: "center", gap: 14, borderRadius: 18, borderWidth: chosen ? 2.5 : 1.5, borderColor: chosen ? p.positive : p.line, backgroundColor: chosen ? `${p.positive}22` : p.sheet, paddingVertical: mid ? 15 : 11, paddingHorizontal: 16 }}
+      style={{ flexDirection: "row", alignItems: "center", gap: 14, borderRadius: 16, borderWidth: chosen ? 2 : 1, borderColor: chosen ? p.positive : p.line, backgroundColor: chosen ? `${p.positive}14` : "transparent", paddingVertical: 11, paddingHorizontal: 16 }}
     >
-      <View style={{ width: 22, height: 22, borderRadius: 11, borderWidth: chosen ? 7 : 2, borderColor: chosen ? p.positive : p.muted, backgroundColor: p.bg }} />
+      <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: chosen ? 6 : 1.5, borderColor: chosen ? p.positive : p.muted }} />
       <View style={{ flex: 1 }}>
-        <Text style={{ color: p.ink, fontSize: 17, fontWeight: "600" }}>{t.t(name)}</Text>
-        <Text style={{ color: p.muted, fontSize: 13, lineHeight: 18 }}>{line}</Text>
+        <Text style={{ color: p.ink, fontSize: 16.5, fontWeight: "600" }}>{t.t(name)}</Text>
+        {line ? <Text style={{ color: p.muted, fontSize: 13, lineHeight: 17 }}>{line}</Text> : null}
       </View>
-      <View style={{ alignItems: "flex-end", gap: 3 }}>
-        <Text style={{ color: p.ink, fontSize: 19, fontWeight: "700" }}>{price}</Text>
-        {saving ? (
-          <View style={{ backgroundColor: p.dark ? p.positive : p.positiveInk, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2 }}>
-            <Text style={{ color: onGreen, fontSize: 13, fontWeight: "700" }}>{saving}</Text>
-          </View>
-        ) : tail ? (
-          <Text style={{ color: p.muted, fontSize: 12.5 }}>{tail}</Text>
-        ) : null}
+      <View style={{ alignItems: "flex-end" }}>
+        <Text style={{ color: p.ink, fontSize: 18, fontWeight: "700" }}>{price}</Text>
+        {tail ? <Text style={{ color: p.muted, fontSize: 12.5 }}>{tail}</Text> : null}
       </View>
       {badge ? (
-        <View style={{ position: "absolute", top: -11, right: 16, backgroundColor: p.dark ? p.positive : p.positiveInk, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 3 }}>
-          <Text style={{ color: onGreen, fontSize: 11.5, fontWeight: "700" }}>{t.t(badge)}</Text>
+        <View style={{ position: "absolute", top: -9, right: 16, backgroundColor: p.dark ? p.positive : p.positiveInk, borderRadius: 7, paddingHorizontal: 8, paddingVertical: 2 }}>
+          <Text style={{ color: onGreen, fontSize: 11, fontWeight: "600" }}>{badge}</Text>
         </View>
       ) : null}
     </Pressable>
   );
 }
 
-function Premium() {
+// The page itself. `onClose` is what the cross does: a layer closes itself, the first start goes on into the application.
+export function PremiumPage({ onClose }: { onClose: () => void }) {
   const p = usePalette();
   const t = useT();
-  const close = useCloseLayer();
   const [plan, setPlan] = useState<Plan>("year");
   const unavailable = () => showInfo("Purchases will open soon. Your data stays on this phone.", "Not available yet");
   const label = plan === "year" ? "Try free for 5 days" : plan === "month" ? "Subscribe" : "Buy forever";
@@ -99,47 +93,37 @@ function Premium() {
     plan === "year" ? t.t("5 days free, then {price} a year. Cancel any time.", { price: money(PRICES.year) }) : plan === "month" ? t.t("{price} a month. Cancel any time.", { price: money(PRICES.month) }) : t.t("One payment, yours for good.");
   const link = { color: p.muted, fontSize: 12.5 } as const;
   return (
-    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 22, paddingBottom: 18 }} showsVerticalScrollIndicator={false}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 10, height: 56 }}>
-        <BrandMark height={36} onDark={p.dark} />
-        <Text style={{ color: p.ink, fontSize: 26, fontWeight: "600" }}>Monivra</Text>
-        <View style={{ backgroundColor: "#000000", borderRadius: 8, paddingTop: 3, paddingBottom: 4, paddingHorizontal: 9 }}>
-          <Text style={{ color: "#ffffff", fontSize: 16, fontWeight: "500" }}>{t.t("Premium")}</Text>
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 22, paddingBottom: 14 }} showsVerticalScrollIndicator={false}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 10, height: 52 }}>
+        <BrandMark height={32} onDark={p.dark} />
+        <Text style={{ color: p.ink, fontSize: 24, fontWeight: "600" }}>Monivra</Text>
+        <View style={{ backgroundColor: "#000000", borderRadius: 8, paddingTop: 2, paddingBottom: 3, paddingHorizontal: 8 }}>
+          <Text style={{ color: "#ffffff", fontSize: 15, fontWeight: "500" }}>{t.t("Premium")}</Text>
         </View>
         <View style={{ flex: 1 }} />
-        <Pressable accessibilityRole="button" accessibilityLabel={t.t("Close")} onPress={close} hitSlop={6} style={{ width: 48, height: 48, marginRight: -14, alignItems: "center", justifyContent: "center" }}>
+        <Pressable accessibilityRole="button" accessibilityLabel={t.t("Close")} onPress={onClose} hitSlop={6} style={{ width: 48, height: 48, marginRight: -14, alignItems: "center", justifyContent: "center" }}>
           <Svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke={p.ink} strokeWidth={2} strokeLinecap="round">
             <Path d="M5 5l14 14M19 5L5 19" />
           </Svg>
         </Pressable>
       </View>
-      <Text accessibilityRole="header" style={{ color: p.ink, fontSize: 32, fontWeight: "700", textAlign: "center", marginTop: 18 }}>{t.t("Money under control")}</Text>
-      <Text style={{ color: p.muted, fontSize: 16, textAlign: "center", marginTop: 6 }}>{t.t("Unlimited, in sync, backed up.")}</Text>
-      <View style={{ gap: 10, marginTop: 22 }}>
+      <Text accessibilityRole="header" style={{ color: p.ink, fontSize: 28, fontWeight: "700", textAlign: "center", marginTop: 10 }}>{t.t("Money under control")}</Text>
+      <View style={{ gap: 16, marginTop: 22 }}>
         <Benefit icon="unlimited" title="Unlimited" text="Accounts, categories, budgets and scheduled payments." />
         <Benefit icon="sync" title="Auto-sync" text="Everything syncs automatically with your other devices." />
         <Benefit icon="backup" title="Cloud backup" text="A fresh copy every day. A new phone starts where the old one stopped." />
       </View>
-      <View style={{ flex: 1, minHeight: 22 }} />
-      <View accessibilityRole="radiogroup" style={{ gap: 10, marginTop: 8 }}>
+      <View style={{ flex: 1, minHeight: 16 }} />
+      <View accessibilityRole="radiogroup" style={{ gap: 12 }}>
         <PlanRow chosen={plan === "month"} onPress={() => setPlan("month")} name="Month" line={t.t("{amount} a week", { amount: money((PRICES.month * 12) / 52) })} price={money(PRICES.month)} tail={t.t("per month")} />
-        <PlanRow
-          mid
-          chosen={plan === "year"}
-          onPress={() => setPlan("year")}
-          name="Year"
-          line={`${t.t("{amount} a month", { amount: money(PRICES.year / 12) })} · ${t.t("{amount} a week", { amount: money(PRICES.year / 52) })}`}
-          price={money(PRICES.year)}
-          badge="Best offer"
-          saving={t.t("Save {n}%", { n: yearSaving() })}
-        />
+        <PlanRow chosen={plan === "year"} onPress={() => setPlan("year")} name="Year" line={t.t("{amount} a month", { amount: money(PRICES.year / 12) })} price={money(PRICES.year)} tail={t.t("per year")} badge={`${t.t("Best offer")} · ${t.t("Save {n}%", { n: yearSaving() })}`} />
         <PlanRow chosen={plan === "forever"} onPress={() => setPlan("forever")} name="Forever" line={t.t("Pay once, keep for good")} price={money(PRICES.forever)} tail={t.t("one payment")} />
       </View>
-      <View style={{ marginTop: 18 }}>
+      <View style={{ marginTop: 16 }}>
         <Button label={label} onPress={unavailable} />
       </View>
-      <Text style={{ color: p.muted, fontSize: 13.5, textAlign: "center", marginTop: 10 }}>{note}</Text>
-      <View style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 8, marginTop: 6 }}>
+      <Text style={{ color: p.muted, fontSize: 13, textAlign: "center", marginTop: 8 }}>{note}</Text>
+      <View style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 8, marginTop: 4 }}>
         <Text style={link} onPress={unavailable}>{t.t("Restore purchase")}</Text>
         <Text style={link}>·</Text>
         <Text style={link} onPress={() => openLegal("privacyPolicy")}>{t.t("Privacy")}</Text>
@@ -148,6 +132,10 @@ function Premium() {
       </View>
     </ScrollView>
   );
+}
+
+function Premium() {
+  return <PremiumPage onClose={useCloseLayer()} />;
 }
 
 export const openPremium = (): number => sheets.open(<Premium />, "full", { swipeDown: true });
