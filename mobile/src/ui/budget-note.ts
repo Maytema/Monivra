@@ -1,109 +1,186 @@
-// The banknote's outline of the Budgets picture with the tracing slips taken out. ui/budget-motion.ts holds the note's frame in
-// every frame of the recording as a closed line: two long edges of 41 points each (the short edges are the straight lines that
-// close it). Near the corners the tracing is noisy: one point of the edge sits a few pixels off the curve its neighbours make,
-// the stroke follows it, and in some frames the corner shows as a stretched ear. Every point is compared with the curve through
-// the points on both sides of it (a quadratic fitted to its neighbours, without the point itself, one-sided at the ends of an
-// edge) and moved onto that curve when it is further from it than SLIP pixels, so real bends of the note stay and single-point
-// kinks go.
+// The banknote of the Budgets picture as a ribbon. ui/budget-motion.ts holds the note's frame in every frame of the recording
+// as a closed line: two long edges of 41 points each, traced separately. The tracing is noisy near the corners (hooks of a few
+// pixels, and more where the ring hides the corner), and the stroke follows every slip, so a corner looked stretched in some frames.
+// A real note does not stretch: measured over the recording its width is 132 px (+-0.4) and its length 309 px (+-1.6), and what
+// moves is only how it bends. So the shape is rebuilt as a ribbon: the middle line of the recorded edges is fitted by a smooth
+// curve (slips that sit off the curve are not followed), sampled at equal steps of its own length, and the two edges are that line
+// shifted to either side by half of the one width along ONE fixed direction (the recording shows the two edges always 120 degrees
+// apart from each other, in every frame and at every point: the note is its middle line swept along that direction), so the short
+// ends are straight and parallel and the corners are the same in every frame. The marks (the four half discs and the ellipse) are carried over by their place on the note: how far along the
+// middle line and how far to the side, read from the recorded frame and put at the same place on the ribbon.
 const NUMBER = /-?\d+(?:\.\d+)?/g;
 const EDGE = 41;
-const SLIP = 1.5;
-const SPAN = 3;
-const HOOK_MAX = 12; // px: the furthest a hook is moved
-const HOOK = 2; // points at each end of an edge that are put back on the edge's own line
+const DEGREE = 5; // the bend of the middle line: a polynomial of this degree in the position along it
+const SAMPLES = 240;
+const OUTLIER = 3.5; // px: a point of the middle line further than this from the first fit is left out of the second
 
-type P = [number, number];
+type V = [number, number];
 
-// Value at x0 of the least squares quadratic through (xs, ys).
-function fitAt(xs: number[], ys: number[], x0: number): number {
-  const n = xs.length;
-  let s0 = n, s1 = 0, s2 = 0, s3 = 0, s4 = 0, b0 = 0, b1 = 0, b2 = 0;
-  for (let i = 0; i < n; i++) {
-    const x = xs[i]! - x0, y = ys[i]!;
-    s1 += x; s2 += x * x; s3 += x ** 3; s4 += x ** 4;
-    b0 += y; b1 += x * y; b2 += x * x * y;
-  }
-  // Solve [s0 s1 s2; s1 s2 s3; s2 s3 s4] c = b by Cramer's rule; the value at x0 (x = 0) is c0.
-  const det = (a: number[]) => a[0]! * (a[4]! * a[8]! - a[5]! * a[7]!) - a[1]! * (a[3]! * a[8]! - a[5]! * a[6]!) + a[2]! * (a[3]! * a[7]! - a[4]! * a[6]!);
-  const m = [s0, s1, s2, s1, s2, s3, s2, s3, s4];
-  const d = det(m);
-  if (Math.abs(d) < 1e-9) return ys[Math.floor(n / 2)]!;
-  return det([b0, s1, s2, b1, s2, s3, b2, s3, s4]) / d;
-}
-
-function cleanEdge(edge: P[]): P[] {
-  const out = edge.map((p) => [p[0], p[1]] as P);
-  for (let i = 1; i < edge.length - 1; i++) {
-    const near: number[] = [];
-    for (let k = -SPAN; k <= SPAN; k++) if (k !== 0 && edge[i + k]) near.push(i + k);
-    // At the ends only one side exists: use more points on it.
-    if (i <= 1 || i >= edge.length - 2) {
-      const side = i <= 1 ? 1 : -1;
-      near.length = 0;
-      for (let k = 1; k <= SPAN + 3; k++) if (edge[i + side * k]) near.push(i + side * k);
-    }
-    const t = near.map((j) => j);
-    const fx = fitAt(t, near.map((j) => edge[j]![0]), i);
-    const fy = fitAt(t, near.map((j) => edge[j]![1]), i);
-    const off = Math.hypot(fx - edge[i]![0], fy - edge[i]![1]);
-    if (off > SLIP && off <= HOOK_MAX) out[i] = [fx, fy];
-  }
-  // The last points of an edge, at its corners, are the least reliable (a hook of a few pixels at the very end shows as a stretched
-  // ear on the corner): they are put on the straight continuation of the edge's six points before them.
-  for (const end of [0, 1] as const) {
-    const sign = end === 0 ? 1 : -1;
-    const base = end === 0 ? 0 : edge.length - 1;
-    const idx = Array.from({ length: 6 }, (_, k) => base + sign * (HOOK + k));
-    const xs = idx.map((j) => j);
-    for (let k = 0; k < HOOK; k++) {
-      const at = base + sign * k;
-      const to: P = [lineAt(xs, idx.map((j) => edge[j]![0]), at), lineAt(xs, idx.map((j) => edge[j]![1]), at)];
-      // Only a small hook is a slip: where the corner is really far from the line (the note folds there, or the ring hides it and
-      // the recording shows nothing to trace) the recorded point stays.
-      if (Math.hypot(to[0] - edge[at]![0], to[1] - edge[at]![1]) <= HOOK_MAX) out[at] = to;
+// Weighted least squares polynomial through (t, y): returns coefficients, lowest power first.
+function polyFit(t: number[], y: number[], w: number[], degree: number): number[] {
+  const n = degree + 1;
+  const a: number[][] = Array.from({ length: n }, () => new Array<number>(n + 1).fill(0));
+  for (let k = 0; k < t.length; k++) {
+    const powers = Array.from({ length: 2 * n }, (_, p) => t[k]! ** p);
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) a[r]![c]! += w[k]! * powers[r + c]!;
+      a[r]![n]! += w[k]! * powers[r]! * y[k]!;
     }
   }
-  return out;
-}
-
-// Value at x0 of the least squares line through (xs, ys).
-function lineAt(xs: number[], ys: number[], x0: number): number {
-  const n = xs.length;
-  const mx = xs.reduce((a, b) => a + b, 0) / n;
-  const my = ys.reduce((a, b) => a + b, 0) / n;
-  let sxx = 0, sxy = 0;
-  for (let i = 0; i < n; i++) {
-    sxx += (xs[i]! - mx) ** 2;
-    sxy += (xs[i]! - mx) * (ys[i]! - my);
+  for (let col = 0; col < n; col++) {
+    let best = col;
+    for (let r = col + 1; r < n; r++) if (Math.abs(a[r]![col]!) > Math.abs(a[best]![col]!)) best = r;
+    [a[col], a[best]] = [a[best]!, a[col]!];
+    const pivot = a[col]![col]! || 1e-12;
+    for (let r = 0; r < n; r++) {
+      if (r === col) continue;
+      const f = a[r]![col]! / pivot;
+      for (let c = col; c <= n; c++) a[r]![c]! -= f * a[col]![c]!;
+    }
   }
-  return my + (sxy / sxx) * (x0 - mx);
+  return a.map((row, i) => row[n]! / (row[i]! || 1e-12));
+}
+const evalPoly = (c: number[], t: number): number => c.reduceRight((s, k) => s * t + k, 0);
+
+interface Fit {
+  points: V[]; // EDGE points of the middle line at equal steps of its length
 }
 
-export function cleanOutline(path: string): string {
-  const numbers = (path.match(NUMBER) ?? []).map(Number);
-  const pts: P[] = [];
-  for (let i = 0; i < numbers.length; i += 2) pts.push([numbers[i]!, numbers[i + 1]!]);
-  const edges = [cleanEdge(pts.slice(0, EDGE)), cleanEdge(pts.slice(EDGE, 2 * EDGE))];
-  const cleaned = [...edges[0]!, ...edges[1]!];
-  let k = 0;
-  return path.replace(NUMBER, () => {
-    const p = cleaned[k >> 1]!;
-    return p[k++ & 1]!.toFixed(1);
+// The middle line of one recorded frame, smoothed.
+function fitMiddle(path: string): Fit {
+  const n = (path.match(NUMBER) ?? []).map(Number);
+  const at = (i: number): V => [n[2 * i]!, n[2 * i + 1]!];
+  // Point i of the first long edge faces point EDGE-1-i of the second (it runs the other way round the note).
+  const mid: V[] = Array.from({ length: EDGE }, (_, i) => {
+    const a = at(i), b = at(2 * EDGE - 1 - i);
+    return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
   });
+  const t = mid.map((_, i) => i / (EDGE - 1));
+  const fit = (w: number[]) => [polyFit(t, mid.map((p) => p[0]), w, DEGREE), polyFit(t, mid.map((p) => p[1]), w, DEGREE)] as const;
+  let [cx, cy] = fit(t.map(() => 1));
+  const w = t.map((tt, i) => (Math.hypot(evalPoly(cx, tt) - mid[i]![0], evalPoly(cy, tt) - mid[i]![1]) > OUTLIER ? 0 : 1));
+  [cx, cy] = fit(w);
+  // Equal steps of length along the fitted curve.
+  const dense: V[] = Array.from({ length: SAMPLES + 1 }, (_, k) => [evalPoly(cx, k / SAMPLES), evalPoly(cy, k / SAMPLES)]);
+  const sums = [0];
+  for (let k = 1; k < dense.length; k++) sums.push(sums[k - 1]! + Math.hypot(dense[k]![0] - dense[k - 1]![0], dense[k]![1] - dense[k - 1]![1]));
+  const total = sums[sums.length - 1]!;
+  const points: V[] = [];
+  let k = 0;
+  for (let i = 0; i < EDGE; i++) {
+    const want = (total * i) / (EDGE - 1);
+    while (k < SAMPLES - 1 && sums[k + 1]! < want) k++;
+    const f = (want - sums[k]!) / ((sums[k + 1]! - sums[k]!) || 1);
+    points.push([dense[k]![0] + (dense[k + 1]![0] - dense[k]![0]) * f, dense[k]![1] + (dense[k + 1]![1] - dense[k]![1]) * f]);
+  }
+  return { points };
 }
 
-// The same slip shows from frame to frame as a flicker: a point is off in one frame and on the curve in the next. After the
-// single-frame slips are taken out, the frames are blended with their neighbours (1-2-1, twice), which keeps the note's own
-// motion (it moves over many frames) and halves what is left of a one-frame jitter, twice. The first and last frames stay.
-export function smoothNote(paths: ReadonlyArray<string>): string[] {
-  const rows = paths.map((path) => (cleanOutline(path).match(NUMBER) ?? []).map(Number));
+// Where a point stands on the ribbon: the fraction of the way along the middle line and the distance (along the fixed direction)
+// from the middle line. The point is slid along the direction until it meets the middle line.
+function place(points: V[], dir: V, p: V): { u: number; v: number } {
+  const lengths = points.slice(1).map((q, i) => Math.hypot(q[0] - points[i]![0], q[1] - points[i]![1]));
+  const total = lengths.reduce((a, b) => a + b, 0) || 1;
+  let best = Infinity, u = 0, v = 0, before = 0;
+  for (let i = 0; i < lengths.length; i++) {
+    const a = points[i]!, b = points[i + 1]!;
+    // p - (a + f (b - a)) = v dir  =>  cross(p - a - f (b - a), dir) = 0
+    const ca = (p[0] - a[0]) * dir[1] - (p[1] - a[1]) * dir[0];
+    const cb = (b[0] - a[0]) * dir[1] - (b[1] - a[1]) * dir[0];
+    let f = Math.abs(cb) < 1e-9 ? 0 : ca / cb;
+    f = Math.min(1, Math.max(0, f));
+    const qx = a[0] + (b[0] - a[0]) * f, qy = a[1] + (b[1] - a[1]) * f;
+    const along = (p[0] - qx) * dir[0] + (p[1] - qy) * dir[1];
+    const miss = Math.hypot(p[0] - qx - along * dir[0], p[1] - qy - along * dir[1]);
+    if (miss < best || (miss === best && Math.abs(along) < Math.abs(v))) {
+      best = miss;
+      u = (before + lengths[i]! * f) / total;
+      v = along;
+    }
+    before += lengths[i]!;
+  }
+  return { u, v };
+}
+
+// The point at a fraction of the way along the middle line and a distance along the fixed direction.
+function put(points: V[], dir: V, u: number, v: number): V {
+  const x = Math.min(1, Math.max(0, u)) * (points.length - 1);
+  const i = Math.min(points.length - 2, Math.floor(x));
+  const f = x - i;
+  const a = points[i]!, b = points[i + 1]!;
+  return [a[0] + (b[0] - a[0]) * f + dir[0] * v, a[1] + (b[1] - a[1]) * f + dir[1] * v];
+}
+
+const fixed = (x: number) => (Math.round(x * 10) / 10).toString();
+
+export interface Ribbon {
+  outline: string[];
+  marks: string[];
+}
+
+// Smooths a list of equally shaped number rows along the frames (1-2-1, `passes` times), the first and the last frame staying.
+function blend(rows: number[][], passes: number): number[][] {
   let now = rows;
-  for (let pass = 0; pass < 2; pass++) {
+  for (let pass = 0; pass < passes; pass++) {
     const prev = now;
     now = prev.map((row, i) => (i === 0 || i === prev.length - 1 ? row : row.map((v, k) => (prev[i - 1]![k]! + 2 * v + prev[i + 1]![k]!) / 4)));
   }
-  return paths.map((path, i) => {
-    let k = 0;
-    return path.replace(NUMBER, () => now[i]![k++]!.toFixed(1));
+  return now;
+}
+
+export function ribbon(outlines: ReadonlyArray<string>, marks: ReadonlyArray<string>): Ribbon {
+  const fits = outlines.map(fitMiddle);
+  const width = outlines.reduce((sum, path) => {
+    const n = (path.match(NUMBER) ?? []).map(Number);
+    let s = 0;
+    for (let i = 0; i < EDGE; i++) s += Math.hypot(n[2 * i]! - n[2 * (2 * EDGE - 1 - i)]!, n[2 * i + 1]! - n[2 * (2 * EDGE - 1 - i) + 1]!);
+    return sum + s / EDGE;
+  }, 0) / outlines.length;
+  // The direction from the second long edge to the first, the same everywhere (mean over all frames and points).
+  let sx = 0, sy = 0;
+  for (const path of outlines) {
+    const n = (path.match(NUMBER) ?? []).map(Number);
+    for (let i = 0; i < EDGE; i++) {
+      const dx = n[2 * i]! - n[2 * (2 * EDGE - 1 - i)]!, dy = n[2 * i + 1]! - n[2 * (2 * EDGE - 1 - i) + 1]!;
+      const l = Math.hypot(dx, dy) || 1;
+      sx += dx / l;
+      sy += dy / l;
+    }
+  }
+  const dl = Math.hypot(sx, sy) || 1;
+  const dir: V = [sx / dl, sy / dl];
+  // The middle lines blended along the frames, then the ribbon is built on them.
+  const smooth = blend(fits.map((f) => f.points.flatMap((p) => p)), 2).map((row) => Array.from({ length: EDGE }, (_, i) => [row[2 * i]!, row[2 * i + 1]!] as V));
+  const outline = smooth.map((points) => {
+    const a = points.map((p) => [p[0] + dir[0] * (width / 2), p[1] + dir[1] * (width / 2)] as V);
+    const b = points.map((p) => [p[0] - dir[0] * (width / 2), p[1] - dir[1] * (width / 2)] as V).reverse();
+    return "M" + [...a, ...b].map((p) => `${fixed(p[0])} ${fixed(p[1])}`).join("L") + "Z";
   });
+  // The marks: each coordinate pair is read against the recorded middle line and put at the same place on the ribbon. The text of a
+  // mark keeps its commands, radii and flags; only coordinates move, and the frames are blended afterwards like the lines.
+  const carried = marks.map((path, f) => {
+    const from = fits[f]!.points;
+    const rows: number[] = [];
+    let text = "";
+    for (const [, command, body] of path.matchAll(/([MLACZ])([^MLACZ]*)/g)) {
+      const q = (body!.match(NUMBER) ?? []).map(Number);
+      text += command;
+      const move = (x: number, y: number) => {
+        const { u, v } = place(from, dir, [x, y]);
+        const p = put(smooth[f]!, dir, u, v);
+        rows.push(p[0], p[1]);
+        return "#";
+      };
+      if (command === "A") text += `${q[0]} ${q[1]} ${q[2]} ${q[3]} ${q[4]} ` + move(q[5]!, q[6]!);
+      else text += q.length ? Array.from({ length: q.length / 2 }, (_, i) => move(q[2 * i]!, q[2 * i + 1]!)).join(" ") : "";
+    }
+    return { text, rows };
+  });
+  const blended = blend(carried.map((c) => c.rows), 2);
+  const marksOut = carried.map((c, f) => {
+    let k = 0;
+    // Each "#" stands for one coordinate pair: x then y.
+    return c.text.replace(/#/g, () => `${fixed(blended[f]![k++]!)} ${fixed(blended[f]![k++]!)}`);
+  });
+  return { outline, marks: marksOut };
 }

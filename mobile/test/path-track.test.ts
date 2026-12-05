@@ -50,31 +50,40 @@ test("the ring's runs are angles that never jump from one frame to the next, so 
   });
 });
 
-import { smoothNote } from "../src/ui/budget-note.ts";
+import { ribbon } from "../src/ui/budget-note.ts";
+import { NOTE_MARKS } from "../src/ui/budget-motion.ts";
 
-test("the cleaned note outline has the same structure and never moves a point far from the recorded one", () => {
-  const cleaned = smoothNote(NOTE_OUTLINE);
-  assert.equal(cleaned.length, NOTE_OUTLINE.length);
-  cleaned.forEach((path, i) => {
-    const a = nums(NOTE_OUTLINE[i]!), b = nums(path);
-    assert.equal(b.length, a.length);
-    assert.equal(path.replace(/-?\d+(?:\.\d+)?/g, "#"), NOTE_OUTLINE[i]!.replace(/-?\d+(?:\.\d+)?/g, "#"));
-    for (let k = 0; k < a.length; k += 2) assert.ok(Math.hypot(a[k]! - b[k]!, a[k + 1]! - b[k + 1]!) <= 16, `frame ${i} point ${k / 2}`);
-  });
+test("the note ribbon keeps the structure of the recorded paths, so frames still blend by number", () => {
+  const made = ribbon(NOTE_OUTLINE, NOTE_MARKS);
+  const shape = (s: string) => s.replace(/-?\d+(?:\.\d+)?/g, "#");
+  assert.equal(made.outline.length, NOTE_OUTLINE.length);
+  assert.equal(made.marks.length, NOTE_MARKS.length);
+  made.outline.forEach((p, i) => assert.equal(shape(p), shape(NOTE_OUTLINE[i]!)));
+  made.marks.forEach((p, i) => assert.equal(shape(p), shape(NOTE_MARKS[i]!)));
 });
 
-test("the cleaned outline has no hook at the ends of an edge (the last step does not turn back against the edge's own direction)", () => {
-  const cleaned = smoothNote(NOTE_OUTLINE);
-  let worst = 0;
-  for (const path of cleaned) {
+test("the note ribbon has one width and square-cut ends of the same direction in every frame (no stretched corner)", () => {
+  const made = ribbon(NOTE_OUTLINE, NOTE_MARKS);
+  const angles: number[] = [];
+  for (const path of made.outline) {
     const n = nums(path);
-    const at = (i: number) => [n[2 * i]!, n[2 * i + 1]!] as const;
-    for (const [from, to, step] of [[0, 4, 1], [40, 36, -1], [41, 45, 1], [81, 77, -1]] as const) {
-      const d = (i: number, j: number) => [at(j)[0] - at(i)[0], at(j)[1] - at(i)[1]] as const;
-      const whole = d(from, to), first = d(from, from + step);
-      const cos = (whole[0] * first[0] + whole[1] * first[1]) / (Math.hypot(...whole) * Math.hypot(...first) || 1);
-      worst = Math.max(worst, Math.acos(Math.min(1, Math.max(-1, cos))) * 180 / Math.PI);
+    for (let i = 0; i < 41; i++) {
+      const dx = n[2 * i]! - n[2 * (81 - i)]!, dy = n[2 * i + 1]! - n[2 * (81 - i) + 1]!;
+      assert.ok(Math.abs(Math.hypot(dx, dy) - 131.7) < 0.6, "the width changes");
+      angles.push((Math.atan2(dy, dx) * 180) / Math.PI);
     }
   }
-  assert.ok(worst < 40, `the first step at a corner is ${worst.toFixed(0)} degrees off the edge's direction`);
+  assert.ok(Math.max(...angles) - Math.min(...angles) < 0.5, "the ends are not parallel");
+});
+
+test("the note ribbon stays near the recorded outline where the recording was good (the median distance is small)", () => {
+  const made = ribbon(NOTE_OUTLINE, NOTE_MARKS);
+  const distances: number[] = [];
+  made.outline.forEach((path, f) => {
+    const a = nums(path), b = nums(NOTE_OUTLINE[f]!);
+    for (let k = 0; k < a.length; k += 2) distances.push(Math.hypot(a[k]! - b[k]!, a[k + 1]! - b[k + 1]!));
+  });
+  distances.sort((x, y) => x - y);
+  assert.ok(distances[Math.floor(distances.length / 2)]! < 3, `median ${distances[Math.floor(distances.length / 2)]}`);
+  assert.ok(distances[Math.floor(distances.length * 0.99)]! < 25, "a point is far from the recording");
 });

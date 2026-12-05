@@ -9,7 +9,7 @@ import { Animated, Easing, View, Text } from "react-native";
 import Reanimated, { cancelAnimation, Easing as ReEasing, Extrapolation, interpolate, makeMutable, useAnimatedProps, withTiming, type SharedValue } from "react-native-reanimated";
 import Svg, { Circle, G, Path, Rect } from "react-native-svg";
 import { NOTE_MARKS, NOTE_OUTLINE, NOTE_STROKE, NOTE_TIMES, RING_FRAMES } from "./budget-motion.ts";
-import { smoothNote } from "./budget-note.ts";
+import { ribbon } from "./budget-note.ts";
 import { ringArcs } from "./budget-ring.ts";
 import { expand, type Ease, type Key } from "./keys.ts";
 import { pathTrack, trackAt, trackData } from "./path-track.ts";
@@ -400,13 +400,14 @@ const RUN_B0 = specOf(arcKeys(2));
 const RUN_B1 = specOf(arcKeys(3));
 const RING_SHOWN = specOf([[ringTimes[0]! - 1, 0], [ringTimes[0]!, 1], [ringTimes[ringTimes.length - 1]!, 1], [ringTimes[ringTimes.length - 1]! + 1, 0]]);
 const NOTE_SHOWN = specOf([[0, 0], [170, 1]]);
-// The note's outline with the tracing slips taken out (ui/budget-note.ts): a point of an edge that sat off its curve showed as a
-// stretched corner in some frames.
-const NOTE_FRAMES = smoothNote(NOTE_OUTLINE);
+// The note rebuilt as a ribbon of one width and length that only bends (ui/budget-note.ts): the traced points of its edges had slips
+// that showed as stretched corners in some frames.
+const NOTE_RIBBON = ribbon(NOTE_OUTLINE, NOTE_MARKS);
+const NOTE_FRAMES = NOTE_RIBBON.outline;
 const NOTE_DATA = trackData(NOTE_TIMES, NOTE_FRAMES);
-const MARKS_DATA = trackData(NOTE_TIMES, NOTE_MARKS);
+const MARKS_DATA = trackData(NOTE_TIMES, NOTE_RIBBON.marks);
 const NOTE_TRACK = pathTrack(NOTE_TIMES, NOTE_FRAMES);
-const MARKS_TRACK = pathTrack(NOTE_TIMES, NOTE_MARKS);
+const MARKS_TRACK = pathTrack(NOTE_TIMES, NOTE_RIBBON.marks);
 function ringPoint(cx: number, cy: number, r: number, degrees: number): string {
   "worklet";
   const a = (degrees * Math.PI) / 180;
