@@ -27,3 +27,25 @@ test("the Budgets tracks equal a plain linear blend of the recorded frames (to t
   const width = numberTrack(times, RING_FRAMES.map((r) => r[4]!));
   assert.equal(width(times[5]!), RING_FRAMES[5]![4]);
 });
+
+import { trackAt, trackData } from "../src/ui/path-track.ts";
+import { ringArcs } from "../src/ui/budget-ring.ts";
+
+test("the UI-thread track gives the same path as the plain one, and holds the ends", () => {
+  const data = trackData(NOTE_TIMES, NOTE_OUTLINE);
+  const track = pathTrack(NOTE_TIMES, NOTE_OUTLINE);
+  for (const t of [0, NOTE_TIMES[0]!, 150, 777, NOTE_TIMES[20]! + 7, NOTE_TIMES[NOTE_TIMES.length - 1]!, 99999]) {
+    const a = nums(trackAt(data, t)), b = nums(track(t));
+    assert.equal(a.length, b.length);
+    a.forEach((v, k) => assert.ok(Math.abs(v - b[k]!) <= 0.0101, `${t}/${k}`));
+  }
+});
+
+test("the ring's runs are angles that never jump from one frame to the next, so no piece of ring slides across the picture (a run may grow out of nothing in one step: the ring reaching the note)", () => {
+  const { times, rows } = ringArcs();
+  assert.equal(rows.length, times.length);
+  rows.forEach((row, i) => {
+    assert.ok(row[1]! >= row[0]! && row[3]! >= row[2]!, `frame ${i}: a run ends before it starts`);
+    if (i) row.forEach((v, k) => assert.ok(Math.abs(v - rows[i - 1]![k]!) <= 130, `frame ${i} column ${k} jumps by ${Math.abs(v - rows[i - 1]![k]!).toFixed(0)}`));
+  });
+});

@@ -158,7 +158,7 @@ export function SoftButton({ label, onPress, busy = false }: { label: string; on
   );
 }
 
-// What makes a password stronger: a small see-through card that floats under the password field while it is being typed in,
+// What makes a password stronger: a small see-through card that floats above the password field while it is being typed in (below it the keyboard, the repeat field and the button are in the way),
 // quiet and narrower than the field so what is behind it still shows. A strip of three fills (yellow, then green) as the
 // lines get their checks. Only the length is required.
 export function PasswordHint({ value, visible }: { value: string; visible: boolean }) {
@@ -178,7 +178,7 @@ export function PasswordHint({ value, visible }: { value: string; visible: boole
   return (
     <Animated.View
       pointerEvents="none"
-      style={{ position: "absolute", left: 0, width: "74%", top: 64, zIndex: 20, opacity: fade, transform: [{ translateY: fade.interpolate({ inputRange: [0, 1], outputRange: [-6, 0] }) }], borderRadius: 14, borderWidth: 1, borderColor: withAlpha(p.line, 0.8), backgroundColor: withAlpha(p.bg, 0.82), paddingVertical: 10, paddingHorizontal: 12, gap: 6 }}
+      style={{ position: "absolute", left: 0, width: "74%", bottom: "100%", zIndex: 20, opacity: fade, transform: [{ translateY: fade.interpolate({ inputRange: [0, 1], outputRange: [4, -6] }) }], borderRadius: 14, borderWidth: 1, borderColor: withAlpha(p.line, 0.8), backgroundColor: withAlpha(p.bg, 0.82), paddingVertical: 10, paddingHorizontal: 12, gap: 6 }}
     >
       <View style={{ flexDirection: "row", gap: 4, marginBottom: 2 }}>
         {rules.map(([label], i) => (

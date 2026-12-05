@@ -57,3 +57,44 @@ export function numberTrack(times: ReadonlyArray<number>, values: ReadonlyArray<
     return values[at]! + (values[at + 1]! - values[at]!) * ((t - times[at]!) / (times[at + 1]! - times[at]!));
   };
 }
+
+// The same blending for the UI thread (Reanimated worklets): the numbers of every path are parsed once into plain arrays, and
+// `trackAt` is a worklet, so a picture can write its path from the clock without the JavaScript thread.
+export interface TrackData {
+  times: number[];
+  pieces: string[];
+  rows: number[][];
+}
+export function trackData(times: ReadonlyArray<number>, paths: ReadonlyArray<string>): TrackData {
+  const pieces = paths[0]!.split(NUMBER);
+  const rows = paths.map((path) => {
+    const numbers = (path.match(NUMBER) ?? []).map(Number);
+    if (numbers.length !== pieces.length - 1) throw new Error("the paths of a track differ in structure");
+    return numbers;
+  });
+  return { times: [...times], pieces, rows };
+}
+export function trackAt(data: TrackData, t: number): string {
+  "worklet";
+  const { times, pieces, rows } = data;
+  const last = times.length - 1;
+  let lo = 0;
+  let f = 0;
+  if (t >= times[last]!) {
+    lo = last - 1;
+    f = 1;
+  } else if (t > times[0]!) {
+    let hi = last;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (times[mid]! <= t) lo = mid;
+      else hi = mid;
+    }
+    f = (t - times[lo]!) / (times[lo + 1]! - times[lo]!);
+  }
+  const a = rows[lo]!;
+  const b = rows[lo + 1]!;
+  let text = pieces[0]!;
+  for (let i = 0; i < a.length; i++) text += (Math.round((a[i]! + (b[i]! - a[i]!) * f) * 100) / 100).toString() + pieces[i + 1]!;
+  return text;
+}

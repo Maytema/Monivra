@@ -8,9 +8,10 @@ import { useFocusEffect } from "expo-router";
 import { Animated, Easing, View, Text } from "react-native";
 import Reanimated, { cancelAnimation, Easing as ReEasing, Extrapolation, interpolate, makeMutable, useAnimatedProps, withTiming, type SharedValue } from "react-native-reanimated";
 import Svg, { Circle, G, Path, Rect } from "react-native-svg";
-import { NOTE_MARKS, NOTE_OUTLINE, NOTE_STROKE, NOTE_TIMES, RING_BACK, RING_FRAMES, RING_FRONT } from "./budget-motion.ts";
+import { NOTE_MARKS, NOTE_OUTLINE, NOTE_STROKE, NOTE_TIMES, RING_FRAMES } from "./budget-motion.ts";
+import { ringArcs } from "./budget-ring.ts";
 import { expand, type Ease, type Key } from "./keys.ts";
-import { numberTrack, pathTrack } from "./path-track.ts";
+import { pathTrack, trackAt, trackData } from "./path-track.ts";
 import { PAPER_FILLS, PAPER_LINES, PAPER_STROKES } from "./operations-paper.ts";
 import { usePalette, useT } from "./app-context.tsx";
 import { Button } from "./kit.tsx";
@@ -376,67 +377,80 @@ function Statistics({ time }: { time: Clock2; c: Colors }) {
 // two straight short ones, with four half discs on the inner side of the edges and an ellipse in the middle; all of it is
 // built from the frame's own edges in every frame (ui/budget-motion.ts, made by scripts/gen-budget-motion.py), so the
 // marks bend with the frame. A yellow ring appears small at the upper right, grows, goes down and to the left through the
-// note and shrinks away at the lower left; the note keeps moving a little after it and settles. The note is transparent
-// (only its outline and marks are painted), as in the recording.
-const ringTimes = RING_FRAMES.map((row) => row[0]!);
-// The ring's thickness changes (about 6 px at its first frame, over 30 at its widest, 22 at its narrowest, a thin ring again
-// at the end): RING_FRAMES holds it as the fifth number of every row, and the ring is a path on the middle radius drawn with
-// that stroke width, so the first and the last frame are real rings with a hole.
+// note and shrinks away at the lower left; the note keeps moving a little after it and settles.
+// It runs on the UI thread like Operations and Statistics: every shape reads the one clock in a worklet and writes its own
+// path there, so the note, its marks and the ring change in the same frame and a busy JavaScript thread cannot make the ring
+// lag behind the note (0.3.20: on the JavaScript thread four long paths were rewritten by hand on every tick, and a late tick
+// showed the ring through the note).
 // The ring goes through the note. The back layer is the whole circle under the note, whose opaque fill and stroke hide it
-// wherever it runs behind the note; the front layer holds only the runs of the circle that lie in front of the note (found per
-// frame from the note's own outline, scripts/gen-budget-motion.py: RING_BACK, RING_FRONT) and is drawn over it.
-// The paths are not Animated interpolations (they re-read every number of four long strings on every tick): each is a track
-// over numbers parsed once (path-track.ts), and a listener of the clock writes the shown frame to the four shapes with
-// setNativeProps, only while a ring or the note is on the screen. The opacities stay Animated (two numbers).
+// wherever it runs behind the note; the front layer is the circle over it, only the runs that lie in front of the note. A run
+// is a start and an end angle (ui/budget-ring.ts), so the ring is always drawn on its circle, and the angles blend by number.
+const ringTimes = RING_FRAMES.map((row) => row[0]!);
+const RING = ringArcs();
+const ringKeys = (k: number): ReadonlyArray<Key> => RING_FRAMES.map((row) => [row[0]!, row[k]!] as Key);
+const arcKeys = (k: number): ReadonlyArray<Key> => RING.times.map((time, i) => [time, RING.rows[i]![k]!] as Key);
+const RING_CX = specOf(ringKeys(1));
+const RING_CY = specOf(ringKeys(2));
+const RING_OUTER = specOf(ringKeys(3));
+const RING_THICK = specOf(ringKeys(4));
+const RUN_A0 = specOf(arcKeys(0));
+const RUN_A1 = specOf(arcKeys(1));
+const RUN_B0 = specOf(arcKeys(2));
+const RUN_B1 = specOf(arcKeys(3));
+const RING_SHOWN = specOf([[ringTimes[0]! - 1, 0], [ringTimes[0]!, 1], [ringTimes[ringTimes.length - 1]!, 1], [ringTimes[ringTimes.length - 1]! + 1, 0]]);
+const NOTE_SHOWN = specOf([[0, 0], [170, 1]]);
+const NOTE_DATA = trackData(NOTE_TIMES, NOTE_OUTLINE);
+const MARKS_DATA = trackData(NOTE_TIMES, NOTE_MARKS);
 const NOTE_TRACK = pathTrack(NOTE_TIMES, NOTE_OUTLINE);
 const MARKS_TRACK = pathTrack(NOTE_TIMES, NOTE_MARKS);
-const BACK_TRACK = pathTrack(ringTimes, RING_BACK);
-const FRONT_TRACK = pathTrack(ringTimes, RING_FRONT);
-const RING_WIDTH = numberTrack(ringTimes, RING_FRAMES.map((row) => row[4]!));
-type Shape = { setNativeProps(props: object): void };
-function Budgets({ time, c }: { time: Timeline; c: Colors }) {
-  const first = ringTimes[0]!;
-  const last = ringTimes[ringTimes.length - 1]!;
-  const ringOpacity = keyed(time, [[first - 1, 0], [first, 1], [last, 1], [last + 1, 0]]);
-  const back = useRef<Shape | null>(null);
-  const note = useRef<Shape | null>(null);
-  const marks = useRef<Shape | null>(null);
-  const front = useRef<Shape | null>(null);
-  const now = (time as unknown as { __getValue(): number }).__getValue();
-  useEffect(() => {
-    const draw = (t: number) => {
-      // The ring is invisible before its first frame and after its last one; the note holds its last shape afterwards.
-      if (t >= first - 1 && t <= last + 1) {
-        const width = RING_WIDTH(t);
-        back.current?.setNativeProps({ d: BACK_TRACK(t), strokeWidth: width });
-        front.current?.setNativeProps({ d: FRONT_TRACK(t), strokeWidth: width });
-      }
-      if (t >= NOTE_TIMES[0]! - 1) {
-        note.current?.setNativeProps({ d: NOTE_TRACK(t) });
-        marks.current?.setNativeProps({ d: MARKS_TRACK(t) });
-      }
-    };
-    const id = time.addListener(({ value }) => draw(value));
-    draw((time as unknown as { __getValue(): number }).__getValue()); // it may have moved since the render (a reset or a restart)
-    return () => time.removeListener(id);
-  }, [time, first, last]);
+function ringPoint(cx: number, cy: number, r: number, degrees: number): string {
+  "worklet";
+  const a = (degrees * Math.PI) / 180;
+  return `${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`;
+}
+function ringArc(cx: number, cy: number, r: number, from: number, to: number): string {
+  "worklet";
+  const rr = r.toFixed(2);
+  return `M${ringPoint(cx, cy, r, from)}A${rr} ${rr} 0 0 1 ${ringPoint(cx, cy, r, (from + to) / 2)}A${rr} ${rr} 0 0 1 ${ringPoint(cx, cy, r, to)}`;
+}
+function ringBack(t: number): string {
+  "worklet";
+  const w = at(t, RING_THICK);
+  const r = Math.max(1, at(t, RING_OUTER) - w / 2);
+  return ringArc(at(t, RING_CX), at(t, RING_CY), r, 270, 450) + ringArc(at(t, RING_CX), at(t, RING_CY), r, 90, 270);
+}
+function ringFront(t: number): string {
+  "worklet";
+  const w = at(t, RING_THICK);
+  const r = Math.max(1, at(t, RING_OUTER) - w / 2);
+  const cx = at(t, RING_CX);
+  const cy = at(t, RING_CY);
+  return ringArc(cx, cy, r, at(t, RUN_A0), at(t, RUN_A1)) + ringArc(cx, cy, r, at(t, RUN_B0), at(t, RUN_B1));
+}
+function Budgets({ time, c }: { time: Clock2; c: Colors }) {
+  const now = time.get();
+  const ringShown = useAnimatedProps(() => ({ opacity: at(time.value, RING_SHOWN) }));
+  const noteShown = useAnimatedProps(() => ({ opacity: at(time.value, NOTE_SHOWN) }));
+  const back = useAnimatedProps(() => ({ d: ringBack(time.value), strokeWidth: at(time.value, RING_THICK) }));
+  const front = useAnimatedProps(() => ({ d: ringFront(time.value), strokeWidth: at(time.value, RING_THICK) }));
+  const note = useAnimatedProps(() => ({ d: trackAt(NOTE_DATA, time.value) }));
+  const marks = useAnimatedProps(() => ({ d: trackAt(MARKS_DATA, time.value) }));
   return (
     <Svg width={310} height={200} viewBox="40 320 620 400" fill="none" strokeLinecap="butt" strokeLinejoin="round">
-      <AnimatedG opacity={ringOpacity}>
-        <Path ref={back as never} d={BACK_TRACK(now)} stroke="#fbbf24" strokeWidth={RING_WIDTH(now)} />
-      </AnimatedG>
+      <RG animatedProps={ringShown}>
+        <RPath animatedProps={back} d={ringBack(now)} stroke="#fbbf24" strokeWidth={at(now, RING_THICK)} />
+      </RG>
       {/* Opaque: the note is filled with the screen's colour, so the part of the ring behind it is hidden by the note itself. */}
-      <AnimatedG opacity={between(time, 0, 170, 0, 1)}>
-        <Path ref={note as never} d={NOTE_TRACK(now)} fill={c.bg} stroke={c.positive} strokeWidth={NOTE_STROKE} strokeLinecap="round" strokeLinejoin="round" />
-        <Path ref={marks as never} d={MARKS_TRACK(now)} fill={c.positive} stroke="none" />
-      </AnimatedG>
-      <AnimatedG opacity={ringOpacity}>
-        <Path ref={front as never} d={FRONT_TRACK(now)} stroke="#fbbf24" strokeWidth={RING_WIDTH(now)} />
-      </AnimatedG>
+      <RG animatedProps={noteShown}>
+        <RPath animatedProps={note} d={NOTE_TRACK(now)} fill={c.bg} stroke={c.positive} strokeWidth={NOTE_STROKE} strokeLinecap="round" strokeLinejoin="round" />
+        <RPath animatedProps={marks} d={MARKS_TRACK(now)} fill={c.positive} stroke="none" />
+      </RG>
+      <RG animatedProps={ringShown}>
+        <RPath animatedProps={front} d={ringFront(now)} stroke="#fbbf24" strokeWidth={at(now, RING_THICK)} />
+      </RG>
     </Svg>
   );
 }
-
 // ---- Scheduled payments (1.4 s) ----------------------------------------------------------------------
 // A calendar in a light circle with a thin ring around it, shaken like a phone in the hand (the owner, 2026-11-23: the
 // recording's slow rocking did not feel like shaking): two bursts, each dying down, about its own centre. Burst one
@@ -494,9 +508,9 @@ function Scheduled({ time, c }: { time: Timeline; c: Colors }) {
 // into view shows the same frame as the one that was there. The value stands at the FIRST frame whenever the next visit will
 // play, so the first frame a tab draws is the start of the picture, never the finished one; it goes back there when the
 // screen is left. A kind that will not play (quiet) stands at the last frame.
-// Operations and Statistics keep their time in a shared value that the UI thread reads (see their pictures); the other kinds
+// Operations, Statistics and Budgets keep their time in a shared value that the UI thread reads (see their pictures); the other kinds
 // keep it in an Animated.Value on the JavaScript thread (Scheduled on the native driver).
-const DRIVEN: ReadonlySet<EmptyKind> = new Set<EmptyKind>(["operations", "statistics"]);
+const DRIVEN: ReadonlySet<EmptyKind> = new Set<EmptyKind>(["operations", "statistics", "budgets"]);
 interface Clock {
   time: Animated.Value;
   shared?: SharedValue<number>;
@@ -596,7 +610,7 @@ export function EmptyState({ kind, title, hint, action, onAction }: { kind: Empt
         {kind === "accounts" ? <Accounts time={time} c={c} /> : null}
         {kind === "categories" ? <Categories time={time} c={c} /> : null}
         {kind === "statistics" && clock.shared ? <Statistics time={clock.shared} c={c} /> : null}
-        {kind === "budgets" ? <Budgets time={time} c={c} /> : null}
+        {kind === "budgets" && clock.shared ? <Budgets time={clock.shared} c={c} /> : null}
         {kind === "scheduled" ? <Scheduled time={time} c={c} /> : null}
       </View>
       <Text style={{ color: p.ink, fontSize: 20, fontWeight: "500", marginTop: 12, marginBottom: 8, textAlign: "center" }}>{t.t(title)}</Text>
