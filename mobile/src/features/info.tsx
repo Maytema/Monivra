@@ -1,15 +1,19 @@
 // The information pages of the More menu (js/screens/more/info-pages.js, support.js): instructions with their
 // guides, support topics, about, privacy and terms. Texts that spoke of a browser say "device" here.
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { Animated, Easing, Linking, ScrollView, Text, View } from "react-native";
+import { useCallback, useState, type ReactNode } from "react";
+import { Linking, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AboutArt } from "./about-art.tsx";
 import { Pressable } from "../ui/pressable.tsx";
-import Svg, { Circle, G, Path } from "react-native-svg";
 import { Stack, router, useFocusEffect, useLocalSearchParams } from "expo-router";
-import { readLastSync, readSession } from "../platform/auth-session.ts";
+import { authConfig } from "../platform/auth-config.ts";
+import { httpTransport } from "../platform/auth-http.ts";
+import { readLastSync, readSession, usableSession } from "../platform/auth-session.ts";
+import { loadPlan, type Plan } from "../services/auth/cloud.ts";
+import { ProfileBadge } from "./sign-in-art.tsx";
 import type { Session } from "../services/auth/gotrue.ts";
-import { changePasswordLayer, maskEmail, signOutHere, syncStamp } from "./account-gate.tsx";
+import { changePasswordLayer, signOutHere } from "./account-gate.tsx";
+import { syncWhen } from "./sync-status.ts";
 import { useCommand, usePalette, useT } from "../ui/app-context.tsx";
 import { showInfo } from "../ui/dialogs.tsx";
 import { mix } from "../ui/theme.ts";
@@ -205,48 +209,12 @@ function Shared() {
   );
 }
 
-// The picture of the profile: the rings stand still, the dashed ring and the dots go round slowly, the person breathes.
-function Orbit() {
-  const spin = useRef(new Animated.Value(0)).current;
-  const breathe = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    const turn = Animated.loop(Animated.timing(spin, { toValue: 1, duration: 40_000, easing: Easing.linear, useNativeDriver: true }));
-    const pulse = Animated.loop(Animated.sequence([Animated.timing(breathe, { toValue: 1, duration: 2200, easing: Easing.inOut(Easing.quad), useNativeDriver: true }), Animated.timing(breathe, { toValue: 0, duration: 2200, easing: Easing.inOut(Easing.quad), useNativeDriver: true })]));
-    turn.start();
-    pulse.start();
-    return () => (turn.stop(), pulse.stop());
-  }, [spin, breathe]);
-  return (
-    <View style={{ height: 190, alignItems: "center", justifyContent: "center", marginTop: 2, marginBottom: 8 }}>
-      <Animated.View style={{ position: "absolute", transform: [{ rotate: spin.interpolate({ inputRange: [0, 1], outputRange: ["0deg", "360deg"] }) }] }}>
-        <Svg width={160} height={160} viewBox="0 0 200 200">
-          <Circle cx={100} cy={100} r={87} fill="none" stroke="#72a6aa" strokeWidth={1} strokeDasharray="75 18 40 22 14 30" />
-          <G fill="#5c989f">
-            <Circle cx={23} cy={101} r={3} />
-            <Circle cx={176} cy={93} r={3} />
-            <Circle cx={100} cy={12} r={3} />
-            <Circle cx={150} cy={30} r={1.8} />
-            <Circle cx={44} cy={164} r={2} />
-          </G>
-          <G fill="#8bbcc1">
-            <Circle cx={100} cy={188} r={2.2} />
-            <Circle cx={31} cy={52} r={1.6} />
-            <Circle cx={182} cy={140} r={1.8} />
-          </G>
-        </Svg>
-      </Animated.View>
-      <Animated.View style={{ transform: [{ scale: breathe.interpolate({ inputRange: [0, 1], outputRange: [1, 1.05] }) }] }}>
-        <Svg width={160} height={160} viewBox="0 0 200 200">
-          <Circle cx={100} cy={100} r={80} fill="none" stroke="#72a6aa" strokeWidth={1.4} />
-          <Circle cx={100} cy={100} r={71} fill="none" stroke="#72a6aa" strokeWidth={1} />
-          <G fill="none" stroke="#488c94" strokeWidth={2.5} strokeLinecap="round">
-            <Circle cx={100} cy={92} r={10} />
-            <Path d="M86 118v-8c0-11 28-11 28 0v8" />
-          </G>
-        </Svg>
-      </Animated.View>
-    </View>
-  );
+// "Today at 18:40", "Yesterday at 18:40" or "05.12, 18:40": when the copy was last saved or loaded.
+function syncedText(at: number, t: ReturnType<typeof useT>): string {
+  const when = syncWhen(at, Date.now());
+  if (when.day === "today") return t.t("Today at {time}", { time: when.time });
+  if (when.day === "yesterday") return t.t("Yesterday at {time}", { time: when.time });
+  return `${when.date}, ${when.time}`;
 }
 
 // The profile (info-pages.js `profilePage`): the orbit picture; without an account the way to sign in, with one the
@@ -257,20 +225,23 @@ function Profile() {
   const [session, setSession] = useState<Session | null>(null);
   const [synced, setSynced] = useState<number | null>(null);
   const [ready, setReady] = useState(false);
+  const [plan, setPlan] = useState<Plan | null>(null);
   const load = useCallback(() => {
     void Promise.all([readSession(), readLastSync()]).then(([found, at]) => {
       setSession(found);
       setSynced(at);
       setReady(true);
+      // The plan comes from the server; without one (or without a connection) the page says "Closed beta" as before.
+      const cfg = authConfig;
+      if (found && cfg) void usableSession(cfg).then((current) => (current ? loadPlan(cfg, httpTransport, current.accessToken) : null)).then(setPlan, () => setPlan(null));
     });
   }, []);
   useFocusEffect(load);
+  // The account itself (the address, the user number) is not shown here: the page only says how the copy and the subscription stand.
   const rows: [string, string][] = session
     ? [
-        ["Sync status", synced ? `${t.t("Synced")} · ${syncStamp(synced)}` : t.t("Signed in · not synced yet")],
-        ["User ID", session.userId.slice(0, 8)],
-        ["Signed in via", maskEmail(session.email)],
-        ["Subscription status", t.t("Closed beta")],
+        ["Sync status", synced ? syncedText(synced, t) : t.t("Signed in · not synced yet")],
+        ["Subscription status", plan === "pro" ? t.t("Active") : t.t("Closed beta")],
       ]
     : [];
   const action = (label: string, onPress: () => void, danger = false) => (
@@ -288,7 +259,9 @@ function Profile() {
     );
   return (
     <ScrollView contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 24, paddingBottom: 25 }}>
-      <Orbit />
+      <View style={{ height: 150, alignItems: "center", justifyContent: "center", marginTop: 6, marginBottom: 14 }}>
+        <ProfileBadge size={110} />
+      </View>
       <View style={{ backgroundColor: p.sheet, borderRadius: 18, paddingHorizontal: 18, paddingBottom: 18, marginBottom: 12 }}>
         {rows.map(([label, value], i) => (
           <View key={label}>

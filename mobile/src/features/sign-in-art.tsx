@@ -9,24 +9,49 @@ import { Pulse } from "./sign-in-parts.tsx";
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
+// Small specks that go round slowly between the badge and a thin outer ring: [angle in degrees, distance from the centre, radius], in a 100 box.
+const SPECKS: readonly (readonly [number, number, number])[] = [
+  [10, 43.5, 1.5], [52, 40.5, 0.9], [96, 44, 1.2], [141, 41, 1.7], [183, 43, 0.9], [228, 40.5, 1.3], [271, 44, 1.6], [318, 41.5, 1],
+];
+
+// The profile badge: a ring is drawn, a disc fills it, the person appears; then a thin ring appears around it and
+// small specks go round inside it, slowly, so they do not distract. `size` is the disc; the picture is a third wider.
 export function ProfileBadge({ size }: { size: number }) {
   const p = usePalette();
   const draw = useRef(new Animated.Value(0)).current;
   const fill = useRef(new Animated.Value(0)).current;
+  const orbit = useRef(new Animated.Value(0)).current;
+  const turn = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     const run = Animated.sequence([
       Animated.timing(draw, { toValue: 1, duration: 520, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
-      Animated.timing(fill, { toValue: 1, duration: 380, easing: Easing.out(Easing.back(1.4)), useNativeDriver: false }),
+      Animated.timing(fill, { toValue: 1, duration: 380, easing: Easing.out(Easing.back(1.2)), useNativeDriver: true }),
+      Animated.timing(orbit, { toValue: 1, duration: 600, easing: Easing.out(Easing.quad), useNativeDriver: true }),
     ]);
     run.start();
-    return () => run.stop();
-  }, [draw, fill]);
+    const spin = Animated.loop(Animated.timing(turn, { toValue: 1, duration: 40_000, easing: Easing.linear, useNativeDriver: true }));
+    spin.start();
+    return () => (run.stop(), spin.stop());
+  }, [draw, fill, orbit, turn]);
   const stroke = 5;
   const r = (size - stroke) / 2;
   const length = 2 * Math.PI * r;
+  const box = size * 1.32;
   return (
-    <View style={{ width: size, height: size, alignItems: "center", justifyContent: "center" }}>
+    <View style={{ width: box, height: box, alignItems: "center", justifyContent: "center" }}>
       <Pulse size={size} />
+      <Animated.View pointerEvents="none" style={{ position: "absolute", width: box, height: box, opacity: orbit }}>
+        <Svg width={box} height={box} viewBox="0 0 100 100" style={{ position: "absolute" }}>
+          <Circle cx={50} cy={50} r={48.5} fill="none" stroke={p.accent} strokeWidth={0.5} opacity={0.5} />
+        </Svg>
+        <Animated.View style={{ position: "absolute", width: box, height: box, transform: [{ rotate: turn.interpolate({ inputRange: [0, 1], outputRange: ["0deg", "360deg"] }) }] }}>
+          <Svg width={box} height={box} viewBox="0 0 100 100">
+            {SPECKS.map(([angle, distance, radius]) => (
+              <Circle key={angle} cx={50 + distance * Math.cos((angle * Math.PI) / 180)} cy={50 + distance * Math.sin((angle * Math.PI) / 180)} r={radius} fill={p.accent} opacity={0.35 + radius * 0.25} />
+            ))}
+          </Svg>
+        </Animated.View>
+      </Animated.View>
       <Svg width={size} height={size} style={{ position: "absolute", transform: [{ rotate: "-90deg" }] }}>
         <AnimatedCircle cx={size / 2} cy={size / 2} r={r} stroke={p.accent} strokeWidth={stroke} fill="none" strokeLinecap="round" strokeDasharray={`${length} ${length}`} strokeDashoffset={draw.interpolate({ inputRange: [0, 1], outputRange: [length, 0] })} />
       </Svg>

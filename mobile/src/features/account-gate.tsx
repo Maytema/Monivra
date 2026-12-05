@@ -169,19 +169,6 @@ export async function signOutHere(): Promise<void> {
   await setAutoCopy(false);
 }
 
-// "05.12 14:30": the day and the time of the last copy on this phone.
-export function syncStamp(at: number): string {
-  const d = new Date(at);
-  const two = (n: number) => String(n).padStart(2, "0");
-  return `${two(d.getDate())}.${two(d.getMonth() + 1)} ${two(d.getHours())}:${two(d.getMinutes())}`;
-}
-
-// "a•••@gmail.com": the first letter and the domain, enough to recognise the account without showing it.
-export function maskEmail(email: string): string {
-  const [name = "", domain = ""] = email.split("@");
-  return `${name.slice(0, 1)}•••@${domain}`;
-}
-
 // The sign-in screen of the gate. It is drawn inside LedgerLook, because the translator exists only there.
 function GateSignIn() {
   const t = useT();
