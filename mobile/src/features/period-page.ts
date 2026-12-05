@@ -13,14 +13,14 @@ export interface OperationsPage {
   items: PageItem[];
   // The places of the day heads in `items`.
   sticky: number[];
-  // Shown over the list when the setting "opening balance" is on and nothing filters the page.
+  // Shown over the list when the setting "opening balance" is on and nothing filters the page (the page "Filtered" shows them anyway).
   balances: { opening: Minor; closing: Minor } | null;
 }
 
 // Whether the filters or the search narrow the page (the opening and closing balances are then not shown).
 export const narrowed = (filters: Filters, query: string): boolean => !!(filters.accounts || filters.categories || filters.types || filters.tags || filters.origin || query);
 
-function build(data: LedgerData, period: Period, filters: Filters, query: string): OperationsPage {
+function build(data: LedgerData, period: Period, filters: Filters, query: string, keep: boolean): OperationsPage {
   const ops = operationsInIndexed(data, period, { ...filters, comment: query }).sort(newestFirst);
   // One pass: the list is newest first, so the days follow each other.
   const days = new Map<string, Operation[]>();
@@ -37,24 +37,24 @@ function build(data: LedgerData, period: Period, filters: Filters, query: string
     for (const op of dayOps) items.push({ kind: "op", op });
   }
   const [from, to] = periodBounds(period, data.settings);
-  const balances = data.settings.opening && ops.length > 0 && !narrowed(filters, query) ? balancesAroundIndexed(data, filters.accounts, from, to) : null;
+  const balances = data.settings.opening && ops.length > 0 && (keep || !narrowed(filters, query)) ? balancesAroundIndexed(data, filters.accounts, from, to) : null;
   return { items, sticky, balances };
 }
 
 const KEPT = 12;
 let kept: { data: LedgerData; pages: Map<string, OperationsPage> } | null = null;
 
-export function operationsPage(data: LedgerData, period: Period, filters: Filters, query: string): OperationsPage {
+export function operationsPage(data: LedgerData, period: Period, filters: Filters, query: string, keep = false): OperationsPage {
   // The pages are kept for one state of the ledger (the lists are replaced, never changed in place).
   if (!kept || kept.data !== data) kept = { data, pages: new Map() };
-  const key = `${period.mode}:${periodBounds(period, data.settings).join("~")}|${JSON.stringify(filters)}|${query}`;
+  const key = `${period.mode}:${periodBounds(period, data.settings).join("~")}|${JSON.stringify(filters)}|${query}|${keep}`;
   const had = kept.pages.get(key);
   if (had) {
     kept.pages.delete(key);
     kept.pages.set(key, had);
     return had;
   }
-  const page = build(data, period, filters, query);
+  const page = build(data, period, filters, query, keep);
   kept.pages.set(key, page);
   if (kept.pages.size > KEPT) kept.pages.delete(kept.pages.keys().next().value as string);
   return page;

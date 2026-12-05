@@ -4,7 +4,7 @@
 import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { Pressable } from "../ui/pressable.tsx";
-import { router } from "expo-router";
+import { router, useNavigation } from "expo-router";
 import Svg, { Circle, Path, Rect, Text as SvgText } from "react-native-svg";
 import { chartBins, donutArcs, donutSlices, OTHER_SLICE, sliceAt, type Group } from "../domain/chart.ts";
 import { parseDate, systemClock } from "../domain/dates.ts";
@@ -18,7 +18,7 @@ import { mix } from "../ui/theme.ts";
 import { SumTabs, ToneBadge, WithMoney } from "../ui/parts.tsx";
 import { numberText } from "../ui/number-text.ts";
 import { EmptyState } from "../ui/empty-state.tsx";
-import { openCategorySheet } from "./category-sheet.tsx";
+import { openCategorySheet, openTagSheet } from "./category-sheet.tsx";
 import { filtersActive, openFilters as openFiltersSheet } from "./filters-panel.tsx";
 import { FilteredBanner } from "./operation-row.tsx";
 import { PeriodBar, PeriodPager } from "./period-bar.tsx";
@@ -56,7 +56,19 @@ const StatisticsPage = memo(function StatisticsPage({ period, openFilters }: { p
   const p = usePalette();
   const t = useT();
   const asked = useViewCatType();
-  const filters = useViewFilters();
+  // The page "Filtered" borrows the filters of the view while it is open: the statistics under it keep the ones they had, so
+  // they do not work the whole ledger out again behind the page that is opening (that was a part of the lag).
+  const navigation = useNavigation();
+  const [focused, setFocused] = useState(true);
+  useEffect(() => {
+    const on = navigation.addListener("focus", () => setFocused(true));
+    const off = navigation.addListener("blur", () => setFocused(false));
+    return () => (on(), off());
+  }, [navigation]);
+  const live = useViewFilters();
+  const shownFilters = useRef(live);
+  if (focused) shownFilters.current = live;
+  const filters = shownFilters.current;
   // Every page draws the chosen type: a page does not depend on whether it is the one in front (a swipe draws no page again for it).
   const catType = asked;
   // The slice picked in the ring belongs to the period it was picked in: the page lives on for the next period and shows none picked.
@@ -312,7 +324,7 @@ const StatisticsPage = memo(function StatisticsPage({ period, openFilters }: { p
         <Card key="tags">
           <Text style={{ color: p.ink, fontSize: 17, fontWeight: "500", textAlign: "center", marginBottom: 6 }}>{t.t("Tags")}</Text>
           {used.map(({ tag, total: sum }, i) => (
-            <Pressable key={tag} accessibilityRole="button" onPress={() => (setView({ filters: { ...filters, tags: [tag] } }), router.navigate("/operations"))} style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12, paddingHorizontal: 2, borderTopWidth: i ? 1 : 0, borderTopColor: p.line }}>
+            <Pressable key={tag} accessibilityRole="button" onPress={() => openTagSheet(tag, catType)} style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12, paddingHorizontal: 2, borderTopWidth: i ? 1 : 0, borderTopColor: p.line }}>
               <Icon name="tag" size={20} color={p.muted} />
               <Text numberOfLines={1} style={{ flex: 1, color: p.ink, fontSize: 16 }}>
                 {tag}

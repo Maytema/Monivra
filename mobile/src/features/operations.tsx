@@ -188,13 +188,13 @@ export function OperationsScreen() {
 
 // The list of one period: drawn for the current period and, beforehand, for its neighbours, all alike (nothing on a
 // page depends on whether it is the current one, so a swipe does not draw the pages that are already there).
-export const OperationsPage = memo(function OperationsPage({ period, query, active, selection, selectedSet, onPress, onLongPress, onOffset, onSettle }: { period: Period; query: string; active: boolean; selection: boolean; selectedSet: Set<string>; onPress: (id: string) => void; onLongPress: (id: string) => void; onOffset?: (y: number) => void; onSettle?: (y: number) => void }) {
+export const OperationsPage = memo(function OperationsPage({ period, query, active, selection, selectedSet, onPress, onLongPress, onOffset, onSettle, keepBalances = false }: { keepBalances?: boolean; period: Period; query: string; active: boolean; selection: boolean; selectedSet: Set<string>; onPress: (id: string) => void; onLongPress: (id: string) => void; onOffset?: (y: number) => void; onSettle?: (y: number) => void }) {
   const data = useLedgerView();
   const parts = useLedgerParts("accounts", "categories", "rates", "settings");
   const p = usePalette();
   const t = useT();
   const filters = useViewFilters();
-  const { items, sticky, balances } = useMemo(() => operationsPage(data, period, filters, query), [data, period, filters, query]);
+  const { items, sticky, balances } = useMemo(() => operationsPage(data, period, filters, query, keepBalances), [data, period, filters, query, keepBalances]);
 
   const list = useRef<FlashListRef<Item>>(null);
   // A page of the deck is told a new period and keeps its list: the list starts at the top for the new period.

@@ -21,7 +21,7 @@ const openOne = (id: string) => openEditor({ id });
 const nothing = () => undefined;
 
 export function FilteredOperations() {
-  const { account, category, categories } = useLocalSearchParams<{ account?: string; category?: string; categories?: string }>();
+  const { account, category, categories, tag } = useLocalSearchParams<{ account?: string; category?: string; categories?: string; tag?: string }>();
   const data = useLedger();
   const p = usePalette();
   const [ready, setReady] = useState(false);
@@ -30,7 +30,7 @@ export function FilteredOperations() {
   // when the page closes.
   useLayoutEffect(() => {
     const saved = before.current;
-    const filters = account ? { ...emptyFilters(), accounts: [account] } : category ? { ...emptyFilters(), categories: categoryFamily(data, category) } : { ...emptyFilters(), categories: (categories ?? "").split(",").filter(Boolean) };
+    const filters = account ? { ...emptyFilters(), accounts: [account] } : tag ? { ...emptyFilters(), tags: [tag] } : category ? { ...emptyFilters(), categories: categoryFamily(data, category) } : { ...emptyFilters(), categories: (categories ?? "").split(",").filter(Boolean) };
     setView({ filters, period: account ? { mode: "all", anchor: systemClock.today() } : saved.period }, false);
     setReady(true);
     return () => setView({ filters: saved.filters, period: saved.period }, false);
@@ -48,7 +48,7 @@ export function FilteredOperations() {
             {single ? <CategoryCard id={single.id} /> : null}
           </>
         }
-        render={(period) => <OperationsPage period={period} query="" active selection={false} selectedSet={noSelection} onPress={openOne} onLongPress={nothing} onOffset={fab.feed} onSettle={fab.settle} />}
+        render={(period) => <OperationsPage keepBalances period={period} query="" active selection={false} selectedSet={noSelection} onPress={openOne} onLongPress={nothing} onOffset={fab.feed} onSettle={fab.settle} />}
       />
       <Fab label="Add" collapsed={fab.collapsed} onPress={() => openAddMenu(undefined, dateOfShownPeriod())} />
     </View>
