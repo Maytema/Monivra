@@ -1,6 +1,6 @@
 // Budgets (js/screens/budgets.js, category-select.js): the list grouped by period under the period bar,
 // the page of one budget with the operations it counts, the form, and the choice of its categories.
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { Pressable } from "../ui/pressable.tsx";
 import { Stack, router, useLocalSearchParams, useNavigation } from "expo-router";
@@ -8,25 +8,25 @@ import { budgetOperations, budgetState, deleteBudget, saveBudget } from "../doma
 import { haptic } from "../platform/haptics.ts";
 import { categoryById } from "../domain/ledger.ts";
 import { convert, shownPercent } from "../domain/money.ts";
-import type { Budget, BudgetPeriod, Category } from "../domain/types.ts";
+import type { Budget, BudgetPeriod } from "../domain/types.ts";
 import type { Period } from "../domain/periods.ts";
 import { showError, useCommand, useLedger, useMoney, usePalette, useT } from "../ui/app-context.tsx";
 import { appStore } from "../ui/app-context.tsx";
 import { openAmountSheet } from "../ui/amount-sheet.tsx";
-import { PrimaryPill, TextButton } from "../ui/calendar-sheet.tsx";
 import { currencyName } from "../ui/currency-names.ts";
 import { openCurrencySheet } from "../ui/currency-sheet.tsx";
-import { confirmDialog, DialogActions, DialogTitle, optionDialog, toast } from "../ui/dialogs.tsx";
+import { confirmDialog, optionDialog, toast } from "../ui/dialogs.tsx";
 import { FieldButton, FieldText } from "../ui/form.tsx";
 import { Button, Icon } from "../ui/kit.tsx";
 import { Meter, ToneBadge } from "../ui/parts.tsx";
-import { sheets, useCloseLayer } from "../ui/sheets.tsx";
+import { sheets } from "../ui/sheets.tsx";
 import { ChosenMark, useSelection, useSelectionHeader } from "../ui/selection.tsx";
 import { space } from "../ui/theme.ts";
 import { periodTitle } from "../ui/period-title.ts";
 import { compactText, numberText } from "../ui/number-text.ts";
 import { EmptyState } from "../ui/empty-state.tsx";
 import { DayHead, OperationRow } from "./operation-row.tsx";
+import { CategoryPicker } from "./category-picker.tsx";
 import { PeriodBar, PeriodPager } from "./period-bar.tsx";
 import { openEditor } from "./editor/editor-sheet.tsx";
 import { getView, setView, useViewPeriod } from "./ui-state.ts";
@@ -266,113 +266,6 @@ export function BudgetDetails() {
   );
 }
 
-// ---- The categories of a budget ------------------------------------------------------------------
-function Box({ on }: { on: boolean }) {
-  const p = usePalette();
-  return (
-    <View style={{ width: 24, height: 24, borderRadius: 7, borderWidth: 2, borderColor: on ? p.accent : p.muted, backgroundColor: on ? p.accent : "transparent", alignItems: "center", justifyContent: "center" }}>{on ? <Icon name="check" size={16} color={p.onAccent} /> : null}</View>
-  );
-}
-
-function CategorySelect({ selected, onDone }: { selected: string[] | null; onDone: (ids: string[] | null) => void }) {
-  const data = useLedger();
-  const p = usePalette();
-  const t = useT();
-  const close = useCloseLayer();
-  const expense = data.categories.filter((c) => c.type === "expense");
-  const parents = expense.filter((c) => !c.parent);
-  const active = parents.filter((c) => !c.archived);
-  const archived = parents.filter((c) => c.archived);
-  const children = (id: string) => expense.filter((x) => x.parent === id);
-  const [chosen, setChosen] = useState(() => new Set(selected ?? []));
-  const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
-  const [all, setAll] = useState(selected === null);
-  const has = (c: Category) => chosen.has(c.id) || (!!c.parent && chosen.has(c.parent));
-  const edit = (change: (s: Set<string>) => void) => {
-    setAll(false);
-    setChosen((old) => {
-      const next = new Set(old);
-      change(next);
-      return next;
-    });
-  };
-  const toggle = (c: Category) =>
-    edit((s) => {
-      if (all) s.clear();
-      if (!c.parent) {
-        const on = s.has(c.id);
-        for (const x of [c, ...children(c.id)]) s.delete(x.id);
-        if (!on) s.add(c.id);
-      } else if (s.has(c.parent)) {
-        // The rest of the group stays chosen one by one.
-        s.delete(c.parent);
-        for (const x of children(c.parent)) if (x.id !== c.id) s.add(x.id);
-      } else if (s.has(c.id)) s.delete(c.id);
-      else s.add(c.id);
-    });
-  const row = (c: Category, depth = 0): ReactNode => {
-    const kids = children(c.id);
-    return (
-      <View key={c.id}>
-        <View style={{ flexDirection: "row", alignItems: "center", paddingLeft: depth * 28 }}>
-          <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: has(c) }} onPress={() => toggle(c)} style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 10 }}>
-            <ToneBadge icon={c.icon} color={c.color} size={34} iconSize={19} radius={17} />
-            <Text style={{ flex: 1, color: p.ink, fontSize: 16 }}>{c.name}</Text>
-            <Box on={has(c)} />
-          </Pressable>
-          {kids.length ? (
-            <Pressable accessibilityRole="button" accessibilityLabel={t.t("Subcategories")} onPress={() => setOpen((o) => { const n = new Set(o); if (!n.delete(c.id)) n.add(c.id); return n; })} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
-              <Icon name={open.has(c.id) ? "up" : "down"} size={20} color={p.muted} />
-            </Pressable>
-          ) : null}
-        </View>
-        {open.has(c.id) ? kids.map((k) => row(k, depth + 1)) : null}
-      </View>
-    );
-  };
-  const card = (children_: ReactNode) => <View style={{ borderWidth: 1, borderColor: p.line, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 4, marginBottom: 12, backgroundColor: p.key }}>{children_}</View>;
-  return (
-    <View style={{ maxHeight: 640 }}>
-      <DialogTitle center tight>{t.t("Select categories")}</DialogTitle>
-      <ScrollView>
-        {card(
-          <Pressable
-            accessibilityRole="checkbox"
-            accessibilityState={{ checked: all }}
-            onPress={() => {
-              if (!all) setChosen(new Set());
-              setAll(!all);
-            }}
-            style={{ flexDirection: "row", alignItems: "center", paddingVertical: 12 }}
-          >
-            <Text style={{ flex: 1, color: p.ink, fontSize: 16, fontWeight: "600" }}>{t.t("All expense categories")}</Text>
-            <Box on={all} />
-          </Pressable>,
-        )}
-        {/* Only expense categories: a budget never limits incomes. A tap on one picks it alone; the arrow opens its
-            subcategories, which can be picked one by one. */}
-        {card(<>{active.map((c) => row(c))}</>)}
-        {archived.length ? (
-          <>
-            <Text style={{ color: p.muted, fontSize: 13, marginLeft: 6, marginBottom: 6 }}>{t.t("Expenses (archived)")}</Text>
-            {card(<>{archived.map((c) => row(c))}</>)}
-          </>
-        ) : null}
-      </ScrollView>
-      <DialogActions>
-        <TextButton label="Cancel" onPress={close} />
-        <PrimaryPill
-          label="Confirm"
-          onPress={() => {
-            close();
-            onDone(all || chosen.size === 0 ? null : [...chosen]);
-          }}
-        />
-      </DialogActions>
-    </View>
-  );
-}
-
 export function BudgetEditor() {
   const { id } = useLocalSearchParams<{ id?: string }>();
   const data = useLedger();
@@ -424,7 +317,7 @@ export function BudgetEditor() {
           }
           onPress={() => optionDialog<BudgetPeriod>("Choose period", PERIODS.map((x) => ({ value: x, label: NAMES[x] })), draft.period, (period) => set({ period }))}
         />
-        <FieldButton label="Categories" value={scope} caption={t.t(draft.categories ? "(Entirely)" : "(Entire expenses)")} onPress={() => sheets.open(<CategorySelect selected={draft.categories} onDone={(categories) => set({ categories })} />, "sheet")} />
+        <FieldButton label="Categories" value={scope} caption={t.t(draft.categories ? "(Entirely)" : "(Entire expenses)")} onPress={() => sheets.open(<CategoryPicker types={["expense"]} allLabel="All expense categories" selected={draft.categories} onDone={(categories) => set({ categories })} />, "sheet")} />
         <FieldButton label="Budget currency" value={currencyName(draft.currency, t.locale)} onPress={() => openCurrencySheet(draft.currency, (currency) => set({ currency }))} />
         <FieldButton inline label="Budget" error={problems.amount} value={money(draft.amount, draft.currency)} onPress={() => openAmountSheet("Budget", draft.amount, (amount) => set({ amount }), false, draft.currency)} />
         <View style={{ gap: 10, paddingTop: 6 }}>

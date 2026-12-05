@@ -11,6 +11,7 @@ import { useLedger, usePalette, useT } from "../ui/app-context.tsx";
 import { promptDialog } from "../ui/dialogs.tsx";
 import { Icon } from "../ui/kit.tsx";
 import { ToneBadge } from "../ui/parts.tsx";
+import { CategoryPicker } from "./category-picker.tsx";
 import { sheets, useCloseLayer } from "../ui/sheets.tsx";
 
 export const filtersActive = (f: Filters): boolean => !!(f.accounts || f.categories || f.types || f.tags || f.origin);
@@ -176,103 +177,21 @@ export function AccountSelect({ selected, done }: { selected: string[] | null; d
   );
 }
 
-// Categories as a tree: Expenses and Incomes, their categories, and the subcategories one by one; a
-// parent with subcategories offers its own operations as "Without subcategory" (category-filter.js).
+// The categories of a filter: the shared picker (category-picker.tsx) with both kinds. The filter keeps a list of every
+// category taken: a chosen category stands for itself and all its subcategories.
 export function CategorySelect({ selected, done }: { selected: string[] | null; done: (v: string[] | null) => void }) {
   const data = useLedger();
-  const p = usePalette();
-  const t = useT();
-  const close = useCloseLayer();
-  const all = data.categories.map((c) => c.id);
-  const hasChildren = (id: string) => data.categories.some((x) => x.parent === id);
-  const parents = data.categories.filter((c) => !c.parent);
-  const [values, setValues] = useState(() => new Set(selected ?? all));
-  const [types, setTypes] = useState(() => new Set(["expense", "income"]));
-  const [open, setOpen] = useState(() => new Set(parents.filter((c) => hasChildren(c.id)).map((c) => c.id)));
-  const chosen = (ids: string[]) => ids.length > 0 && ids.every((id) => values.has(id));
-  const toggle = (ids: string[]) =>
-    setValues((v) => {
-      const next = new Set(v);
-      const on = ids.every((id) => next.has(id));
-      ids.forEach((id) => (on ? next.delete(id) : next.add(id)));
-      return next;
-    });
-  const flip = (set: Set<string>, setter: (s: Set<string>) => void, key: string) => {
-    const next = new Set(set);
-    if (!next.delete(key)) next.add(key);
-    setter(next);
-  };
-  const box = (label: string, on: boolean, ids: string[]) => (
-    <Pressable accessibilityRole="checkbox" accessibilityLabel={t.t("Select {name}", { name: label })} accessibilityState={{ checked: on }} onPress={() => toggle(ids)} style={{ padding: 10 }}>
-      <Check on={on} />
-    </Pressable>
-  );
-  const arrow = (isOpen: boolean, label: string, onPress: () => void) => (
-    <Pressable accessibilityRole="button" accessibilityLabel={t.t("Expand {name}", { name: label })} onPress={onPress} style={{ width: 36, height: 44, alignItems: "center", justifyContent: "center" }}>
-      <Icon name={isOpen ? "down" : "right"} size={18} color={p.ink} />
-    </Pressable>
-  );
-  const tools = (
-    <View style={{ flexDirection: "row", gap: 4 }}>
-      <Pressable accessibilityRole="button" accessibilityLabel={t.t("Collapse all")} onPress={() => (setTypes(new Set()), setOpen(new Set()))} style={{ width: 40, height: 40, alignItems: "center", justifyContent: "center" }}>
-        <Icon name="up" size={20} color={p.ink} />
-      </Pressable>
-      <Pressable accessibilityRole="button" accessibilityLabel={t.t("Expand all")} onPress={() => (setTypes(new Set(["expense", "income"])), setOpen(new Set(parents.filter((c) => hasChildren(c.id)).map((c) => c.id))))} style={{ width: 40, height: 40, alignItems: "center", justifyContent: "center" }}>
-        <Icon name="down" size={20} color={p.ink} />
-      </Pressable>
-    </View>
-  );
+  const parentOf = (id: string) => data.categories.find((c) => c.id === id)?.parent ?? null;
+  const family = (id: string) => [id, ...data.categories.filter((c) => c.parent === id).map((c) => c.id)];
+  // What the picker holds: a category with its subcategories as that category, the rest one by one.
+  const start = selected === null ? null : selected.filter((id) => !parentOf(id) || !selected.includes(parentOf(id) as string));
   return (
-    <Picker
-      title="Filter by categories"
-      summary={tools}
-      onConfirm={() => {
-        close();
-        done(values.size === all.length ? null : [...values]);
-      }}
-    >
-      {(["expense", "income"] as const).map((type) => {
-        const group = data.categories.filter((c) => c.type === type);
-        const title = type === "expense" ? "Expenses" : "Incomes";
-        const isOpen = types.has(type);
-        return (
-          <View key={type} style={{ marginBottom: 12 }}>
-            <View style={{ flexDirection: "row", alignItems: "center", ...rowLine(p), borderBottomWidth: 2 }}>
-              {arrow(isOpen, t.t(title), () => flip(types, setTypes, type))}
-              <Text style={{ flex: 1, color: p.ink, fontSize: 16, fontWeight: "600" }}>{t.t(title)}</Text>
-              {box(t.t(title), chosen(group.map((c) => c.id)), group.map((c) => c.id))}
-            </View>
-            {isOpen
-              ? group
-                  .filter((c) => !c.parent)
-                  .map((c) => {
-                    const children = data.categories.filter((x) => x.parent === c.id);
-                    const family = [c.id, ...children.map((x) => x.id)];
-                    const unfolded = children.length > 0 && open.has(c.id);
-                    return (
-                      <View key={c.id}>
-                        <View style={{ flexDirection: "row", alignItems: "center", gap: 6, minHeight: 48, ...rowLine(p) }}>
-                          {children.length ? arrow(unfolded, c.name, () => flip(open, setOpen, c.id)) : <View style={{ width: 36 }} />}
-                          <ToneBadge icon={c.icon} color={c.color} size={32} iconSize={20} />
-                          <Text numberOfLines={1} style={{ flex: 1, color: p.ink, fontSize: 15 }}>{c.name}</Text>
-                          {box(c.name, chosen(family), family)}
-                        </View>
-                        {unfolded
-                          ? [...children.map((x) => [x.name, x.id] as const), [t.t("Without subcategory"), c.id] as const].map(([name, id]) => (
-                              <View key={id + name} style={{ flexDirection: "row", alignItems: "center", minHeight: 44, paddingLeft: 80, ...rowLine(p) }}>
-                                <Text numberOfLines={1} style={{ flex: 1, color: p.ink, fontSize: 15 }}>{name}</Text>
-                                {box(name, values.has(id), [id])}
-                              </View>
-                            ))
-                          : null}
-                      </View>
-                    );
-                  })
-              : null}
-          </View>
-        );
-      })}
-    </Picker>
+    <CategoryPicker
+      types={["expense", "income"]}
+      allLabel="All categories"
+      selected={start}
+      onDone={(ids) => done(ids === null ? null : [...new Set(ids.flatMap((id) => (parentOf(id) ? [id] : family(id))))])}
+    />
   );
 }
 
