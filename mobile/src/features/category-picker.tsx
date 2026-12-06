@@ -19,7 +19,7 @@ function Box({ on }: { on: boolean }) {
   );
 }
 
-export function CategoryPicker({ types, selected, onDone, allLabel }: { types: readonly Category["type"][]; selected: string[] | null; onDone: (ids: string[] | null) => void; allLabel: string }) {
+export function CategoryPicker({ types, selected, onDone, allLabel, noneMeansWithout = false }: { types: readonly Category["type"][]; selected: string[] | null; onDone: (ids: string[] | null) => void; allLabel: string; noneMeansWithout?: boolean }) {
   const data = useLedger();
   const p = usePalette();
   const t = useT();
@@ -136,7 +136,8 @@ export function CategoryPicker({ types, selected, onDone, allLabel }: { types: r
           label="Confirm"
           onPress={() => {
             close();
-            onDone(all || chosen.size === 0 || parents.every(has) ? null : [...chosen]);
+            // Nothing chosen: a filter keeps the operations without a category (the transfers), a budget takes all.
+            onDone(all || parents.every(has) || (chosen.size === 0 && !noneMeansWithout) ? null : [...chosen]);
           }}
         />
       </DialogActions>

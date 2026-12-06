@@ -137,14 +137,14 @@ function DateRow({ session }: { session: EditorSession }) {
   );
 }
 
-function PartyTile({ caption, party, onPress }: { caption: string; party: Party | undefined; onPress: () => void }) {
+function PartyTile({ caption, party, onPress, missing = false }: { caption: string; party: Party | undefined; onPress: () => void; missing?: boolean }) {
   const p = usePalette();
   const t = useT();
   return (
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
-      style={{ flex: 1, minWidth: 0, minHeight: 80, padding: 12, paddingHorizontal: 11, gap: 11, borderRadius: 17, borderWidth: 1, borderColor: mix(party?.color ?? p.accent, p.line, 0.55), backgroundColor: mix(party?.color ?? p.accent, p.bg, 0.12) }}
+      style={{ flex: 1, minWidth: 0, minHeight: 80, padding: 12, paddingHorizontal: 11, gap: 11, borderRadius: 17, borderWidth: missing ? 2 : 1, borderColor: missing ? p.negative : mix(party?.color ?? p.accent, p.line, 0.55), backgroundColor: mix(party?.color ?? p.accent, p.bg, 0.12) }}
     >
       <Text style={{ color: p.ink, fontSize: 14, fontWeight: "600" }}>{t.t(caption)}</Text>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 9 }}>
@@ -167,8 +167,8 @@ function Parties({ session }: { session: EditorSession }) {
   return (
     <View>
       <View style={{ flexDirection: "row", gap: 9, marginTop: 5, marginBottom: session.compact ? 12 : 10 }}>
-        <PartyTile caption={sourceCaption} party={source} onPress={() => openPartyPicker(session, true, isAdjustment && !raise)} />
-        <PartyTile caption={targetCaption} party={target} onPress={() => openPartyPicker(session, false, isAdjustment && raise)} />
+        <PartyTile missing={session.missing.has("source")} caption={sourceCaption} party={source} onPress={() => openPartyPicker(session, true, isAdjustment && !raise)} />
+        <PartyTile missing={session.missing.has("target")} caption={targetCaption} party={target} onPress={() => openPartyPicker(session, false, isAdjustment && raise)} />
       </View>
       {subcategories.length && root ? (
         // One row that scrolls sideways, so many subcategories do not make the card tall.
@@ -230,7 +230,7 @@ function Amount({ session }: { session: EditorSession }) {
   }
   const body = (
     <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, minHeight: session.compact ? 64 : 76, paddingVertical: session.compact ? 3 : 0 }}>
-      <Text accessibilityLabel={session.calculatorOn ? "Calculator expression" : "Amount"} style={{ color: p.ink, fontSize: 35 }}>
+      <Text accessibilityLabel={session.calculatorOn ? "Calculator expression" : "Amount"} style={{ color: session.missing.has("amount") ? p.negative : p.ink, fontSize: 35 }}>
         {session.expression()}
       </Text>
       {/* The unit comes back with the result: while a sum is being typed there are only digits and signs. */}

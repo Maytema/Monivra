@@ -2,7 +2,7 @@
 // type is chosen first, then the fields; an existing account opens the form straight away, and its
 // type is changed on a sheet. Icon and color are one "Icon" field; amounts open the calculator sheet;
 // a currency change of an account with records asks how to treat them.
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { Pressable } from "../ui/pressable.tsx";
 import { Stack, router, useLocalSearchParams } from "expo-router";
@@ -26,6 +26,8 @@ import { currencyName } from "../ui/currency-names.ts";
 import { openCustomize } from "../ui/customize-sheet.tsx";
 import { confirmDialog, DialogActions, DialogTitle, optionDialog, toast } from "../ui/dialogs.tsx";
 import { FieldButton, FieldText, FieldToggle, FieldToggleGroup } from "../ui/form.tsx";
+import { haptic } from "../platform/haptics.ts";
+import { DomainError } from "../domain/errors.ts";
 import { openChoiceSheet, type Choice } from "../ui/choice-sheet.tsx";
 import { Button, Icon } from "../ui/kit.tsx";
 import { sheets, useCloseLayer } from "../ui/sheets.tsx";
@@ -148,7 +150,13 @@ export function AccountEditor() {
   const existing = id ? accountById(data, id) : undefined;
   const [draft, setDraft] = useState<AccountDraft>(() => accountDraft(data, existing));
   const [chosen, setChosen] = useState(!!existing);
-  const set = (patch: Partial<AccountDraft>) => setDraft((d) => ({ ...d, ...patch }));
+  // A missing or wrong name is shown in its own field (a red frame and the reason), which is brought into view; typing clears it.
+  const scroller = useRef<{ scrollTo(o: { y: number; animated?: boolean }): void } | null>(null);
+  const [nameProblem, setNameProblem] = useState<string | undefined>();
+  const set = (patch: Partial<AccountDraft>) => {
+    setDraft((d) => ({ ...d, ...patch }));
+    if ("name" in patch) setNameProblem(undefined);
+  };
   const setType = (type: AccountDraft["type"]) => set({ type, debt: type === "Debt" && !draft.debt ? "Owe me" : draft.debt });
   const debt = draft.type === "Debt";
   const editing = !!existing;
@@ -158,6 +166,12 @@ export function AccountEditor() {
     try {
       checked = checkedAccountDraft(data, draft);
     } catch (error) {
+      if (error instanceof DomainError && (error.message === "Enter a name" || error.message === "Name is too long")) {
+        setNameProblem(error.message);
+        haptic("error");
+        scroller.current?.scrollTo({ y: 0, animated: true });
+        return;
+      }
       showError(t, error);
       return;
     }
@@ -222,8 +236,8 @@ export function AccountEditor() {
   return (
     <View style={{ flex: 1, backgroundColor: p.bg }}>
       <Stack.Screen options={{ title: t.t(editing ? "Change account" : "New account") }} />
-      <ScrollView contentContainerStyle={{ padding: space.l, gap: 24 }} keyboardShouldPersistTaps="handled">
-        <FieldText boxed label="Title" value={draft.name} onChange={(name) => set({ name })} placeholder="Enter the title" />
+      <ScrollView ref={(node: unknown) => { scroller.current = node as typeof scroller.current; }} contentContainerStyle={{ padding: space.l, gap: 24 }} keyboardShouldPersistTaps="handled">
+        <FieldText boxed label="Title" value={draft.name} onChange={(name) => set({ name })} placeholder="Enter the title" error={nameProblem} />
         <FieldButton inline label="Icon" onPress={() => openCustomize({ icon: draft.icon, color: draft.color }, (look) => set(look))} cell={{ node: <Icon name={draft.icon} size={26} color={draft.color} />, background: mix(draft.color, p.bg, 0.14) }} />
         <FieldText label="Description" value={draft.description ?? ""} onChange={(description) => set({ description })} />
         <FieldButton

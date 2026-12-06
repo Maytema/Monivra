@@ -80,6 +80,8 @@ export class EditorSession {
   leader: Side = "send";
   confirmedDate: string | undefined;
 
+  // What the last try to save found missing, to be shown in red in its own place (cleared by the next change).
+  missing: ReadonlySet<"source" | "target" | "amount"> = new Set();
   private version = 0;
   private readonly listeners = new Set<() => void>();
   private readonly deps: EditorDeps;
@@ -109,6 +111,7 @@ export class EditorSession {
   // Changes the draft (immutably) and tells the views.
   update(patch: Partial<EditorDraft>): void {
     this.draft = { ...this.draft, ...patch };
+    if (this.missing.size) this.missing = new Set();
     this.touch();
   }
   expand(): void {
@@ -357,10 +360,19 @@ export class EditorSession {
     const data = this.data;
     const d = { ...this.draft };
     if (!this.calculatorOn && OPERATORS.test(String(d.expr).replace(/^-/, ""))) throw new DomainError("Enable calculator for arithmetic");
-    if (d.type === "transfer" && (!d.from || !d.to)) throw new DomainError("Select both accounts");
-    if (d.type === "adjustment" && !(d.from || d.to)) throw new DomainError("Select an account");
-    if (!["transfer", "adjustment"].includes(d.type) && !d.category) throw new DomainError("Select a category");
+    // What is missing is marked in its own place before the reason is said.
+    const miss = (keys: ("source" | "target" | "amount")[], message: string): never => {
+      this.missing = new Set(keys);
+      this.touch();
+      throw new DomainError(message);
+    };
+    if (d.type === "transfer" && (!d.from || !d.to)) miss([...(d.from ? [] : ["source" as const]), ...(d.to ? [] : ["target" as const])], "Select both accounts");
+    if (d.type === "adjustment" && !(d.from || d.to)) miss(["source", "target"], "Select an account");
+    if (!["transfer", "adjustment"].includes(d.type) && !d.category) miss([d.type === "income" ? "source" : "target"], "Select a category");
+    if (d.type === "expense" && !d.from) miss(["source"], "Select an account");
+    if (d.type === "income" && !d.to) miss(["target"], "Select an account");
     d.amount = evaluateExpression(d.expr);
+    if (!Number.isSafeInteger(d.amount) || d.amount <= 0) miss(["amount"], "Enter an amount greater than zero");
     // An amount typed in another currency is kept as entered and converted to the account's currency.
     const account = accountById(data, d.type === "income" ? d.to : d.from);
     const entry = d.entryCurrency;

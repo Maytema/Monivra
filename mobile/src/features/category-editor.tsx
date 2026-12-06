@@ -1,7 +1,7 @@
 // The category form (js/screens/categories.js `categoryEditView`): title, icon, type, currency, the
 // subcategories with their planned actions (applied on Save), nest/move into another category,
 // archive and delete.
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { Pressable } from "../ui/pressable.tsx";
 import { Stack, router, useLocalSearchParams } from "expo-router";
@@ -15,6 +15,7 @@ import { openCurrencySheet } from "../ui/currency-sheet.tsx";
 import { openCustomize } from "../ui/customize-sheet.tsx";
 import { confirmDialog, confirmInfo, DialogActions, DialogTitle, promptDialog, toast } from "../ui/dialogs.tsx";
 import { FieldButton, FieldText } from "../ui/form.tsx";
+import { haptic } from "../platform/haptics.ts";
 import { Button, Icon, RadioMark } from "../ui/kit.tsx";
 import { ToneBadge } from "../ui/parts.tsx";
 import { currencyName } from "../ui/currency-names.ts";
@@ -129,7 +130,13 @@ export function CategoryEditor() {
   const [fresh, setFresh] = useState<Category[]>([]);
   const [held, setHeld] = useState(false);
   const [actions, setActions] = useState<SubcategoryAction[]>([]);
-  const set = (patch: Partial<Category>) => setDraft((d) => ({ ...d, ...patch }));
+  // A missing name is shown in its own field (a red frame and the reason), which is brought into view; typing clears it.
+  const scroller = useRef<{ scrollTo(o: { y: number; animated?: boolean }): void } | null>(null);
+  const [nameProblem, setNameProblem] = useState<string | undefined>();
+  const set = (patch: Partial<Category>) => {
+    setDraft((d) => ({ ...d, ...patch }));
+    if ("name" in patch) setNameProblem(undefined);
+  };
   const editing = !!existing;
   const children = existing ? data.categories.filter((c) => c.parent === existing.id) : [];
   const active = children.filter((c) => !c.archived);
@@ -139,7 +146,12 @@ export function CategoryEditor() {
   const plan = (action: SubcategoryAction) => setActions((list) => [...list.filter((a) => a.id !== action.id), action]);
 
   const apply = (relocate: { mode: "nest" | "merge"; target: string } | null) => {
-    if (!draft.name.trim()) return toast("Enter a name");
+    if (!draft.name.trim()) {
+      setNameProblem("Enter a name");
+      haptic("error");
+      scroller.current?.scrollTo({ y: 0, animated: true });
+      return;
+    }
     const go = () => {
       if (run((tx, env) => storeCategory(tx, { ...draft, id: draft.id || null }, env, { newSubcategories: fresh, subActions: actions, relocate }))) {
         toast("Category saved");
@@ -259,8 +271,8 @@ export function CategoryEditor() {
   return (
     <View style={{ flex: 1, backgroundColor: p.bg }}>
       <Stack.Screen options={{ title: t.t(editing ? "Change category" : "New category") }} />
-      <ScrollView scrollEnabled={!held} contentContainerStyle={{ padding: space.l, gap: 24 }} keyboardShouldPersistTaps="handled">
-        <FieldText boxed label="Title" value={draft.name} onChange={(name) => set({ name })} placeholder="Enter the title" />
+      <ScrollView ref={(node: unknown) => { scroller.current = node as typeof scroller.current; }} scrollEnabled={!held} contentContainerStyle={{ padding: space.l, gap: 24 }} keyboardShouldPersistTaps="handled">
+        <FieldText boxed label="Title" value={draft.name} onChange={(name) => set({ name })} placeholder="Enter the title" error={nameProblem} />
         <FieldButton inline label="Icon" onPress={() => openCustomize({ icon: draft.icon, color: draft.color }, (look) => set(look))} cell={{ node: <Icon name={draft.icon} size={26} color={draft.color} />, background: mix(draft.color, p.bg, 0.14) }} />
         <FieldButton label="Type" right={<View style={{ flexDirection: "row", alignItems: "center", gap: 20, minHeight: 36 }}><Icon name={draft.type === "expense" ? "arrowExpense" : "arrowIncome"} size={28} color={p.accentInk} /><Text style={{ color: p.accentInk, fontSize: 16 }}>{t.t(draft.type === "expense" ? "Expenses" : "Incomes")}</Text></View>} onPress={() => sheets.open(<TypeSheet value={draft.type} parent={categoryById(data, draft.parent)} onPick={(type) => set({ type })} />, "sheet")} />
         <FieldButton label="Category currency" value={currencyName(draft.currency, t.locale)} onPress={() => openCurrencySheet(draft.currency, (currency) => set({ currency }))} />

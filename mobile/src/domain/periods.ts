@@ -95,7 +95,8 @@ export function operationMatchesFilters(data: LedgerData, o: Operation, f: Filte
   return (
     (!f.accounts || f.accounts.includes(o.from ?? "") || f.accounts.includes(o.to ?? "")) &&
     (!f.categories ||
-      f.categories.includes(o.category ?? "") ||
+      // Nothing chosen in the categories is "without a category" (the transfers).
+      (f.categories.length === 0 ? !o.category : f.categories.includes(o.category ?? "")) ||
       (roles.expense !== null && f.categories.includes("debt:" + roles.expense.id)) ||
       (roles.income !== null && f.categories.includes("debt:" + roles.income.id))) &&
     (!f.types ||
@@ -103,7 +104,8 @@ export function operationMatchesFilters(data: LedgerData, o: Operation, f: Filte
       f.types.includes(o.type) ||
       (roles.expense !== null && f.types.includes("expense")) ||
       (roles.income !== null && f.types.includes("income"))) &&
-    (!f.tags || f.tags.some((v) => (o.tags ?? []).includes(v))) &&
+    // Nothing chosen in the tags is "without tags".
+    (!f.tags || (f.tags.length === 0 ? (o.tags ?? []).length === 0 : f.tags.some((v) => (o.tags ?? []).includes(v)))) &&
     (!f.comment || (o.comment ?? "").toLowerCase().includes(f.comment.toLowerCase())) &&
     (!f.origin || f.origin.includes(o.fromSchedule ? "schedule" : "manual"))
   );

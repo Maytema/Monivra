@@ -9,7 +9,7 @@ import type { Account } from "../domain/types.ts";
 import { emptyFilters, type Filters } from "../domain/periods.ts";
 import { useLedger, usePalette, useT } from "../ui/app-context.tsx";
 import { alpha } from "../ui/theme.ts";
-import { promptDialog } from "../ui/dialogs.tsx";
+import { promptDialog, toast } from "../ui/dialogs.tsx";
 import { Icon } from "../ui/kit.tsx";
 import { ToneBadge } from "../ui/parts.tsx";
 import { CategoryPicker } from "./category-picker.tsx";
@@ -36,11 +36,11 @@ export function Check({ on }: { on: boolean }) {
 }
 
 // Two buttons side by side under a sheet (ui/primitives.js `sheetFooterHtml`).
-function Footer({ left, right }: { left: [string, () => void]; right: [string, () => void] }) {
+function Footer({ left, right, dim = false }: { left: [string, () => void]; right: [string, () => void]; dim?: boolean }) {
   const p = usePalette();
   const t = useT();
   const button = ([label, onPress]: [string, () => void], primary: boolean) => (
-    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => ({ flex: 1, minHeight: 50, borderRadius: 26, alignItems: "center", justifyContent: "center", borderWidth: primary ? 0 : 1, borderColor: p.line, backgroundColor: primary ? p.accent : "transparent", opacity: pressed ? 0.85 : 1 })}>
+    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => ({ flex: 1, minHeight: 50, borderRadius: 26, alignItems: "center", justifyContent: "center", borderWidth: primary ? 0 : 1, borderColor: p.line, backgroundColor: primary ? p.accent : "transparent", opacity: primary && dim ? 0.4 : pressed ? 0.85 : 1 })}>
       <Text style={{ color: primary ? p.onAccent : p.ink, fontSize: 16, fontWeight: primary ? "600" : "400" }}>{t.t(label)}</Text>
     </Pressable>
   );
@@ -53,7 +53,7 @@ function Footer({ left, right }: { left: [string, () => void]; right: [string, (
 }
 
 // The frame of a picker: title and what is chosen (or tools) on one line, the list, the footer.
-function Picker({ title, summary, tool, children, onConfirm }: { title: string; summary?: ReactNode; tool?: ReactNode; children: ReactNode; onConfirm: () => void }) {
+function Picker({ title, summary, tool, children, onConfirm, blocked }: { title: string; summary?: ReactNode; tool?: ReactNode; children: ReactNode; onConfirm: () => void; blocked?: string }) {
   const p = usePalette();
   const t = useT();
   const close = useCloseLayer();
@@ -74,7 +74,7 @@ function Picker({ title, summary, tool, children, onConfirm }: { title: string; 
       <ScrollView style={{ flexShrink: 1 }} keyboardShouldPersistTaps="handled">
         {children}
       </ScrollView>
-      <Footer left={["Cancel", close]} right={["Confirm", onConfirm]} />
+      <Footer left={["Cancel", close]} right={["Confirm", blocked ? () => toast(blocked) : onConfirm]} dim={!!blocked} />
     </View>
   );
 }
@@ -82,7 +82,8 @@ function Picker({ title, summary, tool, children, onConfirm }: { title: string; 
 const rowLine = (p: ReturnType<typeof usePalette>) => ({ borderBottomWidth: 1, borderBottomColor: p.line });
 
 // One group whose head chooses everything or nothing (filters.js `multiSelect`).
-export function MultiSelect({ title, items, selected, done }: { title: string; items: readonly { id: string; name: string }[]; selected: string[] | null; done: (v: string[] | null) => void }) {
+// Nothing chosen is allowed only where it means something (`none`, the tags: "without tags"); elsewhere Confirm says so.
+export function MultiSelect({ title, items, selected, done, none = false }: { title: string; items: readonly { id: string; name: string }[]; selected: string[] | null; done: (v: string[] | null) => void; none?: boolean }) {
   const p = usePalette();
   const t = useT();
   const close = useCloseLayer();
@@ -101,9 +102,10 @@ export function MultiSelect({ title, items, selected, done }: { title: string; i
           <Icon name="clipboardList" size={26} color={p.ink} />
         </Pressable>
       }
+      blocked={!none && values.size === 0 ? "Choose at least one" : undefined}
       onConfirm={() => {
         close();
-        done(values.size === items.length || values.size === 0 ? null : [...values]);
+        done(values.size === items.length ? null : [...values]);
       }}
     >
       <View style={{ borderRadius: 16, backgroundColor: p.key, paddingHorizontal: 4, marginBottom: 6 }}>
@@ -143,9 +145,10 @@ export function AccountSelect({ selected, done }: { selected: string[] | null; d
           <Icon name="clipboardList" size={26} color={p.ink} />
         </Pressable>
       }
+      blocked={values.size === 0 ? "Choose at least one" : undefined}
       onConfirm={() => {
         close();
-        done(values.size === data.accounts.length || values.size === 0 ? null : [...values]);
+        done(values.size === data.accounts.length ? null : [...values]);
       }}
     >
       {ACCOUNT_GROUPS.map(([name, belongs]) => {
@@ -195,6 +198,7 @@ export function CategorySelect({ selected, done }: { selected: string[] | null; 
     <CategoryPicker
       types={["expense", "income"]}
       allLabel="All categories"
+      noneMeansWithout
       selected={start}
       onDone={(ids) => done(ids === null ? null : [...new Set(ids.flatMap((id) => (parentOf(id) ? [id] : family(id))))])}
     />
@@ -227,18 +231,18 @@ function FiltersSheet({ current, apply }: { current: Filters; apply: (f: Filters
       ) : null}
     </Pressable>
   );
-  const many = (title: string, items: { id: string; name: string }[], selected: string[] | null, done: (v: string[] | null) => void) => sheets.open(<MultiSelect title={title} items={items} selected={selected} done={done} />, "sheet", { scrolls: true });
+  const many = (title: string, items: { id: string; name: string }[], selected: string[] | null, done: (v: string[] | null) => void, none = false) => sheets.open(<MultiSelect title={title} items={items} selected={selected} done={done} none={none} />, "sheet", { scrolls: true });
   return (
     <View style={{ flexShrink: 1 }}>
       <Text style={{ color: p.ink, fontSize: 22, textAlign: "center", marginTop: 2 }}>{t.t("Filters")}</Text>
       <Text style={{ color: p.inkSoft, fontSize: 12, textAlign: "center", marginTop: 8, marginBottom: 14 }}>{t.t("Archived accounts and categories are included in the selection.")}</Text>
       <ScrollView style={{ flexShrink: 1 }}>
         {field("Accounts", count(f.accounts, "{n} account", "{n} accounts") ?? t.t("All accounts"), () => sheets.open(<AccountSelect selected={f.accounts} done={(v) => set({ accounts: v })} />, "sheet", { scrolls: true }), f.accounts ? { n: f.accounts.length, clear: () => set({ accounts: null }) } : undefined)}
-        {field(f.categories ? "Categories" : "All categories", count(f.categories, "{n} category", "{n} categories") ?? t.t("All subcategories"), () => sheets.open(<CategorySelect selected={f.categories} done={(v) => set({ categories: v })} />, "sheet", { scrolls: true }), f.categories ? { n: f.categories.length, clear: () => set({ categories: null }) } : undefined)}
+        {field(f.categories ? "Categories" : "All categories", (f.categories && f.categories.length === 0 ? t.t("Without category") : count(f.categories, "{n} category", "{n} categories")) ?? t.t("All subcategories"), () => sheets.open(<CategorySelect selected={f.categories} done={(v) => set({ categories: v })} />, "sheet", { scrolls: true }), f.categories ? { n: f.categories.length, clear: () => set({ categories: null }) } : undefined)}
         {field("Type", f.types ? f.types.map((x) => t.t(TYPE_NAMES[x] ?? x)).join(", ") : t.t("All types of operations"), () =>
           many("Type", Object.entries(TYPE_NAMES).map(([id, name]) => ({ id, name })), f.types, (v) => set({ types: v })), f.types ? { n: f.types.length, clear: () => set({ types: null }) } : undefined,
         )}
-        {field("Tags", f.tags ? f.tags.join(", ") : t.t("All tags"), () => many("Tags", data.tags.map((x) => ({ id: x, name: x })), f.tags, (v) => set({ tags: v })), f.tags ? { n: f.tags.length, clear: () => set({ tags: null }) } : undefined)}
+        {field("Tags", f.tags ? (f.tags.length ? f.tags.join(", ") : t.t("Without tags")) : t.t("All tags"), () => many("Tags", data.tags.map((x) => ({ id: x, name: x })), f.tags, (v) => set({ tags: v }), true), f.tags ? { n: f.tags.length, clear: () => set({ tags: null }) } : undefined)}
         {field("Comment", f.comment ? f.comment : t.t("No comment"), () => promptDialog("Comment", f.comment, (v) => set({ comment: v }), "Comment"), f.comment ? { clear: () => set({ comment: "" }) } : undefined)}
         {field("How added", f.origin ? f.origin.map((x) => t.t(ORIGINS[x] ?? x)).join(", ") : t.t("All operations"), () =>
           many("How added", Object.entries(ORIGINS).map(([id, name]) => ({ id, name })), f.origin, (v) => set({ origin: v as Filters["origin"] })), f.origin ? { n: f.origin.length, clear: () => set({ origin: null }) } : undefined,
