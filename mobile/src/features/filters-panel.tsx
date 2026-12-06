@@ -11,6 +11,7 @@ import { useLedger, usePalette, useT } from "../ui/app-context.tsx";
 import { alpha } from "../ui/theme.ts";
 import { DialogActions, DialogTitle, toast } from "../ui/dialogs.tsx";
 import { PrimaryPill, TextButton } from "../ui/calendar-sheet.tsx";
+import { Checkbox } from "../ui/checkbox.tsx";
 import { Icon } from "../ui/kit.tsx";
 import { ToneBadge } from "../ui/parts.tsx";
 import { CategoryPicker } from "./category-picker.tsx";
@@ -26,19 +27,10 @@ const ACCOUNT_GROUPS: readonly [string, (a: Account) => boolean][] = [
   ["Debts", (a) => a.type === "Debt"],
 ];
 
-// The tags of the picker: a row "Without tags" first, then every tag; and how a choice of tags reads.
-export const tagItems = (tags: readonly string[], t: ReturnType<typeof useT>): { id: string; name: string }[] => [{ id: WITHOUT, name: t.t("Without tags") }, ...tags.map((x) => ({ id: x, name: x }))];
+// The tags of the picker (every tag, and the choice "Without tags" apart from them); and how a choice of tags reads.
+export const tagItems = (tags: readonly string[]): { id: string; name: string }[] => tags.map((x) => ({ id: x, name: x }));
+export const withoutTags = (t: ReturnType<typeof useT>): { id: string; name: string } => ({ id: WITHOUT, name: t.t("Without tags") });
 export const tagsText = (chosen: readonly string[], t: ReturnType<typeof useT>): string => chosen.map((x) => (x === WITHOUT ? t.t("Without tags") : x)).join(", ");
-
-// The square check of the pickers (filter-parts.js `checkboxHtml`).
-export function Check({ on }: { on: boolean }) {
-  const p = usePalette();
-  return (
-    <View style={{ width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: on ? p.accent : p.inkSoft, backgroundColor: on ? p.accent : "transparent", alignItems: "center", justifyContent: "center" }}>
-      {on ? <Icon name="check" size={15} color={p.onAccent} /> : null}
-    </View>
-  );
-}
 
 // Two buttons side by side under a sheet (ui/primitives.js `sheetFooterHtml`).
 function Footer({ left, right, dim = false }: { left: [string, () => void]; right: [string, () => void]; dim?: boolean }) {
@@ -88,10 +80,12 @@ const rowLine = (p: ReturnType<typeof usePalette>) => ({ borderBottomWidth: 1, b
 
 // One group whose head chooses everything or nothing (filters.js `multiSelect`).
 // Nothing chosen is not allowed: Confirm says so.
-export function MultiSelect({ title, items, selected, done }: { title: string; items: readonly { id: string; name: string }[]; selected: string[] | null; done: (v: string[] | null) => void }) {
+// `extra`: one more choice that is not like the others (the tags: "Without tags"), a card of its own above the list.
+export function MultiSelect({ title, items: listed, selected, done, extra }: { title: string; items: readonly { id: string; name: string }[]; selected: string[] | null; done: (v: string[] | null) => void; extra?: { id: string; name: string } }) {
   const p = usePalette();
   const t = useT();
   const close = useCloseLayer();
+  const items = extra ? [extra, ...listed] : listed;
   const [values, setValues] = useState(() => new Set(selected ?? items.map((x) => x.id)));
   const all = items.length > 0 && values.size === items.length;
   const flip = (id: string) => setValues((v) => {
@@ -113,11 +107,17 @@ export function MultiSelect({ title, items, selected, done }: { title: string; i
         done(values.size === items.length ? null : [...values]);
       }}
     >
+      {extra ? (
+        <Pressable accessibilityRole="checkbox" accessibilityLabel={t.t(extra.name)} accessibilityState={{ checked: values.has(extra.id) }} onPress={() => flip(extra.id)} style={{ flexDirection: "row", alignItems: "center", gap: 10, minHeight: 52, paddingHorizontal: 16, marginBottom: 10, borderRadius: 16, borderWidth: 1.5, borderColor: p.accent, backgroundColor: alpha(p.accent, 0.1) }}>
+          <Text style={{ flex: 1, color: p.accentInk, fontSize: 16, fontWeight: "600" }}>{t.t(extra.name)}</Text>
+          <Checkbox on={values.has(extra.id)} />
+        </Pressable>
+      ) : null}
       <View style={{ borderRadius: 16, backgroundColor: p.key, paddingHorizontal: 4, marginBottom: 6 }}>
-        {items.map((x, i) => (
+        {listed.map((x, i) => (
           <Pressable key={x.id} accessibilityRole="checkbox" accessibilityLabel={t.t(x.name)} accessibilityState={{ checked: values.has(x.id) }} onPress={() => flip(x.id)} style={{ flexDirection: "row", alignItems: "center", gap: 10, minHeight: 52, paddingHorizontal: 12, ...(i ? { borderTopWidth: 1, borderTopColor: p.line } : null) }}>
             <Text style={{ flex: 1, color: p.ink, fontSize: 16 }}>{t.t(x.name)}</Text>
-            <Check on={values.has(x.id)} />
+            <Checkbox on={values.has(x.id)} />
           </Pressable>
         ))}
       </View>
@@ -172,7 +172,7 @@ export function AccountSelect({ selected, done }: { selected: string[] | null; d
                 </Text>
               </Pressable>
               <Pressable accessibilityRole="checkbox" accessibilityLabel={t.t("Toggle all {name}", { name: t.t(name) })} accessibilityState={{ checked: chosen(ids) }} onPress={() => toggle(ids)} style={{ padding: 12 }}>
-                <Check on={chosen(ids)} />
+                <Checkbox on={chosen(ids)} />
               </Pressable>
             </View>
             {isOpen
@@ -180,7 +180,7 @@ export function AccountSelect({ selected, done }: { selected: string[] | null; d
                   <Pressable key={a.id} accessibilityRole="checkbox" accessibilityLabel={a.name} accessibilityState={{ checked: values.has(a.id) }} onPress={() => toggle([a.id])} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingLeft: 10, paddingRight: 12, ...rowLine(p) }}>
                     <ToneBadge icon={a.icon} color={a.color} size={38} iconSize={22} />
                     <Text numberOfLines={1} style={{ flex: 1, color: p.ink, fontSize: 16 }}>{a.name}</Text>
-                    <Check on={values.has(a.id)} />
+                    <Checkbox on={values.has(a.id)} />
                   </Pressable>
                 ))
               : null}
@@ -202,9 +202,9 @@ export function CategorySelect({ selected, done }: { selected: string[] | null; 
   return (
     <CategoryPicker
       types={["expense", "income"]}
-      without="Without category"
+      required
       selected={start}
-      onDone={(ids) => done(ids === null ? null : [...new Set(ids.flatMap((id) => (id === WITHOUT || parentOf(id) ? [id] : family(id))))])}
+      onDone={(ids) => done(ids === null ? null : [...new Set(ids.flatMap((id) => (parentOf(id) ? [id] : family(id))))])}
     />
   );
 }
@@ -229,7 +229,7 @@ function CommentFilter({ text, without, done }: { text: string; without: boolean
         style={{ borderWidth: 1, borderColor: p.muted, borderRadius: 14, paddingHorizontal: 16, paddingVertical: 13, color: p.ink, fontSize: 16, opacity: no ? 0.45 : 1 }}
       />
       <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: no }} onPress={() => { setNo(!no); setValue(""); }} style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingTop: 14 }}>
-        <Check on={no} />
+        <Checkbox on={no} />
         <Text style={{ flex: 1, color: p.ink, fontSize: 15 }}>{t.t("Without comments")}</Text>
       </Pressable>
       <DialogActions>
@@ -272,7 +272,7 @@ function FiltersSheet({ current, apply }: { current: Filters; apply: (f: Filters
       ) : null}
     </Pressable>
   );
-  const many = (title: string, items: { id: string; name: string }[], selected: string[] | null, done: (v: string[] | null) => void) => sheets.open(<MultiSelect title={title} items={items} selected={selected} done={done} />, "sheet", { scrolls: true });
+  const many = (title: string, items: { id: string; name: string }[], selected: string[] | null, done: (v: string[] | null) => void, extra?: { id: string; name: string }) => sheets.open(<MultiSelect title={title} items={items} selected={selected} done={done} extra={extra} />, "sheet", { scrolls: true });
   return (
     <View style={{ flexShrink: 1 }}>
       <Text style={{ color: p.ink, fontSize: 22, textAlign: "center", marginTop: 2 }}>{t.t("Filters")}</Text>
@@ -283,7 +283,7 @@ function FiltersSheet({ current, apply }: { current: Filters; apply: (f: Filters
         {field("Type", f.types ? f.types.map((x) => t.t(TYPE_NAMES[x] ?? x)).join(", ") : t.t("All types of operations"), () =>
           many("Type", Object.entries(TYPE_NAMES).map(([id, name]) => ({ id, name })), f.types, (v) => set({ types: v })), f.types ? { n: f.types.length, clear: () => set({ types: null }) } : undefined,
         )}
-        {field("Tags", f.tags ? tagsText(f.tags, t) : t.t("All tags"), () => many("Tags", tagItems(data.tags, t), f.tags, (v) => set({ tags: v })), f.tags ? { n: f.tags.length, clear: () => set({ tags: null }) } : undefined)}
+        {field("Tags", f.tags ? tagsText(f.tags, t) : t.t("All tags"), () => many("Tags", tagItems(data.tags), f.tags, (v) => set({ tags: v }), withoutTags(t)), f.tags ? { n: f.tags.length, clear: () => set({ tags: null }) } : undefined)}
         {field("Comment", f.noComment ? t.t("Without comments") : f.comment || t.t("Any comment"), () => sheets.open(<CommentFilter text={f.comment} without={f.noComment} done={(comment, noComment) => set({ comment, noComment })} />, "dialog", { keyboard: true }), f.comment || f.noComment ? { clear: () => set({ comment: "", noComment: false }) } : undefined)}
         {field("How added", f.origin ? f.origin.map((x) => t.t(ORIGINS[x] ?? x)).join(", ") : t.t("All operations"), () =>
           many("How added", Object.entries(ORIGINS).map(([id, name]) => ({ id, name })), f.origin, (v) => set({ origin: v as Filters["origin"] })), f.origin ? { n: f.origin.length, clear: () => set({ origin: null }) } : undefined,

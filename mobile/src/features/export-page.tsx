@@ -26,7 +26,8 @@ import { Button, Icon } from "../ui/kit.tsx";
 import { periodTitle } from "../ui/period-title.ts";
 import { sheets } from "../ui/sheets.tsx";
 import { mix } from "../ui/theme.ts";
-import { AccountSelect, CategorySelect, Check, MultiSelect, TYPE_NAMES, tagItems, tagsText } from "./filters-panel.tsx";
+import { Checkbox } from "../ui/checkbox.tsx";
+import { AccountSelect, CategorySelect, MultiSelect, TYPE_NAMES, tagItems, tagsText, withoutTags } from "./filters-panel.tsx";
 import { PeriodBar } from "./period-bar.tsx";
 import { getView, setView, useViewPeriod } from "./ui-state.ts";
 
@@ -364,7 +365,7 @@ function CheckRow({ label, hint, icon, on, onPress }: { label: string; hint?: st
         <Text style={{ color: p.ink, fontSize: 17 }}>{t.t(label)}</Text>
         {hint ? <Text style={{ color: p.muted, fontSize: 13 }}>{t.t(hint)}</Text> : null}
       </View>
-      <Check on={on} />
+      <Checkbox on={on} />
     </Pressable>
   );
 }
@@ -437,7 +438,7 @@ export function ExportPage() {
       filters.types ? filters.types.map((x) => t.t(TYPE_NAMES[x] ?? x)).join(", ") : t.t("All types of operations"),
       () => sheets.open(<MultiSelect title="Type" items={Object.entries(TYPE_NAMES).map(([id, name]) => ({ id, name }))} selected={filters.types} done={(v) => set({ types: v })} />, "sheet", { scrolls: true }),
     ],
-    ["tag", "Tags", filters.tags ? tagsText(filters.tags, t) : t.t("All tags"), () => sheets.open(<MultiSelect title="Tags" items={tagItems(data.tags, t)} selected={filters.tags} done={(v) => set({ tags: v })} />, "sheet", { scrolls: true })],
+    ["tag", "Tags", filters.tags ? tagsText(filters.tags, t) : t.t("All tags"), () => sheets.open(<MultiSelect title="Tags" items={tagItems(data.tags)} extra={withoutTags(t)} selected={filters.tags} done={(v) => set({ tags: v })} />, "sheet", { scrolls: true })],
   ];
   return (
     <View style={{ flex: 1, backgroundColor: p.bg }}>

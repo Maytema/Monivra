@@ -91,7 +91,7 @@ export interface Filters {
 
 export const emptyFilters = (): Filters => ({ accounts: null, categories: null, types: null, tags: null, comment: "", noComment: false, origin: null });
 
-// In the lists of categories and tags this stands for "without a category" / "without tags" (a row of its own in the picker).
+// In the list of tags this stands for "without tags" (a choice of its own in the picker).
 export const WITHOUT = "";
 
 // A field is an OR over its choices; fields are ANDed. Categories match exactly as chosen.
@@ -100,7 +100,9 @@ export function operationMatchesFilters(data: LedgerData, o: Operation, f: Filte
   return (
     (!f.accounts || f.accounts.includes(o.from ?? "") || f.accounts.includes(o.to ?? "")) &&
     (!f.categories ||
-      (o.category ? f.categories.includes(o.category) : f.categories.includes(WITHOUT)) ||
+      f.categories.includes(o.category ?? "") ||
+      // A transfer has no category: the categories cannot choose it, the type does (when it names transfers).
+      (!o.category && !!f.types && f.types.includes("transfer")) ||
       (roles.expense !== null && f.categories.includes("debt:" + roles.expense.id)) ||
       (roles.income !== null && f.categories.includes("debt:" + roles.income.id))) &&
     (!f.types ||

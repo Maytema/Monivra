@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { setMessagePresenter, usePalette, useT } from "./app-context.tsx";
 import { PrimaryPill, TextButton } from "./calendar-sheet.tsx";
 import { sheets, useCloseLayer } from "./sheets.tsx";
+import { Checkbox } from "./checkbox.tsx";
 import { Icon, RadioMark } from "./kit.tsx";
 import { chrome, mix } from "./theme.ts";
 
@@ -59,9 +60,7 @@ function Confirm({ title, yes, danger, onYes, message, makeBackup, heading }: { 
       {message ? <Text style={{ color: p.inkSoft, fontSize: 14, lineHeight: 20, textAlign: "center", marginTop: 8 }}>{message}</Text> : null}
       {makeBackup ? (
         <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: backup }} onPress={() => setBackup(!backup)} style={{ flexDirection: "row", alignItems: "center", gap: 12, marginTop: 14, paddingVertical: 6 }}>
-          <View style={{ width: 22, height: 22, borderRadius: 4, borderWidth: 2, borderColor: backup ? p.accent : p.muted, backgroundColor: backup ? p.accent : "transparent", alignItems: "center", justifyContent: "center" }}>
-            {backup ? <Icon name="check" size={16} color={p.onAccent} /> : null}
-          </View>
+          <Checkbox on={backup} />
           <Text style={{ color: p.ink, fontSize: 15 }}>{t.t("Create a backup first")}</Text>
         </Pressable>
       ) : null}

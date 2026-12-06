@@ -22,7 +22,7 @@ import { mix } from "../ui/theme.ts";
 import { Footnote, SettingRow } from "../ui/rows.tsx";
 import { sheets, useCloseLayer } from "../ui/sheets.tsx";
 import { ExportPage } from "./export-page.tsx";
-import { Check } from "./filters-panel.tsx";
+import { Checkbox } from "../ui/checkbox.tsx";
 import { ImportPage } from "./import-wizard.tsx";
 
 const go = (page: string, extra: Record<string, string> = {}) => router.push({ pathname: "/data", params: { page, ...extra } });
@@ -543,7 +543,7 @@ function DeleteDialog({ way, done }: { way: DeletionWay; done: () => void }) {
       {rule.backup ? (
         <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: backup }} onPress={() => setBackup(!backup)} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 48 }}>
           <Text style={{ color: p.ink, fontSize: 15, flex: 1 }}>{t.t("Create a backup first")}</Text>
-          <Check on={backup} />
+          <Checkbox on={backup} />
         </Pressable>
       ) : null}
       {rule.file ? button("Save a data file first", () => void saveDataFile(t, "share"), "outline") : null}

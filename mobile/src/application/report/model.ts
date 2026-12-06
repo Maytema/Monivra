@@ -59,7 +59,7 @@ function filterLines(w: ReportWords, data: LedgerData, filters: Filters): [strin
   const lines: [string, string][] = [];
   if (filters.accounts) lines.push([t.t("Accounts"), names(filters.accounts.map((id) => accountById(data, id)?.name ?? "").filter(Boolean))]);
   if (filters.categories)
-    lines.push([t.t("Categories"), names(filters.categories.map((id) => (id === WITHOUT ? t.t("Without category") : id.startsWith("debt:") ? accountById(data, id.slice(5))?.name : categoryById(data, id)?.name) ?? "").filter(Boolean))]);
+    lines.push([t.t("Categories"), names(filters.categories.map((id) => (id.startsWith("debt:") ? accountById(data, id.slice(5))?.name : categoryById(data, id)?.name) ?? "").filter(Boolean))]);
   if (filters.types) lines.push([t.t("Type"), filters.types.map((x) => t.t({ expense: "Expenses", income: "Incomes", transfer: "Transfers" }[x] ?? x)).join(", ")]);
   if (filters.tags) lines.push([t.t("Tags"), names(filters.tags.map((x) => (x === WITHOUT ? t.t("Without tags") : x)))]);
   if (filters.comment) lines.push([t.t("Comment"), `“${filters.comment}”`]);

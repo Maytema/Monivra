@@ -1,5 +1,5 @@
 // The sheet of a held category tile (js/screens/categories.js `categoryActions`): its name, how many
-// operations and how much in the period, its share of all of its kind, two actions, and one row for each
+// operations and how much in the period, its share of all of its kind, three actions, and one row for each
 // subcategory that lists that subcategory's operations.
 import { useMemo } from "react";
 import { Text, View } from "react-native";
@@ -7,7 +7,10 @@ import { Pressable } from "../ui/pressable.tsx";
 import { router } from "expo-router";
 import { categoryById, categoryTotalIn, reportRows, totalByType, categoryRows } from "../domain/ledger.ts";
 import { emptyFilters, operationsIn } from "../domain/periods.ts";
-import { useLedger, useMoney, usePalette, useT } from "../ui/app-context.tsx";
+import { useCommand, useLedger, useMoney, usePalette, useT } from "../ui/app-context.tsx";
+import { promptDialog, toast } from "../ui/dialogs.tsx";
+import { renameTag } from "../domain/operations.ts";
+import { openEditor, dateOfShownPeriod } from "./editor/editor-sheet.tsx";
 import { Icon } from "../ui/kit.tsx";
 import { ActionGrid, ActionTile, ToneBadge } from "../ui/parts.tsx";
 import { sheets, useCloseLayer } from "../ui/sheets.tsx";
@@ -64,6 +67,7 @@ function CategorySheet({ id }: { id: string }) {
           tone="#c04fd8"
           onPress={() => close(() => router.push({ pathname: "/category", params: { id } }))}
         />
+        <ActionTile icon="plus" label={c.type === "income" ? "Income" : "Expense"} tone={c.type === "income" ? p.positive : p.negative} onPress={() => close(() => openEditor({ type: c.type, category: id, date: dateOfShownPeriod() }))} />
         <ActionTile icon="receipt" label="Operations" tone="#1f8fe0" onPress={() => list(id)} />
       </ActionGrid>
       {data.settings.subcategories
@@ -91,6 +95,7 @@ function TagSheet({ tag, type }: { tag: string; type: "expense" | "income" }) {
   const money = useMoney();
   const close = useCloseLayer();
   const period = useViewPeriod();
+  const run = useCommand();
   const stats = useMemo(() => {
     const rows = reportRows(data, operationsIn(data, period, emptyFilters()));
     const own = rows.filter((o) => o.reportType === type && o.tags?.includes(tag));
@@ -117,6 +122,27 @@ function TagSheet({ tag, type }: { tag: string; type: "expense" | "income" }) {
         <Text style={{ color: p.muted, fontSize: 14 }}>{stats.share} %</Text>
       </View>
       <ActionGrid>
+        <ActionTile
+          icon="edit"
+          label="Edit"
+          tone="#c04fd8"
+          onPress={() =>
+            close(() =>
+              promptDialog(
+                "Rename tag",
+                tag,
+                (value) => {
+                  const name = value.trim();
+                  if (!name) return toast("Enter a tag");
+                  if (name !== tag && data.tags.includes(name)) return toast("Tag already exists");
+                  run((tx) => (renameTag(tx, tag, name), true));
+                },
+                "Name",
+              ),
+            )
+          }
+        />
+        <ActionTile icon="plus" label={type === "income" ? "Income" : "Expense"} tone={type === "income" ? p.positive : p.negative} onPress={() => close(() => openEditor({ type, tags: [tag], date: dateOfShownPeriod() }))} />
         <ActionTile icon="receipt" label="Operations" tone="#1f8fe0" onPress={() => close(() => router.push({ pathname: "/filtered", params: { tag } }))} />
       </ActionGrid>
     </View>

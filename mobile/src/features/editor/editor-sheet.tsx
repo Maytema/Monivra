@@ -46,6 +46,8 @@ interface EditorStart {
   // A new one: what it starts from.
   type?: EditorDraft["type"];
   category?: string;
+  // A tag the new operation starts with (from the sheet of a tag in the statistics).
+  tags?: string[];
   from?: string | null;
   to?: string | null;
   // A copy of an operation that was already filled in.
@@ -83,6 +85,7 @@ export function openEditor(start: EditorStart): number | null {
     start.copy ?? {
       type,
       category: start.category,
+      ...(start.tags ? { tags: start.tags } : null),
       from: type === "income" ? null : (start.from ?? fallback ?? null),
       to: type === "income" ? (start.to ?? fallback ?? null) : (start.to ?? null),
     };

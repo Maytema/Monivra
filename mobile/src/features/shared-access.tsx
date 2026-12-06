@@ -5,7 +5,8 @@ import { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { Pressable } from "../ui/pressable.tsx";
 import { useCommand, useLedger, usePalette, useT } from "../ui/app-context.tsx";
-import { Button, Icon } from "../ui/kit.tsx";
+import { Button } from "../ui/kit.tsx";
+import { Checkbox } from "../ui/checkbox.tsx";
 import { sheets, useCloseLayer } from "../ui/sheets.tsx";
 
 const SHARED_HINT = "shared-access";
@@ -40,9 +41,7 @@ function SharedAccess() {
       </ScrollView>
       <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: never }} onPress={() => setNever(!never)} style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 22, paddingVertical: 14 }}>
         <Text style={{ color: p.ink, fontSize: 15 }}>{t.t("Don't show this again")}</Text>
-        <View style={{ width: 26, height: 26, borderRadius: 5, borderWidth: 2, borderColor: never ? p.accent : p.inkSoft, backgroundColor: never ? p.accent : "transparent", alignItems: "center", justifyContent: "center" }}>
-          {never ? <Icon name="check" size={16} color={p.onAccent} /> : null}
-        </View>
+        <Checkbox on={never} />
       </Pressable>
       <View style={{ paddingHorizontal: 20, paddingBottom: 16 }}>
         <Button label="I understood" onPress={done} />
