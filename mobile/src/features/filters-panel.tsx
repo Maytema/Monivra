@@ -79,12 +79,6 @@ function Picker({ title, summary, tool, children, onConfirm }: { title: string; 
   );
 }
 
-function Summary({ n }: { n: number }) {
-  const p = usePalette();
-  const t = useT();
-  return <Text style={{ color: p.inkSoft, fontSize: 13 }}>{t.t("{n} selected", { n })}</Text>;
-}
-
 const rowLine = (p: ReturnType<typeof usePalette>) => ({ borderBottomWidth: 1, borderBottomColor: p.line });
 
 // One group whose head chooses everything or nothing (filters.js `multiSelect`).
@@ -109,7 +103,7 @@ export function MultiSelect({ title, items, selected, done }: { title: string; i
       }
       onConfirm={() => {
         close();
-        done(values.size === items.length ? null : [...values]);
+        done(values.size === items.length || values.size === 0 ? null : [...values]);
       }}
     >
       <View style={{ borderRadius: 16, backgroundColor: p.key, paddingHorizontal: 4, marginBottom: 6 }}>
@@ -144,10 +138,14 @@ export function AccountSelect({ selected, done }: { selected: string[] | null; d
   return (
     <Picker
       title="Accounts"
-      summary={<Summary n={values.size} />}
+      tool={
+        <Pressable accessibilityRole="button" accessibilityLabel={t.t(values.size === data.accounts.length ? "Deselect all" : "Select all")} onPress={() => setValues(values.size === data.accounts.length ? new Set() : new Set(data.accounts.map((a) => a.id)))} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
+          <Icon name="clipboardList" size={26} color={p.ink} />
+        </Pressable>
+      }
       onConfirm={() => {
         close();
-        done(values.size === data.accounts.length ? null : [...values]);
+        done(values.size === data.accounts.length || values.size === 0 ? null : [...values]);
       }}
     >
       {ACCOUNT_GROUPS.map(([name, belongs]) => {

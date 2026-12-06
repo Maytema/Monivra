@@ -54,6 +54,18 @@ export function CategoryPicker({ types, selected, onDone, allLabel }: { types: r
       } else if (s.has(c.id)) s.delete(c.id);
       else s.add(c.id);
     });
+  // The head of a kind (Expenses, Incomes) chooses or clears all of its categories at once.
+  const kindOn = (type: Category["type"]) => parents.filter((c) => c.type === type).every(has);
+  const toggleKind = (type: Category["type"]) => {
+    const on = kindOn(type);
+    edit((s) => {
+      if (all) for (const x of parents) s.add(x.id);
+      for (const c of parents.filter((x) => x.type === type)) {
+        for (const x of [c, ...children(c.id)]) s.delete(x.id);
+        if (!on) s.add(c.id);
+      }
+    });
+  };
   const row = (c: Category, depth = 0): ReactNode => {
     const kids = children(c.id);
     return (
@@ -101,7 +113,12 @@ export function CategoryPicker({ types, selected, onDone, allLabel }: { types: r
           const name = type === "expense" ? "Expenses" : "Incomes";
           return (
             <View key={type}>
-              {types.length > 1 ? <Text style={{ color: p.muted, fontSize: 13, marginLeft: 6, marginBottom: 6 }}>{t.t(name)}</Text> : null}
+              {types.length > 1 ? (
+                <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: kindOn(type) }} onPress={() => toggleKind(type)} style={{ flexDirection: "row", alignItems: "center", paddingHorizontal: 6, paddingBottom: 6 }}>
+                  <Text style={{ flex: 1, color: p.muted, fontSize: 13 }}>{t.t(name)}</Text>
+                  <Box on={kindOn(type)} />
+                </Pressable>
+              ) : null}
               {live.length ? card(<>{live.map((c) => row(c))}</>) : null}
               {old.length ? (
                 <>
