@@ -125,6 +125,15 @@ function ColorTheme() {
   const system = systemAccent();
   const dynamic = !!s.dynamicAccent && !!system;
   const isDefault = !dynamic && s.accent === DEFAULT_ACCENT;
+  // A change of colour redraws the whole application (about a tenth of a second), so the check mark moves at once, on a
+  // choice of the page's own, and the colour is applied right after; the mark then goes back to the real state.
+  const real = dynamic ? "dynamic" : isDefault ? "default" : s.accent;
+  const [chosen, setChosen] = useState<string | null>(null);
+  const shown = chosen ?? real;
+  const choose = (key: string, patch: Partial<Settings>) => {
+    setChosen(key);
+    setTimeout(() => (set(patch), setChosen(null)), 30);
+  };
   const wide = (label: string, color: string, on: boolean, press: () => void) => (
     <Pressable accessibilityRole="button" accessibilityState={{ selected: on }} onPress={press} style={{ width: "100%", padding: 12, borderRadius: 22, backgroundColor: mix(color, p.bg, 0.14) }}>
       <View style={{ minHeight: 64, borderRadius: 14, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", backgroundColor: color }}>
@@ -139,12 +148,12 @@ function ColorTheme() {
   );
   return (
     <View style={{ flexDirection: "row", flexWrap: "wrap", gap, padding: 16 }}>
-      {wide("Default", DEFAULT_ACCENT, isDefault, () => set({ accent: DEFAULT_ACCENT, dynamicAccent: false }))}
-      {wide("Dynamic theme", system ?? "#7d7d7d", dynamic, () => (system ? set({ accent: system, dynamicAccent: true }) : showInfo(t.t("Works on Android 12 and newer. Your Android: {version}", { version: String((Platform.constants as { Release?: string }).Release ?? "") }), "Dynamic theme", "Got it")))}
+      {wide("Default", DEFAULT_ACCENT, shown === "default", () => choose("default", { accent: DEFAULT_ACCENT, dynamicAccent: false }))}
+      {wide("Dynamic theme", dynamic && system ? system : p.accent, shown === "dynamic", () => (system ? choose("dynamic", { accent: system, dynamicAccent: true }) : showInfo(t.t("Works on Android 12 and newer. Your Android: {version}", { version: String((Platform.constants as { Release?: string }).Release ?? "") }), "Dynamic theme", "Got it")))}
       {THEME_COLORS.map((c) => {
-        const on = !dynamic && s.accent === c && !isDefault;
+        const on = shown === c;
         return (
-          <Pressable key={c} accessibilityRole="button" accessibilityLabel={c} accessibilityState={{ selected: on }} onPress={() => set({ accent: c, dynamicAccent: false })} style={{ width: tile, height: tile, borderRadius: 22, backgroundColor: mix(c, p.bg, 0.14), alignItems: "center", justifyContent: "center" }}>
+          <Pressable key={c} accessibilityRole="button" accessibilityLabel={c} accessibilityState={{ selected: on }} onPress={() => choose(c, { accent: c, dynamicAccent: false })} style={{ width: tile, height: tile, borderRadius: 22, backgroundColor: mix(c, p.bg, 0.14), alignItems: "center", justifyContent: "center" }}>
             <View style={{ width: dot, height: dot, borderRadius: dot / 2, backgroundColor: c, alignItems: "center", justifyContent: "center" }}>
               {on ? (
                 <View style={{ width: mark, height: mark, borderRadius: mark / 2, backgroundColor: "#ffffff", alignItems: "center", justifyContent: "center" }}>
