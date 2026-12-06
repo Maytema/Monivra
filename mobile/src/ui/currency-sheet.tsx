@@ -100,9 +100,9 @@ export function CurrencyList({ value, onPick, rates = false }: { value?: string;
         <Icon name="search" size={20} color={p.muted} />
         <TextInput value={text} onChangeText={setText} placeholder={t.t("Code, name or country")} placeholderTextColor={p.muted} autoCorrect={false} style={{ flex: 1, minHeight: 48, color: p.ink, fontSize: 16, paddingVertical: 0 }} />
       </View>
-      <View style={{ flexDirection: "row", gap: 8, paddingTop: 6, paddingBottom: 4, paddingHorizontal: 17 }}>
+      <View style={{ flexDirection: "row", gap: 10, paddingTop: 6, paddingBottom: 6, paddingHorizontal: 17 }}>
         {SORTS.map(([id, label]) => (
-          <Pressable key={id} accessibilityRole="button" accessibilityState={{ selected: by === id }} onPress={() => run((tx) => (tx.setSettings({ currencySort: id }), true))} style={{ height: 34, paddingHorizontal: 16, alignItems: "center", justifyContent: "center", borderRadius: 17, borderWidth: 1, borderColor: by === id ? p.accent : p.line, backgroundColor: by === id ? alpha(p.accent, 0.12) : "transparent" }}>
+          <Pressable key={id} accessibilityRole="button" accessibilityState={{ selected: by === id }} onPress={() => run((tx) => (tx.setSettings({ currencySort: id }), true))} style={{ flex: 1, height: 42, alignItems: "center", justifyContent: "center", borderRadius: 21, borderWidth: 1, borderColor: by === id ? p.accent : p.line, backgroundColor: by === id ? alpha(p.accent, 0.12) : "transparent" }}>
             <Text numberOfLines={1} style={{ color: by === id ? p.accentInk : p.ink, fontSize: 14, fontWeight: by === id ? "600" : "400" }}>{t.t(label)}</Text>
           </Pressable>
         ))}
@@ -139,52 +139,67 @@ export function CurrencyList({ value, onPick, rates = false }: { value?: string;
   );
 }
 
-// The strip of letters: a tap or a drag along it jumps to the letter; the letter under the finger grows and a big
-// copy of it shows to the left. When there are more letters than fit, every n-th one is shown.
+// The strip of letters: a tap or a drag along it jumps to the letter. Under the finger the letters swell like under a lens: the
+// nearest is the biggest, its neighbours are smaller and all of them bend to the left, out from under the finger. The strip is as
+// high as its letters (not the whole page); when there are too many for the room, every n-th one is shown.
+const LETTER = 15;
+const LETTER_MIN = 11;
 function LetterStrip({ letters, onJump }: { letters: [string, number][]; onJump: (row: number) => void }) {
   const p = usePalette();
-  const [height, setHeight] = useState(0);
-  const [active, setActive] = useState<{ letter: string; y: number } | null>(null);
-  const step = height > 0 ? Math.max(1, Math.ceil((letters.length * 15) / height)) : 1;
+  const [room, setRoom] = useState(0);
+  const [pos, setPos] = useState<number | null>(null);
+  const step = room > 0 ? Math.max(1, Math.ceil((letters.length * LETTER_MIN) / room)) : 1;
   const shown = letters.filter((_l, i) => i % step === 0);
-  const live = useRef({ shown, height, onJump });
-  live.current = { shown, height, onJump };
+  const each = room > 0 ? Math.min(LETTER, room / shown.length) : LETTER;
+  const live = useRef({ shown, each, onJump });
+  live.current = { shown, each, onJump };
+  const from = useRef(0);
+  const last = useRef(-1);
   const touch = (y: number) => {
-    const { shown: list, height: h } = live.current;
-    if (!list.length || h <= 0) return;
-    const i = Math.min(list.length - 1, Math.max(0, Math.floor((y / h) * list.length)));
-    const hit = list[i];
-    if (!hit) return;
-    const [letter, row] = hit;
-    setActive((a) => (a?.letter === letter ? a : { letter, y: ((i + 0.5) * h) / list.length }));
-    live.current.onJump(row);
+    const { shown: list, each: size } = live.current;
+    if (!list.length) return;
+    const at = Math.min(list.length - 1, Math.max(0, y / size - 0.5));
+    setPos(at);
+    const hit = list[Math.round(at)];
+    if (!hit || last.current === Math.round(at)) return;
+    last.current = Math.round(at);
+    live.current.onJump(hit[1]);
   };
+  const end = () => {
+    last.current = -1;
+    setPos(null);
+  };
+  // The place is the start of the touch plus how far the finger went down: it stays right when the finger drifts sideways.
   const pan = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
+      onStartShouldSetPanResponderCapture: () => true,
       onMoveShouldSetPanResponder: () => true,
+      onMoveShouldSetPanResponderCapture: () => true,
       onPanResponderTerminationRequest: () => false,
-      onPanResponderGrant: (e) => touch(e.nativeEvent.locationY),
-      onPanResponderMove: (e) => touch(e.nativeEvent.locationY),
-      onPanResponderRelease: () => setActive(null),
-      onPanResponderTerminate: () => setActive(null),
+      onPanResponderGrant: (e) => {
+        from.current = e.nativeEvent.locationY;
+        touch(from.current);
+      },
+      onPanResponderMove: (_e, g) => touch(from.current + g.dy),
+      onPanResponderRelease: end,
+      onPanResponderTerminate: end,
     }),
   ).current;
   return (
-    <>
-      <View {...pan.panHandlers} onLayout={(e) => setHeight(e.nativeEvent.layout.height)} style={{ position: "absolute", top: 8, bottom: 8, right: 0, width: 30, justifyContent: "center" }}>
-        {shown.map(([letter]) => (
-          <View key={letter} pointerEvents="none" style={{ height: height > 0 ? height / shown.length : 15, alignItems: "center", justifyContent: "center" }}>
-            <Text style={{ color: active?.letter === letter ? p.accentInk : p.muted, fontSize: active?.letter === letter ? 15 : 11, fontWeight: active?.letter === letter ? "700" : "500" }}>{letter}</Text>
-          </View>
-        ))}
+    <View pointerEvents="box-none" onLayout={(e) => setRoom(e.nativeEvent.layout.height - 24)} style={{ position: "absolute", top: 0, bottom: 0, right: 6, width: 30, justifyContent: "center" }}>
+      <View {...pan.panHandlers} style={{ width: 30, height: each * shown.length }}>
+        {shown.map(([letter], i) => {
+          const d = pos === null ? 99 : Math.abs(i - pos);
+          const lens = Math.exp(-(d * d) / (2 * 1.7 * 1.7));
+          return (
+            <View key={letter} pointerEvents="none" style={{ height: each, alignItems: "center", justifyContent: "center", zIndex: Math.round(lens * 10), transform: [{ translateX: -lens * 40 }, { scale: 1 + lens * 1.8 }] }}>
+              <Text style={{ color: d < 0.5 ? p.accentInk : p.muted, fontSize: 11, fontWeight: lens > 0.6 ? "700" : "500" }}>{letter}</Text>
+            </View>
+          );
+        })}
       </View>
-      {active ? (
-        <View pointerEvents="none" style={{ position: "absolute", right: 44, top: active.y + 8 - 30, width: 60, height: 60, borderRadius: 30, backgroundColor: p.accent, alignItems: "center", justifyContent: "center" }}>
-          <Text style={{ color: "#ffffff", fontSize: 28, fontWeight: "600" }}>{active.letter}</Text>
-        </View>
-      ) : null}
-    </>
+    </View>
   );
 }
 
