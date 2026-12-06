@@ -153,7 +153,9 @@ function LetterStrip({ letters, onJump }: { letters: [string, number][]; onJump:
     const { shown: list, height: h } = live.current;
     if (!list.length || h <= 0) return;
     const i = Math.min(list.length - 1, Math.max(0, Math.floor((y / h) * list.length)));
-    const [letter, row] = list[i];
+    const hit = list[i];
+    if (!hit) return;
+    const [letter, row] = hit;
     setActive((a) => (a?.letter === letter ? a : { letter, y: ((i + 0.5) * h) / list.length }));
     live.current.onJump(row);
   };
