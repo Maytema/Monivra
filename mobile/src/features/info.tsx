@@ -121,7 +121,7 @@ function SupportTopic({ topic }: { topic: (typeof SUPPORT)[string] }) {
 function About() {
   const p = usePalette();
   const t = useT();
-  const text = { color: p.inkSoft, fontSize: 16, lineHeight: 24 } as const;
+  const text = { color: p.inkSoft, fontSize: 17, lineHeight: 26 } as const;
   // Everything is meant to fit without scrolling. Only when a longer translation does not fit, the page scrolls and a
   // down arrow shows at the bottom until the end is reached. The state lives in the page, so leaving it closes it again.
   const [view, setView] = useState(0);
@@ -144,13 +144,11 @@ function About() {
         <View style={{ marginHorizontal: -8 }}>
           <AboutArt />
         </View>
-        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, marginVertical: 16 }}>
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, marginVertical: 22 }}>
           <Icon name="pin" size={22} color={p.ink} />
           <Text style={{ color: p.ink, fontSize: 18 }}>{t.t("Bishkek, Kyrgyzstan")}</Text>
         </View>
-        <Text style={{ ...text, marginBottom: 14 }}>{t.t("The {app} team works every day to make the app convenient and useful for you.", { app: "Monivra" })}</Text>
-        <Text style={{ ...text, marginBottom: 14 }}>{t.t("Most likely, while you are reading this, we are working on something new for the app.")}</Text>
-        <Text style={{ ...text, marginBottom: 14 }}>{t.t("Your ideas and remarks help us a lot. Write to us through Support: we read every message.")}</Text>
+        <Text style={{ ...text, marginBottom: 22 }}>{`${t.t("The {app} team works every day to make the app convenient and useful for you.", { app: "Monivra" })} ${t.t("Most likely, while you are reading this, we are working on something new for the app.")}`}</Text>
         <Text style={text}>{t.t("We hope our work will help you manage your money better and reach your goals!")}</Text>
       </ScrollView>
       {overflow && !atEnd ? (
