@@ -7,7 +7,7 @@ import { budgetState } from "../../domain/categories.ts";
 import { addDays, parseDate, toIsoDate } from "../../domain/dates.ts";
 import { accountById, categoryById, newestFirst, progressForBalance, reportRows, transferRoles } from "../../domain/ledger.ts";
 import { convert, formatAmount, shownPercent } from "../../domain/money.ts";
-import { operationMatchesFilters, periodBounds, type Filters, type Period } from "../../domain/periods.ts";
+import { operationMatchesFilters, periodBounds, WITHOUT, type Filters, type Period } from "../../domain/periods.ts";
 import type { Account, LedgerData, Minor, Operation } from "../../domain/types.ts";
 import type { Translator } from "../../i18n/index.ts";
 
@@ -59,10 +59,11 @@ function filterLines(w: ReportWords, data: LedgerData, filters: Filters): [strin
   const lines: [string, string][] = [];
   if (filters.accounts) lines.push([t.t("Accounts"), names(filters.accounts.map((id) => accountById(data, id)?.name ?? "").filter(Boolean))]);
   if (filters.categories)
-    lines.push([t.t("Categories"), names(filters.categories.map((id) => (id.startsWith("debt:") ? accountById(data, id.slice(5))?.name : categoryById(data, id)?.name) ?? "").filter(Boolean))]);
+    lines.push([t.t("Categories"), names(filters.categories.map((id) => (id === WITHOUT ? t.t("Without category") : id.startsWith("debt:") ? accountById(data, id.slice(5))?.name : categoryById(data, id)?.name) ?? "").filter(Boolean))]);
   if (filters.types) lines.push([t.t("Type"), filters.types.map((x) => t.t({ expense: "Expenses", income: "Incomes", transfer: "Transfers" }[x] ?? x)).join(", ")]);
-  if (filters.tags) lines.push([t.t("Tags"), names(filters.tags)]);
+  if (filters.tags) lines.push([t.t("Tags"), names(filters.tags.map((x) => (x === WITHOUT ? t.t("Without tags") : x)))]);
   if (filters.comment) lines.push([t.t("Comment"), `“${filters.comment}”`]);
+  else if (filters.noComment) lines.push([t.t("Comment"), t.t("Without comments")]);
   return lines;
 }
 
@@ -317,7 +318,7 @@ export function summaryModel(w: ReportWords, data: LedgerData, { filters, period
   notes.push(t.t("Transfers between your own accounts are not income or expenses."));
   if (debtExpense) notes.push(t.t("Money paid to debt accounts that count as an expense is included in the expenses: {amount}.", { amount: money(data, debtExpense, main) }));
   if (debtIncome) notes.push(t.t("Money received from debt accounts that count as an income is included in the incomes: {amount}.", { amount: money(data, debtIncome, main) }));
-  if (filters.accounts || filters.categories || filters.types || filters.tags || filters.comment) notes.push(t.t("Income and expenses follow all the filters; balances follow only the chosen accounts."));
+  if (filters.accounts || filters.categories || filters.types || filters.tags || filters.comment || filters.noComment) notes.push(t.t("Income and expenses follow all the filters; balances follow only the chosen accounts."));
   if (shown.budgets) notes.push(t.t("Budgets are shown for their own period around the end of the report and do not follow the filters."));
   if (shown.charts && trend.length) notes.push(t.t("The balance trend uses the opening balances and the recorded operations, converted at today’s rates."));
 

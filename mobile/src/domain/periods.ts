@@ -84,10 +84,15 @@ export interface Filters {
   types: string[] | null;
   tags: string[] | null;
   comment: string;
+  // Only the operations without a comment (the text above is empty then).
+  noComment: boolean;
   origin: ("manual" | "schedule")[] | null;
 }
 
-export const emptyFilters = (): Filters => ({ accounts: null, categories: null, types: null, tags: null, comment: "", origin: null });
+export const emptyFilters = (): Filters => ({ accounts: null, categories: null, types: null, tags: null, comment: "", noComment: false, origin: null });
+
+// In the lists of categories and tags this stands for "without a category" / "without tags" (a row of its own in the picker).
+export const WITHOUT = "";
 
 // A field is an OR over its choices; fields are ANDed. Categories match exactly as chosen.
 export function operationMatchesFilters(data: LedgerData, o: Operation, f: Filters): boolean {
@@ -95,8 +100,7 @@ export function operationMatchesFilters(data: LedgerData, o: Operation, f: Filte
   return (
     (!f.accounts || f.accounts.includes(o.from ?? "") || f.accounts.includes(o.to ?? "")) &&
     (!f.categories ||
-      // Nothing chosen in the categories is "without a category" (the transfers).
-      (f.categories.length === 0 ? !o.category : f.categories.includes(o.category ?? "")) ||
+      (o.category ? f.categories.includes(o.category) : f.categories.includes(WITHOUT)) ||
       (roles.expense !== null && f.categories.includes("debt:" + roles.expense.id)) ||
       (roles.income !== null && f.categories.includes("debt:" + roles.income.id))) &&
     (!f.types ||
@@ -104,9 +108,9 @@ export function operationMatchesFilters(data: LedgerData, o: Operation, f: Filte
       f.types.includes(o.type) ||
       (roles.expense !== null && f.types.includes("expense")) ||
       (roles.income !== null && f.types.includes("income"))) &&
-    // Nothing chosen in the tags is "without tags".
-    (!f.tags || (f.tags.length === 0 ? (o.tags ?? []).length === 0 : f.tags.some((v) => (o.tags ?? []).includes(v)))) &&
+    (!f.tags || ((o.tags ?? []).length === 0 ? f.tags.includes(WITHOUT) : f.tags.some((v) => (o.tags ?? []).includes(v)))) &&
     (!f.comment || (o.comment ?? "").toLowerCase().includes(f.comment.toLowerCase())) &&
+    (!f.noComment || !(o.comment ?? "").trim()) &&
     (!f.origin || f.origin.includes(o.fromSchedule ? "schedule" : "manual"))
   );
 }

@@ -317,7 +317,7 @@ export function BudgetEditor() {
           }
           onPress={() => optionDialog<BudgetPeriod>("Choose period", PERIODS.map((x) => ({ value: x, label: NAMES[x] })), draft.period, (period) => set({ period }))}
         />
-        <FieldButton label="Categories" value={scope} caption={t.t(draft.categories ? "(Entirely)" : "(Entire expenses)")} onPress={() => sheets.open(<CategoryPicker types={["expense"]} allLabel="All expense categories" selected={draft.categories} onDone={(categories) => set({ categories })} />, "sheet")} />
+        <FieldButton label="Categories" value={scope} caption={t.t(draft.categories ? "(Entirely)" : "(Entire expenses)")} onPress={() => sheets.open(<CategoryPicker types={["expense"]} selected={draft.categories} onDone={(categories) => set({ categories })} />, "sheet")} />
         <FieldButton label="Budget currency" value={currencyName(draft.currency, t.locale)} onPress={() => openCurrencySheet(draft.currency, (currency) => set({ currency }))} />
         <FieldButton inline label="Budget" error={problems.amount} value={money(draft.amount, draft.currency)} onPress={() => openAmountSheet("Budget", draft.amount, (amount) => set({ amount }), false, draft.currency)} />
         <View style={{ gap: 10, paddingTop: 6 }}>

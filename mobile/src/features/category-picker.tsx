@@ -4,9 +4,10 @@
 import { useState, type ReactNode } from "react";
 import { ScrollView, Text, View } from "react-native";
 import type { Category } from "../domain/types.ts";
+import { WITHOUT } from "../domain/periods.ts";
 import { useLedger, usePalette, useT } from "../ui/app-context.tsx";
 import { PrimaryPill, TextButton } from "../ui/calendar-sheet.tsx";
-import { DialogActions, DialogTitle } from "../ui/dialogs.tsx";
+import { DialogActions, DialogTitle, toast } from "../ui/dialogs.tsx";
 import { Icon } from "../ui/kit.tsx";
 import { ToneBadge } from "../ui/parts.tsx";
 import { Pressable } from "../ui/pressable.tsx";
@@ -19,7 +20,9 @@ function Box({ on }: { on: boolean }) {
   );
 }
 
-export function CategoryPicker({ types, selected, onDone, allLabel, noneMeansWithout = false }: { types: readonly Category["type"][]; selected: string[] | null; onDone: (ids: string[] | null) => void; allLabel: string; noneMeansWithout?: boolean }) {
+// `without`: a filter also chooses "without a category" (the transfers) — a row of its own with this name, `WITHOUT` in the
+// result; nothing chosen is then not allowed. A budget has no such row and takes all when nothing is chosen.
+export function CategoryPicker({ types, selected, onDone, without }: { types: readonly Category["type"][]; selected: string[] | null; onDone: (ids: string[] | null) => void; without?: string }) {
   const data = useLedger();
   const p = usePalette();
   const t = useT();
@@ -27,7 +30,8 @@ export function CategoryPicker({ types, selected, onDone, allLabel, noneMeansWit
   const pool = data.categories.filter((c) => types.includes(c.type));
   const parents = pool.filter((c) => !c.parent);
   const children = (id: string) => pool.filter((x) => x.parent === id);
-  const [chosen, setChosen] = useState(() => new Set(selected ?? []));
+  const [chosen, setChosen] = useState(() => new Set((selected ?? []).filter((id) => id !== WITHOUT)));
+  const [none, setNone] = useState(selected === null || selected.includes(WITHOUT));
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
   const [all, setAll] = useState(selected === null);
   const has = (c: Category) => all || chosen.has(c.id) || (!!c.parent && chosen.has(c.parent));
@@ -66,6 +70,14 @@ export function CategoryPicker({ types, selected, onDone, allLabel, noneMeansWit
       }
     });
   };
+  const flipNone = () => {
+    edit((s) => {
+      if (all) for (const x of parents) s.add(x.id);
+    });
+    setNone(!none);
+  };
+  const everyone = all || (parents.every(has) && (!without || none));
+  const nothing = !all && chosen.size === 0 && !none;
   const row = (c: Category, depth = 0): ReactNode => {
     const kids = children(c.id);
     return (
@@ -89,22 +101,33 @@ export function CategoryPicker({ types, selected, onDone, allLabel, noneMeansWit
   const card = (children_: ReactNode) => <View style={{ borderWidth: 1, borderColor: p.line, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 4, marginBottom: 12, backgroundColor: p.key }}>{children_}</View>;
   return (
     <View style={{ maxHeight: 640 }}>
-      <DialogTitle center tight>{t.t("Select categories")}</DialogTitle>
+      <View style={{ flexDirection: "row", alignItems: "center", paddingBottom: 8 }}>
+        <View style={{ width: 44 }} />
+        <View style={{ flex: 1 }}>
+          <DialogTitle center tight>{t.t("Select categories")}</DialogTitle>
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t.t(everyone ? "Deselect all" : "Select all")}
+          onPress={() => {
+            setChosen(new Set());
+            setAll(!everyone);
+            setNone(!everyone);
+          }}
+          style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
+        >
+          <Icon name="clipboardList" size={26} color={p.ink} />
+        </Pressable>
+      </View>
       <ScrollView>
-        {card(
-          <Pressable
-            accessibilityRole="checkbox"
-            accessibilityState={{ checked: all }}
-            onPress={() => {
-              if (!all) setChosen(new Set());
-              setAll(!all);
-            }}
-            style={{ flexDirection: "row", alignItems: "center", paddingVertical: 12 }}
-          >
-            <Text style={{ flex: 1, color: p.ink, fontSize: 16, fontWeight: "600" }}>{t.t(allLabel)}</Text>
-            <Box on={all} />
-          </Pressable>,
-        )}
+        {without
+          ? card(
+              <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: none }} onPress={flipNone} style={{ flexDirection: "row", alignItems: "center", paddingVertical: 12 }}>
+                <Text style={{ flex: 1, color: p.ink, fontSize: 16 }}>{t.t(without)}</Text>
+                <Box on={none} />
+              </Pressable>,
+            )
+          : null}
         {/* A tap on a category picks it with all its subcategories; the arrow opens them, and they can be picked one by one. */}
         {types.map((type) => {
           const own = parents.filter((c) => c.type === type);
@@ -134,10 +157,12 @@ export function CategoryPicker({ types, selected, onDone, allLabel, noneMeansWit
         <TextButton label="Cancel" onPress={close} />
         <PrimaryPill
           label="Confirm"
+          dim={!!without && nothing}
           onPress={() => {
+            // A filter needs something chosen; a budget with nothing chosen takes all.
+            if (without && nothing) return toast("Choose at least one");
             close();
-            // Nothing chosen: a filter keeps the operations without a category (the transfers), a budget takes all.
-            onDone(all || parents.every(has) || (chosen.size === 0 && !noneMeansWithout) ? null : [...chosen]);
+            onDone(everyone || (!without && chosen.size === 0) ? null : [...chosen, ...(without && none ? [WITHOUT] : [])]);
           }}
         />
       </DialogActions>

@@ -3,13 +3,14 @@
 // opening its own picker; "Reset all" and "Apply". A picker has its title and how many are chosen, a
 // list that scrolls, and Cancel / Confirm that stay in view. All chosen = no filter (null).
 import { useState, type ReactNode } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { ScrollView, Text, TextInput, View } from "react-native";
 import { Pressable } from "../ui/pressable.tsx";
 import type { Account } from "../domain/types.ts";
-import { emptyFilters, type Filters } from "../domain/periods.ts";
+import { emptyFilters, WITHOUT, type Filters } from "../domain/periods.ts";
 import { useLedger, usePalette, useT } from "../ui/app-context.tsx";
 import { alpha } from "../ui/theme.ts";
-import { promptDialog, toast } from "../ui/dialogs.tsx";
+import { DialogActions, DialogTitle, toast } from "../ui/dialogs.tsx";
+import { PrimaryPill, TextButton } from "../ui/calendar-sheet.tsx";
 import { Icon } from "../ui/kit.tsx";
 import { ToneBadge } from "../ui/parts.tsx";
 import { CategoryPicker } from "./category-picker.tsx";
@@ -24,6 +25,10 @@ const ACCOUNT_GROUPS: readonly [string, (a: Account) => boolean][] = [
   ["Savings", (a) => a.type === "Savings"],
   ["Debts", (a) => a.type === "Debt"],
 ];
+
+// The tags of the picker: a row "Without tags" first, then every tag; and how a choice of tags reads.
+export const tagItems = (tags: readonly string[], t: ReturnType<typeof useT>): { id: string; name: string }[] => [{ id: WITHOUT, name: t.t("Without tags") }, ...tags.map((x) => ({ id: x, name: x }))];
+export const tagsText = (chosen: readonly string[], t: ReturnType<typeof useT>): string => chosen.map((x) => (x === WITHOUT ? t.t("Without tags") : x)).join(", ");
 
 // The square check of the pickers (filter-parts.js `checkboxHtml`).
 export function Check({ on }: { on: boolean }) {
@@ -82,8 +87,8 @@ function Picker({ title, summary, tool, children, onConfirm, blocked }: { title:
 const rowLine = (p: ReturnType<typeof usePalette>) => ({ borderBottomWidth: 1, borderBottomColor: p.line });
 
 // One group whose head chooses everything or nothing (filters.js `multiSelect`).
-// Nothing chosen is allowed only where it means something (`none`, the tags: "without tags"); elsewhere Confirm says so.
-export function MultiSelect({ title, items, selected, done, none = false }: { title: string; items: readonly { id: string; name: string }[]; selected: string[] | null; done: (v: string[] | null) => void; none?: boolean }) {
+// Nothing chosen is not allowed: Confirm says so.
+export function MultiSelect({ title, items, selected, done }: { title: string; items: readonly { id: string; name: string }[]; selected: string[] | null; done: (v: string[] | null) => void }) {
   const p = usePalette();
   const t = useT();
   const close = useCloseLayer();
@@ -102,7 +107,7 @@ export function MultiSelect({ title, items, selected, done, none = false }: { ti
           <Icon name="clipboardList" size={26} color={p.ink} />
         </Pressable>
       }
-      blocked={!none && values.size === 0 ? "Choose at least one" : undefined}
+      blocked={values.size === 0 ? "Choose at least one" : undefined}
       onConfirm={() => {
         close();
         done(values.size === items.length ? null : [...values]);
@@ -197,11 +202,47 @@ export function CategorySelect({ selected, done }: { selected: string[] | null; 
   return (
     <CategoryPicker
       types={["expense", "income"]}
-      allLabel="All categories"
-      noneMeansWithout
+      without="Without category"
       selected={start}
-      onDone={(ids) => done(ids === null ? null : [...new Set(ids.flatMap((id) => (parentOf(id) ? [id] : family(id))))])}
+      onDone={(ids) => done(ids === null ? null : [...new Set(ids.flatMap((id) => (id === WITHOUT || parentOf(id) ? [id] : family(id))))])}
     />
+  );
+}
+
+// The comment of a filter: a text to look for, or the box "Without comments" (then there is no text).
+function CommentFilter({ text, without, done }: { text: string; without: boolean; done: (text: string, without: boolean) => void }) {
+  const p = usePalette();
+  const t = useT();
+  const close = useCloseLayer();
+  const [value, setValue] = useState(text);
+  const [no, setNo] = useState(without);
+  return (
+    <View>
+      <DialogTitle>{t.t("Comment")}</DialogTitle>
+      <TextInput
+        autoFocus={!no}
+        editable={!no}
+        value={no ? "" : value}
+        onChangeText={setValue}
+        placeholder={t.t("Comment")}
+        placeholderTextColor={p.muted}
+        style={{ borderWidth: 1, borderColor: p.muted, borderRadius: 14, paddingHorizontal: 16, paddingVertical: 13, color: p.ink, fontSize: 16, opacity: no ? 0.45 : 1 }}
+      />
+      <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: no }} onPress={() => { setNo(!no); setValue(""); }} style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingTop: 14 }}>
+        <Check on={no} />
+        <Text style={{ flex: 1, color: p.ink, fontSize: 15 }}>{t.t("Without comments")}</Text>
+      </Pressable>
+      <DialogActions>
+        <TextButton label="Cancel" onPress={close} />
+        <PrimaryPill
+          label="OK"
+          onPress={() => {
+            close();
+            done(no ? "" : value.trim(), no);
+          }}
+        />
+      </DialogActions>
+    </View>
   );
 }
 
@@ -231,19 +272,19 @@ function FiltersSheet({ current, apply }: { current: Filters; apply: (f: Filters
       ) : null}
     </Pressable>
   );
-  const many = (title: string, items: { id: string; name: string }[], selected: string[] | null, done: (v: string[] | null) => void, none = false) => sheets.open(<MultiSelect title={title} items={items} selected={selected} done={done} none={none} />, "sheet", { scrolls: true });
+  const many = (title: string, items: { id: string; name: string }[], selected: string[] | null, done: (v: string[] | null) => void) => sheets.open(<MultiSelect title={title} items={items} selected={selected} done={done} />, "sheet", { scrolls: true });
   return (
     <View style={{ flexShrink: 1 }}>
       <Text style={{ color: p.ink, fontSize: 22, textAlign: "center", marginTop: 2 }}>{t.t("Filters")}</Text>
       <Text style={{ color: p.inkSoft, fontSize: 12, textAlign: "center", marginTop: 8, marginBottom: 14 }}>{t.t("Archived accounts and categories are included in the selection.")}</Text>
       <ScrollView style={{ flexShrink: 1 }}>
         {field("Accounts", count(f.accounts, "{n} account", "{n} accounts") ?? t.t("All accounts"), () => sheets.open(<AccountSelect selected={f.accounts} done={(v) => set({ accounts: v })} />, "sheet", { scrolls: true }), f.accounts ? { n: f.accounts.length, clear: () => set({ accounts: null }) } : undefined)}
-        {field(f.categories ? "Categories" : "All categories", (f.categories && f.categories.length === 0 ? t.t("Without category") : count(f.categories, "{n} category", "{n} categories")) ?? t.t("All subcategories"), () => sheets.open(<CategorySelect selected={f.categories} done={(v) => set({ categories: v })} />, "sheet", { scrolls: true }), f.categories ? { n: f.categories.length, clear: () => set({ categories: null }) } : undefined)}
+        {field(f.categories ? "Categories" : "All categories", count(f.categories, "{n} category", "{n} categories") ?? t.t("All subcategories"), () => sheets.open(<CategorySelect selected={f.categories} done={(v) => set({ categories: v })} />, "sheet", { scrolls: true }), f.categories ? { n: f.categories.length, clear: () => set({ categories: null }) } : undefined)}
         {field("Type", f.types ? f.types.map((x) => t.t(TYPE_NAMES[x] ?? x)).join(", ") : t.t("All types of operations"), () =>
           many("Type", Object.entries(TYPE_NAMES).map(([id, name]) => ({ id, name })), f.types, (v) => set({ types: v })), f.types ? { n: f.types.length, clear: () => set({ types: null }) } : undefined,
         )}
-        {field("Tags", f.tags ? (f.tags.length ? f.tags.join(", ") : t.t("Without tags")) : t.t("All tags"), () => many("Tags", data.tags.map((x) => ({ id: x, name: x })), f.tags, (v) => set({ tags: v }), true), f.tags ? { n: f.tags.length, clear: () => set({ tags: null }) } : undefined)}
-        {field("Comment", f.comment ? f.comment : t.t("No comment"), () => promptDialog("Comment", f.comment, (v) => set({ comment: v }), "Comment"), f.comment ? { clear: () => set({ comment: "" }) } : undefined)}
+        {field("Tags", f.tags ? tagsText(f.tags, t) : t.t("All tags"), () => many("Tags", tagItems(data.tags, t), f.tags, (v) => set({ tags: v })), f.tags ? { n: f.tags.length, clear: () => set({ tags: null }) } : undefined)}
+        {field("Comment", f.noComment ? t.t("Without comments") : f.comment || t.t("Any comment"), () => sheets.open(<CommentFilter text={f.comment} without={f.noComment} done={(comment, noComment) => set({ comment, noComment })} />, "dialog", { keyboard: true }), f.comment || f.noComment ? { clear: () => set({ comment: "", noComment: false }) } : undefined)}
         {field("How added", f.origin ? f.origin.map((x) => t.t(ORIGINS[x] ?? x)).join(", ") : t.t("All operations"), () =>
           many("How added", Object.entries(ORIGINS).map(([id, name]) => ({ id, name })), f.origin, (v) => set({ origin: v as Filters["origin"] })), f.origin ? { n: f.origin.length, clear: () => set({ origin: null }) } : undefined,
         )}

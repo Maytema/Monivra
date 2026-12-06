@@ -108,7 +108,7 @@ export function operationsInIndexed(data: LedgerData, period: Period, filters: F
   const to = placeOfDay(index, dayCountThrough(index, b));
   if (to <= from) return [];
   const picked: number[] = [];
-  const open = !filters.accounts && !filters.categories && !filters.types && !filters.tags && !filters.comment && !filters.origin;
+  const open = !filters.accounts && !filters.categories && !filters.types && !filters.tags && !filters.comment && !filters.noComment && !filters.origin;
   for (let i = from; i < to; i++) if (open || operationMatchesFilters(data, index.sorted[i]!, filters)) picked.push(i);
   picked.sort((x, y) => index.origin[x]! - index.origin[y]!);
   return picked.map((i) => index.sorted[i]!);

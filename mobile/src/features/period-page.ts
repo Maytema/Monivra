@@ -18,10 +18,13 @@ export interface OperationsPage {
 }
 
 // Whether the filters or the search narrow the page (the opening and closing balances are then not shown).
-export const narrowed = (filters: Filters, query: string): boolean => !!(filters.accounts || filters.categories || filters.types || filters.tags || filters.origin || query);
+export const narrowed = (filters: Filters, query: string): boolean => !!(filters.accounts || filters.categories || filters.types || filters.tags || filters.origin || filters.comment || filters.noComment || query);
 
 function build(data: LedgerData, period: Period, filters: Filters, query: string, keep: boolean): OperationsPage {
-  const ops = operationsInIndexed(data, period, { ...filters, comment: query }).sort(newestFirst);
+  // The filters (the comment among them) and the search are both applied: the search looks in the comments too.
+  const word = query.toLowerCase();
+  const found = operationsInIndexed(data, period, filters);
+  const ops = (word ? found.filter((o) => (o.comment ?? "").toLowerCase().includes(word)) : found).sort(newestFirst);
   // One pass: the list is newest first, so the days follow each other.
   const days = new Map<string, Operation[]>();
   for (const o of ops) {
