@@ -140,7 +140,7 @@ function ColorTheme() {
   return (
     <View style={{ flexDirection: "row", flexWrap: "wrap", gap, padding: 16 }}>
       {wide("Default", DEFAULT_ACCENT, isDefault, () => set({ accent: DEFAULT_ACCENT, dynamicAccent: false }))}
-      {wide("Dynamic theme", system ?? "#7d7d7d", dynamic, () => (system ? set({ accent: system, dynamicAccent: true }) : showInfo(t.t("Works on Android 12 and newer. Your Android: {version}", { version: String(Platform.constants?.Release ?? "") }), "Dynamic theme", "Got it")))}
+      {wide("Dynamic theme", system ?? "#7d7d7d", dynamic, () => (system ? set({ accent: system, dynamicAccent: true }) : showInfo(t.t("Works on Android 12 and newer. Your Android: {version}", { version: String((Platform.constants as { Release?: string }).Release ?? "") }), "Dynamic theme", "Got it")))}
       {THEME_COLORS.map((c) => {
         const on = !dynamic && s.accent === c && !isDefault;
         return (
