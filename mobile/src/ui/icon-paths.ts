@@ -61,9 +61,9 @@ export const ICONS: Record<string, string> = {
   filterOff: "M3 4h18l-7 8v9l-4-2v-7zM4 3l16 18",
   search: "M17 17l5 5M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16z",
   comment: "M3 4h18v14H9l-6 4zm4 5h10m-10 4h10",
-  textBig: "M2 19L8 5l6 14M4.4 14h7.2M16 19l3-7 3 7M17.2 17h3.6",
-  textOne: "M5 19L12 5l7 14M7.8 14h8.4",
-  textNone: "M5 19L12 5l7 14M7.8 14h8.4M3 3l18 18",
+  textBig: "M4 20h3M14 20h7M6.9 15h6.9M10.2 6.3L16 20M5 20L11 4",
+  textOne: "M10.2 6.3L16 20M5 20L11 4M6.9 15h6.9",
+  textNone: "M10.2 6.3L16 20M5 20L11 4M6.9 15h6.9",
   tag: "M3 3h9l10 10-9 9L3 12zm4 4h.1",
   clip: "m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48",
   camera: "M3 6h5l2-3h4l2 3h5v15H3zm9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
@@ -213,3 +213,6 @@ export const ICON_FILLS: Record<string, string> = {
   debtOweMe: "M14 14h6v6h-6z",
   debtIOwe: "M14 4h6v6h-6z",
 };
+
+// A second, thin and faint stroke drawn over an icon (the slash of "never show names").
+export const ICON_DIM: Record<string, string> = { textNone: "M3 3l18 18" };

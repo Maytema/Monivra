@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ActivityIndicator, ScrollView, StyleSheet, Text, TextInput, View, type ColorValue, type NativeScrollEvent, type NativeSyntheticEvent, type StyleProp, type ViewStyle } from "react-native";
 import { Pressable } from "./pressable.tsx";
 import Svg, { Path } from "react-native-svg";
-import { ICON_FILLS, ICONS } from "./icon-paths.ts";
+import { ICON_DIM, ICON_FILLS, ICONS } from "./icon-paths.ts";
 import { useRevealFocusedField } from "./keyboard.tsx";
 import { usePalette, useT } from "./app-context.tsx";
 import { font, radius, space } from "./theme.ts";
@@ -14,6 +14,7 @@ export function Icon({ name, size = 22, color, filled = false }: { name: string;
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill={filled ? (color ?? p.ink) : "none"} stroke={color ?? p.ink} strokeWidth={heavy ? 3.8 : 1.7} strokeLinecap="round" strokeLinejoin="round">
       <Path d={ICONS[name] ?? ICONS.wallet ?? ""} />
+      {ICON_DIM[name] ? <Path d={ICON_DIM[name]} strokeWidth={1.1} strokeOpacity={0.5} /> : null}
       {ICON_FILLS[name] ? <Path d={ICON_FILLS[name]} fill={color ?? p.ink} /> : null}
     </Svg>
   );
