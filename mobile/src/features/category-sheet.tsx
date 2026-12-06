@@ -67,7 +67,7 @@ function CategorySheet({ id }: { id: string }) {
           tone="#c04fd8"
           onPress={() => close(() => router.push({ pathname: "/category", params: { id } }))}
         />
-        <ActionTile icon="plus" label={c.type === "income" ? "Income" : "Expense"} tone={c.type === "income" ? p.positive : p.negative} onPress={() => close(() => openEditor({ type: c.type, category: id, date: dateOfShownPeriod() }))} />
+        <ActionTile icon={c.type === "income" ? "income" : "expense"} label={c.type === "income" ? "Income" : "Expense"} tone={c.type === "income" ? "#22b573" : "#e5384f"} onPress={() => close(() => openEditor({ type: c.type, category: id, date: dateOfShownPeriod() }))} />
         <ActionTile icon="receipt" label="Operations" tone="#1f8fe0" onPress={() => list(id)} />
       </ActionGrid>
       {data.settings.subcategories
@@ -142,7 +142,7 @@ function TagSheet({ tag, type }: { tag: string; type: "expense" | "income" }) {
             )
           }
         />
-        <ActionTile icon="plus" label={type === "income" ? "Income" : "Expense"} tone={type === "income" ? p.positive : p.negative} onPress={() => close(() => openEditor({ type, tags: [tag], date: dateOfShownPeriod() }))} />
+        <ActionTile icon={type === "income" ? "income" : "expense"} label={type === "income" ? "Income" : "Expense"} tone={type === "income" ? "#22b573" : "#e5384f"} onPress={() => close(() => openEditor({ type, tags: [tag], category: data.categories.find((x) => !x.archived && !x.parent && x.type === type)?.id, date: dateOfShownPeriod() }))} />
         <ActionTile icon="receipt" label="Operations" tone="#1f8fe0" onPress={() => close(() => router.push({ pathname: "/filtered", params: { tag } }))} />
       </ActionGrid>
     </View>
