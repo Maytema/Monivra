@@ -2,7 +2,7 @@
 // formatting, styles and elements, notifications, security, privacy, backups and rates. One route shows
 // a page by its name; the pages are described here as a table, as in the first application.
 import { useEffect, useState, type ReactNode } from "react";
-import { ScrollView, Text, useWindowDimensions, View } from "react-native";
+import { Platform, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { Pressable } from "../ui/pressable.tsx";
 import { Stack, router, useLocalSearchParams } from "expo-router";
 import { changeMainCurrency } from "../domain/accounts.ts";
@@ -140,7 +140,7 @@ function ColorTheme() {
   return (
     <View style={{ flexDirection: "row", flexWrap: "wrap", gap, padding: 16 }}>
       {wide("Default", DEFAULT_ACCENT, isDefault, () => set({ accent: DEFAULT_ACCENT, dynamicAccent: false }))}
-      {wide("Dynamic theme", system ?? "#7d7d7d", dynamic, () => (system ? set({ accent: system, dynamicAccent: true }) : showInfo("Dynamic theme takes its colour from the wallpaper and works on Android 12 and newer. This phone gives no such colour, so nothing changes.", "Dynamic theme")))}
+      {wide("Dynamic theme", system ?? "#7d7d7d", dynamic, () => (system ? set({ accent: system, dynamicAccent: true }) : showInfo(t.t("Works on Android 12 and newer. Your Android: {version}", { version: String(Platform.constants?.Release ?? "") }), "Dynamic theme", "Got it")))}
       {THEME_COLORS.map((c) => {
         const on = !dynamic && s.accent === c && !isDefault;
         return (

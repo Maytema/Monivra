@@ -61,6 +61,8 @@ export interface Palette {
 }
 
 // The colour the application has until another is chosen (Settings → Color theme → Default).
+// A subcategory has no colour of its own in the lists: its badge is grey.
+export const SUB_GREY = "#8a8f98";
 export const DEFAULT_ACCENT = "#00875a";
 
 export function buildPalette(accent: string, dark: boolean): Palette {

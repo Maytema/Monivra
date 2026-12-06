@@ -21,7 +21,7 @@ import { Button, Icon } from "../ui/kit.tsx";
 import { Meter, ToneBadge } from "../ui/parts.tsx";
 import { sheets } from "../ui/sheets.tsx";
 import { ChosenMark, useSelection, useSelectionHeader } from "../ui/selection.tsx";
-import { alpha, space } from "../ui/theme.ts";
+import { alpha, space, SUB_GREY } from "../ui/theme.ts";
 import { periodTitle } from "../ui/period-title.ts";
 import { compactText, numberText } from "../ui/number-text.ts";
 import { EmptyState } from "../ui/empty-state.tsx";
@@ -65,7 +65,7 @@ function Scope({ b }: { b: Budget }) {
     <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
       {b.categories.map((id) => {
         const c = categoryById(data, id);
-        return c ? <ToneBadge key={id} icon={c.icon} color={c.color} size={30} iconSize={17} radius={15} /> : null;
+        return c ? <ToneBadge key={id} icon={c.icon} color={c.parent ? SUB_GREY : c.color} size={30} iconSize={17} radius={15} /> : null;
       })}
     </View>
   );

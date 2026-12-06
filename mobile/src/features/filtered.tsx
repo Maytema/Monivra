@@ -10,6 +10,7 @@ import { categoryById, categoryFamily, categoryTotalIn, reportRows } from "../do
 import { emptyFilters, operationsIn } from "../domain/periods.ts";
 import { useLedger, useMoney, usePalette, useT } from "../ui/app-context.tsx";
 import { Fab, ToneBadge, useFabCollapse } from "../ui/parts.tsx";
+import { SUB_GREY } from "../ui/theme.ts";
 import { openAddMenu } from "./add-menu.tsx";
 import { openEditor, dateOfShownPeriod } from "./editor/editor-sheet.tsx";
 import { OperationsPage } from "./operations.tsx";
@@ -71,7 +72,7 @@ function CategoryCard({ id }: { id: string }) {
     <View style={{ marginHorizontal: 16, marginBottom: 6, padding: 14, borderRadius: 14, borderWidth: 1, borderColor: p.line }}>
       <Text style={{ color: p.muted, fontSize: 13, marginBottom: 10 }}>{t.t("Sum of operations for the period")}</Text>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-        <ToneBadge icon={c.icon} color={c.color} size={44} iconSize={24} />
+        <ToneBadge icon={c.icon} color={c.parent ? SUB_GREY : c.color} size={44} iconSize={24} />
         <View style={{ flex: 1 }}>
           <Text style={{ color: p.ink, fontSize: 16, fontWeight: "600" }}>{c.name}</Text>
           <Text style={{ color: p.muted, fontSize: 13 }}>{t.t("Operations: {n}", { n: ops.length })}</Text>

@@ -8,6 +8,7 @@ import { useLedger, usePalette, useT } from "../ui/app-context.tsx";
 import { PrimaryPill, TextButton } from "../ui/calendar-sheet.tsx";
 import { DialogActions, DialogTitle, toast } from "../ui/dialogs.tsx";
 import { Icon } from "../ui/kit.tsx";
+import { SUB_GREY } from "../ui/theme.ts";
 import { ToneBadge } from "../ui/parts.tsx";
 import { Checkbox } from "../ui/checkbox.tsx";
 import { Pressable } from "../ui/pressable.tsx";
@@ -69,7 +70,7 @@ export function CategoryPicker({ types, selected, onDone, required = false }: { 
       <View key={c.id}>
         <View style={{ flexDirection: "row", alignItems: "center", paddingLeft: depth * 28 }}>
           <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: has(c) }} onPress={() => toggle(c)} style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 10 }}>
-            <ToneBadge icon={c.icon} color={c.color} size={34} iconSize={19} radius={17} />
+            <ToneBadge icon={c.icon} color={depth > 0 ? SUB_GREY : c.color} size={34} iconSize={19} radius={17} />
             <Text style={{ flex: 1, color: p.ink, fontSize: 16 }}>{c.name}</Text>
             <Checkbox on={has(c)} />
           </Pressable>

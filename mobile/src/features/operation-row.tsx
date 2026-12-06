@@ -12,7 +12,7 @@ import { Icon } from "../ui/kit.tsx";
 import { WIDE_RETENTION } from "../ui/pager-motion.ts";
 import { MoneyAmount, MoneyLine, ToneBadge } from "../ui/parts.tsx";
 import { Spot } from "../ui/spotlight.tsx";
-import { alpha } from "../ui/theme.ts";
+import { alpha, SUB_GREY } from "../ui/theme.ts";
 
 type Translate = ReturnType<typeof useT>;
 // What a row and the head of a day read from the ledger; the screen gives it (one subscription for a page, not one for every row).
@@ -79,7 +79,7 @@ export const OperationRow = memo(function OperationRow({ op, data, selecting = f
           <Icon name="check" size={25} color={p.onAccent} />
         </View>
       ) : (
-        <ToneBadge icon={category?.icon ?? "transfer"} color={category?.color ?? "#8694bb"} size={48} iconSize={25} />
+        <ToneBadge icon={category?.icon ?? "transfer"} color={category?.parent ? SUB_GREY : category?.color ?? "#8694bb"} size={48} iconSize={25} />
       )}
       <View style={{ flex: 1, minWidth: 0 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
