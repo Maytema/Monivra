@@ -9,6 +9,7 @@ import { byText, currencyName, currencySign, searchCurrencies, sortKey } from ".
 import { sheets, useCloseLayer } from "./sheets.tsx";
 import Svg, { Path } from "react-native-svg";
 import { Icon } from "./kit.tsx";
+import { FullPage } from "./full-page.tsx";
 import { rateText } from "./number-text.ts";
 import { alpha } from "./theme.ts";
 
@@ -22,24 +23,16 @@ const SORTS = [
 export const openCurrencySheet = (value: string, onPick: (code: string) => void): number => sheets.open(<CurrencySheet value={value} onPick={onPick} />, "full");
 
 function CurrencySheet({ value, onPick }: { value: string; onPick: (code: string) => void }) {
-  const p = usePalette();
-  const t = useT();
   const close = useCloseLayer();
   const pick = (code: string) => {
     close();
     onPick(code);
   };
+  // The same page as the rates page: back arrow, centred title, then the list.
   return (
-    <View style={{ flex: 1 }}>
-      <View style={{ flexDirection: "row", alignItems: "center", paddingVertical: 10, paddingHorizontal: 14 }}>
-        <Pressable accessibilityRole="button" accessibilityLabel={t.t("Close")} onPress={close} hitSlop={8} style={{ width: 52, height: 44, alignItems: "flex-start", justifyContent: "center", paddingLeft: 4 }}>
-          <Icon name="close" size={24} color={p.ink} />
-        </Pressable>
-        <Text style={{ flex: 1, textAlign: "center", color: p.ink, fontSize: 22 }}>{t.t("Select currency")}</Text>
-        <View style={{ width: 52 }} />
-      </View>
+    <FullPage title="Select currency" scroll={false}>
       <CurrencyList value={value} onPick={pick} />
-    </View>
+    </FullPage>
   );
 }
 
