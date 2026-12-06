@@ -119,7 +119,7 @@ export function CurrencyList({ value, onPick, rates = false }: { value?: string;
         // Every row and heading has a fixed height, so the list knows where any row is without drawing the ones
         // before it: a fast fling lands on rows that are drawn at once, not on empty space being measured.
         getItemLayout={(_rows, index) => ({ length: rowHeight(rows[index]), offset: offsets[index] ?? 0, index })}
-        contentContainerStyle={{ paddingTop: 8, paddingLeft: 16, paddingRight: letters.length > 1 ? 34 : 16, paddingBottom: 16 }}
+        contentContainerStyle={{ paddingTop: 8, paddingLeft: 16, paddingRight: letters.length > 1 ? STRIP_WIDTH + STRIP_GAP - 4 : 16, paddingBottom: 16 }}
         renderItem={({ item }) =>
           item.kind === "head" ? (
             <View style={{ height: HEAD_HEIGHT, justifyContent: "flex-end", paddingBottom: 8, paddingHorizontal: 4 }}>
@@ -142,6 +142,10 @@ export function CurrencyList({ value, onPick, rates = false }: { value?: string;
 // The strip of letters: a tap or a drag along it jumps to the letter. Under the finger the letters swell like under a lens: the
 // nearest is the biggest, its neighbours are smaller and all of them bend to the left, out from under the finger. The strip is as
 // high as its letters (not the whole page); when there are too many for the room, every n-th one is shown.
+// The strip sits away from the screen edge (the system takes touches there: the back gesture, a side panel) and is wide, so a touch
+// on a letter, or a little beside it, is the strip's; the letters are in the middle of it.
+const STRIP_WIDTH = 52;
+const STRIP_GAP = 12;
 const LETTER = 15;
 const LETTER_MIN = 11;
 function LetterStrip({ letters, onJump }: { letters: [string, number][]; onJump: (row: number) => void }) {
@@ -187,13 +191,13 @@ function LetterStrip({ letters, onJump }: { letters: [string, number][]; onJump:
     }),
   ).current;
   return (
-    <View pointerEvents="box-none" onLayout={(e) => setRoom(e.nativeEvent.layout.height - 24)} style={{ position: "absolute", top: 0, bottom: 0, right: 6, width: 30, justifyContent: "center" }}>
-      <View {...pan.panHandlers} style={{ width: 30, height: each * shown.length }}>
+    <View pointerEvents="box-none" onLayout={(e) => setRoom(e.nativeEvent.layout.height - 24)} style={{ position: "absolute", top: 0, bottom: 0, right: STRIP_GAP, width: STRIP_WIDTH, justifyContent: "center" }}>
+      <View {...pan.panHandlers} style={{ width: STRIP_WIDTH, height: each * shown.length }}>
         {shown.map(([letter], i) => {
           const d = pos === null ? 99 : Math.abs(i - pos);
           const lens = Math.exp(-(d * d) / (2 * 1.7 * 1.7));
           return (
-            <View key={letter} pointerEvents="none" style={{ height: each, alignItems: "center", justifyContent: "center", zIndex: Math.round(lens * 10), transform: [{ translateX: -lens * 40 }, { scale: 1 + lens * 1.8 }] }}>
+            <View key={letter} pointerEvents="none" style={{ height: each, alignItems: "center", justifyContent: "center", zIndex: Math.round(lens * 10), transform: [{ translateX: -lens * 36 }, { scale: 1 + lens * 1.8 }] }}>
               <Text style={{ color: d < 0.5 ? p.accentInk : p.muted, fontSize: 11, fontWeight: lens > 0.6 ? "700" : "500" }}>{letter}</Text>
             </View>
           );
