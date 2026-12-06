@@ -1,7 +1,7 @@
 // The sheet to choose a currency (js/ui/currency-picker.js): a search field (code, sign, name or country), the
 // order of the list (by name or by code), and sections: used, major, other. The chosen currency is marked.
-import { memo, useMemo, useState } from "react";
-import { FlatList, Text, TextInput, View } from "react-native";
+import { memo, useMemo, useRef, useState } from "react";
+import { FlatList, PanResponder, Text, TextInput, View } from "react-native";
 import { Pressable } from "./pressable.tsx";
 import { CURRENCIES } from "../domain/currencies.ts";
 import { useCommand, useLedger, usePalette, useT } from "./app-context.tsx";
@@ -97,6 +97,20 @@ export function CurrencyList({ value, onPick, rates = false }: { value?: string;
     for (const r of rows) out.push(y), (y += rowHeight(r));
     return out;
   }, [rows]);
+  // The letters at the right edge: each letter leads to its first currency (in the last section that has it, the
+  // alphabetical one); the strip is only for the full list, not for search results.
+  const listRef = useRef<FlatList<Row>>(null);
+  const letters = useMemo((): [string, number][] => {
+    if (text.trim()) return [];
+    const found = new Map<string, number>();
+    let inSection = new Set<string>();
+    rows.forEach((r, i) => {
+      if (r.kind === "head") return void (inSection = new Set());
+      const letter = (by === "code" ? r.code : sortKey(r.code, t.locale)).charAt(0).toUpperCase();
+      if (letter && !inSection.has(letter)) inSection.add(letter), found.set(letter, i);
+    });
+    return [...found].sort((a, b) => byText(a[0], b[0]));
+  }, [rows, by, text, t.locale]);
   return (
     <View style={{ flex: 1 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginHorizontal: 17, marginBottom: 8, paddingHorizontal: 14, borderWidth: 1, borderColor: p.line, borderRadius: 14, backgroundColor: p.bg }}>
@@ -110,7 +124,9 @@ export function CurrencyList({ value, onPick, rates = false }: { value?: string;
           </Pressable>
         ))}
       </View>
+      <View style={{ flex: 1 }}>
       <FlatList
+        ref={listRef}
         data={rows}
         keyExtractor={(r) => (r.kind === "head" ? "h:" + r.title : r.code)}
         keyboardShouldPersistTaps="handled"
@@ -120,7 +136,7 @@ export function CurrencyList({ value, onPick, rates = false }: { value?: string;
         // Every row and heading has a fixed height, so the list knows where any row is without drawing the ones
         // before it: a fast fling lands on rows that are drawn at once, not on empty space being measured.
         getItemLayout={(_rows, index) => ({ length: rowHeight(rows[index]), offset: offsets[index] ?? 0, index })}
-        contentContainerStyle={{ paddingTop: 8, paddingHorizontal: 16, paddingBottom: 16 }}
+        contentContainerStyle={{ paddingTop: 8, paddingLeft: 16, paddingRight: letters.length > 1 ? 34 : 16, paddingBottom: 16 }}
         renderItem={({ item }) =>
           item.kind === "head" ? (
             <View style={{ height: HEAD_HEIGHT, justifyContent: "flex-end", paddingBottom: 8, paddingHorizontal: 4 }}>
@@ -134,7 +150,56 @@ export function CurrencyList({ value, onPick, rates = false }: { value?: string;
         }
         ListEmptyComponent={<Text style={{ color: p.muted, textAlign: "center", padding: 24 }}>{t.t("No currencies found")}</Text>}
       />
+      {letters.length > 1 ? <LetterStrip letters={letters} onJump={(row) => listRef.current?.scrollToOffset({ offset: offsets[row] ?? 0, animated: false })} /> : null}
+      </View>
     </View>
+  );
+}
+
+// The strip of letters: a tap or a drag along it jumps to the letter; the letter under the finger grows and a big
+// copy of it shows to the left. When there are more letters than fit, every n-th one is shown.
+function LetterStrip({ letters, onJump }: { letters: [string, number][]; onJump: (row: number) => void }) {
+  const p = usePalette();
+  const [height, setHeight] = useState(0);
+  const [active, setActive] = useState<{ letter: string; y: number } | null>(null);
+  const step = height > 0 ? Math.max(1, Math.ceil((letters.length * 15) / height)) : 1;
+  const shown = letters.filter((_l, i) => i % step === 0);
+  const live = useRef({ shown, height, onJump });
+  live.current = { shown, height, onJump };
+  const touch = (y: number) => {
+    const { shown: list, height: h } = live.current;
+    if (!list.length || h <= 0) return;
+    const i = Math.min(list.length - 1, Math.max(0, Math.floor((y / h) * list.length)));
+    const [letter, row] = list[i];
+    setActive((a) => (a?.letter === letter ? a : { letter, y: ((i + 0.5) * h) / list.length }));
+    live.current.onJump(row);
+  };
+  const pan = useRef(
+    PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+      onMoveShouldSetPanResponder: () => true,
+      onPanResponderTerminationRequest: () => false,
+      onPanResponderGrant: (e) => touch(e.nativeEvent.locationY),
+      onPanResponderMove: (e) => touch(e.nativeEvent.locationY),
+      onPanResponderRelease: () => setActive(null),
+      onPanResponderTerminate: () => setActive(null),
+    }),
+  ).current;
+  return (
+    <>
+      <View {...pan.panHandlers} onLayout={(e) => setHeight(e.nativeEvent.layout.height)} style={{ position: "absolute", top: 8, bottom: 8, right: 0, width: 30, justifyContent: "center" }}>
+        {shown.map(([letter]) => (
+          <View key={letter} pointerEvents="none" style={{ height: height > 0 ? height / shown.length : 15, alignItems: "center", justifyContent: "center" }}>
+            <Text style={{ color: active?.letter === letter ? p.accentInk : p.muted, fontSize: active?.letter === letter ? 15 : 11, fontWeight: active?.letter === letter ? "700" : "500" }}>{letter}</Text>
+          </View>
+        ))}
+      </View>
+      {active ? (
+        <View pointerEvents="none" style={{ position: "absolute", right: 44, top: active.y + 8 - 30, width: 60, height: 60, borderRadius: 30, backgroundColor: p.accent, alignItems: "center", justifyContent: "center" }}>
+          <Text style={{ color: "#ffffff", fontSize: 28, fontWeight: "600" }}>{active.letter}</Text>
+        </View>
+      ) : null}
+    </>
   );
 }
 

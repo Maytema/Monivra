@@ -59,7 +59,7 @@ export function RatesScreen() {
         <Text style={{ color: p.muted, fontSize: 13, textAlign: "center", paddingVertical: 12, paddingHorizontal: 18 }}>
           {state ? (state.ok ? t.t("Last refresh: {when}", { when: stampText(state.at, t) }) : t.t("The last update failed")) : ""}
         </Text>
-        <SwitchRow label="Automatic rates" hint="Once a day" value={!!data.settings.autoRates} onChange={(autoRates) => run((tx) => (tx.setSettings({ autoRates }), true))} />
+        <SwitchRow label="Automatic rates" hint="Once a day" help={{ title: "Why did the balance change?", text: "You have 10 $ and 900 ₽. In the morning the rate is 90 ₽ per dollar: 20 $ in total. In the evening it is 100 ₽ per dollar, so 900 ₽ is 9 $: 19 $ in total. The amounts on your accounts are the same, only the total balance moved." }} value={!!data.settings.autoRates} onChange={(autoRates) => run((tx) => (tx.setSettings({ autoRates }), true))} />
         <SettingRow title={busy ? "Updating…" : "Update now"} chevron={false} onPress={busy ? undefined : () => void update()} />
         <SettingRow title="Edit rates" caption="Edited rates are not updated" onPress={() => router.push("/rates-edit")} />
         <SettingRow title="Reset all manual edits" caption="Back to automatic rates" chevron={false} onPress={reset} />

@@ -6,6 +6,7 @@ import { Toggle } from "./form.tsx";
 import type { ReactNode } from "react";
 import { usePalette, useT } from "./app-context.tsx";
 import { Icon } from "./kit.tsx";
+import { showInfo } from "./dialogs.tsx";
 
 // `tall`: the rows of a menu page (.menu .row of the first application).
 export function SettingRow({ title, caption, icon, onPress, end, chevron = true, tall = false }: { title: string; caption?: string; icon?: string; onPress?: () => void; end?: ReactNode; chevron?: boolean; tall?: boolean }) {
@@ -23,7 +24,8 @@ export function SettingRow({ title, caption, icon, onPress, end, chevron = true,
   );
 }
 
-export function SwitchRow({ label, hint, value, onChange }: { label: string; hint?: string; value: boolean; onChange: (on: boolean) => void }) {
+// `help`: a small round "?" before the switch; it opens a short explanation (title and text).
+export function SwitchRow({ label, hint, value, onChange, help }: { label: string; hint?: string; value: boolean; onChange: (on: boolean) => void; help?: { title: string; text: string } }) {
   const p = usePalette();
   const t = useT();
   return (
@@ -32,6 +34,11 @@ export function SwitchRow({ label, hint, value, onChange }: { label: string; hin
         <Text style={{ color: p.ink, fontSize: 16, lineHeight: 22 }}>{t.t(label)}</Text>
         {hint ? <Text style={{ color: p.muted, fontSize: 13, lineHeight: 18, marginTop: 6 }}>{t.t(hint)}</Text> : null}
       </View>
+      {help ? (
+        <Pressable accessibilityRole="button" accessibilityLabel={t.t(help.title)} hitSlop={10} onPress={() => showInfo(help.text, help.title, "Got it")} style={{ width: 28, height: 28, alignItems: "center", justifyContent: "center" }}>
+          <Icon name="info" size={22} color={p.muted} />
+        </Pressable>
+      ) : null}
       <Toggle value={value} onChange={onChange} />
     </Pressable>
   );
