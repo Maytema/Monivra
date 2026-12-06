@@ -68,7 +68,7 @@ function AddMenu({ scheduled, date }: { scheduled: SchedulePreset | undefined; d
                   key={item.id}
                   accessibilityRole="button"
                   onPress={() => choose(dir, item.id)}
-                  style={({ pressed }) => ({ width: (width - 32 - 12) / 2, minHeight: 68, flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 9, paddingHorizontal: 6, borderWidth: 1, borderColor: p.line, borderRadius: 17, backgroundColor: pressed ? p.soft : p.key })}
+                  style={({ pressed }) => ({ width: data.settings.onePicker ? width - 32 : (width - 32 - 12) / 2, minHeight: 68, flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 9, paddingHorizontal: 6, borderWidth: 1, borderColor: p.line, borderRadius: 17, backgroundColor: pressed ? p.soft : p.key })}
                 >
                   <ToneBadge icon={item.icon} color={item.color} size={45} iconSize={24} />
                   <View style={{ flex: 1, minWidth: 0 }}>

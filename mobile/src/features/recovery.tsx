@@ -21,7 +21,7 @@ function moment(t: Translator, iso: string): string {
 
 export function Recovery({ error, tooNew }: { error: string; tooNew: boolean }) {
   const t = useMemo(() => translator(phoneLanguage()), []);
-  const p = buildPalette("#a000b8", useColorScheme() === "dark");
+  const p = buildPalette("#0b7a86", useColorScheme() === "dark");
   const [busy, setBusy] = useState(false);
   const inside = useMemo(() => (tooNew ? null : appStore().newestWholeBackup()), [tooNew]);
   const today = new Date();

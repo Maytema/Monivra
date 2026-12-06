@@ -24,7 +24,7 @@ export const mix = (hex: string, other: string, share: number): string => {
   return "#" + [0, 1, 2].map((i) => Math.round(channel(hex, i) * share + channel(other, i) * (1 - share)).toString(16).padStart(2, "0")).join("");
 };
 const theme = (data: LedgerData) => {
-  const accent = /^#[0-9a-f]{6}$/i.test(data.settings.accent) ? data.settings.accent : "#a000b8";
+  const accent = /^#[0-9a-f]{6}$/i.test(data.settings.accent) ? data.settings.accent : "#0b7a86";
   return { accent, soft: mix(accent, "#ffffff", 0.1), softer: mix(accent, "#ffffff", 0.05), strong: mix(accent, "#000000", 0.85) };
 };
 
