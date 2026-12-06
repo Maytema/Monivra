@@ -1,5 +1,5 @@
 // The sheet to choose a currency (js/ui/currency-picker.js): a search field (code, sign, name or country), the
-// order of the list, and sections: used first, major, other. The chosen currency is marked.
+// order of the list (by name or by code), and sections: used, major, other. The chosen currency is marked.
 import { memo, useMemo, useState } from "react";
 import { FlatList, Text, TextInput, View } from "react-native";
 import { Pressable } from "./pressable.tsx";
@@ -10,10 +10,10 @@ import { sheets, useCloseLayer } from "./sheets.tsx";
 import Svg, { Path } from "react-native-svg";
 import { Icon } from "./kit.tsx";
 import { rateText } from "./number-text.ts";
+import { alpha } from "./theme.ts";
 
 const POPULAR = ["USD", "EUR", "GBP", "CNY", "JPY", "CHF", "CAD", "AUD"];
 const SORTS = [
-  ["groups", "Used first"],
   ["name", "By name"],
   ["code", "By code"],
 ] as const;
@@ -51,10 +51,9 @@ export function CurrencyList({ value, onPick, rates = false }: { value?: string;
   const t = useT();
   const run = useCommand();
   const [text, setText] = useState("");
-  const saved = (data.settings.currencySort as string) || "groups";
-  const [own, setOwn] = useState<"name" | "code">(saved === "code" ? "code" : "name");
+  const saved = data.settings.currencySort === "code" ? "code" : "name";
+  const [own, setOwn] = useState<"name" | "code">(saved);
   const by = rates ? own : saved;
-  const sorts = rates ? SORTS.filter(([id]) => id !== "groups") : SORTS;
   const fixed = data.settings.fixedRates ?? [];
   const sections = useMemo((): [string, string[]][] => {
     if (rates) {
@@ -74,18 +73,10 @@ export function CurrencyList({ value, onPick, rates = false }: { value?: string;
     if (text.trim()) return [["", searchCurrencies(text, t.locale)]];
     const key = (code: string) => (by === "code" ? code.toLowerCase() : sortKey(code, t.locale));
     const all = CURRENCIES.map((c) => c.code).sort((a, b) => byText(key(a), key(b)));
-    if (by !== "groups") {
-      const letters = new Map<string, string[]>();
-      for (const code of all) {
-        const first = key(code).charAt(0).toUpperCase();
-        letters.set(first, [...(letters.get(first) ?? []), code]);
-      }
-      return [...letters];
-    }
     const used = new Set([data.settings.currency, ...data.accounts.map((a) => a.currency), ...data.categories.map((c) => c.currency)]);
     return [
       ["Currencies used", all.filter((c) => used.has(c))],
-      ["Major currencies", POPULAR.filter((c) => !used.has(c))],
+      ["Major currencies", all.filter((c) => !used.has(c) && POPULAR.includes(c))],
       ["Other currencies", all.filter((c) => !used.has(c) && !POPULAR.includes(c))],
     ];
   }, [rates, text, by, t.locale, data.rates, fixed, data.settings.currency, data.accounts, data.categories]);
@@ -112,10 +103,10 @@ export function CurrencyList({ value, onPick, rates = false }: { value?: string;
         <Icon name="search" size={20} color={p.muted} />
         <TextInput value={text} onChangeText={setText} placeholder={t.t("Code, name or country")} placeholderTextColor={p.muted} autoCorrect={false} style={{ flex: 1, minHeight: 48, color: p.ink, fontSize: 16, paddingVertical: 0 }} />
       </View>
-      <View style={{ flexDirection: "row", gap: 8, paddingTop: 10, paddingBottom: 6, paddingHorizontal: 17 }}>
-        {sorts.map(([id, label]) => (
-          <Pressable key={id} accessibilityRole="button" accessibilityState={{ selected: by === id }} onPress={() => (rates ? setOwn(id as "name" | "code") : run((tx) => (tx.setSettings({ currencySort: id }), true)))} style={{ flex: 1, minWidth: 0, minHeight: 40, paddingHorizontal: 4, alignItems: "center", justifyContent: "center", borderRadius: 20, borderWidth: 1, borderColor: by === id ? p.accent : p.line, backgroundColor: by === id ? p.accent : "transparent" }}>
-            <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={{ width: "100%", textAlign: "center", color: by === id ? p.onAccent : p.ink, fontSize: 14 }}>{t.t(label)}</Text>
+      <View style={{ flexDirection: "row", gap: 8, paddingTop: 6, paddingBottom: 4, paddingHorizontal: 17 }}>
+        {SORTS.map(([id, label]) => (
+          <Pressable key={id} accessibilityRole="button" accessibilityState={{ selected: by === id }} onPress={() => (rates ? setOwn(id) : run((tx) => (tx.setSettings({ currencySort: id }), true)))} style={{ height: 34, paddingHorizontal: 16, alignItems: "center", justifyContent: "center", borderRadius: 17, borderWidth: 1, borderColor: by === id ? p.accent : p.line, backgroundColor: by === id ? alpha(p.accent, 0.12) : "transparent" }}>
+            <Text numberOfLines={1} style={{ color: by === id ? p.accentInk : p.ink, fontSize: 14, fontWeight: by === id ? "600" : "400" }}>{t.t(label)}</Text>
           </Pressable>
         ))}
       </View>

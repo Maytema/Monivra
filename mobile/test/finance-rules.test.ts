@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { LedgerTx, applyChange } from "../src/domain/change.ts";
-import { accountDeletionImpact, accountDraft, changeAccountCurrency, checkedAccountDraft, deleteAccount, moveInOrder, storeAccount } from "../src/domain/accounts.ts";
+import { accountDeletionImpact, accountDraft, changeAccountCurrency, changeMainCurrencyWith, checkedAccountDraft, mainCurrencyImpact, deleteAccount, moveInOrder, storeAccount } from "../src/domain/accounts.ts";
 import { accountBalance } from "../src/domain/ledger.ts";
 import { convert, evaluateExpression, applyFees, shownPercent, typeKey } from "../src/domain/money.ts";
 import { applyBulkChanges, emptyBulkChanges, putOperation } from "../src/domain/operations.ts";
@@ -121,6 +121,31 @@ test("F-14: converting every amount of one account leaves other accounts alone a
   assert.equal(tx.get("ops", "adjB")?.amount, 100000, "other account's correction unchanged");
   assert.equal(accountBalance(tx.data, a.id), expected, "balance is exactly the old one converted");
   void env;
+});
+
+test("the main currency with its content: what is in the old main currency or everything, at the rate or keeping the figures", () => {
+  const data = withDollars();
+  const kgsId = data.accounts[0]!.id;
+  assert.equal(data.settings.currency, "KGS");
+  const one = (scope: "old" | "all", how: "rate" | "keep") => {
+    const tx = new LedgerTx(data);
+    changeMainCurrencyWith(tx, "EUR", scope, how);
+    return tx;
+  };
+  const old = one("old", "keep");
+  assert.equal(old.data.settings.currency, "EUR");
+  assert.equal(old.get("accounts", kgsId)?.currency, "EUR", "the account in the old main currency follows");
+  assert.equal(old.get("accounts", "usd")?.currency, "USD", "the dollar account stays");
+  assert.equal(old.get("categories", "trip")?.currency, "USD", "the dollar category stays");
+  assert.equal(accountBalance(old.data, kgsId), accountBalance(data, kgsId), "figures are kept");
+  const all = one("all", "keep");
+  assert.equal(all.get("accounts", "usd")?.currency, "EUR", "everything follows");
+  assert.equal(all.get("categories", "trip")?.currency, "EUR");
+  const rate = one("old", "rate");
+  assert.equal(accountBalance(rate.data, kgsId), convert(accountBalance(data, kgsId), "KGS", "EUR", data.rates), "the balance is the old one converted");
+  const impact = mainCurrencyImpact(data, "EUR", "all");
+  assert.equal(impact.accounts, data.accounts.length);
+  assert.ok(mainCurrencyImpact(data, "EUR", "old").accounts < impact.accounts);
 });
 
 test("deleting an account deletes its operations and transfers; the other account's balance follows (intended)", () => {

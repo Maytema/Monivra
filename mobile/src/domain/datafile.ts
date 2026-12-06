@@ -52,7 +52,7 @@ function defaultSettings(language: string): Settings {
     autoBackup: false,
     autoRates: false,
     fixedRates: [],
-    currencySort: "groups",
+    currencySort: "name",
     stats: ["flow", "scheduled", "bar", "average", "donut", "categories", "tags"],
   };
 }

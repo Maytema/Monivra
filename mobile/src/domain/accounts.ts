@@ -208,6 +208,39 @@ export function changeMainCurrency(tx: LedgerTx, currency: string): void {
   tx.setSettings({ currency });
 }
 
+// The main currency together with its content. `scope`: "old" changes what is in the old main currency (accounts,
+// categories, budgets), "all" changes everything whatever its currency. `how`: "rate" converts the amounts at the exchange
+// rate (the history is rewritten, the money stays the same), "keep" leaves every figure as it is and changes only the currency.
+export type MainCurrencyScope = "old" | "all";
+export type MainCurrencyHow = "rate" | "keep";
+
+function inScope(data: LedgerData, currency: string, scope: MainCurrencyScope) {
+  const old = data.settings.currency;
+  const take = (c: string) => c !== currency && (scope === "all" || c === old);
+  return { take, accounts: data.accounts.filter((a) => take(a.currency)), categories: data.categories.filter((c) => take(c.currency)), budgets: data.budgets.filter((b) => take(b.currency)) };
+}
+
+// What the change would touch, to say it before it is made.
+export function mainCurrencyImpact(data: LedgerData, currency: string, scope: MainCurrencyScope) {
+  const hit = inScope(data, currency, scope);
+  const ids = new Set(hit.accounts.map((a) => a.id));
+  const operations = [...data.ops, ...data.scheduled].filter((o) => (o.from && ids.has(o.from)) || (o.to && ids.has(o.to))).length;
+  return { accounts: hit.accounts.length, operations, categories: hit.categories.length, budgets: hit.budgets.length };
+}
+
+export function changeMainCurrencyWith(tx: LedgerTx, currency: string, scope: MainCurrencyScope, how: MainCurrencyHow): void {
+  if (tx.data.settings.currency === currency) return;
+  const hit = inScope(tx.data, currency, scope);
+  for (const a of hit.accounts) {
+    if (how === "rate") changeAccountCurrency(tx, a.id, currency, "all");
+    else tx.put("accounts", { ...a, currency });
+  }
+  if (hit.categories.length) tx.put("categories", ...hit.categories.map((c) => ({ ...c, currency })));
+  if (hit.budgets.length)
+    tx.put("budgets", ...hit.budgets.map((b) => ({ ...b, amount: how === "rate" ? convert(b.amount, b.currency, currency, tx.data.rates) : b.amount, currency })));
+  tx.setSettings({ currency });
+}
+
 // Stores a checked form. `mode` says how a currency change treats the operations.
 export function storeAccount(tx: LedgerTx, source: AccountDraft, mode: CurrencyChangeMode, env: Env): Account {
   const draft = { ...source };

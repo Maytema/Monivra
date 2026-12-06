@@ -5,7 +5,6 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Platform, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { Pressable } from "../ui/pressable.tsx";
 import { Stack, router, useLocalSearchParams } from "expo-router";
-import { changeMainCurrency } from "../domain/accounts.ts";
 import { formatNumber, NUMBER_FORMATS } from "../domain/money.ts";
 import type { Settings } from "../domain/types.ts";
 import { LANGUAGES } from "../i18n/index.ts";
@@ -26,6 +25,7 @@ import { Sortable } from "../ui/sortable.tsx";
 import { WeekdayChips, weekdayLetters } from "../ui/weekday-chips.tsx";
 import { openTime } from "./editor/options.tsx";
 import { timeLabel } from "../ui/time-dialog.tsx";
+import { openMainCurrencyChange } from "./main-currency.tsx";
 import { enableBiometric, pinSet, setLock } from "./lock.tsx";
 
 type Key = keyof Settings & string;
@@ -92,11 +92,10 @@ function CurrencyFormat() {
 
 function Formatting() {
   const { s } = useSetting();
-  const run = useCommand();
   const money = useMoney();
   return (
     <>
-      <SettingRow title="Main currency" caption={s.currency} onPress={() => openCurrencySheet(s.currency, (code) => void run((tx) => (changeMainCurrency(tx, code), true)))} />
+      <SettingRow title="Main currency" caption={s.currency} onPress={() => openCurrencySheet(s.currency, (code) => void (code !== s.currency && openMainCurrencyChange(code)))} />
       <SettingRow title="Currency format" caption={money(12345678900, s.currency)} onPress={() => sheets.open(<CurrencyFormat />, "sheet")} />
       <Switch label="Hide cents" k="hideCents" hint="Amounts are shown rounded to whole units" />
       <OptionsRow label="Date format" dialogTitle="Select date format" k="dateFormat" options={[["month", "Month | day | year"], ["day", "Day | month | year"], ["iso", "Year | month | day"]]} />
