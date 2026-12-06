@@ -146,6 +146,7 @@ export function CurrencyList({ value, onPick, rates = false }: { value?: string;
 // on a letter, or a little beside it, is the strip's; the letters are in the middle of it.
 const STRIP_WIDTH = 52;
 const STRIP_GAP = 12;
+const SIDE_STOP = 56;
 const LETTER = 15;
 const LETTER_MIN = 11;
 function LetterStrip({ letters, onJump }: { letters: [string, number][]; onJump: (row: number) => void }) {
@@ -169,6 +170,7 @@ function LetterStrip({ letters, onJump }: { letters: [string, number][]; onJump:
     last.current = Math.round(at);
     live.current.onJump(hit[1]);
   };
+  const over = useRef(false);
   const end = () => {
     last.current = -1;
     setPos(null);
@@ -182,10 +184,16 @@ function LetterStrip({ letters, onJump }: { letters: [string, number][]; onJump:
       onMoveShouldSetPanResponderCapture: () => true,
       onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: (e) => {
+        over.current = false;
         from.current = e.nativeEvent.locationY;
         touch(from.current);
       },
-      onPanResponderMove: (_e, g) => touch(from.current + g.dy),
+      // A small drift sideways is nothing; a firm move aside is a stop: the letter reached stays, the lens goes away.
+      onPanResponderMove: (_e, g) => {
+        if (over.current) return;
+        if (Math.abs(g.dx) > SIDE_STOP) return void ((over.current = true), end());
+        touch(from.current + g.dy);
+      },
       onPanResponderRelease: end,
       onPanResponderTerminate: end,
     }),
