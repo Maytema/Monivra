@@ -20,7 +20,7 @@ import { FieldButton, FieldText } from "../ui/form.tsx";
 import { Button, Icon } from "../ui/kit.tsx";
 import { Meter, ToneBadge } from "../ui/parts.tsx";
 import { sheets } from "../ui/sheets.tsx";
-import { ChosenMark, SelectionBar, useSelection, useSelectionHeader } from "../ui/selection.tsx";
+import { ChosenMark, useSelection, useSelectionHeader } from "../ui/selection.tsx";
 import { alpha, space } from "../ui/theme.ts";
 import { periodTitle } from "../ui/period-title.ts";
 import { compactText, numberText } from "../ui/number-text.ts";
@@ -143,7 +143,7 @@ export function BudgetsScreen() {
   const main = data.settings.currency;
   const remove = (ids: string[]) =>
     confirmDialog("Delete the selected budgets?", () => run((tx) => (ids.forEach((id) => deleteBudget(tx, id)), true)) && (toast("Budget deleted"), selection.clear()), true, "Delete");
-  const header = useSelectionHeader(selection, data.budgets.map((b) => b.id), {
+  const header = useSelectionHeader(selection, data.budgets.map((b) => b.id), remove, {
     title: t.t("Budgets"),
     headerRight: () => (
       <Pressable accessibilityRole="button" accessibilityLabel={t.t("Create a budget")} onPress={() => router.push("/budget")} style={{ width: 48, height: 48, alignItems: "center", justifyContent: "center" }}>
@@ -204,7 +204,6 @@ export function BudgetsScreen() {
           <EmptyState kind="budgets" title="Budgets will be here" hint="So far, it's empty. Create your first budget?" action="Create a budget" onAction={() => router.push("/budget")} />
         </ScrollView>
       )}
-      {selection.on ? <SelectionBar actions={[["trash", "Delete", () => remove([...selection.chosen])]]} /> : null}
     </View>
   );
 }

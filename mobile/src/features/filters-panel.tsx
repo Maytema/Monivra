@@ -221,7 +221,7 @@ function FiltersSheet({ current, apply }: { current: Filters; apply: (f: Filters
             </View>
           ) : null}
           <Pressable accessibilityRole="button" accessibilityLabel={t.t("Clear")} onPress={on.clear} hitSlop={4} style={{ width: 40, height: 40, alignItems: "center", justifyContent: "center" }}>
-            <Icon name="close" size={18} color={p.accentInk} />
+            <Icon name="filterOff" size={22} color={p.negative} />
           </Pressable>
         </>
       ) : null}
