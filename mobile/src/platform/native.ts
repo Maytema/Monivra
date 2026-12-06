@@ -15,6 +15,7 @@ interface MonivraNative {
   haptic?(kind: string): boolean;
   renderPdfPages?(uri: string, from: number, count: number, widthPx: number, id: string): Promise<string[]>;
   dropReportPreviews?(keep: string[]): boolean;
+  systemAccent?(): string | null;
 }
 const native = requireOptionalNativeModule<MonivraNative>("MonivraNative");
 
@@ -41,6 +42,16 @@ export function nativeHaptic(kind: string): boolean {
     return native?.haptic?.(kind) ?? false;
   } catch {
     return false;
+  }
+}
+
+// The accent of the system theme ("#rrggbb"; Android 12 and newer), or null where the phone has none.
+export function systemAccent(): string | null {
+  try {
+    const c = native?.systemAccent?.();
+    return typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c) ? c : null;
+  } catch {
+    return null;
   }
 }
 

@@ -212,6 +212,18 @@ class MonivraNativeModule : Module() {
       }
     }
 
+    // The accent of the system's own theme (Android 12 and newer; it follows the wallpaper): "#rrggbb", or null
+    // where the phone has no such colour. It is the tone of the first accent palette that Material You takes for its primary colour.
+    Function("systemAccent") {
+      if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return@Function null
+      val context = appContext.currentActivity ?: appContext.reactContext ?: return@Function null
+      try {
+        String.format("#%06x", context.getColor(android.R.color.system_accent1_600) and 0xFFFFFF)
+      } catch (e: Exception) {
+        null
+      }
+    }
+
     // A short touch signal: "tick" (something was picked up or selected), "success", "warning", "error"
     // (two quick knocks: a wrong PIN, a refused file). It is sent as touch feedback, so the phone's own
     // setting for touch vibration decides whether and how strongly it is felt.

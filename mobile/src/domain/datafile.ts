@@ -18,7 +18,8 @@ const KNOWN_KEYS = ["schema", "accounts", "categories", "ops", "tags", "schedule
 function defaultSettings(language: string): Settings {
   const lang = SUPPORTED_LANGUAGES.includes(language) ? language : "en";
   return {
-    accent: "#0b7a86",
+    accent: "#00875a",
+    dynamicAccent: false,
     theme: "light",
     language: lang,
     currency: "KGS",

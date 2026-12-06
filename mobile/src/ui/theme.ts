@@ -61,7 +61,7 @@ export interface Palette {
 }
 
 // The colour the application has until another is chosen (Settings → Color theme → Default).
-export const DEFAULT_ACCENT = "#0b7a86";
+export const DEFAULT_ACCENT = "#00875a";
 
 export function buildPalette(accent: string, dark: boolean): Palette {
   const valid = /^#[0-9a-f]{6}$/i.test(accent) ? accent : DEFAULT_ACCENT;

@@ -10,6 +10,7 @@ import { formatNumber, NUMBER_FORMATS } from "../domain/money.ts";
 import type { Settings } from "../domain/types.ts";
 import { LANGUAGES } from "../i18n/index.ts";
 import { biometricAvailable, biometricState, biometricUnlock } from "../platform/lock.ts";
+import { systemAccent } from "../platform/native.ts";
 import { notificationsAllowed, notificationState, sendTestNotification } from "../platform/notifications.ts";
 import { appStore, useCommand, useLedger, useMoney, usePalette, useT } from "../ui/app-context.tsx";
 import { TextButton, PrimaryPill } from "../ui/calendar-sheet.tsx";
@@ -120,23 +121,30 @@ function ColorTheme() {
   const dot = Math.round(tile * 0.7);
   const mark = Math.round(dot * 0.52);
   const t = useT();
-  const isDefault = s.accent === DEFAULT_ACCENT;
+  // The system colour follows the wallpaper (Android 12+); where the phone has none, the card says so when tapped.
+  const system = systemAccent();
+  const dynamic = !!s.dynamicAccent && !!system;
+  const isDefault = !dynamic && s.accent === DEFAULT_ACCENT;
+  const wide = (label: string, color: string, on: boolean, press: () => void) => (
+    <Pressable accessibilityRole="button" accessibilityState={{ selected: on }} onPress={press} style={{ width: "100%", padding: 12, borderRadius: 22, backgroundColor: mix(color, p.bg, 0.14) }}>
+      <View style={{ minHeight: 64, borderRadius: 14, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", backgroundColor: color }}>
+        <Text style={{ flex: 1, color: "#ffffff", fontSize: 18, fontWeight: "600" }}>{t.t(label)}</Text>
+        {on ? (
+          <View style={{ width: 30, height: 30, borderRadius: 15, backgroundColor: "#ffffff", alignItems: "center", justifyContent: "center" }}>
+            <Icon name="check" size={20} color={color} />
+          </View>
+        ) : null}
+      </View>
+    </Pressable>
+  );
   return (
     <View style={{ flexDirection: "row", flexWrap: "wrap", gap, padding: 16 }}>
-      <Pressable accessibilityRole="button" accessibilityState={{ selected: isDefault }} onPress={() => set({ accent: DEFAULT_ACCENT })} style={{ width: "100%", padding: 12, borderRadius: 22, backgroundColor: mix(DEFAULT_ACCENT, p.bg, 0.14) }}>
-        <View style={{ minHeight: 64, borderRadius: 14, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", backgroundColor: DEFAULT_ACCENT }}>
-          <Text style={{ flex: 1, color: "#ffffff", fontSize: 18, fontWeight: "600" }}>{t.t("Default")}</Text>
-          {isDefault ? (
-            <View style={{ width: 30, height: 30, borderRadius: 15, backgroundColor: "#ffffff", alignItems: "center", justifyContent: "center" }}>
-              <Icon name="check" size={20} color={DEFAULT_ACCENT} />
-            </View>
-          ) : null}
-        </View>
-      </Pressable>
+      {wide("Default", DEFAULT_ACCENT, isDefault, () => set({ accent: DEFAULT_ACCENT, dynamicAccent: false }))}
+      {wide("Dynamic theme", system ?? "#7d7d7d", dynamic, () => (system ? set({ accent: system, dynamicAccent: true }) : showInfo("Dynamic theme takes its colour from the wallpaper and works on Android 12 and newer. This phone gives no such colour, so nothing changes.", "Dynamic theme")))}
       {THEME_COLORS.map((c) => {
-        const on = s.accent === c && !isDefault;
+        const on = !dynamic && s.accent === c && !isDefault;
         return (
-          <Pressable key={c} accessibilityRole="button" accessibilityLabel={c} accessibilityState={{ selected: on }} onPress={() => set({ accent: c })} style={{ width: tile, height: tile, borderRadius: 22, backgroundColor: mix(c, p.bg, 0.14), alignItems: "center", justifyContent: "center" }}>
+          <Pressable key={c} accessibilityRole="button" accessibilityLabel={c} accessibilityState={{ selected: on }} onPress={() => set({ accent: c, dynamicAccent: false })} style={{ width: tile, height: tile, borderRadius: 22, backgroundColor: mix(c, p.bg, 0.14), alignItems: "center", justifyContent: "center" }}>
             <View style={{ width: dot, height: dot, borderRadius: dot / 2, backgroundColor: c, alignItems: "center", justifyContent: "center" }}>
               {on ? (
                 <View style={{ width: mark, height: mark, borderRadius: mark / 2, backgroundColor: "#ffffff", alignItems: "center", justifyContent: "center" }}>

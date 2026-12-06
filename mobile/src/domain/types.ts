@@ -122,6 +122,8 @@ export interface Budget {
 // Settings of format v1. Unknown keys are kept as they are.
 export interface Settings {
   accent: string;
+  // The accent follows the colour of the system theme (Android 12+) instead of the chosen one.
+  dynamicAccent: boolean;
   theme: "light" | "dark" | "system";
   language: string;
   currency: string;

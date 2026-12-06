@@ -12,6 +12,7 @@ import type { LedgerData, Minor } from "../domain/types.ts";
 import { translator, type Translator } from "../i18n/index.ts";
 import { appStore } from "../platform/app-store.ts";
 import { haptic } from "../platform/haptics.ts";
+import { systemAccent } from "../platform/native.ts";
 import { markActed } from "./quiet.ts";
 import { useMaskSubscriber } from "./mask-scope.tsx";
 import { buildPalette, type Palette } from "./theme.ts";
@@ -146,7 +147,9 @@ export function LedgerLook({ children }: { children: ReactNode }) {
   const s = useLedgerPart((d) => d.settings);
   const scheme = useColorScheme();
   const dark = s.theme === "dark" || (s.theme === "system" && scheme === "dark");
-  const palette = useMemo(() => buildPalette(s.accent, dark), [s.accent, dark]);
+  // "Dynamic theme": the colour of the system theme where the phone gives one, else the colour chosen.
+  const accent = (s.dynamicAccent && systemAccent()) || s.accent;
+  const palette = useMemo(() => buildPalette(accent, dark), [accent, dark]);
   const t = translatorFor(s.language, s.dateFormat);
   // Only what the format reads, so another setting (the note of the last rate update, say) changes nothing here.
   // The masking is not here: it changes on a tap of the eye and would draw every consumer of this context again (rows, icons,
