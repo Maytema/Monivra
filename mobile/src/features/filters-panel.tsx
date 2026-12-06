@@ -40,8 +40,8 @@ function Footer({ left, right }: { left: [string, () => void]; right: [string, (
   const p = usePalette();
   const t = useT();
   const button = ([label, onPress]: [string, () => void], primary: boolean) => (
-    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => ({ flex: 1, minHeight: 50, borderRadius: 26, alignItems: "center", justifyContent: "center", backgroundColor: primary ? p.accent : "transparent", opacity: pressed ? 0.85 : 1 })}>
-      <Text style={{ color: primary ? p.onAccent : p.accentInk, fontSize: 16, fontWeight: primary ? "600" : "500" }}>{t.t(label)}</Text>
+    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => ({ flex: 1, minHeight: 50, borderRadius: 26, alignItems: "center", justifyContent: "center", borderWidth: primary ? 0 : 1, borderColor: p.line, backgroundColor: primary ? p.accent : "transparent", opacity: pressed ? 0.85 : 1 })}>
+      <Text style={{ color: primary ? p.onAccent : p.ink, fontSize: 16, fontWeight: primary ? "600" : "400" }}>{t.t(label)}</Text>
     </Pressable>
   );
   return (
@@ -53,16 +53,24 @@ function Footer({ left, right }: { left: [string, () => void]; right: [string, (
 }
 
 // The frame of a picker: title and what is chosen (or tools) on one line, the list, the footer.
-function Picker({ title, summary, children, onConfirm }: { title: string; summary: ReactNode; children: ReactNode; onConfirm: () => void }) {
+function Picker({ title, summary, tool, children, onConfirm }: { title: string; summary?: ReactNode; tool?: ReactNode; children: ReactNode; onConfirm: () => void }) {
   const p = usePalette();
   const t = useT();
   const close = useCloseLayer();
   return (
     <View style={{ flexShrink: 1 }}>
-      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, paddingBottom: 12 }}>
-        <Text style={{ color: p.ink, fontSize: 20 }}>{t.t(title)}</Text>
-        {summary}
-      </View>
+      {tool ? (
+        <View style={{ flexDirection: "row", alignItems: "center", paddingBottom: 12 }}>
+          <View style={{ width: 44 }} />
+          <Text style={{ flex: 1, color: p.ink, fontSize: 20, textAlign: "center" }}>{t.t(title)}</Text>
+          <View style={{ width: 44, alignItems: "flex-end" }}>{tool}</View>
+        </View>
+      ) : (
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, paddingBottom: 12 }}>
+          <Text style={{ color: p.ink, fontSize: 20 }}>{t.t(title)}</Text>
+          {summary}
+        </View>
+      )}
       <ScrollView style={{ flexShrink: 1 }} keyboardShouldPersistTaps="handled">
         {children}
       </ScrollView>
@@ -94,25 +102,24 @@ export function MultiSelect({ title, items, selected, done }: { title: string; i
   return (
     <Picker
       title={title}
-      summary={<Summary n={values.size} />}
+      tool={
+        <Pressable accessibilityRole="button" accessibilityLabel={t.t(all ? "Deselect all" : "Select all")} onPress={() => setValues(all ? new Set() : new Set(items.map((x) => x.id)))} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
+          <Icon name="clipboardList" size={26} color={p.ink} />
+        </Pressable>
+      }
       onConfirm={() => {
         close();
         done(values.size === items.length ? null : [...values]);
       }}
     >
-      <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: all }} onPress={() => setValues(all ? new Set() : new Set(items.map((x) => x.id)))} style={{ flexDirection: "row", alignItems: "center", gap: 10, minHeight: 50, paddingHorizontal: 10, ...rowLine(p) }}>
-        <Text style={{ flex: 1, color: p.ink, fontSize: 16, fontWeight: "600" }}>{t.t("Select all")}</Text>
-        <Text style={{ color: p.inkSoft, fontSize: 12 }}>
-          {values.size}/{items.length}
-        </Text>
-        <Check on={all} />
-      </Pressable>
-      {items.map((x) => (
-        <Pressable key={x.id} accessibilityRole="checkbox" accessibilityLabel={t.t(x.name)} accessibilityState={{ checked: values.has(x.id) }} onPress={() => flip(x.id)} style={{ flexDirection: "row", alignItems: "center", gap: 10, minHeight: 50, paddingHorizontal: 12, ...rowLine(p) }}>
-          <Text style={{ flex: 1, color: p.ink, fontSize: 16 }}>{t.t(x.name)}</Text>
-          <Check on={values.has(x.id)} />
-        </Pressable>
-      ))}
+      <View style={{ borderRadius: 16, backgroundColor: p.key, paddingHorizontal: 4, marginBottom: 6 }}>
+        {items.map((x, i) => (
+          <Pressable key={x.id} accessibilityRole="checkbox" accessibilityLabel={t.t(x.name)} accessibilityState={{ checked: values.has(x.id) }} onPress={() => flip(x.id)} style={{ flexDirection: "row", alignItems: "center", gap: 10, minHeight: 52, paddingHorizontal: 12, ...(i ? { borderTopWidth: 1, borderTopColor: p.line } : null) }}>
+            <Text style={{ flex: 1, color: p.ink, fontSize: 16 }}>{t.t(x.name)}</Text>
+            <Check on={values.has(x.id)} />
+          </Pressable>
+        ))}
+      </View>
     </Picker>
   );
 }
@@ -215,11 +222,6 @@ function FiltersSheet({ current, apply }: { current: Filters; apply: (f: Filters
       </View>
       {on ? (
         <>
-          {on.n ? (
-            <View style={{ minWidth: 24, height: 24, borderRadius: 12, paddingHorizontal: 7, backgroundColor: p.accent, alignItems: "center", justifyContent: "center" }}>
-              <Text style={{ color: p.onAccent, fontSize: 13, fontWeight: "700" }}>{on.n}</Text>
-            </View>
-          ) : null}
           <Pressable accessibilityRole="button" accessibilityLabel={t.t("Clear")} onPress={on.clear} hitSlop={4} style={{ width: 40, height: 40, alignItems: "center", justifyContent: "center" }}>
             <Icon name="filterOff" size={22} color={p.negative} />
           </Pressable>
@@ -247,7 +249,10 @@ function FiltersSheet({ current, apply }: { current: Filters; apply: (f: Filters
       <Footer
         left={[
           "Reset all",
-          () => setF(emptyFilters()),
+          () => {
+            close();
+            apply(emptyFilters());
+          },
         ]}
         right={[
           "Apply",

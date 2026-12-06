@@ -66,10 +66,10 @@ function Bell() {
     <View style={{ width: 140, height: 140 }}>
       <Animated.View style={[BELL, { transform: [{ rotate: angle }], transformOrigin: "70px 14px" }]}>
         <Svg width={140} height={140} viewBox="0 0 140 140">
-          <Circle cx={70} cy={16} r={6.5} fill="#4a6cf7" />
-          <Path d="M24 106C24 99 36 96 38 82C40 52 49 27 70 25C91 27 100 52 102 82C104 96 116 99 116 106Z" fill="#5b7cfa" />
-          <Path d="M45 80C46 58 52 41 62 34" stroke="#ffffff" strokeOpacity={0.55} strokeWidth={5} strokeLinecap="round" fill="none" />
-          <Rect x={20} y={102} width={100} height={12} rx={6} fill="#4767f0" />
+          <Circle cx={70} cy={30} r={7} fill="#4a6cf7" />
+          <Path d="M18 106C18 99 32 96 34 84C35 58 50 38 70 38C90 38 105 58 106 84C108 96 122 99 122 106Z" fill="#5b7cfa" />
+          <Path d="M42 82C43 64 50 52 60 46" stroke="#ffffff" strokeOpacity={0.55} strokeWidth={5} strokeLinecap="round" fill="none" />
+          <Rect x={14} y={102} width={112} height={12} rx={6} fill="#4767f0" />
         </Svg>
         <Animated.View style={[BELL, { opacity: calm }]}>
           <CalmFace />

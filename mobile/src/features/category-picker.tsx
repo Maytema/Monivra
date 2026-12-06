@@ -30,7 +30,7 @@ export function CategoryPicker({ types, selected, onDone, allLabel }: { types: r
   const [chosen, setChosen] = useState(() => new Set(selected ?? []));
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
   const [all, setAll] = useState(selected === null);
-  const has = (c: Category) => chosen.has(c.id) || (!!c.parent && chosen.has(c.parent));
+  const has = (c: Category) => all || chosen.has(c.id) || (!!c.parent && chosen.has(c.parent));
   const edit = (change: (s: Set<string>) => void) => {
     setAll(false);
     setChosen((old) => {
@@ -41,7 +41,8 @@ export function CategoryPicker({ types, selected, onDone, allLabel }: { types: r
   };
   const toggle = (c: Category) =>
     edit((s) => {
-      if (all) s.clear();
+      // With "All" on every box shows a tick: a tap on one takes that one out of the rest.
+      if (all) for (const x of parents) s.add(x.id);
       if (!c.parent) {
         const on = s.has(c.id);
         for (const x of [c, ...children(c.id)]) s.delete(x.id);
@@ -118,7 +119,7 @@ export function CategoryPicker({ types, selected, onDone, allLabel }: { types: r
           label="Confirm"
           onPress={() => {
             close();
-            onDone(all || chosen.size === 0 ? null : [...chosen]);
+            onDone(all || chosen.size === 0 || parents.every(has) ? null : [...chosen]);
           }}
         />
       </DialogActions>
