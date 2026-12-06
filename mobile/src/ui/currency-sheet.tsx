@@ -51,33 +51,23 @@ export function CurrencyList({ value, onPick, rates = false }: { value?: string;
   const t = useT();
   const run = useCommand();
   const [text, setText] = useState("");
-  const saved = data.settings.currencySort === "code" ? "code" : "name";
-  const [own, setOwn] = useState<"name" | "code">(saved);
-  const by = rates ? own : saved;
+  // One list for every place: the same order (saved in the settings), the same sections. The rates page differs
+  // only in what a row shows, in the section of edited currencies and in the currencies that have a rate.
+  const by = data.settings.currencySort === "code" ? "code" : "name";
   const fixed = data.settings.fixedRates ?? [];
   const sections = useMemo((): [string, string[]][] => {
-    if (rates) {
-      const key = (code: string) => (by === "code" ? code.toLowerCase() : sortKey(code, t.locale));
-      const ordered = (codes: string[]) => [...codes].sort((a, b) => byText(key(a), key(b)));
-      const known = searchCurrencies(text, t.locale).filter((c) => c in data.rates);
-      if (text.trim()) return [["", known]];
-      const used = new Set([data.settings.currency, ...data.accounts.map((a) => a.currency), ...data.categories.map((c) => c.currency)]);
-      const edited = known.filter((c) => fixed.includes(c) && c !== "KGS");
-      const rest = known.filter((c) => !edited.includes(c));
-      return [
-        ["Edited currencies", ordered(edited)],
-        ["Currencies used", ordered(rest.filter((c) => used.has(c)))],
-        ["Other currencies", ordered(rest.filter((c) => !used.has(c)))],
-      ];
-    }
-    if (text.trim()) return [["", searchCurrencies(text, t.locale)]];
+    const has = (c: string) => !rates || c in data.rates;
+    if (text.trim()) return [["", searchCurrencies(text, t.locale).filter(has)]];
     const key = (code: string) => (by === "code" ? code.toLowerCase() : sortKey(code, t.locale));
-    const all = CURRENCIES.map((c) => c.code).sort((a, b) => byText(key(a), key(b)));
+    const all = CURRENCIES.map((c) => c.code).filter(has).sort((a, b) => byText(key(a), key(b)));
     const used = new Set([data.settings.currency, ...data.accounts.map((a) => a.currency), ...data.categories.map((c) => c.currency)]);
+    const edited = rates ? all.filter((c) => fixed.includes(c) && c !== "KGS") : [];
+    const rest = all.filter((c) => !edited.includes(c));
     return [
-      ["Currencies used", all.filter((c) => used.has(c))],
-      ["Major currencies", all.filter((c) => !used.has(c) && POPULAR.includes(c))],
-      ["Other currencies", all.filter((c) => !used.has(c) && !POPULAR.includes(c))],
+      ["Edited currencies", edited],
+      ["Currencies used", rest.filter((c) => used.has(c))],
+      ["Major currencies", rest.filter((c) => !used.has(c) && POPULAR.includes(c))],
+      ["Other currencies", rest.filter((c) => !used.has(c) && !POPULAR.includes(c))],
     ];
   }, [rates, text, by, t.locale, data.rates, fixed, data.settings.currency, data.accounts, data.categories]);
   const shown = sections.filter(([, codes]) => codes.length);
@@ -119,7 +109,7 @@ export function CurrencyList({ value, onPick, rates = false }: { value?: string;
       </View>
       <View style={{ flexDirection: "row", gap: 8, paddingTop: 6, paddingBottom: 4, paddingHorizontal: 17 }}>
         {SORTS.map(([id, label]) => (
-          <Pressable key={id} accessibilityRole="button" accessibilityState={{ selected: by === id }} onPress={() => (rates ? setOwn(id) : run((tx) => (tx.setSettings({ currencySort: id }), true)))} style={{ height: 34, paddingHorizontal: 16, alignItems: "center", justifyContent: "center", borderRadius: 17, borderWidth: 1, borderColor: by === id ? p.accent : p.line, backgroundColor: by === id ? alpha(p.accent, 0.12) : "transparent" }}>
+          <Pressable key={id} accessibilityRole="button" accessibilityState={{ selected: by === id }} onPress={() => run((tx) => (tx.setSettings({ currencySort: id }), true))} style={{ height: 34, paddingHorizontal: 16, alignItems: "center", justifyContent: "center", borderRadius: 17, borderWidth: 1, borderColor: by === id ? p.accent : p.line, backgroundColor: by === id ? alpha(p.accent, 0.12) : "transparent" }}>
             <Text numberOfLines={1} style={{ color: by === id ? p.accentInk : p.ink, fontSize: 14, fontWeight: by === id ? "600" : "400" }}>{t.t(label)}</Text>
           </Pressable>
         ))}
