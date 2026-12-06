@@ -16,7 +16,7 @@ import { TextButton, PrimaryPill } from "../ui/calendar-sheet.tsx";
 import { openCurrencySheet } from "../ui/currency-sheet.tsx";
 import { confirmDialog, DialogActions, DialogTitle, optionDialog, optionSheet, showInfo, toast } from "../ui/dialogs.tsx";
 import { THEME_COLORS } from "../ui/icon-groups.ts";
-import { mix } from "../ui/theme.ts";
+import { DEFAULT_ACCENT, mix } from "../ui/theme.ts";
 import { Icon, RadioMark } from "../ui/kit.tsx";
 import { openMonthStart } from "../ui/period-dialog.tsx";
 import { Footnote, SettingRow, SwitchRow } from "../ui/rows.tsx";
@@ -37,12 +37,12 @@ function useSetting() {
 }
 
 // A row with the current choice under its title that opens a list of options.
-function OptionsRow<V extends string | number>({ label, k, options, sheetTitle }: { label: string; k: Key; options: readonly (readonly [V, string])[]; sheetTitle?: string }) {
+function OptionsRow<V extends string | number>({ label, k, options, sheetTitle, dialogTitle }: { label: string; k: Key; options: readonly (readonly [V, string, string?])[]; sheetTitle?: string; dialogTitle?: string }) {
   const { s, set } = useSetting();
   const current = options.find(([v]) => v === s[k]);
-  const choices = options.map(([v, l]) => ({ value: String(v), label: l }));
+  const choices = options.map(([v, l, icon]) => ({ value: String(v), label: l, icon }));
   const pick = (v: string) => set({ [k]: typeof options[0]?.[0] === "number" ? Number(v) : v });
-  const open = () => (sheetTitle ? optionSheet<string>(sheetTitle, choices, String(s[k]), pick) : optionDialog<string>(label, choices, String(s[k]), pick));
+  const open = () => (sheetTitle ? optionSheet<string>(sheetTitle, choices, String(s[k]), pick) : optionDialog<string>(dialogTitle ?? label, choices, String(s[k]), pick));
   return <SettingRow title={label} caption={current?.[1] ?? String(s[k])} onPress={() => void open()} chevron={false} />;
 }
 
@@ -98,9 +98,9 @@ function Formatting() {
       <SettingRow title="Main currency" caption={s.currency} onPress={() => openCurrencySheet(s.currency, (code) => void run((tx) => (changeMainCurrency(tx, code), true)))} />
       <SettingRow title="Currency format" caption={money(12345678900, s.currency)} onPress={() => sheets.open(<CurrencyFormat />, "sheet")} />
       <Switch label="Hide cents" k="hideCents" hint="Amounts are shown rounded to whole units" />
-      <OptionsRow label="Date format" k="dateFormat" options={[["month", "Month | day | year"], ["day", "Day | month | year"], ["iso", "Year | month | day"]]} />
+      <OptionsRow label="Date format" dialogTitle="Select date format" k="dateFormat" options={[["month", "Month | day | year"], ["day", "Day | month | year"], ["iso", "Year | month | day"]]} />
       <SettingRow title="Start of month" caption={String(s.monthStart)} onPress={openMonthStart} />
-      <OptionsRow label="First day of week" k="weekStart" options={[[1, "Monday"], [2, "Tuesday"], [3, "Wednesday"], [4, "Thursday"], [5, "Friday"], [6, "Saturday"], [0, "Sunday"]]} />
+      <OptionsRow label="First day of week" dialogTitle="Select first day of week" k="weekStart" options={[[1, "Monday"], [2, "Tuesday"], [3, "Wednesday"], [4, "Thursday"], [5, "Friday"], [6, "Saturday"], [0, "Sunday"]]} />
     </>
   );
 }
@@ -119,10 +119,22 @@ function ColorTheme() {
   const tile = Math.floor((width - 32 - gap * 3) / 4);
   const dot = Math.round(tile * 0.7);
   const mark = Math.round(dot * 0.52);
+  const t = useT();
+  const isDefault = s.accent === DEFAULT_ACCENT;
   return (
     <View style={{ flexDirection: "row", flexWrap: "wrap", gap, padding: 16 }}>
+      <Pressable accessibilityRole="button" accessibilityState={{ selected: isDefault }} onPress={() => set({ accent: DEFAULT_ACCENT })} style={{ width: "100%", padding: 12, borderRadius: 22, backgroundColor: mix(DEFAULT_ACCENT, p.bg, 0.14) }}>
+        <View style={{ minHeight: 64, borderRadius: 14, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", backgroundColor: DEFAULT_ACCENT }}>
+          <Text style={{ flex: 1, color: "#ffffff", fontSize: 18, fontWeight: "600" }}>{t.t("Default")}</Text>
+          {isDefault ? (
+            <View style={{ width: 30, height: 30, borderRadius: 15, backgroundColor: "#ffffff", alignItems: "center", justifyContent: "center" }}>
+              <Icon name="check" size={20} color={DEFAULT_ACCENT} />
+            </View>
+          ) : null}
+        </View>
+      </Pressable>
       {THEME_COLORS.map((c) => {
-        const on = s.accent === c;
+        const on = s.accent === c && !isDefault;
         return (
           <Pressable key={c} accessibilityRole="button" accessibilityLabel={c} accessibilityState={{ selected: on }} onPress={() => set({ accent: c })} style={{ width: tile, height: tile, borderRadius: 22, backgroundColor: mix(c, p.bg, 0.14), alignItems: "center", justifyContent: "center" }}>
             <View style={{ width: dot, height: dot, borderRadius: dot / 2, backgroundColor: c, alignItems: "center", justifyContent: "center" }}>
@@ -272,7 +284,7 @@ function NotificationsPeriodic() {
   const t = useT();
   return (
     <>
-      <Switch label="Periodic reminders" k="periodic" />
+      <Switch label="Periodic reminders" k="periodic" hint="A reminder comes by itself at the chosen time, on the chosen days." />
       <SettingRow title="Time" caption={timeLabel(s.notificationTime, t.locale)} onPress={() => openTime(s.notificationTime, (time) => set({ notificationTime: time }))} />
       <SettingRow title="Frequency" caption={frequencyText(s, t)} onPress={() => sheets.open(<FrequencySheet />, "sheet")} chevron={false} />
     </>
@@ -297,6 +309,7 @@ function Notifications() {
     <>
       <SwitchRow
         label="Notifications"
+        hint="Allows reminders to come as notifications of the device."
         value={!!s.notifications}
         onChange={async (on) => {
           if (!on) return void set({ notifications: false });
@@ -340,11 +353,11 @@ function Security() {
   // Without a PIN there are two switches only; either one opens the PIN page, and the fingerprint one goes on to switch itself on.
   return (
     <>
-      <SwitchRow label="PIN code protection" value={pinOn} onChange={() => pinPage(pinOn ? "remove" : "set")} />
+      <SwitchRow label="PIN code protection" hint="Ask for a PIN code when the app opens." value={pinOn} onChange={() => pinPage(pinOn ? "remove" : "set")} />
       {bio === "unsupported" ? null : (
         <SwitchRow
           label="Biometrics protection"
-          hint={bio === "notEnrolled" ? "Not set up on this phone" : undefined}
+          hint={bio === "notEnrolled" ? "Not set up on this phone" : "Unlock with a fingerprint or face instead of typing the PIN."}
           value={pinOn && !!s.biometric}
           onChange={async (on) => {
             if (!on) return void set({ biometric: false });
@@ -356,7 +369,7 @@ function Security() {
       )}
       {pinOn ? (
         <>
-          <Switch label="Lock when reopening" k="relock" />
+          <Switch label="Lock when reopening" k="relock" hint="Ask for the PIN again when you come back to the app after the delay below." />
           <OptionsRow label="Lock delay" k="lockDelay" options={LOCK_DELAYS} sheetTitle="Choose lock delay" />
           <SettingRow title="Lock now" icon="lock" onPress={() => setLock({ locked: true })} />
           {!s.relock ? <Footnote>The app asks for the PIN only when it starts. Turn on “Lock when reopening” to lock it when you switch to another app or to the home screen; the delay below then applies.</Footnote> : null}
@@ -372,7 +385,7 @@ function Privacy() {
   return (
     <>
       <Switch label="Hide preview" k="hidePreview" hint="Cover the screen while the app is in the background" />
-      <OptionsRow label="Hidden values" k="hiddenValues" options={[["Hide all", "Hide all"], ["Balances only", "Balances only"]]} />
+      <OptionsRow label="Hidden values" dialogTitle="Select what to hide" k="hiddenValues" options={[["Hide all", "Hide all"], ["Balances only", "Balances only"]]} />
     </>
   );
 }
@@ -420,7 +433,7 @@ const PAGES: Record<string, Page> = {
     title: "Global",
     body: () => (
       <>
-        <OptionsRow label="Interface mode" k="theme" options={[["system", "As in the system"], ["light", "Light"], ["dark", "Dark"]]} />
+        <OptionsRow label="Interface mode" dialogTitle="Select interface mode" k="theme" options={[["system", "As in the system"], ["light", "Light"], ["dark", "Dark"]]} />
         <SettingRow title="Color theme" caption="Color change for the entire application" onPress={go("stylesColor")} />
       </>
     ),
@@ -428,7 +441,7 @@ const PAGES: Record<string, Page> = {
   stylesColor: { title: "Color theme", body: () => <ColorTheme /> },
   stylesNavigation: {
     title: "Bottom navigation",
-    body: () => <OptionsRow label="Element names" k="navLabels" options={[["always", "Always show"], ["active", "Show only for selected"], ["never", "Never show"]]} />,
+    body: () => <OptionsRow label="Element names" dialogTitle="Select names mode" k="navLabels" options={[["always", "Always show", "textBig"], ["active", "Show only for selected", "textOne"], ["never", "Never show", "textNone"]]} />,
   },
   stylesElements: {
     title: "Elements",
@@ -446,14 +459,14 @@ const PAGES: Record<string, Page> = {
   elementsStatistics: { title: "Statistics screen", body: () => <StatsSettings /> },
   statsOrder: { title: "Order of statistics blocks", body: () => <StatsOrder /> },
   elementsOperations: { title: "Operations list screen", body: () => <Switch label="Opening and closing balance" k="opening" hint="Shows the opening and closing balance on the operations list screen." /> },
-  elementsAccounts: { title: "Accounts", body: () => <Switch label="Large account rows" k="bigAccounts" /> },
+  elementsAccounts: { title: "Accounts", body: () => <Switch label="Big accounts" k="bigAccounts" hint="If enabled, the display style of accounts becomes larger." /> },
   elementsCategories: {
     title: "Categories",
     body: () => (
       <>
         <Switch label="Categories in one column" k="oneColumn" hint="If enabled, categories are shown in a single column." />
         <Switch label="Category selection in one column" k="onePicker" hint="If enabled, the category selection sheet is shown in a single column." />
-        <Switch label="Show subcategories" k="subcategories" />
+        <Switch label="Show subcategories" k="subcategories" hint="If enabled, subcategories can be chosen in operations and are shown in the category sheet." />
       </>
     ),
   },

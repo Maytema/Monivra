@@ -137,9 +137,10 @@ export interface Choice<T extends string> {
   value: T;
   label: string;
   hint?: string;
+  icon?: string;
 }
 
-function Options<T extends string>({ title, options, value, onPick }: { title: string; options: readonly Choice<T>[]; value: T | undefined; onPick: (v: T) => void }) {
+function Options<T extends string>({ title, options, value, onPick, cancel = false }: { title: string; options: readonly Choice<T>[]; value: T | undefined; onPick: (v: T) => void; cancel?: boolean }) {
   const p = usePalette();
   const t = useT();
   const close = useCloseLayer();
@@ -158,18 +159,24 @@ function Options<T extends string>({ title, options, value, onPick }: { title: s
           style={{ flexDirection: "row", alignItems: "center", gap: 14, paddingVertical: 12 }}
         >
           <RadioMark on={o.value === value} />
+          {o.icon ? <Icon name={o.icon} size={26} color={p.ink} /> : null}
           <View style={{ flex: 1 }}>
             <Text style={{ color: p.ink, fontSize: 16 }}>{t.t(o.label)}</Text>
             {o.hint ? <Text style={{ color: p.muted, fontSize: 13 }}>{t.t(o.hint)}</Text> : null}
           </View>
         </Pressable>
       ))}
+      {cancel ? (
+        <DialogActions>
+          <TextButton label="Cancel" onPress={close} />
+        </DialogActions>
+      ) : null}
     </View>
   );
 }
 
 export const optionDialog = <T extends string>(title: string, options: readonly Choice<T>[], value: T | undefined, onPick: (v: T) => void): number =>
-  sheets.open(<Options title={title} options={options} value={value} onPick={onPick} />, "dialog");
+  sheets.open(<Options title={title} options={options} value={value} onPick={onPick} cancel />, "dialog");
 
 // The same list as a bottom sheet: for a long one (the lock delay), which needs the height.
 export const optionSheet = <T extends string>(title: string, options: readonly Choice<T>[], value: T | undefined, onPick: (v: T) => void): number =>

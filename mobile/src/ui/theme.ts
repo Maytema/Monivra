@@ -60,8 +60,11 @@ export interface Palette {
   negativeInk: string;
 }
 
+// The colour the application has until another is chosen (Settings → Color theme → Default).
+export const DEFAULT_ACCENT = "#0b7a86";
+
 export function buildPalette(accent: string, dark: boolean): Palette {
-  const valid = /^#[0-9a-f]{6}$/i.test(accent) ? accent : "#0b7a86";
+  const valid = /^#[0-9a-f]{6}$/i.test(accent) ? accent : DEFAULT_ACCENT;
   const base = dark
     ? {
         bg: "#151417", ink: "#ececf0", muted: "#aeaab4", inkSoft: "#cfccd5", line: "#3e3b44", sheet: "#1f1d22", dialog: "#2b2830",

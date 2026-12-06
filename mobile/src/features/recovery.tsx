@@ -10,7 +10,7 @@ import { translator, type Translator } from "../i18n/index.ts";
 import { appStore, phoneLanguage } from "../platform/app-store.ts";
 import { databaseBytes } from "../platform/database.ts";
 import { pickFile, saveTextFile, shareTextFile } from "../platform/files.ts";
-import { buildPalette } from "../ui/theme.ts";
+import { buildPalette, DEFAULT_ACCENT } from "../ui/theme.ts";
 
 const two = (n: number) => String(n).padStart(2, "0");
 function moment(t: Translator, iso: string): string {
@@ -21,7 +21,7 @@ function moment(t: Translator, iso: string): string {
 
 export function Recovery({ error, tooNew }: { error: string; tooNew: boolean }) {
   const t = useMemo(() => translator(phoneLanguage()), []);
-  const p = buildPalette("#0b7a86", useColorScheme() === "dark");
+  const p = buildPalette(DEFAULT_ACCENT, useColorScheme() === "dark");
   const [busy, setBusy] = useState(false);
   const inside = useMemo(() => (tooNew ? null : appStore().newestWholeBackup()), [tooNew]);
   const today = new Date();
