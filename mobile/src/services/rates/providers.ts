@@ -22,7 +22,7 @@ export interface RateProvider {
   id: string;
   name: string;
   // Shown next to rates that came from this source when its terms ask for it.
-  attribution: { text: string; url: string } | null;
+  attribution: { before: string; name: string; url: string } | null;
   fetchQuote(fetcher: Fetcher, signal: AbortSignal): Promise<RateQuote>;
 }
 
@@ -57,7 +57,7 @@ export function parseErApi(text: string): RateQuote {
 export const erApiProvider: RateProvider = {
   id: "er-api",
   name: "ExchangeRate-API",
-  attribution: { text: "Rates By Exchange Rate API", url: "https://www.exchangerate-api.com" },
+  attribution: { before: "Rates By ", name: "Exchange Rate API", url: "https://www.exchangerate-api.com" },
   fetchQuote: async (fetcher, signal) => parseErApi(await getText(fetcher, "https://open.er-api.com/v6/latest/USD", signal)),
 };
 

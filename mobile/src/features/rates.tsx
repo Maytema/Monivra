@@ -64,8 +64,11 @@ export function RatesScreen() {
         <SettingRow title="Edit rates" caption="Edited rates are not updated" onPress={() => router.push("/rates-edit")} />
         <SettingRow title="Reset all manual edits" caption="Back to automatic rates" chevron={false} onPress={reset} />
         {RATE_PROVIDERS.filter((x) => x.attribution && usedProviders.has(x.id)).map((x) => (
-          <Text key={x.id} accessibilityRole="link" style={{ color: p.muted, fontSize: 11.5, textAlign: "center", textDecorationLine: "underline", paddingHorizontal: 18, paddingTop: 24 }} onPress={() => void Linking.openURL(x.attribution!.url)}>
-            {x.attribution!.text}
+          <Text key={x.id} style={{ color: p.muted, fontSize: 11.5, textAlign: "center", paddingHorizontal: 18, paddingTop: 24 }}>
+            {x.attribution!.before}
+            <Text style={{ textDecorationLine: "underline" }} onPress={() => void Linking.openURL(x.attribution!.url)}>
+              {x.attribution!.name}
+            </Text>
           </Text>
         ))}
       </ScrollView>
