@@ -11,6 +11,28 @@ const bandPath = BANDS.map(([a, b]) => `M${24 - a} ${a}H24V${b}H${24 - b}Z`).joi
 // Diagonal stripes of the second ring, "/" every 3.3 units across.
 const SLASHES = [-3, -2, -1, 0, 1, 2, 3].map((n) => `M-2 ${26 + n * 4.67}L${26 + n * 4.67} -2`).join("");
 
+// Two arcs of one circle (centre 12 12, radius 8), each 140 degrees, clockwise, each ending in an arrowhead whose barbs are laid
+// along the tangent of the arc, so the head sits on the circle and the ring stays round.
+const RING = 8;
+function ringPoint(deg: number, r = RING): [number, number] {
+  const a = (deg * Math.PI) / 180;
+  return [12 + r * Math.cos(a), 12 + r * Math.sin(a)];
+}
+function ringArc(from: number, to: number): string {
+  const [sx, sy] = ringPoint(from);
+  const [ex, ey] = ringPoint(to);
+  const a = (to * Math.PI) / 180;
+  const [dx, dy] = [-Math.sin(a), Math.cos(a)];
+  const barb = (turn: number): string => {
+    const c = Math.cos(turn);
+    const s = Math.sin(turn);
+    return `L${(ex - 3.4 * (dx * c - dy * s)).toFixed(2)} ${(ey - 3.4 * (dx * s + dy * c)).toFixed(2)}`;
+  };
+  const f = (n: number): string => n.toFixed(2);
+  return `M${f(sx)} ${f(sy)}A${RING} ${RING} 0 0 1 ${f(ex)} ${f(ey)}M${f(ex)} ${f(ey)}${barb(0.72)}M${f(ex)} ${f(ey)}${barb(-0.72)}`;
+}
+const RATE_ARCS = `${ringArc(205, 345)}${ringArc(25, 165)}`;
+
 export function ChangeIcon({ name, color, size = 32 }: { name: ChangeIconName; color: string; size?: number }) {
   const stroke = { stroke: color, strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
   return (
@@ -42,15 +64,17 @@ export function ChangeIcon({ name, color, size = 32 }: { name: ChangeIconName; c
         </>
       ) : name === "rate" ? (
         <>
-          <Path {...stroke} d="M3.4 12.6A8.8 8.8 0 0 1 19.6 7.6M21 3.4V7.4H17" />
-          <Path {...stroke} d="M20.6 11.4A8.8 8.8 0 0 1 4.4 16.4M3 20.6V16.6H7" />
-          <Path {...stroke} strokeWidth={1.6} d="M14.6 9.7C14.3 8.5 13.2 8 12 8C10.6 8 9.5 8.8 9.5 9.9C9.5 12.5 14.7 11.4 14.7 14.1C14.7 15.3 13.5 16 12 16C10.6 16 9.4 15.4 9.2 14.3M12 6.5V8M12 16V17.5" />
+          <Path {...stroke} d={RATE_ARCS} />
+          <Path {...stroke} strokeWidth={1.6} d="M14.2 10.1C13.9 9 13 8.5 12 8.5C10.7 8.5 9.8 9.2 9.8 10.1C9.8 12.2 14.3 11.3 14.3 13.6C14.3 14.6 13.3 15.4 12 15.4C10.8 15.4 9.8 14.8 9.6 13.9M12 7V8.5M12 15.4V17" />
         </>
       ) : (
         <>
-          <Path {...stroke} d="M10.2 14.6L17.2 6.2L20.8 9.2L13.7 17.6Z" />
-          <Path fill={color} stroke={color} strokeWidth={1.4} strokeLinejoin="round" d="M10.2 14.6L13.7 17.6L8.6 19.6Z" />
-          <Path {...stroke} d="M6.4 4.4C3.4 3.4 2.2 6.4 4.4 7.9C6.6 9.4 6 12.6 2.8 12.4" />
+          <G transform="translate(13 11) rotate(45)">
+            <Path {...stroke} d="M-3 -7.2A1.8 1.8 0 0 1 -1.2 -9H1.2A1.8 1.8 0 0 1 3 -7.2V5L0 10.4L-3 5Z" />
+            <Path {...stroke} d="M-3 -4.6H3" />
+            <Path fill={color} stroke={color} strokeWidth={1.2} strokeLinejoin="round" d="M-1.4 7.8L0 10.4L1.4 7.8Z" />
+          </G>
+          <Path {...stroke} strokeWidth={1.6} d="M3.6 21.2Q5 19.6 6.4 21.2T9.2 21.2T12 21.2" />
         </>
       )}
     </Svg>

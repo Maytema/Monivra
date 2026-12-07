@@ -79,7 +79,7 @@ export const OperationRow = memo(function OperationRow({ op, data, selecting = f
           <Icon name="check" size={25} color={p.onAccent} />
         </View>
       ) : (
-        <ToneBadge icon={category?.icon ?? "transfer"} color={category?.parent ? SUB_GREY : category?.color ?? "#8694bb"} size={48} iconSize={25} />
+        <ToneBadge icon={category?.icon ?? (op.type === "adjustment" ? "repair" : "transfer")} color={category?.parent ? SUB_GREY : category?.color ?? "#8694bb"} size={48} iconSize={25} />
       )}
       <View style={{ flex: 1, minWidth: 0 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
