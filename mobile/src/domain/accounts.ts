@@ -277,7 +277,7 @@ export function storeAccount(tx: LedgerTx, source: AccountDraft, mode: CurrencyC
       from: change < 0 ? stored.id : null,
       to: change > 0 ? stored.id : null,
       amount: Math.abs(change),
-      comment: "Manual balance adjustment",
+      comment: "",
       tags: [],
     });
   if (withDebtOperation && change && counterpart) recordDebtOperation(tx, stored.id, counterpart, change, env);

@@ -102,7 +102,7 @@ export const OperationRow = memo(function OperationRow({ op, data, selecting = f
             </Text>
           </View>
         ) : null}
-        {op.comment && !(op.type === "adjustment" && op.comment === "Manual balance adjustment") ? <Text style={{ color: p.muted, fontSize: 12, marginTop: 8 }}>{op.comment}</Text> : null}
+        {op.comment ? <Text style={{ color: p.muted, fontSize: 12, marginTop: 8 }}>{op.comment}</Text> : null}
         {op.tags.length ? (
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
             {op.tags.map((tag) => (

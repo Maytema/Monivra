@@ -33,7 +33,7 @@ export interface Party {
 
 // A balance correction has no real counterpart: "Adjustment" stands on the side the money comes from
 // (a raise) or goes to (a cut) and can be replaced like any category or account.
-const ADJUSTMENT = { name: "Adjustment", icon: "edit", color: "#94949c" } as const;
+const ADJUSTMENT = { name: "Adjustment", icon: "repair", color: "#94949c" } as const;
 
 export interface Parties {
   isTransfer: boolean;
@@ -417,9 +417,18 @@ export function newDraft(data: LedgerData, today: string, options: Partial<Edito
   } else draft.expr = asDecimal(draft.amount || 0);
   if (!draft.id) return draft;
   if (draft.type === "adjustment" && draft.receive === undefined) {
-    // Older corrections have one amount: both sides show it, as they did when it was made.
+    // Older corrections have one amount, the one of the account. The side of "Adjustment" is in the main currency, so it opens as the
+    // equivalent at today's rate (not as the same figure, which would be saved as a one-to-one rate).
     const account = accountById(data, draft.from || draft.to);
-    if (account && account.currency !== data.settings.currency) draft.receive = draft.amount;
+    const main = data.settings.currency;
+    if (account && account.currency !== main) {
+      const equivalent = Math.max(1, convert(draft.amount, account.currency, main, data.rates));
+      if (draft.to) {
+        draft.receive = draft.amount;
+        draft.amount = equivalent;
+        draft.expr = asDecimal(equivalent);
+      } else draft.receive = equivalent;
+    }
   }
   const stored = draft.categoryAmount;
   if (stored && stored.currency === categoryById(data, draft.category)?.currency) {
