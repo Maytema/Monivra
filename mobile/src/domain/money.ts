@@ -59,6 +59,33 @@ export function typeKey(expr: string, key: string, fresh = false): string {
   return (base === "0" && /[0-9]/.test(key) ? "" : base) + key;
 }
 
+// The same with a caret: a key typed at `caret` (a place between two characters; the end when it is past the text). Returns the
+// text and where the caret stands after the key. At the end it is `typeKey`; inside the text a digit, a dot or a sign is put at
+// the caret and a backspace removes the character before it.
+export function typeKeyAt(expr: string, key: string, caret: number, fresh = false): { expr: string; caret: number } {
+  const text = String(expr);
+  const at = Math.max(0, Math.min(caret, text.length));
+  if (key === "C") return { expr: "0", caret: 1 };
+  if (key === "⌫") {
+    if (at === 0) return { expr: text, caret: 0 };
+    const next = text.slice(0, at - 1) + text.slice(at);
+    return next === "" ? { expr: "0", caret: 1 } : { expr: next, caret: at - 1 };
+  }
+  if (key === "=" || fresh || at === text.length) {
+    const next = typeKey(text, key, fresh);
+    return { expr: next, caret: next.length };
+  }
+  if (key === ".") {
+    const left = text.slice(0, at).split(/[+−×÷*/-]/).at(-1) ?? "";
+    const right = text.slice(at).split(/[+−×÷*/-]/)[0] ?? "";
+    if ((left + right).includes(".")) return { expr: text, caret: at };
+    const put = left === "" ? "0." : ".";
+    return { expr: text.slice(0, at) + put + text.slice(at), caret: at + put.length };
+  }
+  if (text === "0" && /[0-9]/.test(key)) return { expr: key, caret: 1 };
+  return { expr: text.slice(0, at) + key + text.slice(at), caret: at + key.length };
+}
+
 
 // ---- Fees ----------------------------------------------------------------------------------
 

@@ -10,6 +10,7 @@ import type { Fee, IntervalUnit, Recurrence, Reminder } from "../../domain/types
 import { useLedger, usePalette, useT } from "../../ui/app-context.tsx";
 import { PrimaryPill, TextButton } from "../../ui/calendar-sheet.tsx";
 import { DialogActions, DialogTitle, optionDialog, promptDialog, confirmDialog, toast } from "../../ui/dialogs.tsx";
+import { useHoldRepeat } from "../../ui/hold-repeat.ts";
 import { Icon, RadioMark } from "../../ui/kit.tsx";
 import { useCommand } from "../../ui/app-context.tsx";
 import { cleanDecimal } from "../../ui/number-text.ts";
@@ -60,12 +61,16 @@ function Stepper({ label, value, placeholder, onStep, onType, atMin, atMax }: { 
   // The caret is put after the digits once, when the field gets the focus; the selection is not kept controlled while
   // the person types or moves it.
   const [caret, setCaret] = useState<number | null>(null);
-  const arrow = (name: "left" | "right", step: number, disabled: boolean, description: string) => (
+  const down = useHoldRepeat((times) => onStep(-times), !atMin);
+  const up = useHoldRepeat((times) => onStep(times), !atMax);
+  const arrow = (name: "left" | "right", hold: ReturnType<typeof useHoldRepeat>, disabled: boolean, description: string) => (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={t.t(description)}
       disabled={disabled}
-      onPress={() => onStep(step)}
+      onPressIn={hold.onPressIn}
+      onPressOut={hold.onPressOut}
+      onPress={hold.onPress}
       style={({ pressed }) => ({ flex: 1, alignSelf: "stretch", alignItems: "center", justifyContent: "center", borderRadius: 16, opacity: disabled ? 0.35 : 1, backgroundColor: pressed ? p.soft : "transparent" })}
     >
       <Icon name={name} size={22} color={p.ink} />
@@ -76,7 +81,7 @@ function Stepper({ label, value, placeholder, onStep, onType, atMin, atMax }: { 
       <FieldTitle>{label}</FieldTitle>
       {/* The rounded outline holds the arrows; the value stands in a box of its own (thin line, small corners) between them. */}
       <View style={{ flexDirection: "row", alignItems: "stretch", height: 54, marginBottom: 4, borderWidth: 1, borderColor: p.muted, borderRadius: 18 }}>
-        {arrow("left", -1, atMin, "Decrease")}
+        {arrow("left", down, atMin, "Decrease")}
         <TextInput
           accessibilityLabel={t.t(label)}
           value={draft ?? value}
@@ -100,7 +105,7 @@ function Stepper({ label, value, placeholder, onStep, onType, atMin, atMax }: { 
           cursorColor={p.accent}
           style={{ flex: 3, minWidth: 0, padding: 0, marginTop: -1, marginBottom: -1, borderWidth: focused ? 2 : 1, borderColor: focused ? p.accent : p.muted, borderRadius: 4, textAlign: "center", color: p.ink, fontSize: 18 }}
         />
-        {arrow("right", 1, atMax, "Increase")}
+        {arrow("right", up, atMax, "Increase")}
       </View>
     </View>
   );

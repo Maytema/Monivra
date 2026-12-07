@@ -21,6 +21,7 @@ import { openCalendar } from "../../ui/calendar-sheet.tsx";
 import { openCurrencySheet } from "../../ui/currency-sheet.tsx";
 import { confirmDialog, confirmInfo, notice, promptDialog, showInfo, toast } from "../../ui/dialogs.tsx";
 import { Icon } from "../../ui/kit.tsx";
+import { CaretText } from "../../ui/caret-text.tsx";
 import { ActionGrid, ActionTile } from "../../ui/parts.tsx";
 import { spotlight } from "../../ui/spotlight.tsx";
 import { timeLabel } from "../../ui/time-dialog.tsx";
@@ -169,7 +170,7 @@ function Parties({ session }: { session: EditorSession }) {
   const targetCaption = isAdjustment ? "Account" : !isTransfer && d.type === "expense" ? "Category" : "Account";
   return (
     <View>
-      <View style={{ flexDirection: "row", gap: 9, marginTop: 5, marginBottom: session.compact ? 12 : 10 }}>
+      <View style={{ flexDirection: "row", gap: 9, marginTop: 5, marginHorizontal: -8, marginBottom: session.compact ? 12 : 10 }}>
         <PartyTile missing={session.missing.has("source")} caption={sourceCaption} party={source} onPress={() => openPartyPicker(session, true, isAdjustment && !raise)} />
         <PartyTile missing={session.missing.has("target")} caption={targetCaption} party={target} onPress={() => openPartyPicker(session, false, isAdjustment && raise)} />
       </View>
@@ -204,9 +205,14 @@ function DualAmount({ session, side, party }: { session: EditorSession; side: "s
       }}
       style={{ minHeight: 56, marginHorizontal: -16, alignItems: "center", justifyContent: "center", borderBottomWidth: 1, borderBottomColor: p.line, backgroundColor: active ? alpha(party.color ?? p.tint, 0.14) : "transparent" }}
     >
-      <Text style={{ color: p.ink, fontSize: 32 }}>
-        {session.shown(side)} {party.currency}
-      </Text>
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 }}>
+        {active && !session.compact ? (
+          <CaretText text={session.shown(side)} caret={session.caret()} onCaret={(at) => session.setCaret(at)} size={32} color={p.ink} />
+        ) : (
+          <Text style={{ color: p.ink, fontSize: 32 }}>{session.shown(side)}</Text>
+        )}
+        <Text style={{ color: p.ink, fontSize: 32 }}>{party.currency}</Text>
+      </View>
     </Pressable>
   );
 }
@@ -225,9 +231,13 @@ function Amount({ session }: { session: EditorSession }) {
   }
   const body = (
     <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, minHeight: session.compact ? 64 : 76, paddingVertical: session.compact ? 3 : 0 }}>
-      <Text accessibilityLabel={session.calculatorOn ? "Calculator expression" : "Amount"} style={{ color: session.missing.has("amount") ? p.negative : p.ink, fontSize: 35 }}>
-        {session.expression()}
-      </Text>
+      {session.compact ? (
+        <Text accessibilityLabel={session.calculatorOn ? "Calculator expression" : "Amount"} style={{ color: session.missing.has("amount") ? p.negative : p.ink, fontSize: 35 }}>
+          {session.expression()}
+        </Text>
+      ) : (
+        <CaretText text={session.expression()} caret={session.caret()} onCaret={(at) => session.setCaret(at)} size={35} color={session.missing.has("amount") ? p.negative : p.ink} />
+      )}
       {/* The unit comes back with the result: while a sum is being typed there are only digits and signs. */}
       {/.[÷×−+]/.test(session.expression()) ? null : <Text style={{ color: p.ink, fontSize: 35 }}>{parties.currency}</Text>}
     </View>
@@ -408,7 +418,7 @@ function FeeLines({ session }: { session: EditorSession }) {
 // Every key is as tall as the others of its row; the "save" key spans two rows (and the gap between them).
 const KEY_HEIGHT = 62;
 
-function Key({ children, onPress, label, style, tone }: { children: ReactNode; onPress?: () => void; label?: string; style?: object; tone?: "confirm" }) {
+function Key({ children, onPress, onLongPress, label, style, tone }: { children: ReactNode; onPress?: () => void; onLongPress?: () => void; label?: string; style?: object; tone?: "confirm" }) {
   const p = usePalette();
   return (
     <Pressable
@@ -417,6 +427,8 @@ function Key({ children, onPress, label, style, tone }: { children: ReactNode; o
       feedback
       disabled={!onPress}
       onPress={onPress}
+      onLongPress={onLongPress}
+      delayLongPress={380}
       style={({ pressed }) => [{ height: KEY_HEIGHT, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: tone === "confirm" ? mix(p.accent, p.bg, 0.18) : pressed ? mix(p.accent, p.bg, 0.1) : p.key }, style]}
     >
       {children}
@@ -509,7 +521,8 @@ function Keypad({ session, onSave }: { session: EditorSession; onSave: (calculat
         <Key key="." onPress={press(".")}>{text(".")}</Key>,
       )}
       <View style={{ flex: 1, gap: 8 }}>
-        <Key label="Backspace" onPress={press("⌫")}>
+        {/* Held, it clears everything at once (a tap removes one character before the caret). */}
+        <Key label="Backspace" onPress={press("⌫")} onLongPress={press("C")}>
           <Icon name="backspace" size={26} color={p.ink} />
         </Key>
         <Key label="Additionally" onPress={modeTap} style={{ backgroundColor: session.calculatorOn ? mix(p.accent, p.bg, 0.28) : p.key, borderWidth: 1.5, borderColor: session.calculatorOn ? p.accent : "transparent" }}>

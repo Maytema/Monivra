@@ -5,7 +5,7 @@ import { systemClock } from "../../domain/dates.ts";
 import { leadingSide, type Side } from "../../domain/dual-amount.ts";
 import { DomainError } from "../../domain/errors.ts";
 import { accountBalance, accountById, categoryById, defaultAccountId } from "../../domain/ledger.ts";
-import { convert, evaluateExpression, typeKey } from "../../domain/money.ts";
+import { convert, evaluateExpression, typeKey, typeKeyAt } from "../../domain/money.ts";
 import { isPlanned } from "../../domain/operations.ts";
 import { putAccountOnSide, putCategoryOnSide } from "../../domain/sides.ts";
 import type { Account, LedgerData, Operation, Recurrence, Reminder } from "../../domain/types.ts";
@@ -73,6 +73,9 @@ export class EditorSession {
   calculatorOn = false;
   calculatorExpression: string;
   resultReady = false;
+  // Where the caret stands in the typed text; it is valid only for the text it was put in (any other text puts it at the end).
+  private caretAt = 0;
+  private caretIn: string | null = null;
   // Which of the two amounts of a cross-currency operation the keypad edits.
   activeSide: Side = "send";
   typedReceive: string | undefined;
@@ -312,20 +315,37 @@ export class EditorSession {
       this.deps.say("Double-tap the calculator key to enable calculations");
       return;
     }
-    if (key === "⌫" || key === "C") this.type(typeKey(this.expression(), key));
-    else if (key === "=") {
+    if (key === "=") {
       try {
         this.type(typeKey(this.expression(), key));
         this.resultReady = true;
+        this.caretIn = null;
         this.touch();
       } catch (error) {
         this.deps.say(error instanceof Error ? error.message : "Enter a valid amount");
       }
-    } else {
-      // After a computed result, a digit starts a new calculation; an operator continues it.
-      const startNew = this.calculatorOn && this.resultReady && /[0-9.]/.test(key);
-      this.type(typeKey(this.expression(), key, startNew));
+      return;
     }
+    // After a computed result, a digit starts a new calculation; an operator continues it.
+    const startNew = key !== "⌫" && key !== "C" && this.calculatorOn && this.resultReady && /[0-9.]/.test(key);
+    const next = typeKeyAt(this.expression(), key, this.caret(), startNew);
+    this.type(next.expr);
+    this.caretAt = next.caret;
+    this.caretIn = this.expression();
+    this.touch();
+  }
+
+  // The place of the caret in the text being typed: where the person put it, or the end.
+  caret(): number {
+    const text = this.expression();
+    return this.caretIn === text ? Math.min(this.caretAt, text.length) : text.length;
+  }
+
+  setCaret(at: number): void {
+    const text = this.expression();
+    this.caretAt = Math.max(0, Math.min(at, text.length));
+    this.caretIn = text;
+    this.touch();
   }
 
   toggleCalculator(): void {
