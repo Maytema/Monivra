@@ -1,0 +1,588 @@
+--------- beginning of main
+12-07 13:08:21.244  1054  1076 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.deviceinfo.simstatus.SimStatusPreferenceController
+12-07 13:08:21.244  1054  1076 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.deviceinfo.HardwareInfoPreferenceController
+12-07 13:08:21.244  1054  1076 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.deviceinfo.imei.ImeiInfoPreferenceController
+12-07 13:08:21.244  1054  1076 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.deviceinfo.firmwareversion.FirmwareVersionPreferenceController
+12-07 13:08:21.244  1054  1076 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.deviceinfo.BuildNumberPreferenceController
+12-07 13:08:21.244  1054  1076 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.connecteddevice.NfcAndPaymentFragmentController
+12-07 13:08:21.245  1054  1076 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.wfd.WifiDisplayPreferenceController
+12-07 13:08:21.245  1054  1076 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.nfc.AndroidBeamPreferenceController
+12-07 13:08:21.245  1054  1076 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.uwb.UwbPreferenceController
+12-07 13:08:21.245  1054  1076 W SettingsPrefController: Skipping updateNonIndexableKeys, key already in list. com.android.settings.connecteddevice.NfcAndPaymentFragmentController@7d5a334
+12-07 13:08:21.245  1054  1076 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.network.BluetoothWiFiResetPreferenceController
+12-07 13:08:21.245  1054  1076 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.network.EraseEuiccDataController
+12-07 13:08:21.258  5771  8607 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-07 13:08:21.258  5771  8607 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-07 13:08:21.258  5771  8607 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-07 13:08:21.258  5771  8607 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-07 13:08:21.259  5771  8607 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-07 13:08:21.259  5771  8607 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-07 13:08:21.259  5771  8607 I NamespaceManager: Package 1 name not found! Using module version.
+12-07 13:08:21.259  5771  8607 I NamespaceManager: Package rkpd name not found! Using module version.
+12-07 13:08:21.259  5771  8607 I NamespaceManager: Package android.companion name not found! Using module version.
+12-07 13:08:21.260  5771  8607 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+12-07 13:08:21.260  5771  8607 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+12-07 13:08:21.260  5771  8607 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+12-07 13:08:21.260  5771  8607 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+12-07 13:08:21.260  5771  8607 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+12-07 13:08:21.261  5771  8607 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-07 13:08:21.261  5771  8607 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+12-07 13:08:21.261  5771  8607 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+12-07 13:08:21.261  5771  8607 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+12-07 13:08:21.261  5771  8607 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+12-07 13:08:21.261  5771  8607 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+12-07 13:08:21.261  5771  8607 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+12-07 13:08:21.262  5771  8607 W PhenotypeConfigurationU: Update for unknown DeviceConfig package com.google.android.gms [CONTEXT service_id=204 ]
+12-07 13:08:21.262  5771  8607 W PhenotypeConfigurationU: bwix: No package exists for config package: com.google.android.gms
+12-07 13:08:21.262  5771  8607 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-07 13:08:21.262  5771  8607 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-07 13:08:21.262  5771  8607 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-07 13:08:21.262  5771  8607 W PhenotypeConfigurationU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-07 13:08:21.262  5771  8607 W PhenotypeConfigurationU: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-07 13:08:21.262  5771  8607 W PhenotypeConfigurationU: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-07 13:08:21.262  5771  8607 W PhenotypeConfigurationU: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-07 13:08:21.262  5771  8607 W PhenotypeConfigurationU: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-07 13:08:21.262  5771  8607 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-07 13:08:21.262  5771  8607 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-07 13:08:21.262  5771  8607 W PhenotypeConfigurationU: 	at java.lang.Thread.run(Thread.java:1012)
+12-07 13:08:21.264  5771  8605 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-07 13:08:21.266  5771  8551 I PTCommittedOperation: Receive new configuration for com.google.android.gms
+12-07 13:08:21.266  5771  8551 I PTCommittedOperation: Running Fixer Framework for com.google.android.gms
+12-07 13:08:21.269  5771  8605 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-07 13:08:21.269  5771  8605 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-07 13:08:21.269  5771  8605 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-07 13:08:21.269  5771  8605 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-07 13:08:21.269  5771  8605 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-07 13:08:21.269  5771  8605 I NamespaceManager: Package 1 name not found! Using module version.
+12-07 13:08:21.270  5771  8605 I NamespaceManager: Package rkpd name not found! Using module version.
+12-07 13:08:21.270  5771  8605 I NamespaceManager: Package android.companion name not found! Using module version.
+12-07 13:08:21.271  5771  8605 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+12-07 13:08:21.271  5771  8605 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+12-07 13:08:21.271  5771  8605 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+12-07 13:08:21.271  5771  8605 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+12-07 13:08:21.271  5771  8605 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+12-07 13:08:21.271  5771  8605 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-07 13:08:21.271  5771  8605 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+12-07 13:08:21.271  5771  8605 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+12-07 13:08:21.271  5771  8605 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+12-07 13:08:21.271  5771  8605 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+12-07 13:08:21.271  5771  8605 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+12-07 13:08:21.271  5771  8605 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+12-07 13:08:21.271  5771  8605 W PhenotypeConfigurationU: Update for unknown DeviceConfig package com.google.android.libraries.consentverifier#com.google.android.gms [CONTEXT service_id=204 ]
+12-07 13:08:21.271  5771  8605 W PhenotypeConfigurationU: bwix: No package exists for config package: com.google.android.libraries.consentverifier#com.google.android.gms
+12-07 13:08:21.271  5771  8605 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-07 13:08:21.271  5771  8605 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-07 13:08:21.271  5771  8605 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-07 13:08:21.271  5771  8605 W PhenotypeConfigurationU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-07 13:08:21.271  5771  8605 W PhenotypeConfigurationU: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-07 13:08:21.271  5771  8605 W PhenotypeConfigurationU: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-07 13:08:21.271  5771  8605 W PhenotypeConfigurationU: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-07 13:08:21.271  5771  8605 W PhenotypeConfigurationU: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-07 13:08:21.271  5771  8605 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-07 13:08:21.271  5771  8605 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-07 13:08:21.271  5771  8605 W PhenotypeConfigurationU: 	at java.lang.Thread.run(Thread.java:1012)
+12-07 13:08:21.272  5771  8607 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-07 13:08:21.273  5771  8607 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-07 13:08:21.273  5771  8607 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-07 13:08:21.273  5771  8607 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-07 13:08:21.273  5771  8607 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-07 13:08:21.273  5771  8607 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-07 13:08:21.273  5771  8607 I NamespaceManager: Package 1 name not found! Using module version.
+12-07 13:08:21.273  5771  8607 I NamespaceManager: Package rkpd name not found! Using module version.
+12-07 13:08:21.273  5771  8607 I NamespaceManager: Package android.companion name not found! Using module version.
+12-07 13:08:21.273  5771  8607 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+12-07 13:08:21.275  5771  8607 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+12-07 13:08:21.277  5771  8607 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+12-07 13:08:21.277  5771  8607 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+12-07 13:08:21.277  5771  8607 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+12-07 13:08:21.277  5771  8607 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-07 13:08:21.277  5771  8607 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+12-07 13:08:21.277  5771  8607 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+12-07 13:08:21.277  5771  8607 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+12-07 13:08:21.277  5771  8607 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+12-07 13:08:21.277  5771  8607 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+12-07 13:08:21.277  5771  8607 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+12-07 13:08:21.278  5771  8607 W PhenotypeConfigurationU: Update for unknown DeviceConfig package com.google.android.gms.dtdi_logging#com.google.android.gms [CONTEXT service_id=204 ]
+12-07 13:08:21.278  5771  8607 W PhenotypeConfigurationU: bwix: No package exists for config package: com.google.android.gms.dtdi_logging#com.google.android.gms
+12-07 13:08:21.278  5771  8607 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-07 13:08:21.278  5771  8607 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-07 13:08:21.278  5771  8607 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-07 13:08:21.278  5771  8607 W PhenotypeConfigurationU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-07 13:08:21.278  5771  8607 W PhenotypeConfigurationU: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-07 13:08:21.278  5771  8607 W PhenotypeConfigurationU: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-07 13:08:21.278  5771  8607 W PhenotypeConfigurationU: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-07 13:08:21.278  5771  8607 W PhenotypeConfigurationU: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-07 13:08:21.278  5771  8607 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-07 13:08:21.278  5771  8607 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-07 13:08:21.278  5771  8607 W PhenotypeConfigurationU: 	at java.lang.Thread.run(Thread.java:1012)
+12-07 13:08:21.279  5771  8605 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-07 13:08:21.280  5771  8605 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-07 13:08:21.280  5771  8605 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-07 13:08:21.280  5771  8605 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-07 13:08:21.280  5771  8605 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-07 13:08:21.280  5771  8605 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-07 13:08:21.280  5771  8605 I NamespaceManager: Package 1 name not found! Using module version.
+12-07 13:08:21.280  5771  8605 I NamespaceManager: Package rkpd name not found! Using module version.
+12-07 13:08:21.280  5771  8605 I NamespaceManager: Package android.companion name not found! Using module version.
+12-07 13:08:21.280  5771  8605 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+12-07 13:08:21.280  5771  8605 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+12-07 13:08:21.280  5771  8605 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+12-07 13:08:21.280  5771  8605 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+12-07 13:08:21.280  5771  8605 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+12-07 13:08:21.280  5771  8605 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-07 13:08:21.280  5771  8605 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+12-07 13:08:21.280  5771  8605 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+12-07 13:08:21.280  5771  8605 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+12-07 13:08:21.280  5771  8605 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+12-07 13:08:21.280  5771  8605 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+12-07 13:08:21.280  5771  8605 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+12-07 13:08:21.280  5771  8605 W PhenotypeConfigurationU: Update for unknown DeviceConfig package com.google.android.gms.maps#com.google.android.gms [CONTEXT service_id=204 ]
+12-07 13:08:21.280  5771  8605 W PhenotypeConfigurationU: bwix: No package exists for config package: com.google.android.gms.maps#com.google.android.gms
+12-07 13:08:21.280  5771  8605 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-07 13:08:21.280  5771  8605 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-07 13:08:21.280  5771  8605 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-07 13:08:21.280  5771  8605 W PhenotypeConfigurationU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-07 13:08:21.280  5771  8605 W PhenotypeConfigurationU: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-07 13:08:21.280  5771  8605 W PhenotypeConfigurationU: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-07 13:08:21.280  5771  8605 W PhenotypeConfigurationU: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-07 13:08:21.280  5771  8605 W PhenotypeConfigurationU: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-07 13:08:21.280  5771  8605 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-07 13:08:21.280  5771  8605 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-07 13:08:21.280  5771  8605 W PhenotypeConfigurationU: 	at java.lang.Thread.run(Thread.java:1012)
+12-07 13:08:21.280  5206  5244 E IPCThreadState: Binder transaction failure: 784864/29202/0
+12-07 13:08:21.280  5206  5244 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 764)
+--------- beginning of kernel
+12-07 13:08:21.452     0     0 I binder  : 5244:5206 dead process or thread
+--------- beginning of system
+12-07 13:08:21.280  5206  5244 I ActivityThread: Removing dead content provider:android.content.ContentProviderProxy@b2157f9
+12-07 13:08:21.453     0     0 I binder  : 5206:5244 transaction call to 5292:0 failed 784864/29202/0, size 764-16 line 3830
+12-07 13:08:21.455     0     0 I binder  : 2595:518 dead process or thread
+12-07 13:08:21.287   518  2595 E IPCThreadState: Binder transaction failure: 784920/29202/0
+12-07 13:08:21.287   518  2595 I ActivityManager: Process com.android.traceur (pid 5292) early provider death
+12-07 13:08:21.459     0     0 I binder  : 518:2595 transaction call to 5292:0 failed 784920/29202/0, size 0-0 line 3830
+12-07 13:08:21.289   518  2595 I ActivityManager: Process com.android.traceur (pid 5292) has died: cch+85 CEM 
+12-07 13:08:21.289   518   542 D DisplayManagerService: Drop pending events for gone uid 10116
+12-07 13:08:21.290   518   555 I libprocessgroup: Successfully killed process cgroup uid 10116 pid 5292 in 0ms
+12-07 13:08:21.294  5206  5289 W RemoteCallableBase: Null cursor. Cannot add index data for Uri: content://com.google.android.apps.messaging.settings.search/settings/dynamic_indexables_raw
+12-07 13:08:21.294   518   595 W ActivityManager: ProcessRecord{46e7cba 0:com.android.traceur/u0a116} is attached to a previous process 5292
+12-07 13:08:21.294   518   595 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10116; state: DISABLED
+12-07 13:08:21.294   518   595 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10116; state: DISABLED
+12-07 13:08:21.294   518   595 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10116; state: DISABLED
+12-07 13:08:21.294   518   595 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10116; state: ENABLED
+12-07 13:08:21.469     0     0 I binder  : 5288:5206 dead process or thread
+12-07 13:08:21.470     0     0 I binder  : 5206:5288 transaction call to 5368:0 failed 784972/29202/0, size 764-16 line 3830
+12-07 13:08:21.298   518  2282 V ActivityManager: Got obituary of 5292:com.android.traceur
+12-07 13:08:21.298   518   554 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10116; state: ENABLED
+12-07 13:08:21.301  5206  5281 E IPCThreadState: Binder transaction failure: 785001/29202/0
+12-07 13:08:21.301  5206  5281 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 780)
+12-07 13:08:21.301  5206  5281 I ActivityThread: Removing dead content provider:android.content.ContentProviderProxy@e7c331c
+12-07 13:08:21.302   518  2247 E IPCThreadState: Binder transaction failure: 785005/29202/0
+12-07 13:08:21.302   518  2247 I ActivityManager: Process com.google.android.healthconnect.controller (pid 5300) early provider death
+12-07 13:08:21.302   518  2247 I ActivityManager: Process com.google.android.healthconnect.controller (pid 5300) has died: cch+95 CEM 
+12-07 13:08:21.302   518   542 D DisplayManagerService: Drop pending events for gone uid 10186
+12-07 13:08:21.304   518  2247 W ActivityManager: ProcessRecord{de922c8 0:com.google.android.healthconnect.controller/u0a186} is attached to a previous process 5300
+12-07 13:08:21.304   518  2247 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10186; state: DISABLED
+12-07 13:08:21.304   518  2247 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10186; state: DISABLED
+12-07 13:08:21.304   518  2247 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10186; state: DISABLED
+12-07 13:08:21.304   518  2247 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10186; state: ENABLED
+12-07 13:08:21.306   338   338 D Zygote  : Forked child process 8647
+12-07 13:08:21.309   338   338 I Zygote  : Process 5292 exited due to signal 9 (Killed)
+12-07 13:08:21.309   518   554 I ActivityManager: Start proc 8647:com.android.traceur/u0a116 for content provider {com.android.traceur/com.android.traceur.SearchProvider}
+12-07 13:08:21.309  5206  5284 E IPCThreadState: Binder transaction failure: 784989/29202/0
+12-07 13:08:21.309  5206  5284 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 776)
+12-07 13:08:21.309  5206  5284 I ActivityThread: Removing dead content provider:android.content.ContentProviderProxy@61c7b25
+12-07 13:08:21.310   518  1289 E IPCThreadState: Binder transaction failure: 785031/29202/0
+12-07 13:08:21.310   518  1289 I ActivityManager: Process com.google.android.cellbroadcastreceiver (pid 1322) early provider death
+12-07 13:08:21.310   518  1289 I ActivityManager: Process com.google.android.cellbroadcastreceiver (pid 1322) has died: cch+95 CEM 
+12-07 13:08:21.472     0     0 I binder  : 5284:5206 dead process or thread
+12-07 13:08:21.473     0     0 I binder  : 5281:5206 dead process or thread
+12-07 13:08:21.474     0     0 I binder  : 5206:5281 transaction call to 5300:0 failed 785001/29202/0, size 780-16 line 3830
+12-07 13:08:21.475     0     0 I binder  : 2247:518 dead process or thread
+12-07 13:08:21.481     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-07 13:08:21.313  5206  5288 E IPCThreadState: Binder transaction failure: 784972/29202/0
+12-07 13:08:21.313  5206  5288 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 764)
+12-07 13:08:21.315   518   542 D DisplayManagerService: Drop pending events for gone uid 10174
+12-07 13:08:21.315  5206  5288 I ActivityThread: Removing dead content provider:android.content.ContentProviderProxy@4a76508
+12-07 13:08:21.315   518   924 E IPCThreadState: Binder transaction failure: 785047/29202/0
+12-07 13:08:21.315   518  1289 W ActivityManager: ProcessRecord{7184ea8 0:com.google.android.cellbroadcastreceiver/u0a174} is attached to a previous process 1322
+12-07 13:08:21.316   518  1289 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10174; state: DISABLED
+12-07 13:08:21.316   518  1289 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10174; state: DISABLED
+12-07 13:08:21.316   518  1289 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10174; state: DISABLED
+12-07 13:08:21.316   518  1289 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10174; state: ENABLED
+12-07 13:08:21.316   518   924 I ActivityManager: Process com.android.emergency (pid 5368) early provider death
+12-07 13:08:21.316   518   924 I ActivityManager: Process com.android.emergency (pid 5368) has died: cch+95 CEM 
+12-07 13:08:21.317   518   924 V ActivityManager: Got obituary of 5300:com.google.android.healthconnect.controller
+12-07 13:08:21.317   518   554 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10186; state: ENABLED
+12-07 13:08:21.318  5206  5247 E IPCThreadState: Binder transaction failure: 785061/29202/0
+12-07 13:08:21.318  5206  5247 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 792)
+12-07 13:08:21.318  5206  5247 I ActivityThread: Removing dead content provider:android.content.ContentProviderProxy@ed1c9b4
+12-07 13:08:21.318   518  2247 W ActivityManager: ProcessRecord{ee7f76b 0:com.android.emergency/u0a166} is attached to a previous process 5368
+12-07 13:08:21.318   518  2247 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10166; state: DISABLED
+12-07 13:08:21.318   518  2247 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10166; state: DISABLED
+12-07 13:08:21.318   518  2247 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10166; state: DISABLED
+12-07 13:08:21.318   518  2247 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10166; state: ENABLED
+12-07 13:08:21.319   518   924 E IPCThreadState: Binder transaction failure: 785069/29202/0
+12-07 13:08:21.319   518   924 I ActivityManager: Process com.google.android.gms.ui (pid 6007) early provider death
+12-07 13:08:21.319   518   924 I ActivityManager: Process com.google.android.gms.ui (pid 6007) has died: cch+85 CEM 
+12-07 13:08:21.320  5206  5286 E IPCThreadState: Binder transaction failure: 785085/29202/0
+12-07 13:08:21.320  5206  5286 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 768)
+12-07 13:08:21.320  5206  5286 I ActivityThread: Removing dead content provider:android.content.ContentProviderProxy@2060f77
+12-07 13:08:21.320   518   827 W ActivityManager: ProcessRecord{b4a0341 0:com.google.android.gms.ui/u0a131} is attached to a previous process 6007
+12-07 13:08:21.321   518   827 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10131; state: DISABLED
+12-07 13:08:21.321  5206  5243 W RemoteCallableBase: Null cursor. Cannot add index data for Uri: content://com.google.android.apps.nexuslauncher/settings/dynamic_indexables_raw
+12-07 13:08:21.321  5206  5245 E IPCThreadState: Binder transaction failure: 785121/29202/0
+12-07 13:08:21.321  5206  5245 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 788)
+12-07 13:08:21.321  5206  5245 I ActivityThread: Removing dead content provider:android.content.ContentProviderProxy@9422c13
+12-07 13:08:21.321   518  2595 E IPCThreadState: Binder transaction failure: 785130/29202/0
+12-07 13:08:21.321   518  2595 I ActivityManager: Process com.google.android.permissioncontroller (pid 856) early provider death
+12-07 13:08:21.321   518  2595 I ActivityManager: Process com.google.android.permissioncontroller (pid 856) has died: cch+65 CEM 
+12-07 13:08:21.322   518   924 W ActivityManager: ProcessRecord{b4a0341 0:com.google.android.gms.ui/u0a131} is attached to a previous process 6007
+12-07 13:08:21.322  5206  5285 E IPCThreadState: Binder transaction failure: 785138/29202/0
+12-07 13:08:21.322  5206  5285 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 780)
+12-07 13:08:21.323  5206  5285 I ActivityThread: Removing dead content provider:android.content.ContentProviderProxy@8899849
+12-07 13:08:21.323   518  2595 W ActivityManager: ProcessRecord{eba1ea0 0:com.google.android.permissioncontroller/u0a184} is attached to a previous process 856
+12-07 13:08:21.323   518  2595 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10184; state: DISABLED
+12-07 13:08:21.323   518  2595 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10184; state: DISABLED
+12-07 13:08:21.323   518  2595 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10184; state: DISABLED
+12-07 13:08:21.323   518  2595 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10184; state: ENABLED
+12-07 13:08:21.323  5206  5282 E IPCThreadState: Binder transaction failure: 785151/29202/0
+12-07 13:08:21.323  5206  5282 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 776)
+12-07 13:08:21.323   518  2247 W ActivityManager: ProcessRecord{eba1ea0 0:com.google.android.permissioncontroller/u0a184} is attached to a previous process 856
+12-07 13:08:21.323  5206  5282 I ActivityThread: Removing dead content provider:android.content.ContentProviderProxy@a19766f
+12-07 13:08:21.324  5206  5246 W RemoteCallableBase: Null cursor. Cannot add index data for Uri: content://com.google.android.apps.wellbeing/settings/dynamic_indexables_raw
+12-07 13:08:21.324  5206  5287 W RemoteCallableBase: Null cursor. Cannot add index data for Uri: content://com.google.android.marvin.talkback.preference.search.TalkBackSearchIndexablesProvider/settings/dynamic_indexables_raw
+12-07 13:08:21.324   518   924 W ActivityManager: ProcessRecord{eba1ea0 0:com.google.android.permissioncontroller/u0a184} is attached to a previous process 856
+12-07 13:08:21.326  4325  4659 I Bugle   : MessagesSearchIndexablesProvider: Querying NonIndexableKeys.
+12-07 13:08:21.328   518   555 I libprocessgroup: Successfully killed process cgroup uid 10186 pid 5300 in 0ms
+12-07 13:08:21.333  5206  5283 W RemoteCallableBase: Null cursor. Cannot add index data for Uri: content://com.google.android.inputmethod.latin/settings/dynamic_indexables_raw
+12-07 13:08:21.333  5206  5242 W RemoteCallableBase: Null cursor. Cannot add index data for Uri: content://com.google.android.apps.gsa.opa.AssistantSettingsProvider/settings/dynamic_indexables_raw
+12-07 13:08:21.337   338   338 I Zygote  : Process 5300 exited due to signal 9 (Killed)
+12-07 13:08:21.339  5206  5287 W RemoteCallableBase: Null cursor. Cannot add index data for Uri: content://com.google.android.marvin.talkback.preference.search.TalkBackSearchIndexablesProvider/settings/non_indexables_key
+12-07 13:08:21.341   518   555 I libprocessgroup: Successfully killed process cgroup uid 10174 pid 1322 in 0ms
+12-07 13:08:21.342  5206  5246 W RemoteCallableBase: Null cursor. Cannot add index data for Uri: content://com.google.android.settings.intelligence.routines.impl/settings/dynamic_indexables_raw
+12-07 13:08:21.342  5206  5246 W RemoteCallableBase: Null cursor. Cannot add index data for Uri: content://com.google.android.settings.intelligence.provider.search/settings/dynamic_indexables_raw
+12-07 13:08:21.343  5206  5287 W RemoteCallableBase: Null cursor. Cannot add index data for Uri: content://com.google.android.settings.intelligence.smartringer.impl/settings/dynamic_indexables_raw
+12-07 13:08:21.344   518  2282 V ActivityManager: Got obituary of 5368:com.android.emergency
+12-07 13:08:21.345  8647  8647 I android.traceur: Using CollectorTypeCC GC.
+12-07 13:08:21.346  8647  8647 W android.traceur: Unexpected CPU variant for x86: x86_64.
+12-07 13:08:21.346  8647  8647 W android.traceur: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-07 13:08:21.347  8647  8647 E android.traceur: Not starting debugger since process cannot load the jdwp agent.
+12-07 13:08:21.349   338   338 D Zygote  : Forked child process 8670
+12-07 13:08:21.349   338   338 I Zygote  : Process 856 exited due to signal 9 (Killed)
+12-07 13:08:21.349   338   338 I Zygote  : Process 5368 exited due to signal 9 (Killed)
+12-07 13:08:21.350   518  2283 V ActivityManager: Got obituary of 856:com.google.android.permissioncontroller
+12-07 13:08:21.350   518   827 V ActivityManager: Got obituary of 6007:com.google.android.gms.ui
+12-07 13:08:21.350   338   338 I Zygote  : Process 6007 exited due to signal 9 (Killed)
+12-07 13:08:21.351  1626  5050 I A       : Using proto config with mendel
+12-07 13:08:21.351  1626  5050 I A       : Using proto config with mendel
+12-07 13:08:21.351  1626  5050 I A       : Using proto config with mendel
+12-07 13:08:21.351  1626  5050 I A       : Merging legacy hotword config map with new proto.
+12-07 13:08:21.351  1626  5050 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-07 13:08:21.351  1626  5050 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-07 13:08:21.351  1626  5050 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-07 13:08:21.351  1626  5050 I A       : Skipping. Expected model: 2 Found: 1
+12-07 13:08:21.351  1626  5050 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-07 13:08:21.351  1626  5050 I A       : hasHotwordEverywhere-true
+12-07 13:08:21.351  1626  5050 I A       : Using proto config with mendel
+12-07 13:08:21.351  1626  5050 I A       : Using proto config with mendel
+12-07 13:08:21.352   518   554 I ActivityManager: Start proc 8670:com.google.android.healthconnect.controller/u0a186 for content provider {com.google.android.healthconnect.controller/com.android.healthconnect.controller.searchindexables.HealthConnectSearchIndexablesProvider}
+12-07 13:08:21.352   518   554 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10166; state: ENABLED
+12-07 13:08:21.352  1626  5050 I A       : Using proto config with mendel
+12-07 13:08:21.352  1626  5050 I A       : Merging legacy hotword config map with new proto.
+12-07 13:08:21.352  1626  5050 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-07 13:08:21.352  1626  5050 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-07 13:08:21.352  1626  5050 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-07 13:08:21.352  1626  5050 I A       : Skipping. Expected model: 2 Found: 1
+12-07 13:08:21.352  1626  5050 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-07 13:08:21.354   518   542 D DisplayManagerService: Drop pending events for gone uid 10166
+12-07 13:08:21.354   518   542 D DisplayManagerService: Drop pending events for gone uid 10184
+12-07 13:08:21.360  8670  8670 I nect.controller: Using CollectorTypeCC GC.
+12-07 13:08:21.360   518  2595 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10116; state: DISABLED
+12-07 13:08:21.360   518  2595 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10116; state: DISABLED
+12-07 13:08:21.366  8670  8670 W nect.controller: Unexpected CPU variant for x86: x86_64.
+12-07 13:08:21.366  8670  8670 W nect.controller: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-07 13:08:21.371   518  2247 V ActivityManager: Got obituary of 1322:com.google.android.cellbroadcastreceiver
+12-07 13:08:21.373   338   338 D Zygote  : Forked child process 8681
+12-07 13:08:21.373   338   338 I Zygote  : Process 1322 exited due to signal 9 (Killed)
+12-07 13:08:21.373   518   554 W ActivityManager: Slow operation: 56ms so far, now at startProcess: returned from zygote!
+12-07 13:08:21.373   518   554 W ActivityManager: Slow operation: 56ms so far, now at startProcess: done updating battery stats
+12-07 13:08:21.374   518   554 W ActivityManager: Slow operation: 56ms so far, now at startProcess: building log message
+12-07 13:08:21.374   518   554 I ActivityManager: Start proc 8681:com.android.emergency/u0a166 for content provider {com.android.emergency/com.android.emergency.EmergencySearchIndexablesProvider}
+12-07 13:08:21.374   518   554 W ActivityManager: Slow operation: 56ms so far, now at startProcess: starting to update pids map
+12-07 13:08:21.374   518   554 W ActivityManager: Slow operation: 57ms so far, now at startProcess: done updating pids map
+12-07 13:08:21.374   518   554 W ActivityManager: Slow operation: 54ms so far, now at startProcess: asking zygote to start proc
+12-07 13:08:21.374   518   554 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10131; state: ENABLED
+12-07 13:08:21.375   518   555 I libprocessgroup: Successfully killed process cgroup uid 10166 pid 5368 in 0ms
+12-07 13:08:21.376  8670  8670 E nect.controller: Not starting debugger since process cannot load the jdwp agent.
+12-07 13:08:21.377  8647  8647 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10116; state: ENABLED
+12-07 13:08:21.377  8647  8647 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10116; state: DISABLED
+12-07 13:08:21.378   518   555 I libprocessgroup: Successfully killed process cgroup uid 10131 pid 6007 in 0ms
+12-07 13:08:21.378   518   555 I libprocessgroup: Successfully killed process cgroup uid 10184 pid 856 in 0ms
+12-07 13:08:21.379   518  2595 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10116; state: ENABLED
+12-07 13:08:21.379  8647  8647 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 10116; state: DISABLED
+12-07 13:08:21.380   518  2595 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10186; state: DISABLED
+12-07 13:08:21.380   518  2595 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10186; state: DISABLED
+12-07 13:08:21.381  8681  8681 I droid.emergency: Using CollectorTypeCC GC.
+12-07 13:08:21.382  8647  8647 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-07 13:08:21.382  8647  8647 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-07 13:08:21.383  8681  8681 W droid.emergency: Unexpected CPU variant for x86: x86_64.
+12-07 13:08:21.383  8681  8681 W droid.emergency: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-07 13:08:21.385  8681  8681 E droid.emergency: Not starting debugger since process cannot load the jdwp agent.
+12-07 13:08:21.387   338   338 D Zygote  : Forked child process 8712
+12-07 13:08:21.387   518   554 W ActivityManager: Slow operation: 66ms so far, now at startProcess: returned from zygote!
+12-07 13:08:21.387   518   554 W ActivityManager: Slow operation: 66ms so far, now at startProcess: done updating battery stats
+12-07 13:08:21.387   518   554 W ActivityManager: Slow operation: 66ms so far, now at startProcess: building log message
+12-07 13:08:21.387   518   554 I ActivityManager: Start proc 8712:com.google.android.gms.ui/u0a131 for content provider {com.google.android.gms/com.google.android.gms.app.search.GmsSearchIndexablesProvider}
+12-07 13:08:21.387   518   554 W ActivityManager: Slow operation: 66ms so far, now at startProcess: starting to update pids map
+12-07 13:08:21.387   518   554 W ActivityManager: Slow operation: 66ms so far, now at startProcess: done updating pids map
+12-07 13:08:21.387   518   554 W ActivityManager: Slow operation: 64ms so far, now at startProcess: asking zygote to start proc
+12-07 13:08:21.387   518   554 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10184; state: ENABLED
+12-07 13:08:21.390  8712  8712 I .android.gms.ui: Using CollectorTypeCC GC.
+12-07 13:08:21.390  8712  8712 W .android.gms.ui: Unexpected CPU variant for x86: x86_64.
+12-07 13:08:21.390  8712  8712 W .android.gms.ui: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-07 13:08:21.391   338   338 D Zygote  : Forked child process 8717
+12-07 13:08:21.391   518   554 W ActivityManager: Slow operation: 69ms so far, now at startProcess: returned from zygote!
+12-07 13:08:21.391   518   554 W ActivityManager: Slow operation: 69ms so far, now at startProcess: done updating battery stats
+12-07 13:08:21.391   518   554 W ActivityManager: Slow operation: 69ms so far, now at startProcess: building log message
+12-07 13:08:21.391   518   554 I ActivityManager: Start proc 8717:com.google.android.permissioncontroller/u0a184 for content provider {com.google.android.permissioncontroller/com.android.permissioncontroller.safetycenter.service.SafetyCenterSearchIndexablesProvider}
+12-07 13:08:21.391   518   554 W ActivityManager: Slow operation: 69ms so far, now at startProcess: starting to update pids map
+12-07 13:08:21.391   518   554 W ActivityManager: Slow operation: 69ms so far, now at startProcess: done updating pids map
+12-07 13:08:21.391   518   554 W ActivityManager: Slow operation: 76ms so far, now at startProcess: asking zygote to start proc
+12-07 13:08:21.391   518   554 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10174; state: ENABLED
+12-07 13:08:21.392   518  2595 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10166; state: DISABLED
+12-07 13:08:21.392   518  2595 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10166; state: DISABLED
+12-07 13:08:21.392  8647  8647 D nativeloader: Configuring clns-shared-6 for other apk /system/app/Traceur/Traceur.apk. target_sdk_version=33, uses_libraries=, library_path=/system/app/Traceur/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.traceur:/system/app/Traceur:/system/lib64:/system_ext/lib64
+12-07 13:08:21.393  8712  8712 E .android.gms.ui: Not starting debugger since process cannot load the jdwp agent.
+12-07 13:08:21.397  8681  8681 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10166; state: ENABLED
+12-07 13:08:21.398  8670  8670 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10186; state: ENABLED
+12-07 13:08:21.398  8670  8670 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10186; state: ENABLED
+12-07 13:08:21.398  8681  8681 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10166; state: ENABLED
+12-07 13:08:21.399   518  2595 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10166; state: ENABLED
+12-07 13:08:21.399  8681  8681 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 10166; state: ENABLED
+12-07 13:08:21.399  8647  8647 V GraphicsEnvironment: Currently set values for:
+12-07 13:08:21.399  8647  8647 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-07 13:08:21.399  8647  8647 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-07 13:08:21.400  8681  8681 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-07 13:08:21.400  8681  8681 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-07 13:08:21.400   518   595 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10131; state: DISABLED
+12-07 13:08:21.400   518   595 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10131; state: DISABLED
+12-07 13:08:21.401  8681  8681 D nativeloader: Configuring clns-shared-6 for other apk /system_ext/priv-app/EmergencyInfo/EmergencyInfo.apk. target_sdk_version=34, uses_libraries=, library_path=/system_ext/priv-app/EmergencyInfo/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user_de/0/com.android.emergency:/system_ext/priv-app/EmergencyInfo:/system/lib64:/system_ext/lib64
+12-07 13:08:21.403  8647  8647 V GraphicsEnvironment: ANGLE GameManagerService for com.android.traceur: false
+12-07 13:08:21.403  8647  8647 V GraphicsEnvironment: com.android.traceur is not listed in per-application setting
+12-07 13:08:21.403  8647  8647 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-07 13:08:21.404   338   338 D Zygote  : Forked child process 8732
+12-07 13:08:21.404   518   554 W ActivityManager: Slow operation: 89ms so far, now at startProcess: returned from zygote!
+12-07 13:08:21.404   518   554 W ActivityManager: Slow operation: 89ms so far, now at startProcess: done updating battery stats
+12-07 13:08:21.404   518   554 W ActivityManager: Slow operation: 89ms so far, now at startProcess: building log message
+12-07 13:08:21.404   518   554 I ActivityManager: Start proc 8732:com.google.android.cellbroadcastreceiver/u0a174 for content provider {com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastSearchIndexableProvider}
+12-07 13:08:21.404   518   554 W ActivityManager: Slow operation: 89ms so far, now at startProcess: starting to update pids map
+12-07 13:08:21.404   518   554 W ActivityManager: Slow operation: 89ms so far, now at startProcess: done updating pids map
+12-07 13:08:21.406   518  2247 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10186; state: ENABLED
+12-07 13:08:21.407  8681  8681 V GraphicsEnvironment: Currently set values for:
+12-07 13:08:21.407  8681  8681 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-07 13:08:21.407  8681  8681 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-07 13:08:21.407  8681  8681 V GraphicsEnvironment: ANGLE GameManagerService for com.android.emergency: false
+12-07 13:08:21.407  8681  8681 V GraphicsEnvironment: com.android.emergency is not listed in per-application setting
+12-07 13:08:21.407  8681  8681 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-07 13:08:21.408  8670  8670 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-07 13:08:21.408  8670  8670 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-07 13:08:21.410  5206  5244 W RemoteCallableBase: Null cursor. Cannot add index data for Uri: content://com.android.traceur/settings/dynamic_indexables_raw
+12-07 13:08:21.410   518  2247 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10116. pid: 8647
+12-07 13:08:21.411   518  2247 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10166. pid: 8681
+12-07 13:08:21.412  5206  5288 W RemoteCallableBase: Null cursor. Cannot add index data for Uri: content://com.android.emergency/settings/dynamic_indexables_raw
+12-07 13:08:21.412  8647  8699 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10116; state: ENABLED
+12-07 13:08:21.412  5206  5288 W RemoteCallableBase: Null cursor. Cannot add index data for Uri: content://com.android.emergency/settings/non_indexables_key
+12-07 13:08:21.414  8670  8670 D nativeloader: Configuring clns-shared-6 for other apk /system/framework/org.apache.http.legacy.jar. target_sdk_version=34, uses_libraries=ALL, library_path=/apex/com.android.healthfitness/priv-app/HealthConnectControllerGoogle@340818080/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.healthconnect.controller:/apex/com.android.healthfitness/priv-app/HealthConnectControllerGoogle@340818080:/system/lib64:/system_ext/lib64
+12-07 13:08:21.416  8670  8670 D nativeloader: Configuring clns-shared-7 for other apk /apex/com.android.healthfitness/priv-app/HealthConnectControllerGoogle@340818080/HealthConnectControllerGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/apex/com.android.healthfitness/priv-app/HealthConnectControllerGoogle@340818080/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.healthconnect.controller:/apex/com.android.healthfitness/priv-app/HealthConnectControllerGoogle@340818080:/system/lib64:/system_ext/lib64
+12-07 13:08:21.416  8670  8670 D nativeloader: InitApexLibraries:
+12-07 13:08:21.416  8670  8670 D nativeloader:   com_android_adservices: libhpke_jni.so:libtflite_support_classifiers_native.so
+12-07 13:08:21.416  8670  8670 D nativeloader:   com_android_appsearch: libicing.so
+12-07 13:08:21.416  8670  8670 D nativeloader:   com_android_art: libartservice.so
+12-07 13:08:21.416  8670  8670 D nativeloader:   com_android_btservices: libbluetooth_jni.so
+12-07 13:08:21.416  8670  8670 D nativeloader:   com_android_conscrypt: libjavacrypto.so
+12-07 13:08:21.416  8670  8670 D nativeloader:   com_android_extservices: libtflite_support_classifiers_native.so
+12-07 13:08:21.416  8670  8670 D nativeloader:   com_android_os_statsd: libstats_jni.so
+12-07 13:08:21.416  8670  8670 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libcronet.114.0.5735.84.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libservice-connectivity.so
+12-07 13:08:21.416  8670  8670 D nativeloader:   com_android_uwb: libuwb_uci_jni_rust.so
+12-07 13:08:21.416  8670  8670 D nativeloader:   com_android_virt: libvirtualizationservice_jni.so:libvirtualmachine_jni.so
+12-07 13:08:21.418  8712  8712 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10131; state: ENABLED
+12-07 13:08:21.418  8712  8712 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10131; state: DISABLED
+12-07 13:08:21.418   518  2247 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10131; state: ENABLED
+12-07 13:08:21.420  8712  8712 D nativeloader: Configuring clns-6 for other apk /system/framework/org.apache.http.legacy.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-07 13:08:21.422  8712  8712 D nativeloader: Configuring clns-7 for other apk /system/framework/com.android.media.remotedisplay.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-07 13:08:21.423  8670  8670 V GraphicsEnvironment: Currently set values for:
+12-07 13:08:21.423  8670  8670 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-07 13:08:21.423  8670  8670 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-07 13:08:21.423  8670  8670 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.healthconnect.controller: false
+12-07 13:08:21.423  8670  8670 V GraphicsEnvironment: com.google.android.healthconnect.controller is not listed in per-application setting
+12-07 13:08:21.423  8670  8670 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-07 13:08:21.425  8712  8712 D nativeloader: Configuring clns-8 for other apk /system/framework/com.android.location.provider.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-07 13:08:21.425   518   595 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10186. pid: 8670
+12-07 13:08:21.426  8712  8712 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-07 13:08:21.426  8712  8712 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-07 13:08:21.428  5206  5281 W RemoteCallableBase: Null cursor. Cannot add index data for Uri: content://com.android.healthconnect.controller/settings/dynamic_indexables_raw
+12-07 13:08:21.431  8732  8732 I oadcastreceiver: Using CollectorTypeCC GC.
+12-07 13:08:21.431  8717  8717 I ssioncontroller: Using CollectorTypeCC GC.
+12-07 13:08:21.432  8717  8717 W ssioncontroller: Unexpected CPU variant for x86: x86_64.
+12-07 13:08:21.432  8717  8717 W ssioncontroller: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-07 13:08:21.432  8732  8732 W oadcastreceiver: Unexpected CPU variant for x86: x86_64.
+12-07 13:08:21.432  8732  8732 W oadcastreceiver: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-07 13:08:21.433  8717  8717 E ssioncontroller: Not starting debugger since process cannot load the jdwp agent.
+12-07 13:08:21.434  8732  8732 E oadcastreceiver: Not starting debugger since process cannot load the jdwp agent.
+12-07 13:08:21.436   518   595 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10174; state: DISABLED
+12-07 13:08:21.437   518   595 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10174; state: DISABLED
+12-07 13:08:21.437  8712  8712 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-07 13:08:21.437  8712  8712 D nativeloader: Configuring product-clns-9 for unbundled product apk /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk. target_sdk_version=33, uses_libraries=, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms:/product/lib64:/system/product/lib64
+12-07 13:08:21.440  8712  8712 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-07 13:08:21.440   518   595 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10184; state: DISABLED
+12-07 13:08:21.440   518   595 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10184; state: DISABLED
+12-07 13:08:21.442   518   607 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10184; state: ENABLED
+12-07 13:08:21.446  8712  8712 V GraphicsEnvironment: Currently set values for:
+12-07 13:08:21.446  8712  8712 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-07 13:08:21.446  8712  8712 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-07 13:08:21.446  8712  8712 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.gms: false
+12-07 13:08:21.446  8712  8712 V GraphicsEnvironment: com.google.android.gms is not listed in per-application setting
+12-07 13:08:21.446  8712  8712 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-07 13:08:21.450  8732  8732 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10174; state: ENABLED
+12-07 13:08:21.450  8732  8732 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10174; state: ENABLED
+12-07 13:08:21.450   518   595 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10174; state: ENABLED
+12-07 13:08:21.452  8732  8732 D nativeloader: Configuring clns-shared-6 for other apk /apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastApp@340818080/GoogleCellBroadcastApp.apk. target_sdk_version=34, uses_libraries=, library_path=/apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastApp@340818080/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user_de/0/com.google.android.cellbroadcastreceiver:/apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastApp@340818080:/system/lib64:/system_ext/lib64
+12-07 13:08:21.453  8732  8732 D nativeloader: InitApexLibraries:
+12-07 13:08:21.453  8732  8732 D nativeloader:   com_android_adservices: libhpke_jni.so:libtflite_support_classifiers_native.so
+12-07 13:08:21.453  8732  8732 D nativeloader:   com_android_appsearch: libicing.so
+12-07 13:08:21.453  8732  8732 D nativeloader:   com_android_art: libartservice.so
+12-07 13:08:21.453  8732  8732 D nativeloader:   com_android_btservices: libbluetooth_jni.so
+12-07 13:08:21.453  8732  8732 D nativeloader:   com_android_conscrypt: libjavacrypto.so
+12-07 13:08:21.453  8732  8732 D nativeloader:   com_android_extservices: libtflite_support_classifiers_native.so
+12-07 13:08:21.453  8732  8732 D nativeloader:   com_android_os_statsd: libstats_jni.so
+12-07 13:08:21.453  8732  8732 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libcronet.114.0.5735.84.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libservice-connectivity.so
+12-07 13:08:21.453  8732  8732 D nativeloader:   com_android_uwb: libuwb_uci_jni_rust.so
+12-07 13:08:21.453  8732  8732 D nativeloader:   com_android_virt: libvirtualizationservice_jni.so:libvirtualmachine_jni.so
+12-07 13:08:21.453  8717  8717 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10184; state: ENABLED
+12-07 13:08:21.453  8717  8717 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10184; state: ENABLED
+12-07 13:08:21.455   518   595 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10184; state: ENABLED
+12-07 13:08:21.456  8717  8717 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-07 13:08:21.456  8717  8717 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-07 13:08:21.458  8717  8717 D nativeloader: Configuring clns-shared-6 for other apk /system/framework/org.apache.http.legacy.jar. target_sdk_version=34, uses_libraries=ALL, library_path=/apex/com.android.permission/priv-app/GooglePermissionController@340818080/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user_de/0/com.google.android.permissioncontroller:/apex/com.android.permission/priv-app/GooglePermissionController@340818080:/system/lib64:/system_ext/lib64
+12-07 13:08:21.461  8717  8717 D nativeloader: Configuring clns-shared-7 for other apk /apex/com.android.permission/priv-app/GooglePermissionController@340818080/GooglePermissionController.apk. target_sdk_version=34, uses_libraries=, library_path=/apex/com.android.permission/priv-app/GooglePermissionController@340818080/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user_de/0/com.google.android.permissioncontroller:/apex/com.android.permission/priv-app/GooglePermissionController@340818080:/system/lib64:/system_ext/lib64
+12-07 13:08:21.463  8717  8717 D nativeloader: InitApexLibraries:
+12-07 13:08:21.463  8717  8717 D nativeloader:   com_android_adservices: libhpke_jni.so:libtflite_support_classifiers_native.so
+12-07 13:08:21.463  8717  8717 D nativeloader:   com_android_appsearch: libicing.so
+12-07 13:08:21.463  8717  8717 D nativeloader:   com_android_art: libartservice.so
+12-07 13:08:21.463  8717  8717 D nativeloader:   com_android_btservices: libbluetooth_jni.so
+12-07 13:08:21.463  8717  8717 D nativeloader:   com_android_conscrypt: libjavacrypto.so
+12-07 13:08:21.463  8717  8717 D nativeloader:   com_android_extservices: libtflite_support_classifiers_native.so
+12-07 13:08:21.463  8717  8717 D nativeloader:   com_android_os_statsd: libstats_jni.so
+12-07 13:08:21.463  8717  8717 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libcronet.114.0.5735.84.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libservice-connectivity.so
+12-07 13:08:21.463  8717  8717 D nativeloader:   com_android_uwb: libuwb_uci_jni_rust.so
+12-07 13:08:21.463  8717  8717 D nativeloader:   com_android_virt: libvirtualizationservice_jni.so:libvirtualmachine_jni.so
+12-07 13:08:21.466  8712  8712 W ProviderHelper: Unknown dynamite feature providerinstaller.dynamite
+12-07 13:08:21.466  8712  8712 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-07 13:08:21.466  8712  8712 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-07 13:08:21.469  8712  8712 V NativeCrypto: Registering com/google/android/gms/org/conscrypt/NativeCrypto's 295 native methods...
+12-07 13:08:21.471  8732  8732 V GraphicsEnvironment: Currently set values for:
+12-07 13:08:21.471  8732  8732 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-07 13:08:21.471  8732  8732 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-07 13:08:21.471  8732  8732 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.cellbroadcastreceiver: false
+12-07 13:08:21.471  8732  8732 V GraphicsEnvironment: com.google.android.cellbroadcastreceiver is not listed in per-application setting
+12-07 13:08:21.471  8732  8732 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-07 13:08:21.473  8717  8717 V GraphicsEnvironment: Currently set values for:
+12-07 13:08:21.473  8717  8717 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-07 13:08:21.473  8717  8717 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-07 13:08:21.473  8717  8717 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.permissioncontroller: false
+12-07 13:08:21.473  8717  8717 V GraphicsEnvironment: com.google.android.permissioncontroller is not listed in per-application setting
+12-07 13:08:21.473  8717  8717 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-07 13:08:21.473  8712  8712 I ProviderInstaller: Installed default security provider GmsCore_OpenSSL
+12-07 13:08:21.477  5206  5284 W RemoteCallableBase: Null cursor. Cannot add index data for Uri: content://com.android.cellbroadcastreceiver/settings/dynamic_indexables_raw
+12-07 13:08:21.479  8712  8743 I DynamiteModule: Considering local module com.google.android.gms.googlecertificates:7 and remote module com.google.android.gms.googlecertificates:7
+12-07 13:08:21.479  8712  8743 I DynamiteModule: Selected local version of com.google.android.gms.googlecertificates
+12-07 13:08:21.485  5206  5247 W RemoteCallableBase: Null cursor. Cannot add index data for Uri: content://com.google.android.gms.accountsettings.content/settings/dynamic_indexables_raw
+12-07 13:08:21.488  5206  5285 W RemoteCallableBase: Null cursor. Cannot add index data for Uri: content://com.android.permissioncontroller.role/settings/dynamic_indexables_raw
+12-07 13:08:21.488  5206  5245 W RemoteCallableBase: Null cursor. Cannot add index data for Uri: content://com.android.permissioncontroller.safetycenter/settings/dynamic_indexables_raw
+12-07 13:08:21.493   518  2247 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10174. pid: 8732
+12-07 13:08:21.493  8717  8785 I carui   : CarUi plugin is disabled
+12-07 13:08:21.496  5206  5282 W RemoteCallableBase: Null cursor. Cannot add index data for Uri: content://com.android.permissioncontroller/settings/dynamic_indexables_raw
+12-07 13:08:21.499  8717  8759 W ssioncontroller: Core platform API violation: Llibcore/io/Memory;->pokeByte(JB)V from Lcom/google/protobuf/UnsafeUtil; using reflection
+12-07 13:08:21.499  8717  8759 W ssioncontroller: Core platform API violation: Llibcore/io/Memory;->peekByte(J)B from Lcom/google/protobuf/UnsafeUtil; using reflection
+12-07 13:08:21.501  8712  8727 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10131; state: ENABLED
+12-07 13:08:21.507   518   595 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10184. pid: 8717
+12-07 13:08:21.512  8712  8808 I GMS_MM_Logger: Start time: 31407
+12-07 13:08:21.512  8712  8808 I GMS_MM_Logger: Started.
+12-07 13:08:21.512  8712  8712 I GmsApplication: [gms_startup_benchmark] Static start time (ms): 369562, Startup latency (ms): 64, Is system user: true
+12-07 13:08:21.513  8712  8712 I cuir    : Primes not initialized, returning default (no-op) Primes instance which will ignore all calls. Please call Primes.initialize(...) before using any Primes API.
+12-07 13:08:21.513   518   595 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10131. pid: 8712
+12-07 13:08:21.515  8712  8811 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10131; state: ENABLED
+12-07 13:08:21.542  8712  8816 D CompatibilityChangeReporter: Compat change id reported: 158482162; UID 10131; state: ENABLED
+12-07 13:08:21.542   518   595 D CompatibilityChangeReporter: Compat change id reported: 158482162; UID 10131; state: ENABLED
+12-07 13:08:21.559  8712  8816 I CAR.DRIVINGMODE: DrivingMode Settings Indexed from the location module
+12-07 13:08:21.565  5771  5771 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.instantapps.START pkg=com.google.android.gms }
+12-07 13:08:21.565  5771  5771 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.instantapps.START pkg=com.google.android.gms }
+12-07 13:08:21.569  8712  8815 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+12-07 13:08:21.573  8712  8817 W SettingsIntentOperation: No accounts
+12-07 13:08:21.574  8712  8819 D CompatibilityChangeReporter: Compat change id reported: 263076149; UID 10131; state: DISABLED
+12-07 13:08:21.829  5206  5236 W IndexDataConverter: Skipping null deep link for raw indexable com.android.settings/Google
+12-07 13:08:21.981  8854  8854 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-07 13:08:21.981  8854  8854 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-07 13:08:21.991   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-07 13:08:21.991  8854  8855 I Gralloc4: mapper 4.x is not supported
+12-07 13:08:22.162     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-07 13:08:22.162  2461  4170 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-07 13:08:22.163  2461  2461 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCompleted:106 Retry limit for com.android.voicemail.impl.ActivationTask@f6cc277 reached [CONTEXT enable_persistent_logger=true ]
+12-07 13:08:22.163  2461  2461 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCompleted:108 committing deferred status [CONTEXT enable_persistent_logger=true ]
+12-07 13:08:22.163  2461  2461 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.prepareStop:371 no more tasks, stopping service if no task are added in 5000 millis [CONTEXT enable_persistent_logger=true ]
+12-07 13:08:22.163  2461  8582 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-07 13:08:22.166  2461  8582 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-07 13:08:22.171  2461  8155 I DialerRestVoicemailEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVoicemailEnabledFn.isEnabled:51 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 23]" ]
+12-07 13:08:22.172  2461  8155 I DialerCvvmEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.omtp.protocol.cvvm.CvvmEnabledFn.isEnabled:37 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 11]" ]
+12-07 13:08:22.175  2461  8155 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.isCarrierAppInstalled:637 carrier app not installed in this device [CONTEXT ratelimit_period="1 MINUTES [skipped: 4]" ]
+12-07 13:08:22.179  2461  8155 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-07 13:08:22.179  2461  8155 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@5cbbd7c4
+12-07 13:08:22.188   518   541 D AutofillManagerService: Close system dialogs
+12-07 13:08:22.190   841   841 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-07 13:08:22.192  1099  1099 D TaplTarget: Launcher.onNewIntent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras) }
+12-07 13:08:22.192   841  7071 D KeyguardService: setOccluded(false)
+12-07 13:08:22.192   841  7071 D KeyguardViewMediator: setOccluded(false)
+12-07 13:08:22.193   518   542 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+12-07 13:08:22.194  1099  1099 I AiAiSuggestUi: Clearing suggestions.
+12-07 13:08:22.194  1099  1099 I AiAiSuggestUi: Clearing suggestions.
+12-07 13:08:22.195   518  1610 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-07 13:08:22.196   841   873 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+12-07 13:08:22.196  1099  2139 D OneSearchSuggestProvider: Established or reuse existing binder channel authority=com.google.android.googlequicksearchbox
+12-07 13:08:22.198  1099  1150 I ImeTracker: com.google.android.apps.nexuslauncher:f02c37a5: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-07 13:08:22.198   518   541 D AutofillManagerService: Close system dialogs
+12-07 13:08:22.198   518  2595 I ImeTracker: com.google.android.apps.nexuslauncher:f02c37a5: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-07 13:08:22.199   841   841 D KeyguardViewMediator: handleSetOccluded(false)
+12-07 13:08:22.200   841   841 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-07 13:08:22.200   841   841 D vol.VolumeDialogImpl: dismissH: skipping dismiss because isAnimatingDismiss is true and showingStateInconsistent is false
+12-07 13:08:22.202  4325  4325 I BugleDataModel: ActionExecutorImpl: Timestamp for ACTION_EXECUTE_QUEUED_GenericWorkerQueueAction elapsedRealTime: 370316 currentTimeMillis: 1796648902202
+12-07 13:08:22.204  1608  2114 I AiAiEcho: Predicting[0]: 
+12-07 13:08:22.204  1608  2114 I AiAiEcho: EchoTargets: 
+12-07 13:08:22.204  1608  2114 I AiAiEcho: Filtered by AiAi flag check: 
+12-07 13:08:22.204  1608  2114 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-07 13:08:22.205  1608  2114 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-07 13:08:22.212  4325  8558 I BugleDataModel: ActionExecutorImpl: Timestamp for ACTION_BACKGROUND_QUEUED_GenericWorkerQueueAction elapsedRealTime: 370327 currentTimeMillis: 1796648902212
+12-07 13:08:22.214  1099  1759 D EGL_emulation: app_time_stats: avg=359.77ms min=17.16ms max=2611.95ms count=10
+12-07 13:08:22.216  4325  8560 I BugleJobs: GenericWorkerQueueAction: Work found
+12-07 13:08:22.218  4325  8558 I BugleJobs: GenericWorkerQueueAction: Rescheduling immediately to continue processing since we didn't yet reach the end.
+12-07 13:08:22.224  4325  8560 I BugleDataModel: ActionExecutorImpl: Timestamp for ACTION_RESPONSE_QUEUED_GenericWorkerQueueAction elapsedRealTime: 370339 currentTimeMillis: 1796648902224
+12-07 13:08:22.257  4325  4325 I BugleDataModel: ActionExecutorImpl: Timestamp for ACTION_EXECUTE_QUEUED_GenericWorkerQueueAction elapsedRealTime: 370372 currentTimeMillis: 1796648902257
+12-07 13:08:22.262  1099  1099 D SearchTargetUtil:  query= size=15
+12-07 13:08:22.262  1099  1099 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAHwAfAMBIgACEQEDEQH/xAAbAAACAgMBAAAAAAAAAAAAAAAEBQMGAAECB//EADsQAAIBAwIDBAcHAwQDAQAAAAECAwAEEQUSITFBIlFhcQYTMlKBkaEUI0KxwdHwYnLxMzSC4UNzkhX/xAAbAQACAwEBAQAAAAAAAAAAAAADBgIEBQEAB//EADARAAIBAwIEBAMJAQAAAAAAAAABAgMRIQQxBRJRcRMiM0EVMpEjQmGBodHh8PEU/9oADAMBAAIRAxEAPwCqaau6eyHQb3/nyqxiq9pRHr7M/wBLr+v61YKca25jUtjGoDUrH7b6rtbQpOT4Ue1aPKhxk07oI0nhgy2kKxxxhOyhyoz1766ubhbeFpXzgdB1qZQWOBzqdrCKTaJznBztFBramnRXNUYSnQlUdoIq9zq1y5+7+6Qd2Dn40vZZJGL7G7RzkCrxHYW7SFYIYVJ5ZAGT4VPFpchI3LtGcEY9k+XSqUuPUo/JAsLhc380iiR2NxJjbGcHkSMU5uLcx/Y4eOFzk44cqtsOkqkgWRAjnk45N4HxomXTUKHsDuYYoHx5ylmOAvwtJYZ5lYsLa8RpiUC5J4c+FHz6rDcQTRFWTKnaeeac616PLtLW69oDO0dfKqhNE8TlHGCK3NLqaOrjzxeTNr0alB8r2C9H/wB0/wD62oGjtM7IuZPdiP1oCri+Zlf2N8KytVldIh1hLsUN1hkD/wDE8D+lWgEEAjkaqEbNbyqzodrDip/Epp7plzgC2ds4GYm95aBWjfKC05WdhoeVcmtjlxrcah5AOfGqrdlcPa7sE2sZ4MOB55PQd9NdK0i/v39aypBan2d4Jdx39wrPR+1W6vHZ1zGpyQe4EhR8SGP+au0eAOApQ1NaWqquT29hhpU1QpqK3K3qHopFNb43tnvFR2EckMZguzvljGNx5yJ4+Iq0s55Uj1QGKdJwMBTx8qrVI2V0GhLmwyEgPE8THtLwDfkahEpeNXb2sYbxrVw/qpFx+LK/tQol2sc+y2eH88DQLs7Y3KN+U6jitVz0ktEaylmSEOwHdxXxp7I5CK/4ozg/z+c6hnKvkEDY4q3o9VLT1VNAdRRjVg4s8/j+50qVusrhR5D+GgKaa/GLa4S1ThHGMj40q3AePlX0GlJTipr3yKk4uL5X7HVZiudx6DHnWu17xqdyNh7qZSaORLjbHNEcxnoy0tgn2ARylgAcqw5oe+sh33d3CkjFuIHHoKMvreS91F1gQYQBWbkM1BWj5WS3yMLXUMBUuiAT7Mg9l/2pnbyBXDCqfvltJHiJUgHtKeKmmOk3aCYKnrEyfYzlfryqrq6VqMmugfTz+0in1PVfRuKOOyDkgb26+HD9KeCSMDnXkmta1DFKLe3Zy0YAZzLtAPx4CnvofqVxqMps2dt4XeCxzkcOvxFIyvFWGhxUnuXmbULWAZmlRB4mld7q2mXKlEuEYnuOapnpd6+K89XIrPtHE8SBVXtNfu7GYGEMu72F2DtcfOveaeEeajTy2eg3U6y226J95j48P6ef0oaWTgrDiu78+H6/SlOja/8A/pTduPax5jHMjn8xmj+Co8OcgcAfDp9MfM1Was7MJvlExbD4zkOv5cP2qFHzb9rmjY+FcswbY2eHP58Kjjbc0kefaBI+H+alEixF6WWwlSG5XmuUaq1gVddVh+0WEoHDcm8eY51SjzNO3Ba3iablf3Rc4jT5a1+plZWZrksB1rXKAfYSrZ3m6dG7OR5VLeao8oMduvqoyeJHM1oXdteRhLsFZhwWVRj50Pc2c8A3FQ0Z5OnEVDyt3ludylgNhjhs7FLiaISySnshuQoi2W3uIvtMKCORSQVXkaAgu4ZLdbe9DlV9lh0prok1vLqNnaW6H1RkBct141V1l/An2YfTWdWPdDlvQL7RfPcSPKA53Kq81PnVw9F9Ah0dnlRO36sLk938FMW1KC1ti7sDgVV7v08ihuJoUjbIHNlwD5Ukc1/caPDfsiwXGmx6jLJ65VOeeRnIqBfQ+xzllQ9Mlc1W7f00mvY3hTTpUkb/AE5OhPQ5HKndp6TNs9TdELMvA8efjUL23JuEnsSXfo3p9tCxt0AlU7g2AOIqsXcgS4Xb7Dcv2/MfKn93rayIQG51UhKLp7iAN95G3rE8QT+/50CeXcJZqOSVpNrMueA4jyP8FcQS7boFjjDjPx4GuJfZV++hC/3gPfz8/wCCurYExzMg2SIfwt9G/wC815/cI0dxJH7rEcfCr+7b5h3Sx4+P+apuuxerv3YDAkAamPgNW05Q6ox+Jw8ql0F+0dTWYX3RWqymgxjqpre7mtz925A908QagrKk7M4MPtVrN/uLba3vRHH0ozShbx3Iktbhiy8QjCkeaP0VgLtv7D+lVNal/wA8+zLGm9aPcsd3qVzNEsZJG7r0o9rnT/XQ2SWc17cCMBvUrnbWvRv1M8bwTBSw4rnuP/dHjTW0a+e8sJhCs6j1qyJvAI6jqOf0pF5bSaY2xk5JWyQW13eWjLt9H39VwK5cZweVK9V1KHUriNFtJ7e4c9jcnP4irCLma9JV7qWfGOzDEUXP9xxUthotvaD1iK3rGABZnLH5mvO1iTU18ySK6bCeJBJI5Kso7PUGkF5O9jfrcR+1Gc47x1FXPUXVJHX8KCqFrMwZ5CeVCjlkajsixCeKc9g5SRfWR+R5/EHh8RQMzbJD4mkejXsn2XHH7iTcvkeBFNr05kBHI13ks7AFK6GqXX3NtJnkRnyNLfSeIMFlX8J+hoCO7JsiM8VP5E0Re3P2iyyT+Gr/AA2bp6iLKurSnSYkz3Vma5FdZp2TF03nPIZrMHqcVvNZUzhmAPHzozSmxcn+w0FRemj75v7DVbWehPsG0/qx7ji2umtJoZkJ3BeXeOGa9K0+4t762huFYFHQGvMLYwHVIkuyRbooDkdB1NRWOrXltalYpisS7iR7p3Un6uKTi+qv9Wxh09Te/U9hkFkq+0o8c0l1XWbO0jPbG0cvGvPL/UNUt5THcyMD0PMHypa1zLO+ZXLnpnpVRq5Z5kh5qWuCYsI+O41Vrsy3MwjHNjyozc2T2aFIY7yObcM+Fdikgc5OQRZAKJVgGYYk7T++1G3LlZIUPUgGpLe2WCGC2wNzfeS/oKhvVIunY/8AiiMh88HFRbuyNrIX25zbSN726iAx+xt5VKtk0WmEkYIiJPyrqS2ZNODbea1Y0sl40e4Gsn4b7CkV1XBZs/hre5+/6U7poXbEm/8ApNZu/p+tZisNFImtx7hRemsRcccYIxwFCiidPBa7jVQST0FA1HpS7BKPqR7hJJkubgdNuMVNZ2Rn027XO3cdmT0J5/mPlUy2UtoJJLgAXEnBYxzUd5rrU4ZrfRVtYeEznccHB7+ffypQ11SMqkYwd0kl9De00ZKDclvdk9qy3emfZ9RCi5hXaGzkPjkaVfZFSbcDjByBSoane2h23cbsPeYYPz61uTXUY5CSZ8h+9VXCQdVo2yPJzHs4DiaAt0Rrks4+7j7RpW+rTSELFHxPLPE/KmWmQSSRbJ3w8z8T3ADJ/I1HkcVk66qlsOdEga+u2dye2fkv8BNcyILw3syezPOkUf8Abu/YGiomNlo1xdKuySdjFAB0HLPwAxXCRNbi2t4x94qmT/ljA+rH5UJuzJLKG9zpwl0e6GMcdgx0BA/zQF8iLNplnj2wWZT3MTj8qs06
+12-07 13:08:22.262  1099  1099 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=toyota multi functional pickup bed,group_id=web333528,response_id=0ce29bb9-6649-4fb1-8c42-78bc275c2306,support_query_builder=false,} searchAction=toyota multi functional pickup bed searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 79ff62c6-d0cd-4ade-9ad3-a77115fd12d4
+12-07 13:08:22.262  1099  1099 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=global entry revocation after customs duty,group_id=web333528,response_id=0ce29bb9-6649-4fb1-8c42-78bc275c2306,support_query_builder=false,} searchAction=global entry revocation after customs duty searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 0ab7e03a-9d19-4ab6-96c9-1f6f217d55c9
+12-07 13:08:22.262  1099  1099 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHwAAAB8CAMAAACcwCSMAAAA9lBMVEX///+lrK8AAAAAU5vGDDDurR6psLOss7aepqntpwChqaz39/ftqQD8/PzAwMDFACoAQZPm5ubR0dFTU1NzeHqWlpbIyMh8fHy4uLjx8fG3vL4ATpnZ29yKioqvr69tcXOmpqbBAADEACKVm55bX2H779v21J1paWn++fH55ML57O3CAA3DABYzMzMASJbM1eQbGhrzxnnywWgjJSbgl57NQlPtxMjy2Nrjo6nb4uwhXJ9xjrpER0iJoMQ6PT70zYr32qzwuU/vszjTY2/QVWTWb3rJKUDciZHnsrfZfIWuvta9ydxXfLCZrcs5aaYAOJAALowAJYlbWsveAAALR0lEQVRogdWbe1ui2hrAYamAqKiQKAZaSlkZZjFNtcecppndNE219/n+X+asBcq6cmvqPM95/+gCC368l/WuuyT9f0rD6UJxGv9bqDny/AAQEvjeyPz4j+iOxiGiWeO+N51ONQ3+8PpjC33LcjzqfhzZ9CBiNZ7KqqogkSOJ/lRVeTpewdue+RFkF5KD8RRxZaGgL5iOoQk8953RowCEO3oqmPgAfScEwej9yK0eAP5UzQEnH6BOfQB6rXdD7+SpzBpg533wewD0iypNqt8HYO8P0eayrNak9ss/Cf3WDFjym9ARXrbA7M22twGYquIX67quJQL/EZdSpwDYb2P3wUzkbIiVh7bbdZxGC0rDcbquPZQ10Rcoqg/6b0A7gUhtXdNt18GlDnB514Y3eeV7IHAEr88UE6w5b+uaYjIvOqY/2FQ4viIHoGTcjYDPqq1rNq/CV/aCY3N4aPpSGc+DdZtBy6YgcI8u+GstU2bw6g7oFWf3gUezdV3cWBzcCy+7TPCpXvGwG4Mp5W5dS3PaXT3lhkkbX5mCcTF2n2Frw9ROynn9IOVOY6gx9EK6eyw7o3muNQ9T77ks3ctn74EeydbVjL7ZUb32Lf1uQyVNr/TyGxobeCRby8yOh81a/SjrZaTysJ3LSbVdmFILmhzKfS3L7hJjenUGsjuYyxXFzi58UK9BySzSpeirZVbZGaD8nZOUL5qQ3bzLLONQfgez9JIDKtDz2LHitWZ2KZIOQ36QWg6M1eJs5PEIfp5DJyyvjkHaW62QYGt57K/NGF6rH2cXpOihJS40AESpnFiDjWm9tpXUNLcRIuqg4Q1hGbKWpWZzARtaPoduYjqsb6ISHhHp+jCHfUiy8y0/xFGniNKsQ6Y2PbvTefSNZkN6dtS1CLgniLkZEW3ZDj/6Wm/WWGnWMpUn3K6GXOvaJRTXs3Lw8YUAHSl/f5fxmK0TqrO6jQnF9VSdj8+bKehI+/r5cZq/CMNzqpMeF7UmRwd3Xy9q9WY6OcY36/fnh8cHgqYOtzGc13sAK66KPvzo4Pju/D6fXr//enzQkk74VxAApj8Jh4NFou0o1eOx22uHmxr/mX8WxxwcQpI3DCBnKk7yD9O0r9/jgP8keJLI3VSasyy1iOIbOWRreezuO6LId8FjWHV1RWR4MtxyFI/k6J5Tvn5BxXlV4HQpYcCQwz3DEQ63lNEBKxcMvX5H398XOB2OJXDI4QGUZeEEU4gNe+wUnW3XrvZFTsd1XbESu7ew1TOTGyWk7lyrdn36Q/RMkuag3bdesnGsFwi3rdyn6g3jrT0XPUJk+KQb7QXY5YXZ2y6csD09rZ6KnC5hpwfbhjWYlbe6lPSjBH24z6fVtqiySUZi91kQXyFdXmradON1/sb3drU6F1U2l3O6Sbi81KT5YVNs9JN5tVqd/BQ80Uicrm/mSvZwLVfKsKUW8rpgeuDvCYRX5yJFcC7b1PT+egvXxT3LVIGVXaD41T5iVyd/C55InK6u4/H6yn+by6MurGC88tCO4NW5IOCx0/04zeDmFNfygrOWzSY3HbUxeqQ7H3NJTd82qzjYt/FmLEHAGqG3FPjkG59ffp5u2dX2A/dAMnqB4R79D6ZJsG8+L1oyakld8gM80RjvkJsQ+oXZiM5ZMAn3adSXcvEoaZPfesCXADAHVJMvhB8zsX5yOalWKTpr+STHaQCpRlRzdQu3pIZjQO0bxmo9kJxZ0Efw6PcIeMuWB8IoFx7Q2e3TvF2lpT1/pOG4OxNVdCMZJm0HSdDsyxGa8AYmsr9rgRD0e8BYw9/eCF6BX7eMMxQxKXLyaTKp8nJ6eUXCh0lKiZqWQZJjkhEaUtqCutomGHSBEa4kawXh0BvBbAB80wOu24u6v9tafvL4Y1+EjpT/QdS5ZNSmRG4k4NjHHtTaA0akuYGWCyM4FH8AUxO8vI6zI+qgXz3+ephPWIOT+NP2r88NBq6mwPeWPWkNRpHmPcNwQsswzEhzw3BHaDqtMVjGvbCTzz9/tPf3TzPQkUxO9yc/fn4+IVIcCx9uAy6AL7c9sDKA7QZ26EvWGMFn0qo/gPA+6PbjhuEG/WhdXV/uZ6lebU/2vz+eCDQXBhwUtKjloj9MH/6YQThaK91Bmg/Q5UjzpyTcrh9S1W+fPlxvKzzhc2RnG08KbAOu27c8+O6R17Jn/khy0L+G56LfLbMHVR70+1Embt0SgfxYFYfc6QMZcLiqoWh3Ae7cSCXl5gv176d9Xvn2/JosgrvJUZLpchmuuPx+pf+/arP0ySWd44j0imzXwDN/WtkluJcOc6HxQNPnv+j7raRhmcZBQ7RqZRehnv+5yaTvXzO32VZNCsZ8e15QFosX9tIJEXVzli11k2Afx93XWTJY0ksugJ11dl+5i5/nSZjzYyYzgVvxHHAv5JJ7QbndrXR4T/3a6D4RDJlwjgnj2QmDmBIpB9+tVHi7S9IG3haEbwJSNp2FLtGVKRVxZ50KFP76ddx1FvQfHaYjI5E9yHLd12eoeWXxxN9AAd++FDyBO6/JtAwRcWWcHiteWfDW/QRVn18JHsEut7ZrDsSQRSsB/6sSw79wd+B4Sag4zm94aoJwegm73y5ieKXzm7t32Z48Ch7BVp/iKVAwLm/3p05lKx02zUG7z0WZGrenY7zO5OGJ16Lj1N+YXansspXkai6aFsFjVDXEk+5k171Yknsh2ZXdBas7l9SRmEynfSPY7oWaVeeZYiPLMxXuQRTreDJqTM5/9spMxLVeOrsVVjrPlOm/C+YlyGk4cua3S6zm5UwQ3NwuFhwamb5zS+BF03A4tU7pOW8Lr6FmLd6e3f4l0DrBfznbFhQNzcVTrxLqReIpMpHXWzdnT7evnXTyBr/48nSDKpnA6nipQWP3roQ+DjlBwDcg/OW50llk02G+++ff19szh6/lONRVP2TuDQDxZaltm/P03BF6fKP5Yvf2LOVJwrL8ouLSz17oSGzwspuG77zyiXYrxMt9fhXdILyes5gpqmoInaI0EmJBUxOtpgbEpoGcToXzzCm/y6YZ+gFiTW8VCAq41Mp9Jhw2aUyKW7xmtgn4vbCOC6vybEms6+W1bnRy7/BtOinEOq66FG8VapEbB3Lnn0l65zazqE2wZyBlVERtmcjZpSJJXxK/L7LZLrV2n7ppwl8SXs+lJ7H2XJQtK0s/tVyL2oKXRz/bGr4wW/XTjI7EpDYn5dGjrrOgE5XGhoPDzATSo+pbTrK5QarvZga6SbKneVuzZsSqKqRnT8C/IsWz8pFBbUvL2h8USxAW3pEmPS0yFWf2pIXrPDYMujW5N0vWM8bsjU6Wx6lNWbK6zgq2rTiA2hkGTZ/+0PPuX6lK0CZXV6kbk+gvZuhpWz8llObS8guzARSyC856dMGa3uyrqSlfffOvuBl1VEptWVkXZSPLh8xeY20oxv9HFI/OkEHLYTGbx9IIgEbTdW0o+naBy7tDZsOxooGg3Akbi930C7VX+FM6rMsbpqIxj6keSE/oKdKjt2Ju1
+12-07 13:08:22.262  1099  1099 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=westworld hbo streaming viewership surge,group_id=web333528,response_id=0ce29bb9-6649-4fb1-8c42-78bc275c2306,support_query_builder=false,} searchAction=westworld hbo streaming viewership surge searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 6fb248a8-8dec-4c23-b081-0de514b3cf54
+12-07 13:08:22.262  1099  1099 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=taylor swift nashville kitchen design,group_id=web333528,response_id=0ce29bb9-6649-4fb1-8c42-78bc275c2306,support_query_builder=false,} searchAction=taylor swift nashville kitchen design searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: c3c63cd8-3bf8-4b0e-a2e7-dd60e0900c82
+12-07 13:08:22.262  1099  1099 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=lawsuit,group_id=web333528,response_id=0ce29bb9-6649-4fb1-8c42-78bc275c2306,support_query_builder=false,} searchAction=lawsuit searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 6b5e5a4b-d738-4c43-ad11-8575e66e7976
+12-07 13:08:22.262  1099  1099 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/png;base64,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,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=san francisco 49ers game,group_id=web333528,response_id=0ce29bb9-6649-4fb1-8c42-78bc275c2306,support_query_builder=false,} searchAction=san francisco 49ers game searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 808d426d-36cc-4986-ad7f-546739d57b75
+12-07 13:08:22.262  1099  1099 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=weather storms tornadoes,group_id=web333528,response_id=0ce29bb9-6649-4fb1-8c42-78bc275c2306,support_query_builder=false,} searchAction=weather storms tornadoes searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: ec068c65-bcb3-47bd-b5f1-46794ecb7f81
+12-07 13:08:22.262  1099  1099 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=alan ritchson american idol audition,group_id=web333528,response_id=0ce29bb9-6649-4fb1-8c42-78bc275c2306,support_query_builder=false,} searchAction=alan ritchson american idol audition searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 11327768-a76a-4a84-966f-12d1de645882
+12-07 13:08:22.262  1099  1099 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=china space weapons,group_id=web333528,response_id=0ce29bb9-6649-4fb1-8c42-78bc275c2306,support_query_builder=false,} searchAction=china space weapons searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: e332b978-b178-4a86-8d85-349572230e0b
+12-07 13:08:22.262  1099  1099 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=windows 11 folder in use feature,group_id=web333528,response_id=0ce29bb9-6649-4fb1-8c42-78bc275c2306,support_query_builder=false,} searchAction=windows 11 folder in use feature searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 69d1e369-04b2-4aef-a282-add96054fa3e
+12-07 13:08:22.262  1099  1099 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=nvidia stock market,group_id=web333528,response_id=0ce29bb9-6649-4fb1-8c42-78bc275c2306,support_query_builder=false,} searchAction=nvidia stock market searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: e9523537-dc92-4156-b826-f581617959c0
+12-07 13:08:22.262  1099  1099 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=chicago bears jacksonville jaguars,group_id=web333528,response_id=0ce29bb9-6649-4fb1-8c42-78bc275c2306,support_query_builder=false,} searchAction=chicago bears jacksonville jaguars searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 105cfc6f-019c-4404-a09b-920010dff188
+12-07 13:08:22.267  1099  1099 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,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
+12-07 13:08:22.268   841   901 D EGL_emulation: app_time_stats: avg=1716.28ms min=739.65ms max=2692.92ms count=2
+12-07 13:08:22.277  4325  8558 I BugleDataModel: ActionExecutorImpl: Timestamp for ACTION_BACKGROUND_QUEUED_GenericWorkerQueueAction elapsedRealTime: 370391 currentTimeMillis: 1796648902277
+12-07 13:08:22.280  4325  8557 I BugleJobs: GenericWorkerQueueAction: Bailing early, no work found, no failed work found
+12-07 13:08:22.283  4325  8557 I BugleDataModel: ActionExecutorImpl: Timestamp for ACTION_RESPONSE_QUEUED_GenericWorkerQueueAction elapsedRealTime: 370397 currentTimeMillis: 1796648902283
