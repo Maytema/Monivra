@@ -115,7 +115,7 @@ export const OperationRow = memo(function OperationRow({ op, data, selecting = f
       </View>
       <View style={{ alignItems: "flex-end", flexShrink: 0, maxWidth: "45%" }}>
         {op.recalculated ? <MoneyLine style={[small, { color: p.muted }]}>{(money) => t.t("was {amount}", { amount: money(op.recalculated!.amount, op.recalculated!.currency) })}</MoneyLine> : null}
-        {adjustment && adjustment.pseudo !== undefined ? <MoneyLine style={[small, { color }]}>{(money) => money(adjustment.pseudo!, data.settings.currency)}</MoneyLine> : null}
+        {adjustment && adjustment.pseudo !== undefined ? <MoneyLine style={[small, { color: p.muted }]}>{(money) => money(adjustment.pseudo!, data.settings.currency)}</MoneyLine> : null}
         {inCategory ? <MoneyLine style={[small, { color }]}>{(money) => money(inCategory.amount, inCategory.currency)}</MoneyLine> : null}
         <MoneyLine style={{ color, fontSize: compact ? 14 : 17, fontVariant: ["tabular-nums"] }}>
           {(money) => (op.type === "adjustment" ? (op.to ? "+" : "−") : "") + money(adjustment ? adjustment.account : op.amount, account?.currency)}

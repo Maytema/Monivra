@@ -216,18 +216,10 @@ function Amount({ session }: { session: EditorSession }) {
   const t = useT();
   const parties = session.parties();
   if (parties.dual && parties.primary && parties.secondary) {
-    const note = session.rateNote();
-    const rate = (r: [string, string, number]) => Number(r[2].toFixed(r[2] >= 100 ? 2 : 4)).toString();
     return (
       <View>
         <DualAmount session={session} side="send" party={parties.primary} />
         <DualAmount session={session} side="receive" party={parties.secondary} />
-        {note ? (
-          <Text style={{ color: p.muted, fontSize: 13, textAlign: "center", paddingVertical: 8 }}>
-            {t.t("Operation rate: 1 {from} = {rate} {to}", { from: note.operation[0], rate: rate(note.operation), to: note.operation[1] })}
-            {note.today ? `\n${t.t("Rate today: 1 {from} = {rate} {to}", { from: note.today[0], rate: rate(note.today), to: note.today[1] })}` : ""}
-          </Text>
-        ) : null}
       </View>
     );
   }
@@ -474,25 +466,25 @@ function Keypad({ session, onSave }: { session: EditorSession; onSave: (calculat
   const [d0, d1, d2, d3, d4, d5, d6, d7, d8] = digits as [string, string, string, string, string, string, string, string, string];
   const currencyKey = parties.canPickCurrency ? (
     <Key label={t.t("Currency")} onPress={() => openCurrencySheet(parties.currency, (id) => session.update({ entryCurrency: id === parties.accountCurrency ? undefined : id }))}>
-      {text(parties.currency, 18)}
+      {text(parties.currency, 22)}
     </Key>
   ) : (
-    <Key>{text(parties.currency, 18)}</Key>
+    <Key>{text(parties.currency, 22)}</Key>
   );
   return (
     <View style={{ flexDirection: "row", gap: 8, marginTop: 9, marginHorizontal: -10 }}>
       {column(
         <Key key="÷" onPress={press("÷")}>
-          {text("÷")}
+          {text("÷", 33)}
         </Key>,
         <Key key="×" onPress={press("×")}>
-          {text("×")}
+          {text("×", 33)}
         </Key>,
         <Key key="−" onPress={press("−")}>
-          {text("−")}
+          {text("−", 33)}
         </Key>,
         <Key key="+" onPress={press("+")}>
-          {text("+")}
+          {text("+", 33)}
         </Key>,
       )}
       {column(

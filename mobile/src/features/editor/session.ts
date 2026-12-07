@@ -4,8 +4,8 @@
 import { systemClock } from "../../domain/dates.ts";
 import { leadingSide, type Side } from "../../domain/dual-amount.ts";
 import { DomainError } from "../../domain/errors.ts";
-import { accountBalance, accountById, categoryById, defaultAccountId, offRate } from "../../domain/ledger.ts";
-import { convert, evaluateExpression, ratio, typeKey } from "../../domain/money.ts";
+import { accountBalance, accountById, categoryById, defaultAccountId } from "../../domain/ledger.ts";
+import { convert, evaluateExpression, typeKey } from "../../domain/money.ts";
 import { isPlanned } from "../../domain/operations.ts";
 import { putAccountOnSide, putCategoryOnSide } from "../../domain/sides.ts";
 import type { Account, LedgerData, Operation, Recurrence, Reminder } from "../../domain/types.ts";
@@ -338,19 +338,6 @@ export class EditorSession {
     }
     this.typedReceive = undefined;
     this.touch();
-  }
-
-  // The rate of this operation, and the current one when the amounts do not follow it.
-  rateNote(): { operation: [string, string, number]; today: [string, string, number] | null } | null {
-    const parties = this.parties();
-    const { primary, secondary } = parties;
-    const now = this.amounts();
-    if (!primary || !secondary || !now.send || !now.receive) return null;
-    const quote = (have: string, want: string, r: number): [string, string, number] => (r >= 1 ? [have, want, r] : [want, have, 1 / r]);
-    const pair: [[number, string], [number, string]] = [[now.send, primary.currency], [now.receive, secondary.currency]];
-    const operation = quote(primary.currency, secondary.currency, now.receive / now.send);
-    const off = offRate(pair, this.data.rates);
-    return { operation, today: off ? quote(primary.currency, secondary.currency, ratio(primary.currency, secondary.currency, this.data.rates)) : null };
   }
 
   // ---- Saving ----------------------------------------------------------------------------------
