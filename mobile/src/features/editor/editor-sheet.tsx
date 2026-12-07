@@ -665,12 +665,12 @@ function EditorSheet({ session }: { session: EditorSession }) {
         const posted = session.scheduled ? appStore().postDueNow() : [];
         if (session.scheduled) askAboutMissed();
         // Where it went: on the scheduled payments the row is lit; elsewhere a notice leads to it.
-        if (posted.length) notice("Added to the operations", { icon: "circleCheck", tone: "positive", onTap: () => showOperations(posted) });
+        if (posted.length) (toast("Added to the operations"), showOperations(posted));
         else if (planned || session.scheduled) {
           if (session.scheduled) spotlight([saved.id]);
-          else notice("Payment scheduled", { icon: "calendar", tone: "accent", level: "important", detail: t.t("Will be added on {date}", { date: t.day(saved.date, true) }), onTap: () => showScheduled(saved.id) });
+          else (toast(`${t.t("Payment scheduled")}. ${t.t("Will be added on {date}", { date: t.day(saved.date, true) })}`), showScheduled(saved.id));
         } else if (operationShown(saved)) spotlight([saved.id]);
-        else notice("Operation saved", { icon: "circleCheck", tone: "positive", onTap: () => showOperations([saved.id]) });
+        else (toast("Operation saved"), showOperations([saved.id]));
       };
       const checkDate = () => {
         if (confirmedDate.current !== op.date && isFarDate(op.date, env.clock.today())) {

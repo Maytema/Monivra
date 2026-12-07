@@ -26,6 +26,9 @@ export function operationShown(o: Operation): boolean {
   return listing > 0 && o.date >= from && o.date <= to && operationMatchesFilters(data, o, filters);
 }
 
+// The light starts when the screen has arrived, and plays to its end wherever the person goes meanwhile.
+const later = (ids: readonly string[]): void => void setTimeout(() => spotlight(ids), 380);
+
 // The operations list as it shows the given operations: a period and filters that include them, and the rows
 // lit once.
 export function showOperations(ids: readonly string[]): void {
@@ -37,11 +40,11 @@ export function showOperations(ids: readonly string[]): void {
   const change: Parameters<typeof setView>[0] = { period: periodAround(shown.map((o) => o.date), view.period, data.settings) };
   if (!shown.every((o) => operationMatchesFilters(data, o, view.filters))) change.filters = emptyFilters();
   setView(change);
-  spotlight(ids);
+  later(ids);
 }
 
 // The scheduled payments with one of them lit.
 export function showScheduled(id: string): void {
   router.push("/scheduled");
-  spotlight([id]);
+  later([id]);
 }
