@@ -26,7 +26,7 @@ import { RootHero } from "./root-hero.tsx";
 import { setView, useViewFilters, useViewPeriodWhile } from "./ui-state.ts";
 import { openFilters } from "./filters-panel.tsx";
 import { PostedBanner } from "./posted-banner.tsx";
-import { listingOnTop } from "./reveal.ts";
+import { listingOnTop, turnListTo } from "./reveal.ts";
 import { openEditor, dateOfShownPeriod } from "./editor/editor-sheet.tsx";
 import { openBulkEdit } from "./bulk-edit.tsx";
 import { confirmDialog, toast } from "../ui/dialogs.tsx";
@@ -206,7 +206,8 @@ export const OperationsPage = memo(function OperationsPage({ period, query, acti
   useEffect(() => {
     if (!active || !lit.length) return;
     const found = items.map((x, i) => (x.kind === "op" && lit.includes(x.op.id) ? i : -1)).filter((i) => i >= 0);
-    if (!found.length) return;
+    // Lit while the person is here, but not in this period or under these filters: the list turns to it.
+    if (!found.length) return void turnListTo(lit);
     const timer = setTimeout(() => list.current?.scrollToIndex({ index: found[0]!, viewPosition: found.length > 1 ? 0 : 0.5, animated: true }), 120);
     return () => clearTimeout(timer);
   }, [active, lit, items]);

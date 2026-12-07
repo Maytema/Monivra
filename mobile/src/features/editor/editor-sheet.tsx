@@ -26,7 +26,7 @@ import { ActionGrid, ActionTile } from "../../ui/parts.tsx";
 import { spotlight } from "../../ui/spotlight.tsx";
 import { timeLabel } from "../../ui/time-dialog.tsx";
 import { askAboutMissed } from "../due-payments.tsx";
-import { operationShown, showOperations, showScheduled } from "../reveal.ts";
+import { operationShown } from "../reveal.ts";
 import { sheets, useCloseLayer } from "../../ui/sheets.tsx";
 import { alpha, mix } from "../../ui/theme.ts";
 import { haptic } from "../../platform/haptics.ts";
@@ -664,13 +664,13 @@ function EditorSheet({ session }: { session: EditorSession }) {
         // A scheduled payment that is already due (an edited one with a past date) is added at once.
         const posted = session.scheduled ? appStore().postDueNow() : [];
         if (session.scheduled) askAboutMissed();
-        // Where it went: on the scheduled payments the row is lit; elsewhere a notice leads to it.
-        if (posted.length) (toast("Added to the operations"), showOperations(posted));
+        // Nobody is taken anywhere: a plain notice says what happened, and the row is lit for a moment where the person is or
+        // comes within that moment (a list shows it by turning to its period); whoever misses the moment finds it in the list.
+        if (posted.length) toast("Added to the operations");
         else if (planned || session.scheduled) {
-          if (session.scheduled) spotlight([saved.id]);
-          else (toast(`${t.t("Payment scheduled")}. ${t.t("Will be added on {date}", { date: t.day(saved.date, true) })}`), showScheduled(saved.id));
-        } else if (operationShown(saved)) spotlight([saved.id]);
-        else (toast("Operation saved"), showOperations([saved.id]));
+          if (!session.scheduled) toast(`${t.t("Payment scheduled")}. ${t.t("Will be added on {date}", { date: t.day(saved.date, true) })}`);
+        } else if (!operationShown(saved)) toast("Operation saved");
+        spotlight(posted.length ? posted : [saved.id]);
       };
       const checkDate = () => {
         if (confirmedDate.current !== op.date && isFarDate(op.date, env.clock.today())) {
