@@ -70,12 +70,12 @@ export function ChangeIcon({ name, color, size = 32 }: { name: ChangeIconName; c
         </>
       ) : (
         <>
-          <G transform="translate(13.5 11.2) rotate(45)">
+          <G transform="translate(14 11.2) rotate(45)">
             <Path {...stroke} d="M-3 -7.2A1.8 1.8 0 0 1 -1.2 -9H1.2A1.8 1.8 0 0 1 3 -7.2V5L0 10.4L-3 5Z" />
             <Path {...stroke} d="M-3 -4.6H3" />
             <Path fill={color} stroke={color} strokeWidth={1.2} strokeLinejoin="round" d="M-1.4 7.8L0 10.4L1.4 7.8Z" />
           </G>
-          <Path {...stroke} strokeWidth={1.6} d="M1.8 19.6Q2.7 17.8 3.6 19.6T5.4 19.6" />
+          <Path {...stroke} strokeWidth={1.7} d="M6 10.5C3.2 9.9 2.6 12.3 4.5 13.6C6.3 14.9 5.7 18 2.8 17.8" />
         </>
       )}
     </Svg>
