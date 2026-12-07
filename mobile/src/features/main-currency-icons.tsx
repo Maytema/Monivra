@@ -21,12 +21,13 @@ function ringPoint(deg: number, r = RING): [number, number] {
 function ringArc(from: number, to: number): string {
   const [sx, sy] = ringPoint(from);
   const [ex, ey] = ringPoint(to);
-  const a = (to * Math.PI) / 180;
+  // The head's axis follows the arc a little behind its end (the average direction over the length of the head), not the tangent at the tip.
+  const a = ((to - 12) * Math.PI) / 180;
   const [dx, dy] = [-Math.sin(a), Math.cos(a)];
   const barb = (turn: number): string => {
     const c = Math.cos(turn);
     const s = Math.sin(turn);
-    return `L${(ex - 3.4 * (dx * c - dy * s)).toFixed(2)} ${(ey - 3.4 * (dx * s + dy * c)).toFixed(2)}`;
+    return `L${(ex - 3.2 * (dx * c - dy * s)).toFixed(2)} ${(ey - 3.2 * (dx * s + dy * c)).toFixed(2)}`;
   };
   const f = (n: number): string => n.toFixed(2);
   return `M${f(sx)} ${f(sy)}A${RING} ${RING} 0 0 1 ${f(ex)} ${f(ey)}M${f(ex)} ${f(ey)}${barb(0.72)}M${f(ex)} ${f(ey)}${barb(-0.72)}`;
@@ -69,12 +70,12 @@ export function ChangeIcon({ name, color, size = 32 }: { name: ChangeIconName; c
         </>
       ) : (
         <>
-          <G transform="translate(13 11) rotate(45)">
+          <G transform="translate(13.5 11.2) rotate(45)">
             <Path {...stroke} d="M-3 -7.2A1.8 1.8 0 0 1 -1.2 -9H1.2A1.8 1.8 0 0 1 3 -7.2V5L0 10.4L-3 5Z" />
             <Path {...stroke} d="M-3 -4.6H3" />
             <Path fill={color} stroke={color} strokeWidth={1.2} strokeLinejoin="round" d="M-1.4 7.8L0 10.4L1.4 7.8Z" />
           </G>
-          <Path {...stroke} strokeWidth={1.6} d="M3.6 21.2Q5 19.6 6.4 21.2T9.2 21.2T12 21.2" />
+          <Path {...stroke} strokeWidth={1.6} d="M1.8 19.6Q2.7 17.8 3.6 19.6T5.4 19.6" />
         </>
       )}
     </Svg>
