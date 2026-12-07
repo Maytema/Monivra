@@ -53,10 +53,10 @@ function PickField({ label, icon, value, onPress }: { label: string; icon: Chang
   const t = useT();
   return (
     <View>
-      <Text style={{ color: p.inkSoft, fontSize: 16, marginBottom: 8 }}>{t.t(label)}</Text>
-      <Pressable accessibilityRole="button" accessibilityLabel={t.t(label)} onPress={onPress} style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 10, minHeight: 56, paddingVertical: 8, paddingHorizontal: 14, borderRadius: 16, borderWidth: 1, borderColor: p.line, backgroundColor: pressed ? p.tint : "transparent" })}>
-        <ChangeIcon name={icon} color={p.inkSoft} size={36} />
-        <Text style={{ flex: 1, textAlign: "center", color: p.ink, fontSize: 16, lineHeight: 22 }}>{t.t(value)}</Text>
+      <Text style={{ color: p.ink, fontSize: 16, marginBottom: 8 }}>{t.t(label)}</Text>
+      <Pressable accessibilityRole="button" accessibilityLabel={t.t(label)} onPress={onPress} style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 8, height: 64, paddingHorizontal: 12, borderRadius: 16, borderWidth: 1, borderColor: p.muted, backgroundColor: pressed ? p.tint : "transparent" })}>
+        <ChangeIcon name={icon} color={p.inkSoft} size={32} />
+        <Text numberOfLines={2} style={{ flex: 1, textAlign: "center", color: p.ink, fontSize: 14, lineHeight: 19 }}>{t.t(value)}</Text>
         <Icon name="down" size={24} color={p.ink} />
       </Pressable>
     </View>
@@ -75,12 +75,10 @@ function Choice<T extends string>({ title, items, value, onPick }: { title: stri
         <Pressable key={it.value} accessibilityRole="radio" accessibilityState={{ selected: it.value === value }} onPress={() => (close(), onPick(it.value))} style={{ paddingVertical: 10 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 14, paddingLeft: 4 }}>
             <RadioMark on={it.value === value} />
-            <ChangeIcon name={it.icon} color={p.inkSoft} size={40} />
-            <Text style={{ flex: 1, color: p.ink, fontSize: 17, lineHeight: 24 }}>{t.t(it.title)}</Text>
+            <ChangeIcon name={it.icon} color={p.inkSoft} size={34} />
+            <Text style={{ flex: 1, color: p.ink, fontSize: 17, lineHeight: 23 }}>{t.t(it.title)}</Text>
           </View>
-          <Text style={{ color: p.inkSoft, fontSize: 15, lineHeight: 21, marginTop: 6 }}>{t.t(it.text)}</Text>
-          <Text style={{ color: p.inkSoft, fontSize: 15, lineHeight: 21, marginTop: 8 }}>{t.t("For example:")}</Text>
-          <Text style={{ color: p.ink, fontSize: 15, lineHeight: 21 }}>{it.example}</Text>
+          <Text style={{ color: p.inkSoft, fontSize: 14.5, lineHeight: 20, marginTop: 8 }}>{`${t.t(it.text)} ${t.t("For example:")}\n`}<Text style={{ color: p.ink }}>{it.example}</Text></Text>
         </Pressable>
       ))}
       <View style={{ alignItems: "flex-end", marginTop: 12 }}>

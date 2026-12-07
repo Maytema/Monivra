@@ -1,6 +1,6 @@
 // The sheet to choose a currency (js/ui/currency-picker.js): a search field (code, sign, name or country), the
 // order of the list (by name or by code), and sections: used, major, other. The chosen currency is marked.
-import { memo, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { FlatList, PanResponder, Text, TextInput, View } from "react-native";
 import { Pressable } from "./pressable.tsx";
 import { CURRENCIES } from "../domain/currencies.ts";
@@ -139,20 +139,21 @@ export function CurrencyList({ value, onPick, rates = false }: { value?: string;
   );
 }
 
-// The strip of letters: a tap or a drag along it jumps to the letter. Under the finger the letters swell like under a lens: the
-// nearest is the biggest, its neighbours are smaller and all of them bend to the left, out from under the finger. The strip is as
-// high as its letters (not the whole page); when there are too many for the room, every n-th one is shown.
-// The strip sits away from the screen edge (the system takes touches there: the back gesture, a side panel) and is wide, so a touch
-// on a letter, or a little beside it, is the strip's; the letters are in the middle of it.
+// The strip of letters: a tap or a drag along it jumps to the letter. Under the finger the letters swell like under a lens: the one
+// the list is on is clearly the biggest (and the accent colour), its neighbours are only a little bigger than the rest, and they all
+// bend to the left, out from under the finger; the lens grows when the finger lands and fades when it lifts. The strip is as high as
+// its letters; when there are too many for the room, every n-th one is shown. The drag goes on until the finger is lifted, however
+// far aside it goes (as the index of a contact list does).
 const STRIP_WIDTH = 52;
 const STRIP_GAP = 12;
-const SIDE_STOP = 56;
 const LETTER = 15;
 const LETTER_MIN = 11;
+const gauss = (d: number, sigma: number): number => Math.exp(-(d * d) / (2 * sigma * sigma));
 function LetterStrip({ letters, onJump }: { letters: [string, number][]; onJump: (row: number) => void }) {
   const p = usePalette();
   const [room, setRoom] = useState(0);
-  const [pos, setPos] = useState<number | null>(null);
+  const [pos, setPos] = useState(0);
+  const [amp, setAmp] = useState(0);
   const step = room > 0 ? Math.max(1, Math.ceil((letters.length * LETTER_MIN) / room)) : 1;
   const shown = letters.filter((_l, i) => i % step === 0);
   const each = room > 0 ? Math.min(LETTER, room / shown.length) : LETTER;
@@ -160,6 +161,22 @@ function LetterStrip({ letters, onJump }: { letters: [string, number][]; onJump:
   live.current = { shown, each, onJump };
   const from = useRef(0);
   const last = useRef(-1);
+  const level = useRef(0);
+  const frame = useRef<number | null>(null);
+  // The lens grows or fades in a tenth of a second.
+  const fade = (to: number) => {
+    if (frame.current !== null) cancelAnimationFrame(frame.current);
+    const start = level.current;
+    const t0 = Date.now();
+    const tick = () => {
+      const k = Math.min(1, (Date.now() - t0) / 120);
+      level.current = start + (to - start) * (1 - (1 - k) * (1 - k));
+      setAmp(level.current);
+      frame.current = k < 1 ? requestAnimationFrame(tick) : null;
+    };
+    tick();
+  };
+  useEffect(() => () => (frame.current !== null ? cancelAnimationFrame(frame.current) : undefined), []);
   const touch = (y: number) => {
     const { shown: list, each: size } = live.current;
     if (!list.length) return;
@@ -170,12 +187,11 @@ function LetterStrip({ letters, onJump }: { letters: [string, number][]; onJump:
     last.current = Math.round(at);
     live.current.onJump(hit[1]);
   };
-  const over = useRef(false);
   const end = () => {
     last.current = -1;
-    setPos(null);
+    fade(0);
   };
-  // The place is the start of the touch plus how far the finger went down: it stays right when the finger drifts sideways.
+  // The place is the start of the touch plus how far the finger went down: sideways it does not matter.
   const pan = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
@@ -184,16 +200,11 @@ function LetterStrip({ letters, onJump }: { letters: [string, number][]; onJump:
       onMoveShouldSetPanResponderCapture: () => true,
       onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: (e) => {
-        over.current = false;
         from.current = e.nativeEvent.locationY;
         touch(from.current);
+        fade(1);
       },
-      // A small drift sideways is nothing; a firm move aside is a stop: the letter reached stays, the lens goes away.
-      onPanResponderMove: (_e, g) => {
-        if (over.current) return;
-        if (Math.abs(g.dx) > SIDE_STOP) return void ((over.current = true), end());
-        touch(from.current + g.dy);
-      },
+      onPanResponderMove: (_e, g) => touch(from.current + g.dy),
       onPanResponderRelease: end,
       onPanResponderTerminate: end,
     }),
@@ -202,11 +213,13 @@ function LetterStrip({ letters, onJump }: { letters: [string, number][]; onJump:
     <View pointerEvents="box-none" onLayout={(e) => setRoom(e.nativeEvent.layout.height - 24)} style={{ position: "absolute", top: 0, bottom: 0, right: STRIP_GAP, width: STRIP_WIDTH, justifyContent: "center" }}>
       <View {...pan.panHandlers} style={{ width: STRIP_WIDTH, height: each * shown.length }}>
         {shown.map(([letter], i) => {
-          const d = pos === null ? 99 : Math.abs(i - pos);
-          const lens = Math.exp(-(d * d) / (2 * 1.7 * 1.7));
+          const d = Math.abs(i - pos);
+          const chosen = amp > 0.4 && Math.round(pos) === i;
+          const focus = gauss(d, 0.45);
+          const size = 11 + amp * (14 * focus + 3 * gauss(d, 1.3));
           return (
-            <View key={letter} pointerEvents="none" style={{ height: each, alignItems: "center", justifyContent: "center", zIndex: Math.round(lens * 10), transform: [{ translateX: -lens * 36 }, { scale: 1 + lens * 1.8 }] }}>
-              <Text style={{ color: d < 0.5 ? p.accentInk : p.muted, fontSize: 11, fontWeight: lens > 0.6 ? "700" : "500" }}>{letter}</Text>
+            <View key={letter} pointerEvents="none" style={{ height: each, alignItems: "center", justifyContent: "center", zIndex: Math.round(focus * 10), transform: [{ translateX: -amp * 34 * gauss(d, 1.1) }] }}>
+              <Text style={{ color: chosen ? p.accentInk : p.muted, fontSize: size, lineHeight: size + 2, includeFontPadding: false, fontWeight: chosen ? "700" : "500" }}>{letter}</Text>
             </View>
           );
         })}
