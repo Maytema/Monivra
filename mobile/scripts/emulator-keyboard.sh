@@ -71,6 +71,8 @@ type_name() {
 open_form() { tap "New account" 2 && tap "Regular" 2; }
 
 adb shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
+# "Remove animations", as a person may set it: the text caret then stays lit instead of blinking (a screen that never stops moving cannot be read by uiautomator).
+for key in transition_animation_scale animator_duration_scale window_animation_scale; do adb shell settings put global $key 0 >/dev/null 2>&1; done
 adb shell pm clear $PKG >/dev/null 2>&1
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1 || true
 adb logcat -c

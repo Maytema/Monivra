@@ -66,6 +66,8 @@ adb shell pm clear $PKG >/dev/null 2>&1
 # The system question about notifications (and the application's own "Later" one) must not stand over the pages.
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1 || true
 adb shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
+# "Remove animations", as a person may set it: the text caret then stays lit instead of blinking (a screen that never stops moving cannot be read by uiautomator).
+for key in transition_animation_scale animator_duration_scale window_animation_scale; do adb shell settings put global $key 0 >/dev/null 2>&1; done
 launch 8
 # The first screen, waited for up to two minutes (the busy emulator starts slowly after the other scripts), then the way past it.
 for i in $(seq 40); do dump; grep -q 'text="Continue"' /tmp/ui.xml && break; sleep 3; done

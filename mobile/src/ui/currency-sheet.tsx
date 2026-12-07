@@ -148,6 +148,7 @@ const STRIP_WIDTH = 52;
 const STRIP_GAP = 12;
 const LETTER = 15;
 const LETTER_MIN = 11;
+const BUBBLE = 64;
 const gauss = (d: number, sigma: number): number => Math.exp(-(d * d) / (2 * sigma * sigma));
 function LetterStrip({ letters, onJump }: { letters: [string, number][]; onJump: (row: number) => void }) {
   const p = usePalette();
@@ -216,16 +217,24 @@ function LetterStrip({ letters, onJump }: { letters: [string, number][]; onJump:
     <View pointerEvents="box-none" onLayout={(e) => setRoom(e.nativeEvent.layout.height - 24)} style={{ position: "absolute", top: 0, bottom: 0, right: STRIP_GAP, width: STRIP_WIDTH, justifyContent: "center", overflow: "visible" }}>
       <View {...pan.panHandlers} style={{ width: STRIP_WIDTH, height: total, overflow: "visible" }}>
         {shown.map(([letter], i) => {
-          const d = Math.abs(i - pos);
           const chosen = amp > 0.4 && Math.round(pos) === i;
-          const focus = gauss(d, 0.45);
-          const size = 11 + amp * (14 * focus + 3 * gauss(d, 1.3));
+          // The letters keep their place; those near the finger grow only a little, the chosen one is bold and in the accent colour.
+          const size = 12 + amp * 3 * gauss(Math.abs(i - pos), 0.9) + (chosen ? 1 : 0);
           return (
-            <View key={letter} pointerEvents="none" style={{ height: each, alignItems: "center", justifyContent: "center", overflow: "visible", zIndex: Math.round(focus * 10), transform: [{ translateX: -amp * 34 * gauss(d, 1.1) }] }}>
-              <Text style={{ width: 44, textAlign: "center", color: chosen ? p.accentInk : p.muted, fontSize: size, lineHeight: Math.round(size * 1.4), fontWeight: chosen ? "700" : "500" }}>{letter}</Text>
+            <View key={letter} pointerEvents="none" style={{ height: each, alignItems: "center", justifyContent: "center" }}>
+              <Text style={{ width: 30, textAlign: "center", color: chosen ? p.accentInk : p.muted, fontSize: size, lineHeight: Math.round(size * 1.4), fontWeight: chosen ? "700" : "500" }}>{letter}</Text>
             </View>
           );
         })}
+        {/* The bubble: the letter in large, to the left of the finger so that the finger does not cover it (as in the contacts list). */}
+        {amp > 0.05 && shown[Math.round(pos)] ? (
+          <View
+            pointerEvents="none"
+            style={{ position: "absolute", right: STRIP_WIDTH + 6, top: (Math.round(pos) + 0.5) * each - BUBBLE / 2, width: BUBBLE, height: BUBBLE, borderRadius: BUBBLE / 2, alignItems: "center", justifyContent: "center", backgroundColor: p.accent, opacity: amp, elevation: 6, transform: [{ scale: 0.7 + 0.3 * amp }] }}
+          >
+            <Text style={{ color: p.onAccent, fontSize: 32, lineHeight: 44, fontWeight: "600", textAlign: "center" }}>{shown[Math.round(pos)]?.[0]}</Text>
+          </View>
+        ) : null}
       </View>
     </View>
   );

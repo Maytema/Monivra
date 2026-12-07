@@ -52,6 +52,8 @@ adb install -r "$APK" > "$OUT/install.txt" 2>&1 && log "installed" || { log "FAI
 adb logcat -c
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1 || true
 adb shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
+# "Remove animations", as a person may set it: the text caret then stays lit instead of blinking (a screen that never stops moving cannot be read by uiautomator).
+for key in transition_animation_scale animator_duration_scale window_animation_scale; do adb shell settings put global $key 0 >/dev/null 2>&1; done
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 # The first screen, waited for up to 60 s: the busy emulator often covers it with "Pixel Launcher isn't responding",
 # answered "Wait" (builds 115, 119, 121 failed from the first step under that window).

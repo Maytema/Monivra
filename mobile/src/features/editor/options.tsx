@@ -240,7 +240,7 @@ function RecurrenceDialog({ value, onDone }: { value: Recurrence | null; onDone:
         label="Number of repetitions"
         value={r.remaining === null ? "" : String(r.remaining)}
         placeholder="∞"
-        onStep={(k) => setR({ ...r, remaining: r.remaining === null ? (k > 0 ? 1 : null) : r.remaining + k || null })}
+        onStep={(k) => setR({ ...r, remaining: r.remaining === null ? (k > 0 ? within(k, 1) : null) : r.remaining + k < 1 ? null : within(r.remaining + k, 1) })}
         onType={(v) => setR({ ...r, remaining: Number(v) >= 1 ? within(Number(v), 1) : null })}
         atMin={r.remaining === null}
         atMax={r.remaining !== null && r.remaining >= MAX_INTERVAL}

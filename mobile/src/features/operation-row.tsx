@@ -12,7 +12,7 @@ import { Icon } from "../ui/kit.tsx";
 import { WIDE_RETENTION } from "../ui/pager-motion.ts";
 import { MoneyAmount, MoneyLine, ToneBadge } from "../ui/parts.tsx";
 import { Spot } from "../ui/spotlight.tsx";
-import { alpha, SUB_GREY } from "../ui/theme.ts";
+import { alpha } from "../ui/theme.ts";
 
 type Translate = ReturnType<typeof useT>;
 // What a row and the head of a day read from the ledger; the screen gives it (one subscription for a page, not one for every row).
@@ -54,6 +54,8 @@ export const OperationRow = memo(function OperationRow({ op, data, selecting = f
   const compact = useWindowDimensions().width <= 360;
   const account = accountById(data, op.from || op.to);
   const category = categoryById(data, op.category);
+  // The icon and colour of the main category, also when a subcategory was chosen (the title says which one).
+  const shown = category?.parent ? categoryById(data, category.parent) ?? category : category;
   const sign = tone(data, op);
   const color = sign < 0 ? p.negativeInk : sign > 0 ? p.positiveInk : p.ink;
   // The two amounts of a balance correction between the account and "Adjustment" in different currencies.
@@ -79,7 +81,7 @@ export const OperationRow = memo(function OperationRow({ op, data, selecting = f
           <Icon name="check" size={25} color={p.onAccent} />
         </View>
       ) : (
-        <ToneBadge icon={category?.icon ?? (op.type === "adjustment" ? "repair" : "transfer")} color={category?.parent ? SUB_GREY : category?.color ?? "#8694bb"} size={48} iconSize={25} />
+        <ToneBadge icon={shown?.icon ?? (op.type === "adjustment" ? "repair" : "transfer")} color={shown?.color ?? "#8694bb"} size={48} iconSize={25} />
       )}
       <View style={{ flex: 1, minWidth: 0 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
