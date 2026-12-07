@@ -21,7 +21,7 @@ import { openCalendar } from "../../ui/calendar-sheet.tsx";
 import { openCurrencySheet } from "../../ui/currency-sheet.tsx";
 import { confirmDialog, confirmInfo, notice, promptDialog, showInfo, toast } from "../../ui/dialogs.tsx";
 import { Icon } from "../../ui/kit.tsx";
-import { ActionGrid, ActionTile, ToneBadge } from "../../ui/parts.tsx";
+import { ActionGrid, ActionTile } from "../../ui/parts.tsx";
 import { spotlight } from "../../ui/spotlight.tsx";
 import { timeLabel } from "../../ui/time-dialog.tsx";
 import { askAboutMissed } from "../due-payments.tsx";
@@ -151,7 +151,7 @@ function PartyTile({ caption, party, onPress, missing = false }: { caption: stri
     >
       <Text style={{ color: p.ink, fontSize: 14, fontWeight: "600" }}>{t.t(caption)}</Text>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 9 }}>
-        {party ? <ToneBadge icon={party.icon} color={party.color} size={26} iconSize={15} radius={13} /> : null}
+        {party ? <Icon name={party.icon} size={23} color={party.color} /> : null}
         <Text numberOfLines={1} style={{ flex: 1, color: p.ink, fontSize: 18 }}>
           {party ? party.name : t.t("Not selected")}
         </Text>
@@ -405,6 +405,9 @@ function FeeLines({ session }: { session: EditorSession }) {
 }
 
 // ---- Keypad --------------------------------------------------------------------------------------
+// Every key is as tall as the others of its row; the "save" key spans two rows (and the gap between them).
+const KEY_HEIGHT = 62;
+
 function Key({ children, onPress, label, style, tone }: { children: ReactNode; onPress?: () => void; label?: string; style?: object; tone?: "confirm" }) {
   const p = usePalette();
   return (
@@ -414,7 +417,7 @@ function Key({ children, onPress, label, style, tone }: { children: ReactNode; o
       feedback
       disabled={!onPress}
       onPress={onPress}
-      style={({ pressed }) => [{ flex: 1, minHeight: 60, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: tone === "confirm" ? mix(p.accent, p.bg, 0.18) : pressed ? mix(p.accent, p.bg, 0.1) : p.key }, style]}
+      style={({ pressed }) => [{ height: KEY_HEIGHT, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: tone === "confirm" ? mix(p.accent, p.bg, 0.18) : pressed ? mix(p.accent, p.bg, 0.1) : p.key }, style]}
     >
       {children}
     </Pressable>
@@ -450,15 +453,15 @@ function Keypad({ session, onSave }: { session: EditorSession; onSave: (calculat
 
   const count = optionsSet(session.draft);
   const confirm = !session.calculatorOn ? (
-    <Key tone="confirm" label="Save operation" onPress={() => onSave(false)} style={{ flex: 2 }}>
-      <Icon name="check" size={30} color={p.accentInk} />
+    <Key tone="confirm" label="Save operation" onPress={() => onSave(false)} style={{ height: KEY_HEIGHT * 2 + 8 }}>
+      <Icon name="check" size={36} color={p.accentInk} />
     </Key>
   ) : session.resultReady ? (
-    <Key tone="confirm" label="Save operation with calculated result" onPress={() => onSave(true)} style={{ flex: 2 }}>
-      <Icon name="check" size={30} color={p.accentInk} />
+    <Key tone="confirm" label="Save operation with calculated result" onPress={() => onSave(true)} style={{ height: KEY_HEIGHT * 2 + 8 }}>
+      <Icon name="check" size={36} color={p.accentInk} />
     </Key>
   ) : (
-    <Key tone="confirm" label="Calculate equals without saving" onPress={press("=")} style={{ flex: 2 }}>
+    <Key tone="confirm" label="Calculate equals without saving" onPress={press("=")} style={{ height: KEY_HEIGHT * 2 + 8 }}>
       <Text style={{ color: p.accentInk, fontSize: 32, fontWeight: "500" }}>=</Text>
     </Key>
   );
