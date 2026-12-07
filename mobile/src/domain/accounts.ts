@@ -269,17 +269,25 @@ export function storeAccount(tx: LedgerTx, source: AccountDraft, mode: CurrencyC
   if (stored.favorite) tx.put("accounts", ...tx.data.accounts.filter((a) => a.favorite && a.id !== stored.id).map((a) => ({ ...a, favorite: false })));
   tx.put("accounts", stored);
 
-  if ((current && change && !withDebtOperation) || startsWithAdjustment)
+  if ((current && change && !withDebtOperation) || startsWithAdjustment) {
+    // The correction also records its worth in the main currency at today's rates (as the editor stores it): the side of "Adjustment" is
+    // in the main currency, the account's side in the account's. In the main currency there is a single amount.
+    const main = tx.data.settings.currency;
+    const own = Math.abs(change);
+    const worth = stored.currency === main ? 0 : convert(own, stored.currency, main, tx.data.rates);
+    const priced = Number.isSafeInteger(worth) && worth > 0;
     tx.put("ops", {
       id: env.newId(),
       type: "adjustment",
       date: env.clock.today(),
       from: change < 0 ? stored.id : null,
       to: change > 0 ? stored.id : null,
-      amount: Math.abs(change),
+      amount: priced && change > 0 ? worth : own,
+      ...(priced ? { receive: change > 0 ? own : worth } : {}),
       comment: "",
       tags: [],
     });
+  }
   if (withDebtOperation && change && counterpart) recordDebtOperation(tx, stored.id, counterpart, change, env);
   return accountById(tx.data, stored.id) as Account;
 }
