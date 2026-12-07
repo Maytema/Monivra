@@ -154,9 +154,12 @@ function LetterStrip({ letters, onJump }: { letters: [string, number][]; onJump:
   const [room, setRoom] = useState(0);
   const [pos, setPos] = useState(0);
   const [amp, setAmp] = useState(0);
-  const step = room > 0 ? Math.max(1, Math.ceil((letters.length * LETTER_MIN) / room)) : 1;
+  // The strip is always the same height (a whole alphabet of 26 letters, or the room there is), whatever the order: the letters
+  // of the two orders differ in number, they are spread over the same height, so switching the order does not move the strip.
+  const total = room > 0 ? Math.min(room, 26 * LETTER) : 26 * LETTER;
+  const step = Math.max(1, Math.ceil((letters.length * LETTER_MIN) / total));
   const shown = letters.filter((_l, i) => i % step === 0);
-  const each = room > 0 ? Math.min(LETTER, room / shown.length) : LETTER;
+  const each = total / Math.max(1, shown.length);
   const live = useRef({ shown, each, onJump });
   live.current = { shown, each, onJump };
   const from = useRef(0);
@@ -211,7 +214,7 @@ function LetterStrip({ letters, onJump }: { letters: [string, number][]; onJump:
   ).current;
   return (
     <View pointerEvents="box-none" onLayout={(e) => setRoom(e.nativeEvent.layout.height - 24)} style={{ position: "absolute", top: 0, bottom: 0, right: STRIP_GAP, width: STRIP_WIDTH, justifyContent: "center", overflow: "visible" }}>
-      <View {...pan.panHandlers} style={{ width: STRIP_WIDTH, height: each * shown.length, overflow: "visible" }}>
+      <View {...pan.panHandlers} style={{ width: STRIP_WIDTH, height: total, overflow: "visible" }}>
         {shown.map(([letter], i) => {
           const d = Math.abs(i - pos);
           const chosen = amp > 0.4 && Math.round(pos) === i;
