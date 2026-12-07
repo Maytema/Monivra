@@ -7,7 +7,7 @@ import { Pressable } from "../ui/pressable.tsx";
 import { router, useNavigation } from "expo-router";
 import Svg, { Circle, Path, Rect, Text as SvgText } from "react-native-svg";
 import { chartBins, donutArcs, donutSlices, OTHER_SLICE, sliceAt, type Group } from "../domain/chart.ts";
-import { parseDate, systemClock } from "../domain/dates.ts";
+import { addDays, parseDate, systemClock } from "../domain/dates.ts";
 import { accountById, categoryById, categoryFamily, reportRows, totalByType } from "../domain/ledger.ts";
 import { convert, shownPercent } from "../domain/money.ts";
 import { firstDay, operationsInIndexed, periodIndex } from "../domain/period-index.ts";
@@ -125,6 +125,16 @@ const StatisticsPage = memo(function StatisticsPage({ period, openFilters }: { p
   const tone = catType === "expense" ? p.negativeInk : p.positiveInk;
   const scheduledSum = (type: string) => data.scheduled.filter((o) => o.type === type).reduce((n, o) => n + convert(o.amount, accountById(data, o.from || o.to)?.currency, main, data.rates), 0);
   const axis = (date: string) => t.dayMonth(date);
+  // The nearest scheduled payment of a kind, and when it is: today with its time, tomorrow, else the date (with the year when it is not this one).
+  const nextScheduled = (type: string) =>
+    data.scheduled.filter((o) => o.type === type).sort((a, b) => (a.date + (a.time ?? "")).localeCompare(b.date + (b.time ?? "")))[0];
+  const whenText = (o: { date: string; time?: string }): string => {
+    const today = systemClock.today();
+    if (o.date === today) return o.time ? `${t.t("Today")}, ${o.time}` : t.t("Today");
+    const iso = addDays(today, 1);
+    if (o.date === iso) return t.t("Tomorrow");
+    return o.date.slice(0, 4) === today.slice(0, 4) ? t.dayMonth(o.date) : t.day(o.date, true);
+  };
 
   const blocks: Record<string, () => ReactNode> = {
     flow: () => (
@@ -137,10 +147,26 @@ const StatisticsPage = memo(function StatisticsPage({ period, openFilters }: { p
       <Card key="scheduled" padded={false}>
         {([catType, "transfer"] as const).map((type, i) => {
           const sum = scheduledSum(type);
+          const next = nextScheduled(type);
+          const category = next ? categoryById(data, next.category) : undefined;
+          const main_ = category?.parent ? categoryById(data, category.parent) ?? category : category;
+          const title = t.t(type === "expense" ? "Scheduled expenses" : type === "income" ? "Scheduled incomes" : "Scheduled transfers");
+          const amountColor = type === "expense" ? p.negativeInk : type === "income" ? p.positiveInk : p.muted;
           return (
-            <Pressable key={type} accessibilityRole="button" onPress={() => router.push("/scheduled")} style={{ paddingVertical: 24, paddingHorizontal: 12, borderTopWidth: i ? 1 : 0, borderTopColor: p.line }}>
-              <Text style={{ color: p.ink, fontSize: 16, textAlign: "center", marginBottom: 12 }}>{t.t(type === "expense" ? "Scheduled expenses" : type === "income" ? "Scheduled incomes" : "Scheduled transfers")}</Text>
-              <Text style={{ color: type === "expense" ? p.negativeInk : type === "income" ? p.positiveInk : p.muted, fontSize: 22, textAlign: "center" }}><WithMoney>{(money) => money(sum, main)}</WithMoney></Text>
+            <Pressable key={type} accessibilityRole="button" onPress={() => router.push("/scheduled")} style={{ paddingVertical: next ? 12 : 24, paddingHorizontal: 12, borderTopWidth: i ? 1 : 0, borderTopColor: p.line }}>
+              <Text style={{ color: p.ink, fontSize: 16, textAlign: "center", marginBottom: next ? 8 : 12 }}>{title}</Text>
+              {next ? (
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+                  <ToneBadge icon={main_?.icon ?? "transfer"} color={main_?.color ?? "#8694bb"} size={46} iconSize={24} radius={12} />
+                  <View style={{ flex: 1 }}>
+                    <Text numberOfLines={1} style={{ color: p.ink, fontSize: 16, fontWeight: "500" }}>{type === "transfer" ? `${accountById(data, next.from)?.name ?? ""} → ${accountById(data, next.to)?.name ?? ""}` : main_?.name ?? ""}</Text>
+                    <Text style={{ color: p.muted, fontSize: 13 }}>{whenText(next)}</Text>
+                  </View>
+                  <Text style={{ color: amountColor, fontSize: 17, fontWeight: "500" }}><WithMoney>{(money) => money(convert(next.amount, accountById(data, next.from || next.to)?.currency, main, data.rates), main)}</WithMoney></Text>
+                </View>
+              ) : (
+                <Text style={{ color: amountColor, fontSize: 22, textAlign: "center" }}><WithMoney>{(money) => money(sum, main)}</WithMoney></Text>
+              )}
             </Pressable>
           );
         })}
