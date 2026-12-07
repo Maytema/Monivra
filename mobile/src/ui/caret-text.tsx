@@ -10,15 +10,23 @@ export function CaretText({ text, caret, onCaret, size, color, blink = true }: {
   const p = usePalette();
   const opacity = useRef(new Animated.Value(1)).current;
   const widths = useRef<number[]>([]);
+  // The caret blinks a few times after the person touched the text (a tap, a key) and then stays lit: a light that never stops would keep
+  // the screen from ever being idle (the emulator test cannot read a screen that moves all the time), and it stands still on opening.
+  const touched = useRef(false);
   useEffect(() => {
+    opacity.setValue(1);
+    if (!touched.current) {
+      touched.current = true;
+      return;
+    }
     if (caret === null || !blink) return;
     const loop = Animated.loop(
       Animated.sequence([
         Animated.timing(opacity, { toValue: 0, duration: 1, delay: 520, easing: Easing.linear, useNativeDriver: true }),
         Animated.timing(opacity, { toValue: 1, duration: 1, delay: 520, easing: Easing.linear, useNativeDriver: true }),
       ]),
+      { iterations: 3 },
     );
-    opacity.setValue(1);
     loop.start();
     return () => loop.stop();
   }, [caret, blink, opacity, text]);
