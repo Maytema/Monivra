@@ -148,7 +148,7 @@ function Totals() {
         return (
           <View key={type}>
             <SectionLabel first={index === 0} title={type === "Regular" ? "Accounts" : type === "Debt" ? "Debts" : type} />
-            <View style={{ borderWidth: 1, borderColor: p.line, borderRadius: 13, overflow: "hidden", marginBottom: 20 }}>
+            <View style={{ borderWidth: 1, borderColor: p.line, borderRadius: 13, overflow: "hidden", marginBottom: 6 }}>
               {currencies.map((c) => {
                 const sum = rows.filter((a) => a.currency === c).reduce((n, a) => n + balanceOf(a), 0);
                 return (
