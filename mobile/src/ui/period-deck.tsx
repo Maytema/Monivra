@@ -127,7 +127,10 @@ export function PeriodDeck<K extends string>({
   instant = false,
   locked = false,
   shape = "rows",
+  layoutKey,
 }: {
+  // Names what the row is made of: when it changes (a tab appears or goes), the row is laid out again at once.
+  layoutKey?: string;
   // The form of what is drawn while a page is built.
   shape?: PlaceholderShape;
   current: K;
@@ -251,6 +254,21 @@ export function PeriodDeck<K extends string>({
     setIndex(fresh.origin);
   }, [current, row, index, instant]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // The pages themselves changed (a tab that appeared or went): the row held the old ones, and a swipe went to a page that no longer was.
+  const laidFor = useRef(layoutKey);
+  useLayoutEffect(() => {
+    if (laidFor.current === layoutKey) return;
+    laidFor.current = layoutKey;
+    const fresh = layRow(current, live.current.step);
+    passed.current.clear();
+    swipes.current = 0;
+    sliding.current = null;
+    at.current = fresh.origin;
+    setRow(fresh);
+    setIndex(fresh.origin);
+    setFollow(null);
+  }, [layoutKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // A row laid out again starts at rest on its page.
   useLayoutEffect(() => {
     span.value = width;
@@ -343,7 +361,7 @@ export function PeriodDeck<K extends string>({
             disableIntervalMomentum
             decelerationRate="fast"
             showsHorizontalScrollIndicator={false}
-            overScrollMode="never"
+            overScrollMode="always"
             scrollEnabled={row.keys.length > 1 && !locked}
             scrollEventThrottle={16}
             onScroll={onScroll}

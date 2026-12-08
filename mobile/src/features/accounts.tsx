@@ -203,11 +203,12 @@ export function AccountsScreen() {
       {/* The three tabs are pages side by side, all drawn, so a swipe uncovers the next one ready; the tabs
           sit in the pager's header so their underline follows the finger. */}
       <PeriodDeck
+        layoutKey={tabs.join()}
         locked={held}
         header={<TopTabs tabs={tabs.map((id) => ({ id, label: id }))} active={shown} onChange={setTab} followPager />}
         current={shown}
         step={(key, n) => tabs[tabs.indexOf(key) + n] ?? null}
-        onMove={(d) => setTab((was) => tabs[tabs.indexOf(was) + d] ?? was)}
+        onMove={(d) => setTab((was) => { const from = tabs.includes(was) ? was : "Accounts"; return tabs[tabs.indexOf(from) + d] ?? from; })}
         render={(page) => {
           const list = page === "Debts" ? live.filter((a) => a.type === "Debt") : live.filter((a) => a.type !== "Debt");
           const completed = list.filter(isFinished);
