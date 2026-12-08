@@ -38,6 +38,7 @@ function CurrencySheet({ value, onPick }: { value: string; onPick: (code: string
 
 // The list itself: the search, the order, the sections, the rows. `rates`: the list of the exchange rates to edit: the rows show
 // the rate (and a lock when it was edited), the order is by name or by code, and the sections are edited, used, the others.
+const NO_RATES: string[] = [];
 export function CurrencyList({ value, onPick, rates = false }: { value?: string; onPick: (code: string) => void; rates?: boolean }) {
   const data = useLedger();
   const p = usePalette();
@@ -46,8 +47,12 @@ export function CurrencyList({ value, onPick, rates = false }: { value?: string;
   const [text, setText] = useState("");
   // One list for every place: the same order (saved in the settings), the same sections. The rates page differs
   // only in what a row shows, in the section of edited currencies and in the currencies that have a rate.
-  const by = data.settings.currencySort === "code" ? "code" : "name";
-  const fixed = data.settings.fixedRates ?? [];
+  const stored = data.settings.currencySort === "code" ? "code" : "name";
+  // The order changes under the finger at once; saving it in the settings follows after the list is drawn in the new order.
+  const [picked, setPicked] = useState<"code" | "name" | null>(null);
+  useEffect(() => setPicked((was) => (was === stored ? null : was)), [stored]);
+  const by = picked ?? stored;
+  const fixed = data.settings.fixedRates ?? NO_RATES;
   const sections = useMemo((): [string, string[]][] => {
     const has = (c: string) => !rates || c in data.rates;
     if (text.trim()) return [["", searchCurrencies(text, t.locale).filter(has)]];
@@ -102,7 +107,7 @@ export function CurrencyList({ value, onPick, rates = false }: { value?: string;
       </View>
       <View style={{ flexDirection: "row", gap: 10, paddingTop: 6, paddingBottom: 6, paddingHorizontal: 17 }}>
         {SORTS.map(([id, label]) => (
-          <Pressable key={id} accessibilityRole="button" accessibilityState={{ selected: by === id }} onPress={() => run((tx) => (tx.setSettings({ currencySort: id }), true))} style={{ flex: 1, height: 42, alignItems: "center", justifyContent: "center", borderRadius: 21, borderWidth: 1, borderColor: by === id ? p.accent : p.line, backgroundColor: by === id ? alpha(p.accent, 0.12) : "transparent" }}>
+          <Pressable key={id} accessibilityRole="button" accessibilityState={{ selected: by === id }} onPress={() => (setPicked(id), void setTimeout(() => run((tx) => (tx.setSettings({ currencySort: id }), true)), 80))} style={{ flex: 1, height: 42, alignItems: "center", justifyContent: "center", borderRadius: 21, borderWidth: 1, borderColor: by === id ? p.accent : p.line, backgroundColor: by === id ? alpha(p.accent, 0.12) : "transparent" }}>
             <Text numberOfLines={1} style={{ color: by === id ? p.accentInk : p.ink, fontSize: 14, fontWeight: by === id ? "600" : "400" }}>{t.t(label)}</Text>
           </Pressable>
         ))}
@@ -148,6 +153,7 @@ const STRIP_WIDTH = 52;
 const STRIP_GAP = 12;
 const LETTER = 15;
 const LETTER_MIN = 11;
+const BUBBLE = 64;
 const gauss = (d: number, sigma: number): number => Math.exp(-(d * d) / (2 * sigma * sigma));
 function LetterStrip({ letters, onJump }: { letters: [string, number][]; onJump: (row: number) => void }) {
   const p = usePalette();
@@ -218,14 +224,23 @@ function LetterStrip({ letters, onJump }: { letters: [string, number][]; onJump:
         {shown.map(([letter], i) => {
           const near = amp * gauss(Math.abs(i - pos), 0.8);
           const chosen = amp > 0.4 && Math.round(pos) === i;
-          // The letters stand in a line; those near the finger come out a little to the left and grow a little, the chosen one most.
-          const size = 12 + 4 * near;
+          // The letters stand in a line; near the finger they come out a hair and grow a hair: the bubble is what shows the letter.
+          const size = 12 + 1.5 * near;
           return (
-            <View key={letter} pointerEvents="none" style={{ height: each, alignItems: "center", justifyContent: "center", transform: [{ translateX: -9 * near }] }}>
+            <View key={letter} pointerEvents="none" style={{ height: each, alignItems: "center", justifyContent: "center", transform: [{ translateX: -3 * near }] }}>
               <Text style={{ width: 30, textAlign: "center", color: chosen ? p.accentInk : p.muted, fontSize: size, lineHeight: Math.round(size * 1.4), fontWeight: chosen ? "700" : "500" }}>{letter}</Text>
             </View>
           );
         })}
+        {/* The bubble: the chosen letter inside a round, slightly see-through plate, to the left of the finger so the finger does not cover it. */}
+        {amp > 0.05 && shown[Math.round(pos)] ? (
+          <View
+            pointerEvents="none"
+            style={{ position: "absolute", right: STRIP_WIDTH + 4, top: Math.max(0, Math.min(total - BUBBLE, (Math.round(pos) + 0.5) * each - BUBBLE / 2)), width: BUBBLE, height: BUBBLE, borderRadius: BUBBLE / 2, alignItems: "center", justifyContent: "center", backgroundColor: alpha(p.accent, 0.82), opacity: amp, transform: [{ scale: 0.7 + 0.3 * amp }] }}
+          >
+            <Text style={{ color: p.onAccent, fontSize: 32, lineHeight: 44, fontWeight: "600", textAlign: "center" }}>{shown[Math.round(pos)]?.[0]}</Text>
+          </View>
+        ) : null}
       </View>
     </View>
   );
